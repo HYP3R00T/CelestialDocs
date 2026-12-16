@@ -41,20 +41,20 @@ const isExpanded = containsSlug(group, currentSlug);
 
   <div class={`sidebar-group-content mt-1 space-y-1 ${isExpanded ? "" : "hidden"}`} data-group-content={group.id}>
     {group.entries && group.entries.length > 0 && (
-        <ul class="space-y-1">
-          {group.entries.map((entry) => (
-            <SidebarEntry entry={entry} currentSlug={currentSlug} collectionId={collectionId} />
-          ))}
-        </ul>
-      )}
+      <ul class="space-y-1">
+        {group.entries.map((entry) => (
+          <SidebarEntry entry={entry} currentSlug={currentSlug} collectionId={collectionId} />
+        ))}
+      </ul>
+    )}
 
     {group.groups && group.groups.length > 0 && (
-        <div class="space-y-1">
-          {group.groups.map((subgroup) => (
-            <Astro.self group={subgroup} currentSlug={currentSlug} level={level + 1} collectionId={collectionId} />
-          ))}
-        </div>
-      )}
+      <div class="space-y-1">
+        {group.groups.map((subgroup) => (
+          <Astro.self group={subgroup} currentSlug={currentSlug} level={level + 1} collectionId={collectionId} />
+        ))}
+      </div>
+    )}
   </div>
 </div>
 

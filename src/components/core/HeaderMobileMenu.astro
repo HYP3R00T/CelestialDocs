@@ -46,43 +46,43 @@ const showDocs = Boolean(collectionId && navResult && activeTab);
         <!-- Main Navigation -->
         <nav class="flex flex-col items-center gap-3 text-sm font-medium">
           {HEADER_NAV_ITEMS.map(({ href, label, special, blank }) => (
-              <a
-                href={href}
-                target={blank ? "_blank" : undefined}
-                rel={blank ? "noreferrer" : undefined}
-                class={`hover:text-primary tracking-wide transition ${special ? "text-primary" : "text-muted-foreground"}`}
-              >
-                {label}
-              </a>
-            ))}
+            <a
+              href={href}
+              target={blank ? "_blank" : undefined}
+              rel={blank ? "noreferrer" : undefined}
+              class={`hover:text-primary tracking-wide transition ${special ? "text-primary" : "text-muted-foreground"}`}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
 
         <!-- Docs Sidenav Section -->
         {showDocs && activeTab && (
-            <div class="docs-sidenav border-border/40 border-t px-4 pt-4">
-              <div class="flex flex-col gap-3">
-                <DocsTabs
-                  tabs={navResult?.tabs ?? []}
-                  showTabs={navResult?.showTabs ?? false}
-                  activeTab={activeTab}
-                  collectionId={collectionId}
-                />
-                <div class="space-y-2">
-                  <DocsContent activeTab={activeTab} currentSlug={currentSlug} collectionId={collectionId} />
-                </div>
+          <div class="docs-sidenav border-border/40 border-t px-4 pt-4">
+            <div class="flex flex-col gap-3">
+              <DocsTabs
+                tabs={navResult?.tabs ?? []}
+                showTabs={navResult?.showTabs ?? false}
+                activeTab={activeTab}
+                collectionId={collectionId}
+              />
+              <div class="space-y-2">
+                <DocsContent activeTab={activeTab} currentSlug={currentSlug} collectionId={collectionId} />
               </div>
             </div>
-          )}
+          </div>
+        )}
 
         <!-- Social Links -->
         <div class="border-border/40 flex items-center justify-center gap-3 border-t pt-4">
           {activeSocials.map(({ name, href, linkTitle }) => (
-              <Button key={name} variant="ghost" size="icon" asChild>
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={linkTitle ?? name}>
-                  <Icon name={name} class="size-5" />
-                </a>
-              </Button>
-            ))}
+            <Button key={name} variant="ghost" size="icon" asChild>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={linkTitle ?? name}>
+                <Icon name={name} class="size-5" />
+              </a>
+            </Button>
+          ))}
         </div>
       </div>
     </div>

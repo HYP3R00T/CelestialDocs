@@ -22,12 +22,12 @@ const { title, description, image, imageAlt, contentType, fullWidth = false } = 
       <Header />
       <main class="relative z-10 flex flex-1 flex-col">
         {fullWidth ? (
+          <slot />
+        ) : (
+          <div id="main-content" class="mx-auto flex w-full flex-col px-4">
             <slot />
-          ) : (
-            <div id="main-content" class="mx-auto flex w-full flex-col px-4">
-              <slot />
-            </div>
-          )}
+          </div>
+        )}
       </main>
       <Footer />
     </div>
