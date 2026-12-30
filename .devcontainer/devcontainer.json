@@ -1,7 +1,7 @@
 {
-  "build": {
-    "context": ".",
-    "dockerfile": "Dockerfile"
-  },
-  "postCreateCommand": "bash .devcontainer/setup.sh"
+	"build": {
+		"context": ".",
+		"dockerfile": "Dockerfile"
+	},
+	"postCreateCommand": "bash scripts/setup.sh"
 }
