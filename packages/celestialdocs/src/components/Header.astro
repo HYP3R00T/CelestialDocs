@@ -22,7 +22,7 @@ const current = config.nav
 
 <header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "border-b bg-canvas/85 backdrop-blur-md"]}>
 	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", variant === "floating" && "mx-auto max-w-[1240px]"]}>
-		<a href="/" aria-label={`${config.name} home`} class="mr-4 rounded-md"><Logo /></a>
+		<a href="/" aria-label={`${config.name} home`} class="mr-4 rounded-md"><Logo named /></a>
 
 		<nav aria-label="Main" class="hidden md:block">
 			<ul class="flex">

@@ -1,15 +1,18 @@
 ---
 import config from "virtual:celestialdocs/config";
 
+interface Props {
+	/** Show the name of the website beside the logo. */
+	named?: boolean;
+}
+
+const { named = false } = Astro.props;
 const mask = config.logo
 	? `url(${config.logo}) center / contain no-repeat`
 	: "";
 ---
 
-{
-	config.logo ? (
-		<span class="block size-5 bg-ink" style={{ mask }} aria-hidden="true" />
-	) : (
-		<span class="text-sm font-semibold">{config.name}</span>
-	)
-}
+<span class="flex items-center gap-2">
+	{config.logo && <span class="block size-5 shrink-0 bg-ink" style={{ mask }} aria-hidden="true" />}
+	{(named || !config.logo) && <span class="text-[15px] font-semibold tracking-tight">{config.name}</span>}
+</span>
