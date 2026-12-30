@@ -1,0 +1,54 @@
+---
+title: Markdown
+description: The text formatting you can use in a page.
+icon: file
+---
+
+## Text
+
+Write **bold**, *italic* and `inline code`, or add a [link](/docs). Leave an empty line between paragraphs.
+
+> A quotation starts with a greater-than sign.
+
+## Lists
+
+- An item in a list
+- Another item
+
+1. The first step
+2. The second step
+
+## Code
+
+Name the language after the opening backticks to highlight the code. Add a `title` to show a file name.
+
+````md
+```ts title="greet.ts"
+export function greet(name: string) {
+	return `Hello, ${name}`;
+}
+```
+````
+
+The result has a copy button:
+
+```ts title="greet.ts"
+export function greet(name: string) {
+	return `Hello, ${name}`;
+}
+```
+
+## Tables
+
+| Format | Extension |
+| --- | --- |
+| Markdown | `.md` |
+| Markdown with components | `.mdx` |
+
+## Images
+
+Put the image in `public` and use its path from there.
+
+```md
+![The settings page](/images/settings.png)
+```

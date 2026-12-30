@@ -1,0 +1,45 @@
+---
+title: Quickstart
+description: Run the website on your computer and change your first page.
+icon: rocket
+---
+
+<Callout title="Early version">
+	CelestialDocs is not on npm yet, and the command that creates a new project is still to come. For now, you run it from the repository.
+</Callout>
+
+## Before you start
+
+You need [Node.js](https://nodejs.org) 22.23.4 or newer and [pnpm](https://pnpm.io).
+
+## Run the website
+
+<Steps>
+
+1. Install the dependencies from the top folder of the repository.
+
+    ```sh
+    pnpm install
+    ```
+
+2. Start the development server.
+
+    ```sh
+    pnpm dev
+    ```
+
+3. Open `http://localhost:4321` in your browser.
+
+</Steps>
+
+## Change a page
+
+Open `content/docs/index.mdx`, change a sentence and save the file. The browser shows the new text without a restart.
+
+## Build it
+
+This command writes the finished website to the `dist` folder. You can upload that folder to any static host.
+
+```sh
+pnpm build
+```

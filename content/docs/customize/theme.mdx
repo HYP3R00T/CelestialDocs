@@ -1,0 +1,27 @@
+---
+title: Theme
+description: Change the logo, the icon and the accent color.
+icon: palette
+---
+
+## Logo
+
+Put a single-color SVG in `public` and set its path. The logo takes the color of the text, so one file works in both themes.
+
+```ts title="celestialdocs.config.ts"
+logo: "/logo.svg",
+```
+
+Without a logo, the header shows the name of the website. The browser tab uses `public/favicon.svg`.
+
+## Accent color
+
+The accent color marks small details, such as the active line in a walkthrough. Set one color for each theme, and choose colors that are easy to see on that background.
+
+```ts title="celestialdocs.config.ts"
+accent: { light: "#0f7a55", dark: "#5fd9ae" },
+```
+
+## Light and dark
+
+The website follows the visitor's system setting until they use the button in the header. Their choice is then kept in their browser.

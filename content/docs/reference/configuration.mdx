@@ -1,0 +1,49 @@
+---
+title: Configuration
+description: Every option in celestialdocs.config.ts.
+icon: settings
+---
+
+## Example
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "My project",
+	docs: [
+		{
+			label: "Docs",
+			icon: "book",
+			groups: [{ label: "Getting started", pages: ["index"] }],
+		},
+	],
+});
+```
+
+The development server restarts when you save the file.
+
+## Website
+
+| Option | Type | Purpose |
+| --- | --- | --- |
+| `name` | `string` | Name in the header and page titles. Required |
+| `description` | `string` | Default description for search engines and link previews |
+| `site` | `string` | Public address. Turns on the sitemap |
+| `logo` | `string` | Path of a single-color SVG in `public` |
+| `accent` | `{ light, dark }` | Accent color for each theme |
+| `github` | `string` | Address of the repository, linked from the header |
+| `editBase` | `string` | Address that a file path is added to for the edit link |
+| `contentDir` | `string` | Folder that holds `docs`. The default is `content` |
+
+## Navigation
+
+| Option | Type | Purpose |
+| --- | --- | --- |
+| `nav` | `{ label, href }[]` | Links in the header |
+| `docs` | `{ label, icon, groups }[]` | Documentation sections and their sidebars |
+| `footer` | `{ title, links }[]` | Columns of links in the footer |
+
+## Landing page
+
+`home` holds the landing page. See [Landing page](/docs/customize/landing-page) for its sections.

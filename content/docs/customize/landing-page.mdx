@@ -1,0 +1,49 @@
+---
+title: Landing page
+description: Choose the sections of the landing page and write their text.
+icon: layout
+---
+
+## Set it up
+
+The `home` option describes the landing page. It has a `hero` at the top and a list of `sections` below it. Sections appear in the order that you list them, and you can use a type more than once.
+
+```ts title="content/home.ts"
+import type { CelestialConfig } from "celestialdocs/config";
+
+export const home: CelestialConfig["home"] = {
+	hero: {
+		title: ["Your product.", "In two lines."],
+		lead: "The most important sentence.",
+		text: "Then a little more detail.",
+		commands: [],
+	},
+	sections: [
+		{
+			type: "cta",
+			title: "Ready to start?",
+			text: "It takes a few minutes.",
+			primary: { label: "Read the docs", href: "/docs" },
+		},
+	],
+};
+```
+
+If you leave out `home`, the front page sends visitors to the documentation.
+
+## Section types
+
+| Type | Shows |
+| --- | --- |
+| `cards` | Cards with an animated picture: a terminal, a list of results or a table |
+| `stats` | Large numbers in a grid |
+| `diagram` | Text beside a drawing of parts connected to a center |
+| `walkthrough` | Steps that highlight lines of code, with a pause button |
+| `faq` | Questions that open to show the answer |
+| `cta` | A closing line with one or two buttons |
+
+Your editor lists the fields of each type as you write.
+
+## Motion
+
+The animations start when a section comes into view. Visitors who ask their system for less motion see the finished state instead.

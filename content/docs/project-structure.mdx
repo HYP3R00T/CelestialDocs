@@ -1,0 +1,38 @@
+---
+title: Project structure
+description: What each file in a project is for, and which parts belong to the package.
+icon: folder
+---
+
+## Your files
+
+```text title="A project"
+celestialdocs.config.ts
+content/
+  home.ts
+  docs/
+    index.mdx
+    quickstart.mdx
+public/
+  logo.svg
+  favicon.svg
+```
+
+| Path | Purpose |
+| --- | --- |
+| `celestialdocs.config.ts` | Name, navigation, sidebar, colors and other settings |
+| `content/docs` | Documentation pages, as Markdown or MDX |
+| `content/home.ts` | Landing page text, imported by the config file |
+| `public` | Files served as they are, such as images and the logo |
+
+You can also write the landing page directly in the config file. A separate file keeps the settings short.
+
+## The package
+
+The `celestialdocs` package holds the website itself. In this repository, it is in `packages/celestialdocs`.
+
+| Path | Purpose |
+| --- | --- |
+| `src` | Pages, layouts, components and styles, as an ordinary Astro website |
+| `lib` | Reads your config file and connects it to Astro |
+| `bin` | The `celestialdocs` command |
