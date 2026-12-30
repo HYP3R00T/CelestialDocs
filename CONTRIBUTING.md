@@ -40,7 +40,7 @@ Each invocation authorizes only its named lifecycle step. Review and merge the p
 
 ## Set up the project
 
-CelestialDocs requires Node.js 22.12 or newer, pnpm, and the tools declared in `mise.toml`.
+CelestialDocs requires Node.js 22.23.4 or newer, pnpm, and the tools declared in `mise.toml`.
 
 ```sh
 mise install

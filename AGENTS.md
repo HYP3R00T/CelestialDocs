@@ -5,7 +5,7 @@ Instructions for coding agents working in this repository.
 ## Project overview
 
 - Repository: `HYP3R00T/CelestialDocs`
-- Stack: Astro, TypeScript, React, Tailwind CSS, pnpm, Biome, Rumdl, and Prek
+- Stack: Astro, TypeScript, pnpm, Biome, Rumdl, and Prek
 - Default branch: `main`
 
 ## Setup
@@ -23,11 +23,8 @@ The Mise enter hook runs `scripts/enter_project.sh` and configures the local Git
 
 | Concern | Paths |
 |---|---|
-| Site configuration | `astro.config.mjs`, `data/config.ts`, `src/content.config.ts` |
-| Content | `content/` |
-| Components and layouts | `src/components/`, `src/layouts/` |
-| Pages and integrations | `src/pages/`, `src/integrations/` |
-| Styling | `src/styles/` |
+| Site configuration | `astro.config.mjs` |
+| Pages | `src/pages/` |
 | CI | `.github/workflows/` |
 
 ## Commands
@@ -46,7 +43,7 @@ Run `pnpm validate`, `pnpm build`, and `prek run --all-files` before requesting 
 
 - Keep changes focused on one accepted issue.
 - Use strict TypeScript and avoid `any` unless unavoidable.
-- Prefer Astro components and server rendering; hydrate React components only when interaction requires it.
+- Prefer Astro components and server rendering; hydrate client components only when interaction requires it.
 - Preserve accessibility, responsive behavior, dark mode, and reduced-motion support.
 - Update content or contributor documentation when behavior, configuration, or workflow changes.
 - Do not hand-edit generated `dist/` or `.astro/` output.
