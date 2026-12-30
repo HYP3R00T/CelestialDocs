@@ -45,8 +45,7 @@ CelestialDocs requires Node.js 22.23.4 or newer, pnpm, and the tools declared in
 ```sh
 mise install
 pnpm install --frozen-lockfile
-prek install --hook-type pre-commit --overwrite
-prek install --hook-type commit-msg --overwrite
+prek install
 ```
 
 ## Create a branch

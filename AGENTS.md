@@ -13,8 +13,7 @@ Instructions for coding agents working in this repository.
 ```sh
 mise install
 pnpm install --frozen-lockfile
-prek install --hook-type pre-commit --overwrite
-prek install --hook-type commit-msg --overwrite
+prek install
 ```
 
 The Mise enter hook runs `scripts/enter_project.sh` and configures the local Git hooks.
@@ -25,6 +24,7 @@ The Mise enter hook runs `scripts/enter_project.sh` and configures the local Git
 |---|---|
 | Site configuration | `astro.config.mjs` |
 | Pages | `src/pages/` |
+| Git hooks | `prek.toml` |
 | CI | `.github/workflows/` |
 
 ## Commands
