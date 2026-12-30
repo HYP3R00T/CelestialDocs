@@ -8,13 +8,14 @@ uv = "latest"
 
 [settings]
 experimental = true
+lockfile = true
 
 [hooks]
 enter = "bash ./scripts/enter_project.sh"
 
 [env]
-_.file = '.env'                                # for sensitive data
-_.path = ['{{config_root}}/node_modules/.bin']
+_.file = ".env"  # for sensitive data
+_.path = ["{{config_root}}/node_modules/.bin"]
 
 [tasks.dev]
 description = "Dev Mode"
