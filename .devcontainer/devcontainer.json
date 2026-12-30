@@ -1,11 +1,7 @@
 {
-  "name": "CelestialDocs",
   "build": {
     "context": ".",
     "dockerfile": "Dockerfile"
   },
-  "containerEnv": {
-    "MISE_GITHUB_TOKEN": "${localEnv:MISE_GITHUB_TOKEN}"
-  },
-  "postCreateCommand": "scripts/setup.sh"
+  "postCreateCommand": "bash .devcontainer/setup.sh"
 }

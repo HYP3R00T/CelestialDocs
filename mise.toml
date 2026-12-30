@@ -1,14 +1,20 @@
 [tools]
+biome = "latest"
 github-cli = "latest"
 node = "lts"
 pnpm = "latest"
 prek = "latest"
 rumdl = "latest"
+shellcheck = { version = "latest", os = ["linux", "macos"] }
+tombi = "latest"
 uv = "latest"
 
 [settings]
 experimental = true
 lockfile = true
+
+[settings.github]
+use_git_credentials = true
 
 [hooks]
 enter = "bash ./scripts/enter_project.sh"
@@ -28,3 +34,7 @@ run = "bash ./scripts/download-icon.sh"
 [tasks.biome]
 description = "Run Biome checks and apply safe fixes"
 run = "biome check --write . && biome format --write ."
+
+[tasks.typecheck]
+description = "Sync Astro types and check TypeScript and Astro files"
+run = "pnpm exec astro check"

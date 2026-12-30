@@ -19,15 +19,15 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/commitizen-tools/commitizen"
-rev = "v4.17.0"
+rev = "v4.21.3"
 hooks = [{ id = "commitizen", stages = ["commit-msg"] }]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "v0.2.45"
+rev = "v0.4.5"
 hooks = [{ id = "rumdl" }, { id = "rumdl-fmt" }]
 
 [[repos]]
 repo = "https://github.com/biomejs/pre-commit"
-rev = "v2.5.6"
+rev = "v2.6.12"
 hooks = [{ id = "biome-check" }]
