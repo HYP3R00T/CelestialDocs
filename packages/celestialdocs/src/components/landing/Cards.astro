@@ -10,11 +10,11 @@ const { cards, ...heading } = Astro.props;
 ---
 
 <SectionHeading {...heading} />
-<div class="mt-14 grid gap-5 lg:grid-cols-3">
+<div class="rise mt-12 grid gap-5 lg:mt-14 lg:grid-cols-3">
 	{
 		cards.map(({ icon, title, tag, text, visual }) => (
-			<article class="flex flex-col rounded-2xl border bg-raised p-1.5">
-				<div class="min-h-80 rounded-xl border bg-canvas p-4 lg:min-h-96">
+			<article class="flex min-w-0 flex-col rounded-[18px] border bg-raised p-1.5 shadow-panel">
+				<div class="picture h-90 overflow-hidden rounded-xl border p-4.5 lg:h-100">
 					<CardVisual visual={visual} />
 				</div>
 				<div class="p-4 pt-5">

@@ -20,12 +20,13 @@ const placed = nodes.map((node, index) => {
 
 <SectionHeading {...heading} />
 <div class="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-	<div class="max-w-md space-y-5 text-[17px] leading-relaxed text-ink-muted">
+	<div class="rise max-w-md space-y-5 text-[17px] leading-relaxed text-ink-muted">
 		{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
 		<p class="text-ink">{conclusion}</p>
 	</div>
 
-	<div data-diagram class="relative mx-auto h-[420px] w-full max-w-[640px]">
+	<div data-diagram class="relative mx-auto h-[440px] w-full max-w-[720px]">
+		<div class="field dots absolute -inset-8" />
 		<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full" aria-hidden="true">
 			{placed.map(({ x, y }) => <line x1="50" y1="50" x2={x} y2={y} vector-effect="non-scaling-stroke" />)}
 		</svg>
@@ -35,6 +36,7 @@ const placed = nodes.map((node, index) => {
 				{hub.label}<span class="mt-1 block text-xs font-normal text-ink-muted">{hub.detail}</span>
 			</p>
 		</div>
+		{placed.map(({ x, y }) => <span data-pulse style={`--x: ${x}%; --y: ${y}%`} class="absolute size-1.5 -translate-1/2 rounded-full bg-accent opacity-0" />)}
 		<ul>
 			{
 				placed.map(({ label, detail, x, y }) => (
@@ -53,6 +55,28 @@ const placed = nodes.map((node, index) => {
 </div>
 
 <style>
+	.field {
+		mask-image: radial-gradient(closest-side, black 15%, transparent);
+	}
+
+	/* A light that runs from a part to the center when it connects. */
+	[data-pulse].is-current {
+		animation: pulse 650ms ease-in-out;
+	}
+
+	@keyframes pulse {
+		from {
+			top: var(--y);
+			left: var(--x);
+			opacity: 1;
+		}
+		to {
+			top: 50%;
+			left: 50%;
+			opacity: 1;
+		}
+	}
+
 	line {
 		stroke: var(--rule);
 		transition: stroke 400ms;
@@ -98,6 +122,7 @@ const placed = nodes.map((node, index) => {
 		if (still) break;
 		const lines = diagram.querySelectorAll("line");
 		const nodes = diagram.querySelectorAll("li");
+		const pulses = diagram.querySelectorAll("[data-pulse]");
 		diagram.classList.add("is-running");
 
 		const observer = new IntersectionObserver(
@@ -106,7 +131,7 @@ const placed = nodes.map((node, index) => {
 				observer.disconnect();
 				let index = 0;
 				const timer = setInterval(() => {
-					for (const element of [...lines, ...nodes]) element.classList.remove("is-current");
+					for (const element of [...lines, ...nodes, ...pulses]) element.classList.remove("is-current");
 					if (index === nodes.length) {
 						diagram.classList.remove("is-running");
 						clearInterval(timer);
@@ -114,6 +139,7 @@ const placed = nodes.map((node, index) => {
 					}
 					lines[index].classList.add("is-on", "is-current");
 					nodes[index].classList.add("is-on", "is-current");
+					pulses[index].classList.add("is-current");
 					index += 1;
 				}, 700);
 			},

@@ -17,7 +17,7 @@ interface Props {
 
 const { sections, section = sections[0], current } = Astro.props;
 const link =
-	"flex items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-sm text-ink-muted hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink";
+	"flex items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-sm text-ink-muted transition-colors hover:bg-hover hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink";
 ---
 
 {

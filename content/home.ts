@@ -148,7 +148,7 @@ export const home: CelestialConfig["home"] = {
 					detail: "Light and dark, from the system setting",
 				},
 				{
-					value: "6",
+					value: "7",
 					label: "Landing page sections",
 					detail: "Use them in any order",
 				},
@@ -217,6 +217,76 @@ export const home: CelestialConfig["home"] = {
 					title: "Use a component",
 					text: "Callouts, steps and cards work in any page. There is nothing to import.",
 					lines: [15, 17],
+				},
+			],
+		},
+		{
+			type: "tour",
+			eyebrow: "The tour",
+			title: "One page at a time.",
+			text: "Four things you do with a documentation website, and what each one takes.",
+			chapters: [
+				{
+					name: "Write",
+					title: "Start with a file.",
+					text: "Create an MDX file and give it a title. It has an address as soon as you save it, and the browser shows it without a restart.",
+					visual: {
+						type: "page",
+						sidebar: ["Welcome", "Quickstart", "Pages", "Components"],
+						current: 1,
+						text: "Run the website on your computer and change your first page.",
+					},
+				},
+				{
+					name: "Organize",
+					title: "Put it in its place.",
+					text: "List your pages in the order people should read them. The sidebar and the previous and next links follow that order.",
+					visual: {
+						type: "terminal",
+						command: "tree content/docs",
+						lines: [
+							{ text: "index.mdx", detail: "Welcome" },
+							{ text: "quickstart.mdx", detail: "Quickstart" },
+							{ text: "writing/", detail: "a group in the sidebar" },
+							{ text: "pages.mdx", detail: "Pages", depth: 1 },
+							{ text: "components.mdx", detail: "Components", depth: 1 },
+						],
+					},
+				},
+				{
+					name: "Find",
+					title: "Let people search.",
+					text: "Titles, headings and text are all searchable from the keyboard. There is no account to create and no service to connect.",
+					visual: {
+						type: "search",
+						query: "sidebar",
+						results: [
+							{
+								title: "Pages",
+								detail: "Add a page, describe it and place it in the sidebar",
+							},
+							{
+								title: "Configuration",
+								detail: "Documentation sections and their sidebars",
+							},
+							{
+								title: "Project structure",
+								detail: "Name, navigation, sidebar, colors and other settings",
+							},
+						],
+					},
+				},
+				{
+					name: "Style",
+					title: "Day and night.",
+					text: "Both themes are ready, including the code. Add your logo and an accent color, and the whole website follows.",
+					visual: {
+						type: "page",
+						sidebar: ["Logo", "Accent color", "Light and dark"],
+						current: 2,
+						text: "The website follows the visitor's system setting.",
+						bothThemes: true,
+					},
 				},
 			],
 		},

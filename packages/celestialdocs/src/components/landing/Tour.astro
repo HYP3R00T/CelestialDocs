@@ -1,0 +1,124 @@
+---
+import type { TourSection } from "../../../lib/types.ts";
+import CardVisual from "./CardVisual.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = TourSection;
+
+const { chapters, ...heading } = Astro.props;
+---
+
+<div data-tour class="grid grid-cols-[minmax(0,1fr)] gap-x-16 pt-20 pb-10 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] xl:gap-x-24">
+	<div>
+		<SectionHeading {...heading} />
+		<ol>
+			{
+				chapters.map(({ name, title, text, visual }, index) => (
+					<li data-chapter id={`tour-${index + 1}`} class="flex scroll-mt-24 flex-col justify-center py-12 lg:min-h-[max(32rem,72svh)]">
+						<p class="eyebrow flex items-center gap-3">
+							<span class="font-pixel text-[28px] leading-none text-accent">{index + 1}</span>
+							{name}
+						</p>
+						<h3 class="mt-5 max-w-md font-pixel text-[28px] leading-[1.15] text-balance sm:text-[34px]">{title}</h3>
+						<p class="mt-4 max-w-md leading-[1.7] text-pretty text-ink-muted">{text}</p>
+						<div class="picture mt-8 min-h-85 rounded-2xl border p-5 lg:hidden"><CardVisual visual={visual} /></div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+
+	<div class="hidden lg:block">
+		<div class="sticky top-24 pb-16">
+			<nav aria-label={heading.title}>
+				<ul data-tour-nav class="relative flex justify-between border-b">
+					{
+						chapters.map(({ name }, index) => (
+							<li>
+								<a href={`#tour-${index + 1}`} class="flex items-center gap-2.5 px-2 pt-1 pb-3.5 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink aria-[current]:text-ink">
+									<span class="font-pixel text-[22px] leading-none">{index + 1}</span>
+									{name}
+								</a>
+							</li>
+						))
+					}
+					<li aria-hidden="true" class="slider top-auto! -bottom-px h-0.5 rounded-full bg-accent" />
+				</ul>
+			</nav>
+			<div class="picture mt-6 grid h-[min(33rem,calc(100svh-15rem))] rounded-2xl border shadow-panel">
+				<div class="field dots absolute inset-0" />
+				{
+					chapters.map(({ visual }) => (
+						<div data-frame aria-hidden="true" class="col-start-1 row-start-1 flex min-h-0 flex-col justify-center p-8 xl:p-12">
+							<div class:list={["relative w-full", visual.type === "page" ? "h-full" : "mx-auto max-w-xl"]}>
+								<CardVisual visual={visual} manual />
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.field {
+		mask-image: radial-gradient(closest-side, black, transparent);
+	}
+
+	[data-frame] {
+		opacity: 0;
+		translate: 0 0.5rem;
+		filter: blur(4px);
+		transition:
+			opacity 200ms var(--glide),
+			translate 200ms var(--glide),
+			filter 200ms var(--glide);
+	}
+
+	[data-frame].is-current,
+	:global(html:not(.js)) .field + [data-frame] {
+		opacity: 1;
+		translate: 0 0;
+		filter: none;
+		transition-duration: 380ms;
+	}
+</style>
+
+<script>
+	import { slideTo } from "../../lib/motion.ts";
+
+	for (const tour of document.querySelectorAll("[data-tour]")) {
+		const chapters = [...tour.querySelectorAll("[data-chapter]")];
+		const frames = [...tour.querySelectorAll("[data-frame]")];
+		const links = [...tour.querySelectorAll<HTMLElement>("[data-tour-nav] a")];
+		const nav = tour.querySelector<HTMLElement>("[data-tour-nav]");
+		let current = -1;
+
+		const show = (index: number) => {
+			if (index === current) return;
+			current = index;
+			for (const [at, link] of links.entries()) {
+				if (at === index) link.setAttribute("aria-current", "step");
+				else link.removeAttribute("aria-current");
+			}
+			if (nav) slideTo(nav, links[index]);
+			for (const [at, frame] of frames.entries()) {
+				frame.classList.toggle("is-current", at === index);
+				for (const rows of frame.querySelectorAll(".reveal")) rows.classList.toggle("is-visible", at === index);
+			}
+		};
+
+		// The current chapter is the last one whose top has passed the reading line.
+		const update = () => {
+			const line = innerHeight * 0.45;
+			show(Math.max(0, chapters.findLastIndex((chapter) => chapter.getBoundingClientRect().top < line)));
+		};
+		addEventListener("scroll", update, { passive: true });
+		addEventListener("resize", () => {
+			update();
+			if (nav) slideTo(nav, links[current]);
+		});
+		update();
+	}
+</script>

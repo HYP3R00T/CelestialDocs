@@ -11,7 +11,7 @@ const { caption, file, language, code, steps, ...heading } = Astro.props;
 ---
 
 <SectionHeading {...heading} />
-<div data-walkthrough class="mt-12 overflow-hidden rounded-2xl border bg-raised">
+<div data-walkthrough class="rise mt-12 overflow-hidden rounded-2xl border bg-raised shadow-panel">
 	<div class="flex items-center gap-3.5 border-b px-5 py-4">
 		<span class="grid size-9 place-items-center rounded-lg border bg-canvas"><Icon name="play" size={15} /></span>
 		<p class="text-[15px] font-medium">{caption}</p>

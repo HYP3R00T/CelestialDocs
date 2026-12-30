@@ -4,7 +4,7 @@ import Logo from "./Logo.astro";
 ---
 
 <footer class="border-t">
-	<div class="mx-auto grid max-w-[1296px] gap-12 px-6 pt-16 pb-14 md:grid-cols-[1fr_auto]">
+	<div class="wide grid gap-12 pt-16 pb-14 md:grid-cols-[1fr_auto]">
 		<div>
 			<Logo named />
 			<p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">{config.description}</p>
@@ -26,7 +26,7 @@ import Logo from "./Logo.astro";
 			}
 		</div>
 	</div>
-	<div class="mx-auto max-w-[1296px] px-6">
+	<div class="wide">
 		<p class="border-t py-6 text-xs text-ink-muted">© {new Date().getFullYear()} {config.name}</p>
 	</div>
 </footer>

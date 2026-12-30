@@ -8,6 +8,6 @@ interface Props {
 const { eyebrow, title, text } = Astro.props;
 ---
 
-<p class="eyebrow">{eyebrow}</p>
-<h2 class="mt-4 max-w-3xl font-pixel text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px]">{title}</h2>
-{text && <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-muted">{text}</p>}
+<p class="eyebrow rise">{eyebrow}</p>
+<h2 class="print mt-4 max-w-3xl font-pixel text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px]"><span>{title}</span></h2>
+{text && <p class="rise mt-4 max-w-xl text-[17px] leading-relaxed text-ink-muted">{text}</p>}

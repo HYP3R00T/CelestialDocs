@@ -86,6 +86,7 @@ export type HomeSection =
 	| CardsSection
 	| StatsSection
 	| DiagramSection
+	| TourSection
 	| WalkthroughSection
 	| FaqSection
 	| CtaSection;
@@ -123,6 +124,21 @@ export type CardVisual =
 			type: "table";
 			rows: { key: string; value: string }[];
 			message: string;
+	  }
+	| {
+			type: "search";
+			query: string;
+			results: { title: string; detail: string }[];
+	  }
+	| {
+			/** A small documentation page. */
+			type: "page";
+			sidebar: string[];
+			/** Position in `sidebar` of the page that is open. */
+			current: number;
+			text: string;
+			/** Show one half in the light theme and the other in the dark one. */
+			bothThemes?: boolean;
 	  };
 
 export interface StatsSection extends SectionHeading {
@@ -138,6 +154,12 @@ export interface DiagramSection extends SectionHeading {
 	conclusion: string;
 	hub: { label: string; detail: string };
 	nodes: { label: string; detail: string }[];
+}
+
+/** Chapters that scroll past a picture, which changes with them. */
+export interface TourSection extends SectionHeading {
+	type: "tour";
+	chapters: { name: string; title: string; text: string; visual: CardVisual }[];
 }
 
 export interface WalkthroughSection extends SectionHeading {

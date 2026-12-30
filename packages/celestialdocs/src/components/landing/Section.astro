@@ -1,9 +1,13 @@
 ---
 interface Props {
 	id: string;
+	/** Leave out the space above and below, for sections that set their own. */
+	flush?: boolean;
 }
+
+const { id, flush = false } = Astro.props;
 ---
 
-<section id={Astro.props.id} class="border-t">
-	<div class="mx-auto max-w-[1296px] px-6 py-20 sm:py-28"><slot /></div>
+<section id={id} class="draw relative">
+	<div class:list={["wide", !flush && "py-20 sm:py-28"]}><slot /></div>
 </section>

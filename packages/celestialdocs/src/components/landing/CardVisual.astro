@@ -1,12 +1,14 @@
 ---
-import { Check } from "@lucide/astro";
+import { Check, Search } from "@lucide/astro";
 import type { CardVisual } from "../../../lib/types.ts";
 
 interface Props {
 	visual: CardVisual;
+	/** Let the caller start the arrival, instead of the page. */
+	manual?: boolean;
 }
 
-const { visual } = Astro.props;
+const { visual, manual = false } = Astro.props;
 ---
 
 {
@@ -15,7 +17,7 @@ const { visual } = Astro.props;
 			<p class="border-b pb-3">
 				<span class="mr-2 text-accent" aria-hidden="true">$</span>{visual.command}
 			</p>
-			<ul class="reveal mt-3 space-y-1.5">
+			<ul data-manual={manual || undefined} class="reveal mt-3 space-y-1.5">
 				{visual.lines.map(({ text, detail, depth = 0 }, index) => (
 					<li style={`--i: ${index}; padding-left: ${depth * 1.25}rem`}>
 						{text} {detail && <span class="ml-1.5 text-ink-muted">{detail}</span>}
@@ -30,7 +32,7 @@ const { visual } = Astro.props;
 	visual.type === "flow" && (
 		<div class="text-[12.5px]">
 			<p class="w-fit rounded-lg border bg-hover px-2.5 py-1.5 font-mono">{visual.from}</p>
-			<ul class="reveal mt-3">
+			<ul data-manual={manual || undefined} class="reveal mt-3">
 				{visual.steps.map(({ name, detail }, index) => (
 					<li style={`--i: ${index * 2}`} class="flex items-center gap-2.5 border-b py-2.5">
 						<span class="grid size-4 shrink-0 place-items-center rounded-full bg-accent text-canvas">
@@ -49,7 +51,7 @@ const { visual } = Astro.props;
 {
 	visual.type === "table" && (
 		<div class="text-[12.5px]">
-			<dl class="reveal overflow-hidden rounded-lg border">
+			<dl data-manual={manual || undefined} class="reveal overflow-hidden rounded-lg border">
 				{visual.rows.map(({ key, value }, index) => (
 					<div style={`--i: ${index * 2}`} class="flex gap-3 border-b px-3 py-2.5 last:border-b-0">
 						<dt class="w-20 shrink-0 text-ink-muted">{key}</dt>
@@ -61,3 +63,55 @@ const { visual } = Astro.props;
 		</div>
 	)
 }
+
+{
+	visual.type === "search" && (
+		<div class="mx-auto max-w-lg overflow-hidden rounded-xl border bg-raised text-[13px] shadow-panel">
+			<p class="flex items-center gap-2.5 border-b px-4 py-3.5">
+				<Search size={14} class="text-ink-muted" />
+				{visual.query}
+				<span class="-ml-1.5 h-4 w-px bg-accent" />
+			</p>
+			<ul data-manual={manual || undefined} class="reveal p-1.5">
+				{visual.results.map(({ title, detail }, index) => (
+					<li style={`--i: ${index + 1}`} class:list={["rounded-lg px-3 py-2.5", index === 0 && "bg-hover"]}>
+						<span class="block font-medium">{title}</span>
+						<span class="mt-0.5 block truncate text-ink-muted">{detail}</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}
+
+{
+	visual.type === "page" && (
+		<div class="relative h-full min-h-76">
+			{(visual.bothThemes ? ["light", "dark"] : [undefined]).map((theme) => (
+				<div data-theme={theme} class="page absolute inset-0 grid grid-cols-[8.5rem_1fr] overflow-hidden rounded-xl border bg-canvas text-[12.5px] text-ink shadow-panel">
+					<ul data-manual={manual || undefined} class="reveal border-r p-2.5">
+						{visual.sidebar.map((label, index) => (
+							<li style={`--i: ${index}`} class:list={["truncate rounded-lg px-2.5 py-1.5", index === visual.current ? "bg-hover font-medium" : "text-ink-muted"]}>{label}</li>
+						))}
+					</ul>
+					<div data-manual={manual || undefined} class="reveal p-5 sm:p-7">
+						<p style="--i: 1" class="text-xl font-semibold tracking-tight">{visual.sidebar[visual.current]}</p>
+						<p style="--i: 2" class="mt-2 leading-relaxed text-ink-muted">{visual.text}</p>
+						<p style="--i: 3" class="mt-5 h-2 w-11/12 rounded-full bg-hover" />
+						<p style="--i: 4" class="mt-2.5 h-2 w-4/5 rounded-full bg-hover" />
+						<p style="--i: 5" class="mt-6 rounded-lg border bg-code px-3.5 py-3 font-mono text-[11.5px]"><span class="mr-2 text-accent">$</span>pnpm dev</p>
+						<p style="--i: 6" class="mt-6 h-2 w-10/12 rounded-full bg-hover" />
+						<p style="--i: 7" class="mt-2.5 h-2 w-2/3 rounded-full bg-hover" />
+					</div>
+				</div>
+			))}
+		</div>
+	)
+}
+
+<style>
+	/* The dark half lies over the light one, cut along a slant. */
+	.page[data-theme="dark"] {
+		clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
+	}
+</style>

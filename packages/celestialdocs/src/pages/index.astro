@@ -9,6 +9,7 @@ import Faq from "../components/landing/Faq.astro";
 import Hero from "../components/landing/Hero.astro";
 import Section from "../components/landing/Section.astro";
 import Stats from "../components/landing/Stats.astro";
+import Tour from "../components/landing/Tour.astro";
 import Walkthrough from "../components/landing/Walkthrough.astro";
 import Base from "../layouts/Base.astro";
 
@@ -22,14 +23,15 @@ const start = config.nav.find(({ href }) => href === "/docs");
 	<Header variant="floating">
 		{start && <a slot="action" href={start.href} class="button button-solid ml-1.5 hidden h-8! rounded-[10px]! px-3.5! text-[13px]! sm:inline-flex!">Get started</a>}
 	</Header>
-	<main id="content">
+	<main id="content" class="relative overflow-x-clip">
 		<Hero {...home.hero} />
 		{
 			home.sections.map((section, index) => (
-				<Section id={`${section.type}-${index + 1}`}>
+				<Section id={`${section.type}-${index + 1}`} flush={section.type === "tour"}>
 					{section.type === "cards" && <Cards {...section} />}
 					{section.type === "stats" && <Stats {...section} />}
 					{section.type === "diagram" && <Diagram {...section} />}
+					{section.type === "tour" && <Tour {...section} />}
 					{section.type === "walkthrough" && <Walkthrough {...section} />}
 					{section.type === "faq" && <Faq {...section} />}
 					{section.type === "cta" && <Cta {...section} />}
@@ -41,15 +43,7 @@ const start = config.nav.find(({ href }) => href === "/docs");
 </Base>
 
 <script>
-	const observer = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				if (!entry.isIntersecting) continue;
-				entry.target.classList.add("is-visible");
-				observer.unobserve(entry.target);
-			}
-		},
-		{ threshold: 0.2 },
-	);
-	for (const element of document.querySelectorAll(".reveal")) observer.observe(element);
+	import { watchArrivals } from "../lib/motion.ts";
+
+	watchArrivals();
 </script>

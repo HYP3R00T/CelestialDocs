@@ -15,7 +15,9 @@
 	font-display: swap;
 }
 
-:root {
+/* Also set on elements that show one theme inside the other. */
+:root,
+[data-theme="light"] {
 	--canvas: #fcfcfc;
 	--raised: #ffffff;
 	--sunken: #f3f3f3;
@@ -24,11 +26,13 @@
 	--ink-muted: #666666;
 	--rule: rgb(0 0 0 / 0.1);
 	--hover: rgb(0 0 0 / 0.05);
+	--code: #f7f7f7;
+	--shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -32px rgb(0 0 0 / 0.25);
 	--accent: var(--accent-light, #0f7a55);
 	color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
 	--canvas: #070707;
 	--raised: #0f0f0f;
 	--sunken: #171717;
@@ -37,11 +41,24 @@
 	--ink-muted: #969696;
 	--rule: rgb(255 255 255 / 0.1);
 	--hover: rgb(255 255 255 / 0.07);
+	--code: #0e0e0e;
+	--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 48px -32px rgb(0 0 0 / 0.8);
 	--accent: var(--accent-dark, #5fd9ae);
 	color-scheme: dark;
 }
 
+/* One pace for the whole site: quick for controls, slower for things that arrive. */
+:root {
+	--glide: cubic-bezier(0.2, 0.9, 0.3, 1);
+	--quick: 160ms;
+	--settle: 550ms;
+	--print: 850ms;
+}
+
 @theme inline {
+	--default-transition-duration: var(--quick);
+	--default-transition-timing-function: var(--glide);
+	--shadow-panel: var(--shadow);
 	--color-canvas: var(--canvas);
 	--color-raised: var(--raised);
 	--color-sunken: var(--sunken);
@@ -51,6 +68,7 @@
 	--color-rule: var(--rule);
 	--color-hover: var(--hover);
 	--color-accent: var(--accent);
+	--color-code: var(--code);
 	--font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
 	--font-pixel: "Geist Pixel", "Geist Mono Variable", ui-monospace, monospace;
@@ -97,6 +115,12 @@
 }
 
 @layer components {
+	.wide {
+		width: 90%;
+		max-width: 1600px;
+		margin-inline: auto;
+	}
+
 	.eyebrow {
 		font-size: 0.75rem;
 		font-weight: 500;
@@ -116,7 +140,13 @@
 		font-size: 0.875rem;
 		font-weight: 500;
 		white-space: nowrap;
-		transition: background-color 150ms;
+		transition:
+			background-color var(--quick) var(--glide),
+			scale var(--quick) var(--glide);
+	}
+
+	.button:active {
+		scale: 0.97;
 	}
 
 	.button:hover {
@@ -133,20 +163,119 @@
 		background: var(--ink-soft);
 	}
 
-	/* Rows that appear one after another once their section is on screen. */
+	/*
+	 * Things that arrive once they are on screen. motion.ts adds "is-visible".
+	 * rise: a block fades up. reveal: its rows follow one another.
+	 * print: a dotted heading appears from left to right, like a printed line.
+	 * draw: the line above a section is drawn across the page.
+	 */
+	.js .rise,
 	.js .reveal > * {
 		opacity: 0;
-		translate: 0 0.375rem;
+		translate: 0 0.5rem;
 	}
 
+	.js .rise.is-visible,
 	.js .reveal.is-visible > * {
 		opacity: 1;
 		translate: 0 0;
 		transition:
-			opacity 400ms ease-out,
-			translate 400ms ease-out;
-		transition-delay: calc(var(--i, 0) * 140ms);
+			opacity var(--settle) var(--glide),
+			translate var(--settle) var(--glide);
+		transition-delay: calc(var(--i, 0) * 120ms);
 	}
+
+	.js .print > span {
+		display: block;
+		clip-path: inset(-0.2em 100% -0.2em 0);
+	}
+
+	.js .print.is-visible > span {
+		clip-path: inset(-0.2em 0 -0.2em 0);
+		transition: clip-path var(--print) var(--glide) 100ms;
+	}
+
+	.draw::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 1px;
+		background: var(--rule);
+		transform-origin: left;
+	}
+
+	.js .draw::before {
+		scale: 0 1;
+	}
+
+	.js .draw.is-visible::before {
+		scale: 1 1;
+		transition: scale 900ms var(--glide);
+	}
+
+	/* Content that replaces other content in the same place. */
+	.swap {
+		animation: swap 240ms var(--glide);
+	}
+
+	/* A highlight that slides to the hovered or selected item. */
+	.slider {
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		width: var(--slider-width, 0);
+		translate: var(--slider-x, 0);
+		opacity: var(--slider-shown, 0);
+		transition:
+			translate 280ms var(--glide),
+			width 280ms var(--glide),
+			opacity var(--quick);
+		pointer-events: none;
+	}
+
+	/* The backdrop of an illustration: lit from the corner, fading out below. */
+	.picture {
+		position: relative;
+		background: radial-gradient(
+				120% 80% at 0% 0%,
+				var(--hover),
+				transparent 60%
+			)
+			var(--canvas);
+	}
+
+	.dots {
+		background-image: radial-gradient(
+			var(--dot, var(--rule)) 1px,
+			transparent 1px
+		);
+		background-size: 18px 18px;
+	}
+}
+
+@keyframes swap {
+	from {
+		opacity: 0;
+		translate: 0 4px;
+	}
+}
+
+/* Pages fade into each other, and the header stays in place. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+::view-transition-group(root) {
+	animation-duration: 180ms;
+}
+
+/* ThemeToggle.astro draws the new theme over the old one. */
+.is-switching-theme::view-transition-old(root),
+.is-switching-theme::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
 }
 
 /* Shiki writes both themes into each token; pick the active one. */

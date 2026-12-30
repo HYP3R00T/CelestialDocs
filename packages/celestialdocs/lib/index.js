@@ -9,16 +9,22 @@ export { defineConfig } from "./define-config.js";
 const virtualId = "virtual:celestialdocs/config";
 
 /**
- * Shows `title="file.ts"` from a code fence above the code block.
+ * Marks code blocks for the styles in `prose.css`: a `title="file.ts"` from the
+ * code fence, and one-line shell commands, which get a prompt.
  *
  * @type {import("astro").ShikiConfig["transformers"]}
  */
 const transformers = [
 	{
-		name: "celestialdocs:title",
+		name: "celestialdocs:code-blocks",
 		pre(node) {
 			const title = this.options.meta?.__raw?.match(/title="([^"]+)"/)?.[1];
 			if (title) node.properties["data-title"] = title;
+
+			const isShell = ["sh", "bash", "shell"].includes(this.options.lang);
+			if (isShell && !this.source.trim().includes("\n")) {
+				node.properties["data-prompt"] = "";
+			}
 		},
 	},
 ];

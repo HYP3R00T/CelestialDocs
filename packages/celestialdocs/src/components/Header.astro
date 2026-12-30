@@ -20,16 +20,17 @@ const current = config.nav
 	.sort((a, b) => b.length - a.length)[0];
 ---
 
-<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "border-b bg-canvas/85 backdrop-blur-md"]}>
-	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", variant === "floating" && "mx-auto max-w-[1240px]"]}>
+<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "border-b bg-canvas/85 backdrop-blur-md [view-transition-name:header]"]}>
+	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", "mx-auto", variant === "floating" ? "max-w-[1240px]" : "max-w-[1440px]"]}>
 		<a href="/" aria-label={`${config.name} home`} class="mr-4 rounded-md"><Logo named /></a>
 
 		<nav aria-label="Main" class="hidden md:block">
-			<ul class="flex">
+			<ul data-nav class="relative flex">
+				<li aria-hidden="true" class="slider rounded-lg bg-hover"></li>
 				{
 					config.nav.map(({ label, href }) => (
 						<li>
-							<a href={href} aria-current={href === current ? "page" : undefined} class="rounded-lg px-2.5 py-1.5 text-[13px] text-ink-soft hover:text-ink aria-[current]:font-medium aria-[current]:text-ink">
+							<a href={href} aria-current={href === current ? "page" : undefined} class="relative block rounded-lg px-2.5 py-1.5 text-[13px] transition-colors text-ink-soft hover:text-ink aria-[current]:font-medium aria-[current]:text-ink">
 								{label}
 							</a>
 						</li>
@@ -95,6 +96,14 @@ const current = config.nav
 </style>
 
 <script>
+	import { slideTo } from "../lib/motion.ts";
+
+	const nav = document.querySelector<HTMLElement>("[data-nav]");
+	for (const link of nav?.querySelectorAll("a") ?? []) {
+		link.addEventListener("mouseenter", () => nav && slideTo(nav, link));
+	}
+	nav?.addEventListener("mouseleave", () => slideTo(nav));
+
 	const header = document.querySelector('[data-header="floating"]');
 	if (header) {
 		const update = () => header.classList.toggle("is-scrolled", scrollY > 24);

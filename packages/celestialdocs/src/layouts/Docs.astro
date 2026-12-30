@@ -31,8 +31,8 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 		<Sidebar slot="menu" sections={sections} section={section} current={doc.id} />
 	</Header>
 
-	<div class="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[284px_minmax(0,1fr)] xl:grid-cols-[284px_minmax(0,1fr)_276px]">
-		<aside class="sticky top-[57px] hidden h-[calc(100dvh-57px)] overflow-y-auto py-7 pr-4 pl-5 lg:block">
+	<div class="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[284px_minmax(0,1fr)] xl:grid-cols-[284px_minmax(0,1fr)_276px]">
+		<aside data-sidebar class="sticky top-[57px] hidden h-[calc(100dvh-57px)] overflow-y-auto [scrollbar-width:thin] py-7 pr-4 pl-5 lg:block">
 			<Sidebar sections={sections} section={section} current={doc.id} />
 		</aside>
 
@@ -50,7 +50,7 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 			{
 				contents.length > 0 && (
 					<details class="mt-8 rounded-xl border bg-raised px-4 xl:hidden">
-						<summary class="py-3 text-sm font-medium">On this page</summary>
+						<summary class="flex justify-between py-3 text-sm font-medium">On this page <span class="font-normal text-ink-muted">{contents.length} sections</span></summary>
 						<ul class="space-y-2.5 pb-4 text-sm text-ink-muted">
 							{contents.map(({ slug, text, depth }) => (
 								<li class:list={[depth === 3 && "pl-4"]}><a href={`#${slug}`} class="hover:text-ink">{text}</a></li>
@@ -85,6 +85,13 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 </Base>
 
 <script>
+	// Each page is a new document, so carry the sidebar's position across.
+	const sidebar = document.querySelector("[data-sidebar]");
+	if (sidebar) {
+		sidebar.scrollTop = Number(sessionStorage.getItem("sidebar") ?? 0);
+		addEventListener("pagehide", () => sessionStorage.setItem("sidebar", String(sidebar.scrollTop)));
+	}
+
 	for (const block of document.querySelectorAll(".prose pre")) {
 		const button = document.createElement("button");
 		button.type = "button";
