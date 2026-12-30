@@ -1,6 +1,7 @@
 ---
-import { Check, Search } from "@lucide/astro";
+import { Check } from "@lucide/astro";
 import type { CardVisual } from "../../../lib/types.ts";
+import Icon from "../Icon.astro";
 
 interface Props {
 	visual: CardVisual;
@@ -68,7 +69,7 @@ const { visual, manual = false } = Astro.props;
 	visual.type === "search" && (
 		<div class="mx-auto max-w-lg overflow-hidden rounded-xl border bg-raised text-[13px] shadow-panel">
 			<p class="flex items-center gap-2.5 border-b px-4 py-3.5">
-				<Search size={14} class="text-ink-muted" />
+				<Icon name="search" size={14} class="text-ink-muted" />
 				{visual.query}
 				<span class="-ml-1.5 h-4 w-px bg-accent" />
 			</p>

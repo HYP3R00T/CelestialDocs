@@ -1,7 +1,7 @@
 ---
 import config from "virtual:celestialdocs/config";
 import { Menu, X } from "@lucide/astro";
-import GitHub from "./GitHub.astro";
+import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import Search from "./Search.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -20,11 +20,11 @@ const current = config.nav
 	.sort((a, b) => b.length - a.length)[0];
 ---
 
-<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "border-b bg-canvas/85 backdrop-blur-md [view-transition-name:header]"]}>
-	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", "mx-auto", variant === "floating" ? "max-w-[1240px]" : "max-w-[1440px]"]}>
-		<a href="/" aria-label={`${config.name} home`} class="mr-4 rounded-md"><Logo named /></a>
+<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "moves border-b bg-canvas/85 backdrop-blur-md"]} style={variant === "bar" && "--moves: header-bar"}>
+	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", "mx-auto", variant === "floating" ? "moves max-w-[1240px]" : "max-w-[1440px]"]} style={variant === "floating" && "--moves: header-bar"}>
+		<a href="/" aria-label={`${config.name} home`} class="moves mr-4 rounded-md" style="--moves: header-logo"><Logo /></a>
 
-		<nav aria-label="Main" class="hidden md:block">
+		<nav aria-label="Main" class="moves hidden md:block" style="--moves: header-nav">
 			<ul data-nav class="relative flex">
 				<li aria-hidden="true" class="slider rounded-lg bg-hover"></li>
 				{
@@ -43,14 +43,14 @@ const current = config.nav
 			<Search />
 			{
 				config.github && (
-					<a href={config.github} aria-label="GitHub repository" class="hidden size-8 place-items-center rounded-lg text-ink-soft hover:bg-hover sm:grid">
-						<GitHub size={16} />
+					<a href={config.github} aria-label="GitHub repository" class="moves hidden size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover sm:grid" style="--moves: header-github">
+						<Icon name="github" size={16} />
 					</a>
 				)
 			}
 			<ThemeToggle />
-			<slot name="action" />
-			<button type="button" data-menu-open aria-label="Open menu" class:list={["grid size-8 place-items-center rounded-lg hover:bg-hover", variant === "bar" ? "lg:hidden" : "md:hidden"]}>
+			{Astro.slots.has("action") && <div class="moves" style="--moves: header-action"><slot name="action" /></div>}
+			<button type="button" data-menu-open aria-label="Open menu" class:list={["grid size-8 place-items-center rounded-lg hover:bg-hover", "moves", variant === "bar" ? "lg:hidden" : "md:hidden"]} style="--moves: header-menu">
 				<Menu size={18} />
 			</button>
 		</div>

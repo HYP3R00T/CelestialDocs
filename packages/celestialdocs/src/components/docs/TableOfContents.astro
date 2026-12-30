@@ -1,6 +1,7 @@
 ---
-import { ArrowUp, Copy, PenLine, TextAlignStart } from "@lucide/astro";
+import { ArrowUp, TextAlignStart } from "@lucide/astro";
 import type { MarkdownHeading } from "astro";
+import Icon from "../Icon.astro";
 
 interface Props {
 	headings: MarkdownHeading[];
@@ -10,79 +11,189 @@ interface Props {
 
 const { headings, markdownHref, editHref } = Astro.props;
 const action =
-	"flex items-center gap-2.5 text-[13px] text-ink-muted hover:text-ink";
+	"flex items-center gap-2.5 py-[5px] text-[13px] text-ink-muted transition-colors hover:text-ink [&>svg]:opacity-80";
 ---
 
 {
 	headings.length > 0 && (
-		<nav aria-labelledby="toc-title" class="border-b pb-7">
-			<h2 id="toc-title" class="flex items-center gap-3 text-[13px] text-ink-muted"><TextAlignStart size={14} /> On this page</h2>
-			<ul data-toc class="relative mt-3 ml-[7px] border-l">
-				{headings.map(({ slug, text, depth }) => (
-					<li>
-						<a href={`#${slug}`} class:list={["block py-1.5 pl-6 text-[13.5px] leading-5 text-ink-muted hover:text-ink aria-[current]:text-ink", depth === 3 && "pl-9!"]}>{text}</a>
-					</li>
-				))}
-			</ul>
+		<nav aria-labelledby="toc-title" class="mb-5 border-b pb-6">
+			<h2 id="toc-title" class="flex items-center gap-2.5 text-[13px] text-ink-muted"><TextAlignStart size={15} stroke-width={1.75} class="opacity-80" /> On this page</h2>
+			<div data-toc class="relative mt-2.5">
+				<svg aria-hidden="true" width="30" height="0" class="pointer-events-none absolute top-0 left-0 overflow-visible">
+					<path data-toc-track />
+					<path data-toc-read />
+					<rect data-toc-marker x="-4" y="-4" width="8" height="8" rx="1.5" />
+				</svg>
+				<ul>
+					{headings.map(({ slug, text, depth }) => (
+						<li>
+							<a href={`#${slug}`} data-depth={depth} class:list={["block py-[7px] pr-2.5 leading-[1.45] text-pretty text-ink-muted opacity-85 transition-[color,opacity] duration-200 hover:text-ink aria-[current]:text-ink aria-[current]:opacity-100", depth === 3 ? "pl-[54px] text-[13px]" : "pl-8 text-[13.5px]"]}>{text}</a>
+						</li>
+					))}
+				</ul>
+			</div>
 		</nav>
 	)
 }
 
-<ul class="mt-6 space-y-3">
+<ul>
 	<li>
-		<button type="button" data-copy-page={markdownHref} class={action}><Copy size={13} /> <span>Copy page as Markdown</span></button>
+		<button type="button" data-copy-page={markdownHref} class={action}><Icon name="copy" size={14} /> <span>Copy page as Markdown</span></button>
 	</li>
-	{editHref && <li><a href={editHref} class={action}><PenLine size={13} /> Edit this page on GitHub</a></li>}
-	<li><a href="#top" class={action}><ArrowUp size={13} /> Back to top</a></li>
+	{editHref && <li><a href={editHref} class={action}><Icon name="pen" size={14} /> Edit this page on GitHub</a></li>}
+	<li><a href="#top" data-to-top class={`${action} back-to-top`}><ArrowUp size={14} /> Back to top</a></li>
 </ul>
 
 <style>
-	/* The filled part of the rail, with a diamond at the current heading. */
-	[data-toc]::before,
-	[data-toc]::after {
-		content: "";
-		position: absolute;
-		top: 0;
-		background: var(--ink);
-		opacity: var(--toc-shown, 0);
+	[data-toc] path {
+		fill: none;
+		stroke-linecap: round;
 	}
 
-	[data-toc]::before {
-		left: -1px;
-		width: 1px;
-		height: var(--toc-y, 0);
-		transition: height 200ms;
+	[data-toc-track] {
+		stroke: var(--rule);
 	}
 
-	[data-toc]::after {
-		left: -4px;
-		width: 7px;
-		height: 7px;
-		transform: translateY(calc(var(--toc-y, 0px) - 3.5px)) rotate(45deg);
-		transition: transform 200ms;
+	[data-toc-read] {
+		stroke: var(--ink);
+		stroke-width: 1.5;
+	}
+
+	/* The outline has the color of the page, which leaves a gap between the marker and the line. */
+	[data-toc-marker] {
+		fill: var(--ink);
+		stroke: var(--canvas);
+		stroke-width: 4;
+		stroke-linejoin: round;
+		paint-order: stroke;
+	}
+
+	.back-to-top {
+		transition:
+			color var(--quick),
+			opacity 300ms var(--glide),
+			translate 300ms var(--glide),
+			visibility 300ms;
+	}
+
+	/* There is nothing to go back to until the page has scrolled a little. */
+	:global(.js) .back-to-top:not(.is-shown) {
+		visibility: hidden;
+		opacity: 0;
+		translate: 0 0.25rem;
 	}
 </style>
 
 <script>
-	const toc = document.querySelector<HTMLElement>("[data-toc]");
-	if (toc) {
+	import { prefersStillness } from "../../lib/motion.ts";
+
+	const toTop = document.querySelector("[data-to-top]");
+	const showToTop = () => toTop?.classList.toggle("is-shown", scrollY > 480);
+	addEventListener("scroll", showToTop, { passive: true });
+	showToTop();
+
+	/** Where the line runs beside a heading, and how far a bend reaches into its neighbors. */
+	const lineX = (link: HTMLElement) => (link.dataset.depth === "3" ? 22.5 : 7.5);
+	const bend = 10;
+
+	function trackReading(toc: HTMLElement) {
+		const svg = toc.querySelector("svg");
+		const track = toc.querySelector<SVGPathElement>("[data-toc-track]");
+		const read = toc.querySelector<SVGPathElement>("[data-toc-read]");
+		const marker = toc.querySelector("[data-toc-marker]");
+		if (!svg || !track || !read || !marker) return;
+
 		const links = [...toc.querySelectorAll("a")];
 		const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
 
-		const update = () => {
-			const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-			let active = atEnd && scrollY > 0 ? headings.length - 1 : headings.findLastIndex((heading) => heading && heading.getBoundingClientRect().top < 120);
-			active = Math.max(0, active);
+		/** How far along the line each heading sits. */
+		let stops: number[] = [];
+		let position = 0;
+		let speed = 0;
+		let goal = 0;
+		let previousTime = 0;
+		let frame = 0;
+
+		function place() {
+			if (!track || !read || !marker) return;
+			const { x, y } = track.getPointAtLength(position);
+			read.setAttribute("stroke-dasharray", `${position} ${track.getTotalLength() + 1}`);
+			marker.setAttribute("transform", `translate(${x} ${y}) rotate(45)`);
+		}
+
+		// A spring without bounce, so a new goal bends the movement instead of restarting it.
+		function step(time: number) {
+			let left = Math.min(0.05, (time - previousTime) / 1000);
+			previousTime = time;
+			for (; left > 0; left -= 0.004) {
+				const slice = Math.min(left, 0.004);
+				speed += ((goal - position) * 180 - speed * 27) * slice;
+				position += speed * slice;
+			}
+			const arrived = Math.abs(goal - position) < 0.1 && Math.abs(speed) < 1;
+			if (arrived) {
+				position = goal;
+				speed = 0;
+			}
+			place();
+			frame = arrived ? 0 : requestAnimationFrame(step);
+		}
+
+		function moveTo(stop: number) {
+			goal = stop;
+			if (prefersStillness()) {
+				position = goal;
+				place();
+			} else if (!frame) {
+				previousTime = performance.now();
+				frame = requestAnimationFrame(step);
+			}
+		}
+
+		function update() {
+			const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+			const passed = headings.findLastIndex((heading) => heading && heading.getBoundingClientRect().top < 120);
+			const active = atEnd ? links.length - 1 : Math.max(0, passed);
 			for (const [index, link] of links.entries()) {
 				if (index === active) link.setAttribute("aria-current", "location");
 				else link.removeAttribute("aria-current");
 			}
-			const link = links[active];
-			toc.style.setProperty("--toc-y", `${link.offsetTop + link.offsetHeight / 2}px`);
-			toc.style.setProperty("--toc-shown", "1");
-		};
+			if (stops[active] !== goal) moveTo(stops[active]);
+		}
+
+		function draw() {
+			if (!svg || !track || !read) return;
+			let line = `M${lineX(links[0])} 0`;
+			for (const [index, link] of links.entries()) {
+				const next = links[index + 1];
+				const [x, end] = [lineX(link), link.offsetTop + link.offsetHeight];
+				const nextX = next ? lineX(next) : x;
+				line += nextX === x ? `V${end}` : `V${end - bend}C${x} ${end} ${nextX} ${end} ${nextX} ${end + bend}`;
+			}
+			svg.setAttribute("height", `${toc.offsetHeight}`);
+			track.setAttribute("d", line);
+			read.setAttribute("d", line);
+
+			// The line only ever goes down, so halving finds the point level with a heading.
+			const total = track.getTotalLength();
+			stops = links.map((link) => {
+				const level = link.offsetTop + link.offsetHeight / 2;
+				let [low, high] = [0, total];
+				while (high - low > 0.05) {
+					const middle = (low + high) / 2;
+					if (track.getPointAtLength(middle).y < level) low = middle;
+					else high = middle;
+				}
+				return low;
+			});
+			place();
+			update();
+		}
+
+		new ResizeObserver(draw).observe(toc);
 		addEventListener("scroll", update, { passive: true });
-		addEventListener("resize", update);
-		update();
 	}
+
+	const toc = document.querySelector<HTMLElement>("[data-toc]");
+	if (toc) trackReading(toc);
 </script>

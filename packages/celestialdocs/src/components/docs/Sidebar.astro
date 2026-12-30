@@ -17,7 +17,7 @@ interface Props {
 
 const { sections, section = sections[0], current } = Astro.props;
 const link =
-	"flex items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-sm text-ink-muted transition-colors hover:bg-hover hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink";
+	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:opacity-100";
 ---
 
 {
@@ -26,8 +26,8 @@ const link =
 			<ul class="space-y-0.5">
 				{sections.map((item) => (
 					<li>
-						<a href={docHref(item.groups[0].pages[0].id)} aria-current={item.label === section?.label ? "true" : undefined} class={link}>
-							<Icon name={item.icon} size={15} />
+						<a href={docHref(item.groups[0].pages[0].id)} aria-current={item.label === section?.label ? "true" : undefined} class={`${link} not-aria-[current]:hover:bg-tint`}>
+							<Icon name={item.icon} size={16} />
 							{item.label}
 						</a>
 					</li>
@@ -40,12 +40,12 @@ const link =
 <nav aria-label={section?.label}>
 	{
 		section?.groups.map(({ label, pages }) => (
-			<details open class="group mb-5">
-				<summary class="flex items-center justify-between rounded-[10px] px-2.5 py-2">
+			<details open class="folding group mb-5">
+				<summary class="flex items-center justify-between rounded-lg px-2.5 py-1.5">
 					<span class="eyebrow">{label}</span>
-					<ChevronDown size={14} class="-rotate-90 text-ink-muted transition-transform group-open:rotate-0" />
+					<ChevronDown size={14} class="-rotate-90 text-ink-muted opacity-80 transition-transform duration-200 group-open:rotate-0" />
 				</summary>
-				<ul class="mt-0.5 space-y-0.5">
+				<ul class="mt-1 space-y-px">
 					{pages.map((page) => (
 						<li>
 							<a href={docHref(page.id)} aria-current={page.id === current ? "page" : undefined} class={link}>
@@ -59,3 +59,25 @@ const link =
 		))
 	}
 </nav>
+
+<style>
+	/* Groups open and close smoothly where the browser can animate to "auto". */
+	.folding {
+		interpolate-size: allow-keywords;
+	}
+
+	.folding::details-content {
+		height: 0;
+		overflow: clip;
+		opacity: 0;
+		transition:
+			height 220ms var(--glide),
+			opacity 220ms var(--glide),
+			content-visibility 220ms allow-discrete;
+	}
+
+	.folding[open]::details-content {
+		height: auto;
+		opacity: 1;
+	}
+</style>

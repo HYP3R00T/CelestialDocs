@@ -1,10 +1,10 @@
 ---
-import { Moon, Sun } from "@lucide/astro";
+import Icon from "./Icon.astro";
 ---
 
-<button type="button" data-theme-toggle aria-label="Switch between light and dark" class="grid size-8 place-items-center rounded-lg text-ink-soft hover:bg-hover">
-	<Moon size={16} class="dark:hidden" />
-	<Sun size={16} class="hidden dark:block" />
+<button type="button" data-theme-toggle aria-label="Switch between light and dark" class="moves grid size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover" style="--moves: header-theme">
+	<Icon name="moon" size={16} class="dark:hidden" />
+	<Icon name="sun" size={16} class="hidden dark:block" />
 </button>
 
 <script>

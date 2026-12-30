@@ -25,6 +25,8 @@
 	--ink-soft: #333333;
 	--ink-muted: #666666;
 	--rule: rgb(0 0 0 / 0.1);
+	--rule-strong: rgb(0 0 0 / 0.3);
+	--tint: rgb(0 0 0 / 0.03);
 	--hover: rgb(0 0 0 / 0.05);
 	--code: #f7f7f7;
 	--shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -32px rgb(0 0 0 / 0.25);
@@ -40,6 +42,8 @@
 	--ink-soft: #cfcfcf;
 	--ink-muted: #969696;
 	--rule: rgb(255 255 255 / 0.1);
+	--rule-strong: rgb(255 255 255 / 0.32);
+	--tint: rgb(255 255 255 / 0.035);
 	--hover: rgb(255 255 255 / 0.07);
 	--code: #0e0e0e;
 	--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 48px -32px rgb(0 0 0 / 0.8);
@@ -66,6 +70,8 @@
 	--color-ink-soft: var(--ink-soft);
 	--color-ink-muted: var(--ink-muted);
 	--color-rule: var(--rule);
+	--color-rule-strong: var(--rule-strong);
+	--color-tint: var(--tint);
 	--color-hover: var(--hover);
 	--color-accent: var(--accent);
 	--color-code: var(--code);
@@ -260,7 +266,7 @@
 	}
 }
 
-/* Pages fade into each other, and the header stays in place. */
+/* Pages fade into each other, and each part of the header moves to its next place. */
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;
@@ -269,6 +275,34 @@
 
 ::view-transition-group(root) {
 	animation-duration: 180ms;
+}
+
+/* While the theme changes, the header belongs to the page around it. */
+:root:not(.is-switching-theme) .moves {
+	view-transition-name: var(--moves);
+	view-transition-class: header;
+}
+
+::view-transition-group(.header) {
+	animation-duration: 380ms;
+	animation-timing-function: var(--glide);
+}
+
+/* The bar changes its shape too, so stretch both pictures of it to fit. */
+::view-transition-old(header-bar),
+::view-transition-new(header-bar) {
+	height: 100%;
+}
+
+/* The button is only on the home page. It makes room before the icons arrive, and returns after they leave. */
+::view-transition-old(header-action):only-child {
+	animation-duration: 70ms;
+}
+
+::view-transition-new(header-action):only-child {
+	animation-duration: 200ms;
+	animation-delay: 180ms;
+	animation-fill-mode: both;
 }
 
 /* ThemeToggle.astro draws the new theme over the old one. */

@@ -27,6 +27,8 @@ const accent =
 		<meta property="og:type" content="website" />
 		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<!-- Hold the first paint until the header is there, so the page change can move it. -->
+		<link rel="expect" href="#content" blocking="render" />
 		<script is:inline>
 			// Runs before the first paint, so the page never flashes the wrong theme.
 			document.documentElement.classList.add("js");

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Copy } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 import type { Hero } from "../../../lib/types.ts";
 import Icon from "../Icon.astro";
 
@@ -52,7 +52,7 @@ const { badge, title, lead, text, commands } = Astro.props;
 								))}
 							</div>
 							<button type="button" data-copy-command class="ml-auto flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] text-ink-muted hover:text-ink">
-								<Copy size={13} />
+								<Icon name="copy" size={13} />
 								<span aria-live="polite">Copy</span>
 							</button>
 						</div>

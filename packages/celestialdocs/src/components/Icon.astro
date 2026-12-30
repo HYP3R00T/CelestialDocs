@@ -1,14 +1,15 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { getIcon } from "../lib/icons.ts";
 
-interface Props {
+interface Props extends HTMLAttributes<"svg"> {
+	/** The name of a file in `assets/icons`. */
 	name: string;
 	size?: number;
-	class?: string;
 }
 
-const { name, size = 16, class: className } = Astro.props;
+const { name, size = 16, ...attributes } = Astro.props;
 const Glyph = getIcon(name);
 ---
 
-<Glyph size={size} class={className} aria-hidden="true" />
+<Glyph width={size} height={size} {...attributes} />

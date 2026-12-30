@@ -10,7 +10,7 @@
 	.steps > :global(ol > li) {
 		position: relative;
 		margin: 0;
-		padding: 0 0 1.75rem 2.75rem;
+		padding: 0.125rem 0 2rem 3rem;
 		counter-increment: step;
 	}
 
@@ -20,23 +20,30 @@
 		left: 0;
 		display: grid;
 		place-items: center;
-		width: 1.75rem;
-		height: 1.75rem;
+		top: 0;
+		width: 2rem;
+		height: 2rem;
 		border: 1px solid var(--rule);
 		border-radius: 50%;
-		background: var(--raised);
+		background: var(--tint);
 		color: var(--ink);
+		font-family: var(--font-mono);
 		font-size: 0.8125rem;
+		font-weight: 500;
 	}
 
 	.steps > :global(ol > li:not(:last-child)::after) {
 		content: "";
 		position: absolute;
-		top: 2.125rem;
+		top: 2.5rem;
 		bottom: 0.375rem;
-		left: 0.875rem;
+		left: 1rem;
 		width: 1px;
 		background: var(--rule);
+	}
+
+	.steps > :global(ol > li:last-child) {
+		padding-bottom: 0.25rem;
 	}
 
 	.steps > :global(ol > li > * + *) {

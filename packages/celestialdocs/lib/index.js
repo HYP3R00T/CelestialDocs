@@ -8,23 +8,83 @@ export { defineConfig } from "./define-config.js";
 
 const virtualId = "virtual:celestialdocs/config";
 
+/** @typedef {NonNullable<import("astro").ShikiConfig["transformers"]>[number]} Transformer */
+/** @typedef {Parameters<NonNullable<Transformer["pre"]>>[0]} Element */
+
 /**
- * Marks code blocks for the styles in `prose.css`: a `title="file.ts"` from the
- * code fence, and one-line shell commands, which get a prompt.
+ * @param {string} tagName
+ * @param {Record<string, string>} properties
+ * @param {Element["children"]} children
+ * @returns {Element}
+ */
+const element = (tagName, properties, ...children) => ({
+	type: "element",
+	tagName,
+	properties,
+	children,
+});
+
+/** @param {string} value @returns {Element["children"][number]} */
+const text = (value) => ({ type: "text", value });
+
+/** @param {string} name */
+const glyph = (name) =>
+	element("span", {
+		class: "glyph",
+		"data-glyph": name,
+		"aria-hidden": "true",
+	});
+
+/**
+ * Puts each code block in a figure with a copy button, styled in `prose.css`.
+ * A `title="file.ts"` from the code fence and shell commands get a caption, and
+ * one-line commands get a prompt.
  *
  * @type {import("astro").ShikiConfig["transformers"]}
  */
 const transformers = [
 	{
 		name: "celestialdocs:code-blocks",
-		pre(node) {
-			const title = this.options.meta?.__raw?.match(/title="([^"]+)"/)?.[1];
-			if (title) node.properties["data-title"] = title;
+		root(root) {
+			const [pre] = root.children;
+			if (pre?.type !== "element") return;
 
+			const title = this.options.meta?.__raw?.match(/title="([^"]+)"/)?.[1];
 			const isShell = ["sh", "bash", "shell"].includes(this.options.lang);
+			const isTerminal = isShell && !title;
 			if (isShell && !this.source.trim().includes("\n")) {
-				node.properties["data-prompt"] = "";
+				pre.properties["data-prompt"] = "";
 			}
+
+			const label = isTerminal
+				? [element("span", { "data-copy-label": "" }, text("Copy"))]
+				: [];
+			const copy = element(
+				"button",
+				{ type: "button", "data-copy-code": "", "aria-label": "Copy code" },
+				glyph("copy"),
+				...label,
+			);
+			const caption =
+				(title || isTerminal) &&
+				element(
+					"figcaption",
+					{},
+					element(
+						"span",
+						{ class: "code-tile" },
+						glyph(isShell ? "terminal" : "file"),
+					),
+					element("span", { class: "code-title" }, text(title ?? "Terminal")),
+					copy,
+				);
+			root.children = [
+				element(
+					"figure",
+					{ class: isTerminal ? "code-block is-terminal" : "code-block" },
+					...(caption ? [caption, pre] : [pre, copy]),
+				),
+			];
 		},
 	},
 ];

@@ -1,6 +1,5 @@
 ---
 import { Code } from "astro:components";
-import { Pause, Play } from "@lucide/astro";
 import type { WalkthroughSection } from "../../../lib/types.ts";
 import Icon from "../Icon.astro";
 import SectionHeading from "./SectionHeading.astro";
@@ -16,8 +15,8 @@ const { caption, file, language, code, steps, ...heading } = Astro.props;
 		<span class="grid size-9 place-items-center rounded-lg border bg-canvas"><Icon name="play" size={15} /></span>
 		<p class="text-[15px] font-medium">{caption}</p>
 		<button type="button" data-pause aria-label="Pause" class="ml-auto grid size-9 place-items-center rounded-full border hover:bg-hover">
-			<Pause size={14} data-when="playing" />
-			<Play size={14} data-when="paused" />
+			<Icon name="pause" size={14} data-when="playing" />
+			<Icon name="play" size={14} data-when="paused" />
 		</button>
 	</div>
 

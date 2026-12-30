@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from "@lucide/astro";
 import Icon from "../Icon.astro";
 
 interface Props {
@@ -10,8 +11,17 @@ interface Props {
 const { title, href, icon } = Astro.props;
 ---
 
-<a href={href} class="block rounded-xl border bg-raised p-4 no-underline hover:bg-hover">
-	{icon && <Icon name={icon} class="mb-3 text-ink-muted" />}
-	<span class="block text-[15px] font-medium text-ink">{title}</span>
+<a href={href} class="group/card block rounded-xl border bg-raised p-4 no-underline transition-[background-color,border-color] hover:border-rule-strong hover:bg-tint">
+	{
+		icon && (
+			<span class="mb-3 grid size-8 place-items-center rounded-lg border bg-tint text-ink transition-colors group-hover/card:border-rule-strong">
+				<Icon name={icon} />
+			</span>
+		)
+	}
+	<span class="flex items-center gap-1 text-[15px] font-semibold text-ink">
+		{title}
+		<ArrowRight size={14} class="text-ink-muted opacity-0 transition-[opacity,translate] group-hover/card:translate-x-0.5 group-hover/card:opacity-100 group-focus-visible/card:opacity-100" />
+	</span>
 	<span class="mt-1 block text-sm leading-relaxed text-ink-muted"><slot /></span>
 </a>

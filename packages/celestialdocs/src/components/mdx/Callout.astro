@@ -1,5 +1,5 @@
 ---
-import { Info, Lightbulb, TriangleAlert } from "@lucide/astro";
+import Icon from "../Icon.astro";
 
 interface Props {
 	type?: "note" | "tip" | "warning";
@@ -7,12 +7,20 @@ interface Props {
 }
 
 const { type = "note", title } = Astro.props;
-const Glyph = { note: Info, tip: Lightbulb, warning: TriangleAlert }[type];
+const { icon, panel, color } = {
+	note: { icon: "info", panel: "bg-tint", color: "text-ink-muted" },
+	tip: { icon: "tip", panel: "bg-accent/8", color: "text-accent" },
+	warning: {
+		icon: "warning",
+		panel: "bg-amber-500/10",
+		color: "text-amber-600 dark:text-amber-400",
+	},
+}[type];
 ---
 
-<aside class="flex gap-3 rounded-xl border bg-raised px-4 py-3.5 text-[15px] leading-relaxed">
-	<Glyph size={16} class={`mt-1 shrink-0 ${type === "warning" ? "text-amber-600 dark:text-amber-400" : "text-accent"}`} aria-hidden="true" />
-	<div class="min-w-0 space-y-2">
+<aside class:list={["flex gap-3 rounded-xl px-4 py-3.5 text-[15px] leading-[1.7]", panel]}>
+	<Icon name={icon} size={17} class={`mt-1 shrink-0 ${color}`} />
+	<div class="min-w-0 space-y-1">
 		{title && <p class="font-medium text-ink">{title}</p>}
 		<slot />
 	</div>
