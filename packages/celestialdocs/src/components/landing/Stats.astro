@@ -1,0 +1,27 @@
+---
+import type { StatsSection } from "../../../lib/types.ts";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = StatsSection;
+
+const { stats, note, ...heading } = Astro.props;
+---
+
+<SectionHeading {...heading} />
+<dl class="mt-12 grid gap-px overflow-hidden rounded-2xl border bg-rule sm:grid-cols-2 lg:grid-cols-3">
+	{
+		stats.map(({ value, unit, label, detail }) => (
+			<div class="flex flex-col-reverse justify-end bg-canvas">
+				<div class="h-full bg-raised px-7 pb-9">
+					<dt class="text-[15px]">{label}</dt>
+					<dd class="mt-1.5 text-[13px] text-ink-muted">{detail}</dd>
+				</div>
+				<dd class="bg-raised px-7 pt-8 pb-5 font-pixel text-[52px] leading-none">
+					{value}
+					{unit && <span class="-ml-3 text-[26px] text-ink-muted">{unit}</span>}
+				</dd>
+			</div>
+		))
+	}
+</dl>
+{note && <p class="mt-5 max-w-2xl text-[13px] leading-relaxed text-ink-muted">{note}</p>}

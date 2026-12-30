@@ -1,0 +1,117 @@
+---
+import config from "virtual:celestialdocs/config";
+import { Search } from "@lucide/astro";
+---
+
+{
+	config.docs.length > 0 && (
+		<>
+			<button type="button" data-search-open aria-label="Search docs" class="flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-ink-muted hover:text-ink lg:w-52 lg:border lg:bg-sunken lg:px-2.5">
+				<Search size={15} />
+				<span class="hidden lg:inline">Search docs…</span>
+				<kbd class="ml-auto hidden rounded border bg-raised px-1.5 font-sans text-[11px] lg:inline">Ctrl K</kbd>
+			</button>
+
+			<dialog data-search aria-label="Search docs" class="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] overflow-hidden rounded-2xl border bg-raised p-0 text-ink shadow-2xl">
+				<label class="flex items-center gap-3 border-b px-4">
+					<Search size={16} class="text-ink-muted" />
+					<input type="search" placeholder="Search docs…" autocomplete="off" aria-label="Search docs" class="h-13 w-full bg-transparent text-[15px] outline-none placeholder:text-ink-muted" />
+				</label>
+				<ul data-search-results class="max-h-[50vh] overflow-y-auto p-2" />
+				<p data-search-status role="status" class="px-4 pb-4 text-sm text-ink-muted">Type to search titles, headings and text.</p>
+			</dialog>
+		</>
+	)
+}
+
+<script>
+	import type { SearchPage } from "../pages/search.json.ts";
+
+	const dialog = document.querySelector<HTMLDialogElement>("[data-search]");
+	const input = dialog?.querySelector("input");
+	const results = dialog?.querySelector("[data-search-results]");
+	const status = dialog?.querySelector("[data-search-status]");
+	let pages: Promise<SearchPage[]> | undefined;
+
+	function open() {
+		pages ??= fetch("/search.json").then((response) => response.json());
+		dialog?.showModal();
+		input?.select();
+	}
+
+	/** Every word must appear; matches in titles and headings rank first. */
+	function score(page: SearchPage, words: string[]) {
+		const title = page.title.toLowerCase();
+		const headings = page.headings.join(" ").toLowerCase();
+		const text = page.text.toLowerCase();
+		let total = 0;
+		for (const word of words) {
+			const points = (title.includes(word) ? 10 : 0) + (headings.includes(word) ? 4 : 0) + (text.includes(word) ? 1 : 0);
+			if (points === 0) return 0;
+			total += points;
+		}
+		return total;
+	}
+
+	function excerpt(page: SearchPage, word: string) {
+		const at = page.text.toLowerCase().indexOf(word);
+		if (at < 0) return page.description;
+		const start = Math.max(0, at - 40);
+		return `${start > 0 ? "…" : ""}${page.text.slice(start, at + 80)}…`;
+	}
+
+	async function search() {
+		if (!input || !results || !status) return;
+		const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+		const all = (await pages) ?? [];
+		const found = words.length
+			? all
+					.map((page) => ({ page, points: score(page, words) }))
+					.filter(({ points }) => points > 0)
+					.sort((a, b) => b.points - a.points)
+					.slice(0, 8)
+			: [];
+
+		results.replaceChildren(
+			...found.map(({ page }) => {
+				const item = document.createElement("li");
+				const link = document.createElement("a");
+				const title = document.createElement("span");
+				const text = document.createElement("span");
+				link.href = page.href;
+				link.className = "block rounded-lg px-3 py-2.5 hover:bg-hover focus-visible:bg-hover";
+				title.className = "block text-sm font-medium";
+				title.textContent = page.title;
+				text.className = "mt-0.5 block truncate text-[13px] text-ink-muted";
+				text.textContent = excerpt(page, words[0]);
+				link.append(title, text);
+				item.append(link);
+				return item;
+			}),
+		);
+		status.textContent = !words.length ? "Type to search titles, headings and text." : found.length ? "" : "No pages match.";
+		status.classList.toggle("hidden", found.length > 0);
+	}
+
+	document.querySelector("[data-search-open]")?.addEventListener("click", open);
+	input?.addEventListener("input", search);
+	dialog?.addEventListener("click", (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+	dialog?.addEventListener("keydown", (event) => {
+		const links = [...(results?.querySelectorAll("a") ?? [])];
+		const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+		if (event.key === "Enter" && document.activeElement === input) links[0]?.click();
+		if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+		event.preventDefault();
+		const next = links[index + (event.key === "ArrowDown" ? 1 : -1)];
+		if (next) next.focus();
+		else if (event.key === "ArrowUp") input?.focus();
+	});
+	addEventListener("keydown", (event) => {
+		if (dialog && event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey)) {
+			event.preventDefault();
+			if (!dialog.open) open();
+		}
+	});
+</script>

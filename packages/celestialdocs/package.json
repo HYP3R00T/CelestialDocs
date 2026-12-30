@@ -1,0 +1,48 @@
+{
+	"name": "celestialdocs",
+	"version": "0.0.1",
+	"private": true,
+	"description": "A documentation website and landing page, configured from one file.",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"bin": {
+		"celestialdocs": "./bin/celestialdocs.js"
+	},
+	"files": [
+		"bin",
+		"lib",
+		"src"
+	],
+	"exports": {
+		".": {
+			"types": "./lib/types.ts",
+			"default": "./lib/index.js"
+		},
+		"./config": {
+			"types": "./lib/types.ts",
+			"default": "./lib/define-config.js"
+		}
+	},
+	"scripts": {
+		"typecheck": "astro check"
+	},
+	"dependencies": {
+		"@astrojs/mdx": "^8.2.1",
+		"@astrojs/sitemap": "^3.7.8",
+		"@fontsource-variable/geist": "^6.0.1",
+		"@fontsource-variable/geist-mono": "^6.0.2",
+		"@lucide/astro": "^1.97.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"astro": "^7.5.5",
+		"tailwindcss": "^4.3.5",
+		"vite": "^8.0.0"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@types/node": "^24.0.0",
+		"typescript": "^6.0.0"
+	}
+}

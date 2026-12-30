@@ -1,0 +1,54 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { loadConfigFromFile } from "vite";
+
+const configNames = ["ts", "mts", "js", "mjs"].map(
+	(extension) => `celestialdocs.config.${extension}`,
+);
+
+/**
+ * Finds, loads and fills in the config of the project in `root`.
+ *
+ * @param {string} root
+ * @returns {Promise<{ config: import("./types.ts").ResolvedConfig, files: string[] }>}
+ */
+export async function loadConfig(root) {
+	const file = configNames
+		.map((name) => path.join(root, name))
+		.find((candidate) => existsSync(candidate));
+
+	const loaded = file
+		? await loadConfigFromFile(
+				{ command: "build", mode: "production" },
+				file,
+				root,
+			)
+		: null;
+
+	const user = /** @type {import("./types.ts").CelestialConfig} */ (
+		/** @type {unknown} */ (loaded?.config ?? { name: "Documentation" })
+	);
+
+	if (!user.name) {
+		throw new Error(`${file} needs a "name" for the website.`);
+	}
+
+	return {
+		config: {
+			...user,
+			description: user.description ?? "",
+			contentDir: path.resolve(root, user.contentDir ?? "content"),
+			nav: user.nav ?? [],
+			docs: user.docs ?? [],
+			footer: user.footer ?? [],
+		},
+		files: file
+			? [
+					file,
+					...(loaded?.dependencies ?? []).map((name) =>
+						path.resolve(root, name),
+					),
+				]
+			: [],
+	};
+}

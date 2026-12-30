@@ -25,7 +25,7 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 
 [tasks.dev]
 description = "Dev Mode"
-run = "astro dev --host 0.0.0.0"
+run = "pnpm dev --host"
 
 [tasks.dicon]
 description = "Downloads an SVG from svgrepo and saves it to src/assets/icons/"
@@ -37,4 +37,4 @@ run = "biome check --write . && biome format --write ."
 
 [tasks.typecheck]
 description = "Sync Astro types and check TypeScript and Astro files"
-run = "pnpm exec astro check"
+run = "pnpm typecheck"

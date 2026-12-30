@@ -1,0 +1,11 @@
+---
+interface Props {
+	id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<h2 id={id} class="group">
+	<slot /><a href={`#${id}`} aria-label="Link to this section" class="ml-2 text-ink-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100">#</a>
+</h2>

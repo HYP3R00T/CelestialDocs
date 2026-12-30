@@ -1,0 +1,61 @@
+---
+import { ChevronDown } from "@lucide/astro";
+import { type DocsGroup, docHref } from "../../lib/docs.ts";
+import Icon from "../Icon.astro";
+
+interface Section {
+	label: string;
+	icon: string;
+	groups: DocsGroup[];
+}
+
+interface Props {
+	sections: Section[];
+	section?: Section;
+	current: string;
+}
+
+const { sections, section = sections[0], current } = Astro.props;
+const link =
+	"flex items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-sm text-ink-muted hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink";
+---
+
+{
+	sections.length > 1 && (
+		<nav aria-label="Documentation sections" class="mb-4 border-b pb-4">
+			<ul class="space-y-0.5">
+				{sections.map((item) => (
+					<li>
+						<a href={docHref(item.groups[0].pages[0].id)} aria-current={item.label === section?.label ? "true" : undefined} class={link}>
+							<Icon name={item.icon} size={15} />
+							{item.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<nav aria-label={section?.label}>
+	{
+		section?.groups.map(({ label, pages }) => (
+			<details open class="group mb-5">
+				<summary class="flex items-center justify-between rounded-[10px] px-2.5 py-2">
+					<span class="eyebrow">{label}</span>
+					<ChevronDown size={14} class="-rotate-90 text-ink-muted transition-transform group-open:rotate-0" />
+				</summary>
+				<ul class="mt-0.5 space-y-0.5">
+					{pages.map((page) => (
+						<li>
+							<a href={docHref(page.id)} aria-current={page.id === current ? "page" : undefined} class={link}>
+								<Icon name={page.data.icon} size={15} />
+								{page.data.title}
+							</a>
+						</li>
+					))}
+				</ul>
+			</details>
+		))
+	}
+</nav>

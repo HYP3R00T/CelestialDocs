@@ -1,0 +1,9 @@
+---
+interface Props {
+	id: string;
+}
+---
+
+<section id={Astro.props.id} class="border-t">
+	<div class="mx-auto max-w-[1296px] px-6 py-20 sm:py-28"><slot /></div>
+</section>

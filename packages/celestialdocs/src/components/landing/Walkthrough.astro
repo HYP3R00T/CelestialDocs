@@ -1,0 +1,137 @@
+---
+import { Code } from "astro:components";
+import { Pause, Play } from "@lucide/astro";
+import type { WalkthroughSection } from "../../../lib/types.ts";
+import Icon from "../Icon.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = WalkthroughSection;
+
+const { caption, file, language, code, steps, ...heading } = Astro.props;
+---
+
+<SectionHeading {...heading} />
+<div data-walkthrough class="mt-12 overflow-hidden rounded-2xl border bg-raised">
+	<div class="flex items-center gap-3.5 border-b px-5 py-4">
+		<span class="grid size-9 place-items-center rounded-lg border bg-canvas"><Icon name="play" size={15} /></span>
+		<p class="text-[15px] font-medium">{caption}</p>
+		<button type="button" data-pause aria-label="Pause" class="ml-auto grid size-9 place-items-center rounded-full border hover:bg-hover">
+			<Pause size={14} data-when="playing" />
+			<Play size={14} data-when="paused" />
+		</button>
+	</div>
+
+	<div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+		<ol class="border-b p-3 lg:border-r lg:border-b-0">
+			{
+				steps.map(({ title, text, lines }, index) => (
+					<li>
+						<button type="button" data-step data-from={lines[0]} data-to={lines[1]} aria-current={index === 0 ? "step" : undefined} class="flex w-full gap-4 rounded-xl border border-transparent p-4 text-left text-ink-muted hover:text-ink aria-[current]:border-rule aria-[current]:bg-canvas aria-[current]:text-ink">
+							<span class="font-pixel text-xl leading-6">{index + 1}</span>
+							<span>
+								<span class="block text-[15px] leading-6 font-medium">{title}</span>
+								<span class="mt-1 block text-sm leading-relaxed text-ink-muted">{text}</span>
+							</span>
+						</button>
+					</li>
+				))
+			}
+		</ol>
+		<div class="min-w-0 bg-canvas">
+			<p class="border-b px-5 py-3 text-[13px] text-ink-muted">{file}</p>
+			<div class="code overflow-x-auto py-4 text-[13px] leading-6">
+				<Code code={code} lang={language} themes={{ light: "github-light", dark: "vesper" }} defaultColor={false} />
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.code :global(pre) {
+		width: max-content;
+		min-width: 100%;
+		font-family: var(--font-mono);
+	}
+
+	.code :global(code) {
+		display: block;
+		counter-reset: line;
+	}
+
+	.code :global(.line) {
+		display: inline-block;
+		width: 100%;
+		padding-inline: 1rem 1.25rem;
+		border-left: 2px solid transparent;
+		transition: background-color 200ms;
+	}
+
+	.code :global(.line)::before {
+		counter-increment: line;
+		content: counter(line);
+		display: inline-block;
+		width: 1.25rem;
+		margin-right: 1.25rem;
+		color: var(--ink-muted);
+		text-align: right;
+	}
+
+	.code :global(.line.is-active) {
+		border-left-color: var(--accent);
+		background: color-mix(in srgb, var(--accent) 12%, transparent);
+	}
+
+	.is-paused [data-when="playing"],
+	:not(.is-paused) > div > button > [data-when="paused"] {
+		display: none;
+	}
+</style>
+
+<script>
+	for (const demo of document.querySelectorAll("[data-walkthrough]")) {
+		const steps = [...demo.querySelectorAll<HTMLButtonElement>("[data-step]")];
+		const lines = demo.querySelectorAll(".line");
+		const pause = demo.querySelector("[data-pause]");
+		let current = 0;
+		let timer: ReturnType<typeof setInterval> | undefined;
+		let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		let visible = false;
+
+		const show = (index: number) => {
+			current = index;
+			for (const [at, step] of steps.entries()) {
+				if (at === index) step.setAttribute("aria-current", "step");
+				else step.removeAttribute("aria-current");
+			}
+			const { from, to } = steps[index].dataset;
+			for (const [at, line] of lines.entries()) {
+				line.classList.toggle("is-active", at + 1 >= Number(from) && at + 1 <= Number(to));
+			}
+		};
+
+		const update = () => {
+			clearInterval(timer);
+			if (!paused && visible) timer = setInterval(() => show((current + 1) % steps.length), 3200);
+			demo.classList.toggle("is-paused", paused);
+			pause?.setAttribute("aria-label", paused ? "Play" : "Pause");
+		};
+
+		pause?.addEventListener("click", () => {
+			paused = !paused;
+			update();
+		});
+		for (const [index, step] of steps.entries()) {
+			step.addEventListener("click", () => {
+				show(index);
+				paused = true;
+				update();
+			});
+		}
+		new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			update();
+		}).observe(demo);
+		show(0);
+		update();
+	}
+</script>

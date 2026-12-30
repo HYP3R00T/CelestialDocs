@@ -1,0 +1,18 @@
+---
+import { Moon, Sun } from "@lucide/astro";
+---
+
+<button type="button" data-theme-toggle aria-label="Switch between light and dark" class="grid size-8 place-items-center rounded-lg text-ink-soft hover:bg-hover">
+	<Moon size={16} class="dark:hidden" />
+	<Sun size={16} class="hidden dark:block" />
+</button>
+
+<script>
+	for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+		button.addEventListener("click", () => {
+			const root = document.documentElement;
+			root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+			localStorage.setItem("theme", root.dataset.theme);
+		});
+	}
+</script>

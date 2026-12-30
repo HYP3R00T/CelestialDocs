@@ -1,0 +1,19 @@
+---
+import { Info, Lightbulb, TriangleAlert } from "@lucide/astro";
+
+interface Props {
+	type?: "note" | "tip" | "warning";
+	title?: string;
+}
+
+const { type = "note", title } = Astro.props;
+const Glyph = { note: Info, tip: Lightbulb, warning: TriangleAlert }[type];
+---
+
+<aside class="flex gap-3 rounded-xl border bg-raised px-4 py-3.5 text-[15px] leading-relaxed">
+	<Glyph size={16} class={`mt-1 shrink-0 ${type === "warning" ? "text-amber-600 dark:text-amber-400" : "text-accent"}`} aria-hidden="true" />
+	<div class="min-w-0 space-y-2">
+		{title && <p class="font-medium text-ink">{title}</p>}
+		<slot />
+	</div>
+</aside>

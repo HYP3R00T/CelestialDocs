@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Callout from "../../components/mdx/Callout.astro";
+import Card from "../../components/mdx/Card.astro";
+import CardGrid from "../../components/mdx/CardGrid.astro";
+import DocHeading2 from "../../components/mdx/Heading2.astro";
+import DocHeading3 from "../../components/mdx/Heading3.astro";
+import Steps from "../../components/mdx/Steps.astro";
+import Docs from "../../layouts/Docs.astro";
+
+export const getStaticPaths = (async () => {
+	const docs = await getCollection("docs");
+	return docs.map((doc) => ({
+		params: { slug: doc.id === "index" ? undefined : doc.id },
+		props: { doc },
+	}));
+}) satisfies GetStaticPaths;
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+const components = {
+	h2: DocHeading2,
+	h3: DocHeading3,
+	Callout,
+	Card,
+	CardGrid,
+	Steps,
+};
+---
+
+<Docs doc={doc} headings={headings}>
+	<Content components={components} />
+</Docs>

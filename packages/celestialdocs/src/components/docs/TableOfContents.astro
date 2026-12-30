@@ -1,0 +1,88 @@
+---
+import { ArrowUp, Copy, PenLine, TextAlignStart } from "@lucide/astro";
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	headings: MarkdownHeading[];
+	markdownHref: string;
+	editHref?: string;
+}
+
+const { headings, markdownHref, editHref } = Astro.props;
+const action =
+	"flex items-center gap-2.5 text-[13px] text-ink-muted hover:text-ink";
+---
+
+{
+	headings.length > 0 && (
+		<nav aria-labelledby="toc-title" class="border-b pb-7">
+			<h2 id="toc-title" class="flex items-center gap-3 text-[13px] text-ink-muted"><TextAlignStart size={14} /> On this page</h2>
+			<ul data-toc class="relative mt-3 ml-[7px] border-l">
+				{headings.map(({ slug, text, depth }) => (
+					<li>
+						<a href={`#${slug}`} class:list={["block py-1.5 pl-6 text-[13.5px] leading-5 text-ink-muted hover:text-ink aria-[current]:text-ink", depth === 3 && "pl-9!"]}>{text}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<ul class="mt-6 space-y-3">
+	<li>
+		<button type="button" data-copy-page={markdownHref} class={action}><Copy size={13} /> <span>Copy page as Markdown</span></button>
+	</li>
+	{editHref && <li><a href={editHref} class={action}><PenLine size={13} /> Edit this page on GitHub</a></li>}
+	<li><a href="#top" class={action}><ArrowUp size={13} /> Back to top</a></li>
+</ul>
+
+<style>
+	/* The filled part of the rail, with a diamond at the current heading. */
+	[data-toc]::before,
+	[data-toc]::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		background: var(--ink);
+		opacity: var(--toc-shown, 0);
+	}
+
+	[data-toc]::before {
+		left: -1px;
+		width: 1px;
+		height: var(--toc-y, 0);
+		transition: height 200ms;
+	}
+
+	[data-toc]::after {
+		left: -4px;
+		width: 7px;
+		height: 7px;
+		transform: translateY(calc(var(--toc-y, 0px) - 3.5px)) rotate(45deg);
+		transition: transform 200ms;
+	}
+</style>
+
+<script>
+	const toc = document.querySelector<HTMLElement>("[data-toc]");
+	if (toc) {
+		const links = [...toc.querySelectorAll("a")];
+		const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+
+		const update = () => {
+			const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+			let active = atEnd && scrollY > 0 ? headings.length - 1 : headings.findLastIndex((heading) => heading && heading.getBoundingClientRect().top < 120);
+			active = Math.max(0, active);
+			for (const [index, link] of links.entries()) {
+				if (index === active) link.setAttribute("aria-current", "location");
+				else link.removeAttribute("aria-current");
+			}
+			const link = links[active];
+			toc.style.setProperty("--toc-y", `${link.offsetTop + link.offsetHeight / 2}px`);
+			toc.style.setProperty("--toc-shown", "1");
+		};
+		addEventListener("scroll", update, { passive: true });
+		addEventListener("resize", update);
+		update();
+	}
+</script>

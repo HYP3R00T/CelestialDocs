@@ -1,0 +1,17 @@
+---
+import Icon from "../Icon.astro";
+
+interface Props {
+	title: string;
+	href: string;
+	icon?: string;
+}
+
+const { title, href, icon } = Astro.props;
+---
+
+<a href={href} class="block rounded-xl border bg-raised p-4 no-underline hover:bg-hover">
+	{icon && <Icon name={icon} class="mb-3 text-ink-muted" />}
+	<span class="block text-[15px] font-medium text-ink">{title}</span>
+	<span class="mt-1 block text-sm leading-relaxed text-ink-muted"><slot /></span>
+</a>

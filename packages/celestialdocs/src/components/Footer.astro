@@ -1,0 +1,32 @@
+---
+import config from "virtual:celestialdocs/config";
+import Logo from "./Logo.astro";
+---
+
+<footer class="border-t">
+	<div class="mx-auto grid max-w-[1296px] gap-12 px-6 pt-16 pb-14 md:grid-cols-[1fr_auto]">
+		<div>
+			<Logo />
+			<p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">{config.description}</p>
+		</div>
+		<div class="flex flex-wrap gap-x-20 gap-y-10">
+			{
+				config.footer.map(({ title, links }) => (
+					<nav aria-label={title}>
+						<h2 class="eyebrow">{title}</h2>
+						<ul class="mt-4 space-y-3">
+							{links.map(({ label, href }) => (
+								<li>
+									<a href={href} class="text-sm text-ink-soft hover:text-ink">{label}</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))
+			}
+		</div>
+	</div>
+	<div class="mx-auto max-w-[1296px] px-6">
+		<p class="border-t py-6 text-xs text-ink-muted">© {new Date().getFullYear()} {config.name}</p>
+	</div>
+</footer>

@@ -1,0 +1,50 @@
+---
+import { ChevronDown, Copy, FileText, PenLine } from "@lucide/astro";
+
+interface Props {
+	markdownHref: string;
+	editHref?: string;
+}
+
+const { markdownHref, editHref } = Astro.props;
+const item =
+	"flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] hover:bg-hover";
+---
+
+<div class="relative mt-1 flex rounded-[10px] border bg-raised text-[13px] font-medium">
+	<button type="button" data-copy-page={markdownHref} class="flex h-8 items-center gap-2 rounded-l-[9px] px-3 hover:bg-hover">
+		<Copy size={13} />
+		<span aria-live="polite">Copy page</span>
+	</button>
+	<details data-page-menu class="border-l">
+		<summary aria-label="More page actions" class="grid h-8 w-7 place-items-center rounded-r-[9px] hover:bg-hover"><ChevronDown size={14} /></summary>
+		<div class="absolute right-0 z-10 mt-1.5 w-52 rounded-xl border bg-raised p-1 font-normal shadow-lg">
+			<a href={markdownHref} class={item}><FileText size={14} /> View as Markdown</a>
+			{editHref && <a href={editHref} class={item}><PenLine size={14} /> Edit on GitHub</a>}
+		</div>
+	</details>
+</div>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-page]")) {
+		const label = button.querySelector("span") ?? button;
+		const text = label.textContent;
+		button.addEventListener("click", async () => {
+			const response = await fetch(button.dataset.copyPage ?? "");
+			if (!response.ok) return;
+			await navigator.clipboard.writeText(await response.text());
+			label.textContent = "Copied";
+			setTimeout(() => {
+				label.textContent = text;
+			}, 1600);
+		});
+	}
+
+	const menu = document.querySelector<HTMLDetailsElement>("[data-page-menu]");
+	addEventListener("click", (event) => {
+		if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+	});
+	addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && menu?.open) menu.open = false;
+	});
+</script>

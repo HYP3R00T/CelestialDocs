@@ -1,0 +1,26 @@
+---
+import { ChevronDown } from "@lucide/astro";
+import type { FaqSection } from "../../../lib/types.ts";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = FaqSection;
+
+const { questions, ...heading } = Astro.props;
+---
+
+<div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+	<div><SectionHeading {...heading} /></div>
+	<div class="border-t">
+		{
+			questions.map(({ question, answer }) => (
+				<details class="group border-b">
+					<summary class="flex items-center justify-between gap-6 py-5 font-medium">
+						{question}
+						<ChevronDown size={16} class="shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
+					</summary>
+					<p class="max-w-xl pb-6 text-[15px] leading-relaxed text-ink-muted">{answer}</p>
+				</details>
+			))
+		}
+	</div>
+</div>

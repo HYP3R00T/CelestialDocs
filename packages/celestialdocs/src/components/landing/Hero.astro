@@ -1,0 +1,114 @@
+---
+import { ArrowRight, Copy } from "@lucide/astro";
+import type { Hero } from "../../../lib/types.ts";
+import Icon from "../Icon.astro";
+
+type Props = Hero;
+
+const { badge, title, lead, text, commands } = Astro.props;
+---
+
+<section class="mx-auto flex max-w-[840px] flex-col items-center px-5 pt-24 pb-24 text-center sm:pt-32 sm:pb-32">
+	{
+		badge && (
+			<a href={badge.href} class="group flex items-center gap-2 rounded-full border bg-raised p-1 pr-3 text-[13px] text-ink-soft">
+				<span class="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-canvas">{badge.tag}</span>
+				{badge.label}
+				<ArrowRight size={13} class="text-ink-muted transition-transform group-hover:translate-x-0.5" />
+			</a>
+		)
+	}
+
+	<h1 class="mt-8 font-pixel text-[clamp(2.125rem,8.2vw,4.25rem)] leading-[1.04] tracking-[-0.02em]">
+		{title.map((line) => <span class="block">{line}</span>)}
+	</h1>
+
+	<p class="mt-7 max-w-[560px] leading-[1.6] text-ink-muted"><span class="text-ink">{lead}</span> {text}</p>
+
+	<div data-tabs class="mt-9 w-full max-w-[680px]">
+		<div role="tablist" aria-label="What to do" class="mx-auto flex w-fit rounded-full border bg-raised p-1">
+			{
+				commands.map(({ label, icon }, index) => (
+					<button type="button" role="tab" id={`command-${index}`} aria-controls={`command-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} class="flex h-8 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium text-ink-muted aria-selected:bg-hover aria-selected:text-ink sm:px-6">
+						<Icon name={icon} size={14} />
+						{label}
+					</button>
+				))
+			}
+		</div>
+
+		{
+			commands.map(({ variants, note, link }, index) => (
+				<div role="tabpanel" id={`command-panel-${index}`} aria-labelledby={`command-${index}`} hidden={index !== 0} class="mt-5 text-left">
+					<div data-tabs class="overflow-hidden rounded-2xl border bg-raised">
+						<div class="flex items-center border-b bg-hover px-2.5 py-2">
+							<div role="tablist" aria-label="Package manager" class="flex gap-1">
+								{variants.map(({ label }, variant) => (
+									<button type="button" role="tab" id={`variant-${index}-${variant}`} aria-controls={`variant-panel-${index}-${variant}`} aria-selected={variant === 0} tabindex={variant === 0 ? 0 : -1} class="h-8 rounded-lg border border-transparent px-3 text-[13px] text-ink-muted aria-selected:border-rule aria-selected:bg-canvas aria-selected:text-ink">
+										{label}
+									</button>
+								))}
+							</div>
+							<button type="button" data-copy-command class="ml-auto flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] text-ink-muted hover:text-ink">
+								<Copy size={13} />
+								<span aria-live="polite">Copy</span>
+							</button>
+						</div>
+						{variants.map(({ command }, variant) => (
+							<div role="tabpanel" id={`variant-panel-${index}-${variant}`} aria-labelledby={`variant-${index}-${variant}`} hidden={variant !== 0} class="overflow-x-auto px-5 py-5 font-mono text-[13.5px] whitespace-nowrap">
+								<span class="mr-3 text-accent select-none" aria-hidden="true">$</span><code>{command}</code>
+							</div>
+						))}
+					</div>
+					<div class="mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-[13px] text-ink-muted">
+						<p>{note}</p>
+						{link && (
+							<a href={link.href} class="flex items-center gap-1.5 hover:text-ink">
+								{link.label} <ArrowRight size={13} />
+							</a>
+						)}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<script>
+	// Each tab names its panel with aria-controls, so nested groups stay apart.
+	for (const list of document.querySelectorAll("[data-tabs] > [role=tablist], [data-tabs] > div > [role=tablist]")) {
+		const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+		const select = (selected: HTMLButtonElement) => {
+			for (const tab of tabs) {
+				const active = tab === selected;
+				tab.setAttribute("aria-selected", String(active));
+				tab.tabIndex = active ? 0 : -1;
+				const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+				if (panel) panel.hidden = !active;
+			}
+		};
+		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("click", () => select(tab));
+			tab.addEventListener("keydown", (event) => {
+				const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+				if (!step) return;
+				const next = tabs[(index + step + tabs.length) % tabs.length];
+				select(next);
+				next.focus();
+			});
+		}
+	}
+
+	for (const button of document.querySelectorAll("[data-copy-command]")) {
+		const label = button.querySelector("span");
+		button.addEventListener("click", async () => {
+			const command = button.closest("[data-tabs]")?.querySelector(":scope > [role=tabpanel]:not([hidden]) code");
+			if (!command || !label) return;
+			await navigator.clipboard.writeText(command.textContent ?? "");
+			label.textContent = "Copied";
+			setTimeout(() => {
+				label.textContent = "Copy";
+			}, 1600);
+		});
+	}
+</script>

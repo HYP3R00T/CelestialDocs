@@ -1,0 +1,14 @@
+---
+import { getIcon } from "../lib/icons.ts";
+
+interface Props {
+	name: string;
+	size?: number;
+	class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+const Glyph = getIcon(name);
+---
+
+<Glyph size={size} class={className} aria-hidden="true" />

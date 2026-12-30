@@ -1,0 +1,101 @@
+---
+import config from "virtual:celestialdocs/config";
+import { ArrowLeft, ArrowRight, ChevronRight } from "@lucide/astro";
+import type { MarkdownHeading } from "astro";
+import PageActions from "../components/docs/PageActions.astro";
+import Sidebar from "../components/docs/Sidebar.astro";
+import TableOfContents from "../components/docs/TableOfContents.astro";
+import Header from "../components/Header.astro";
+import { type Doc, docHref, getPlace } from "../lib/docs.ts";
+import Base from "./Base.astro";
+
+interface Props {
+	doc: Doc;
+	headings: MarkdownHeading[];
+}
+
+const { doc, headings } = Astro.props;
+const { sections, section, group, previous, next } = await getPlace(doc.id);
+
+const markdownHref = `/docs/${doc.id}.md`;
+const fileName = doc.filePath?.split("/docs/").pop();
+const editHref =
+	config.editBase && fileName
+		? `${config.editBase.replace(/\/$/, "")}/${fileName}`
+		: undefined;
+const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+<Base title={doc.data.title} description={doc.data.description}>
+	<Header variant="bar">
+		<Sidebar slot="menu" sections={sections} section={section} current={doc.id} />
+	</Header>
+
+	<div class="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[284px_minmax(0,1fr)] xl:grid-cols-[284px_minmax(0,1fr)_276px]">
+		<aside class="sticky top-[57px] hidden h-[calc(100dvh-57px)] overflow-y-auto py-7 pr-4 pl-5 lg:block">
+			<Sidebar sections={sections} section={section} current={doc.id} />
+		</aside>
+
+		<main id="content" class="mx-auto w-full max-w-[788px] px-6 pt-9 pb-24">
+			<p class="flex items-center gap-2 text-sm text-ink-muted">
+				{section?.label ?? "Docs"}
+				{group && <><ChevronRight size={13} /><span class="text-ink">{group.label}</span></>}
+			</p>
+			<div class="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+				<h1 class="text-[32px] leading-[1.12] font-semibold tracking-[-0.03em] text-balance sm:text-[38px]">{doc.data.title}</h1>
+				<PageActions markdownHref={markdownHref} editHref={editHref} />
+			</div>
+			<p class="mt-4 text-[17.5px] leading-[1.6] text-ink-muted">{doc.data.description}</p>
+
+			{
+				contents.length > 0 && (
+					<details class="mt-8 rounded-xl border bg-raised px-4 xl:hidden">
+						<summary class="py-3 text-sm font-medium">On this page</summary>
+						<ul class="space-y-2.5 pb-4 text-sm text-ink-muted">
+							{contents.map(({ slug, text, depth }) => (
+								<li class:list={[depth === 3 && "pl-4"]}><a href={`#${slug}`} class="hover:text-ink">{text}</a></li>
+							))}
+						</ul>
+					</details>
+				)
+			}
+
+			<article class="prose mt-10"><slot /></article>
+
+			<nav aria-label="Previous and next page" class="mt-20 grid gap-4 border-t pt-8 sm:grid-cols-2">
+				{previous && (
+					<a href={docHref(previous.id)} class="rounded-xl border p-4 hover:bg-hover">
+						<span class="flex items-center gap-1.5 text-[13px] text-ink-muted"><ArrowLeft size={13} /> Previous</span>
+						<span class="mt-1 block font-medium">{previous.data.title}</span>
+					</a>
+				)}
+				{next && (
+					<a href={docHref(next.id)} class="rounded-xl border p-4 text-right hover:bg-hover sm:col-start-2">
+						<span class="flex items-center justify-end gap-1.5 text-[13px] text-ink-muted">Next <ArrowRight size={13} /></span>
+						<span class="mt-1 block font-medium">{next.data.title}</span>
+					</a>
+				)}
+			</nav>
+		</main>
+
+		<aside class="sticky top-[57px] hidden h-[calc(100dvh-57px)] overflow-y-auto py-10 pr-5 xl:block">
+			<TableOfContents headings={contents} markdownHref={markdownHref} editHref={editHref} />
+		</aside>
+	</div>
+</Base>
+
+<script>
+	for (const block of document.querySelectorAll(".prose pre")) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.textContent = "Copy";
+		button.addEventListener("click", async () => {
+			await navigator.clipboard.writeText(block.querySelector("code")?.textContent ?? "");
+			button.textContent = "Copied";
+			setTimeout(() => {
+				button.textContent = "Copy";
+			}, 1600);
+		});
+		block.append(button);
+	}
+</script>

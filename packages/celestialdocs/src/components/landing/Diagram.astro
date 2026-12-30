@@ -1,0 +1,124 @@
+---
+import type { DiagramSection } from "../../../lib/types.ts";
+import Logo from "../Logo.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = DiagramSection;
+
+const { paragraphs, conclusion, hub, nodes, ...heading } = Astro.props;
+
+// Spread the nodes evenly around an ellipse, in percent of the drawing.
+const placed = nodes.map((node, index) => {
+	const angle = (index / nodes.length) * 2 * Math.PI - Math.PI / 2;
+	return {
+		...node,
+		x: 50 + 36 * Math.cos(angle),
+		y: 50 + 36 * Math.sin(angle),
+	};
+});
+---
+
+<SectionHeading {...heading} />
+<div class="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+	<div class="max-w-md space-y-5 text-[17px] leading-relaxed text-ink-muted">
+		{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+		<p class="text-ink">{conclusion}</p>
+	</div>
+
+	<div data-diagram class="relative mx-auto h-[420px] w-full max-w-[640px]">
+		<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full" aria-hidden="true">
+			{placed.map(({ x, y }) => <line x1="50" y1="50" x2={x} y2={y} vector-effect="non-scaling-stroke" />)}
+		</svg>
+		<div class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-3 rounded-xl border bg-raised px-4 py-3">
+			<Logo />
+			<p class="text-sm leading-tight font-medium whitespace-nowrap">
+				{hub.label}<span class="mt-1 block text-xs font-normal text-ink-muted">{hub.detail}</span>
+			</p>
+		</div>
+		<ul>
+			{
+				placed.map(({ label, detail, x, y }) => (
+					<li style={`left: ${x}%; top: ${y}%`} class="absolute">
+						<span class="absolute -translate-1/2 rounded-full border bg-canvas p-[5px]" data-dot>
+							<span class="block size-1.5 rounded-full bg-current" />
+						</span>
+						<p class:list={["absolute -translate-x-1/2 text-center text-[12.5px] leading-tight font-medium whitespace-nowrap sm:text-[13px]", y < 47 ? "bottom-3" : "top-3"]}>
+							{label}<span class="mt-0.5 block text-[11px] font-normal text-ink-muted sm:text-xs">{detail}</span>
+						</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</div>
+
+<style>
+	line {
+		stroke: var(--rule);
+		transition: stroke 400ms;
+	}
+
+	li {
+		transition: opacity 400ms;
+	}
+
+	[data-dot] {
+		transition:
+			color 400ms,
+			border-color 400ms;
+	}
+
+	.is-running li {
+		opacity: 0.4;
+	}
+
+	.is-running li.is-on {
+		opacity: 1;
+	}
+
+	line.is-on {
+		stroke: var(--ink-muted);
+	}
+
+	.is-current [data-dot] {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	line.is-current {
+		stroke: var(--accent);
+	}
+</style>
+
+<script>
+	// Connects the nodes one by one, once, when the drawing comes on screen.
+	const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	for (const diagram of document.querySelectorAll("[data-diagram]")) {
+		if (still) break;
+		const lines = diagram.querySelectorAll("line");
+		const nodes = diagram.querySelectorAll("li");
+		diagram.classList.add("is-running");
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				let index = 0;
+				const timer = setInterval(() => {
+					for (const element of [...lines, ...nodes]) element.classList.remove("is-current");
+					if (index === nodes.length) {
+						diagram.classList.remove("is-running");
+						clearInterval(timer);
+						return;
+					}
+					lines[index].classList.add("is-on", "is-current");
+					nodes[index].classList.add("is-on", "is-current");
+					index += 1;
+				}, 700);
+			},
+			{ threshold: 0.4 },
+		);
+		observer.observe(diagram);
+	}
+</script>

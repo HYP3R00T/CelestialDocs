@@ -1,0 +1,13 @@
+---
+import Header from "../components/Header.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found">
+	<Header variant="floating" />
+	<main id="content" class="mx-auto max-w-xl px-6 py-40 text-center">
+		<h1 class="font-pixel text-[44px] leading-tight">Page not found</h1>
+		<p class="mt-4 text-ink-muted">The address may have changed, or the page was removed.</p>
+		<a href="/" class="button button-solid mt-8">Go to the home page</a>
+	</main>
+</Base>

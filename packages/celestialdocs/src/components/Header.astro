@@ -1,0 +1,111 @@
+---
+import config from "virtual:celestialdocs/config";
+import { Menu, X } from "@lucide/astro";
+import GitHub from "./GitHub.astro";
+import Logo from "./Logo.astro";
+import Search from "./Search.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+	/** "floating" turns into a rounded bar on scroll; "bar" stays full width. */
+	variant: "floating" | "bar";
+}
+
+const { variant } = Astro.props;
+const path = Astro.url.pathname;
+// "/docs" also matches its subpages, so only the closest link is current.
+const current = config.nav
+	.map(({ href }) => href)
+	.filter((href) => `${path}/`.startsWith(`${href}/`))
+	.sort((a, b) => b.length - a.length)[0];
+---
+
+<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "border-b bg-canvas/85 backdrop-blur-md"]}>
+	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", variant === "floating" && "mx-auto max-w-[1240px]"]}>
+		<a href="/" aria-label={`${config.name} home`} class="mr-4 rounded-md"><Logo /></a>
+
+		<nav aria-label="Main" class="hidden md:block">
+			<ul class="flex">
+				{
+					config.nav.map(({ label, href }) => (
+						<li>
+							<a href={href} aria-current={href === current ? "page" : undefined} class="rounded-lg px-2.5 py-1.5 text-[13px] text-ink-soft hover:text-ink aria-[current]:font-medium aria-[current]:text-ink">
+								{label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="ml-auto flex items-center gap-1.5">
+			<Search />
+			{
+				config.github && (
+					<a href={config.github} aria-label="GitHub repository" class="hidden size-8 place-items-center rounded-lg text-ink-soft hover:bg-hover sm:grid">
+						<GitHub size={16} />
+					</a>
+				)
+			}
+			<ThemeToggle />
+			<slot name="action" />
+			<button type="button" data-menu-open aria-label="Open menu" class:list={["grid size-8 place-items-center rounded-lg hover:bg-hover", variant === "bar" ? "lg:hidden" : "md:hidden"]}>
+				<Menu size={18} />
+			</button>
+		</div>
+	</div>
+</header>
+
+<dialog data-menu aria-label="Menu" class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-80 max-w-[88vw] overflow-y-auto border-l bg-canvas p-5 text-ink">
+	<button type="button" data-menu-close aria-label="Close menu" class="ml-auto grid size-8 place-items-center rounded-lg hover:bg-hover">
+		<X size={18} />
+	</button>
+	<nav aria-label="Main, mobile" class="mb-6">
+		<ul>
+			{
+				[...config.nav, ...(config.github ? [{ label: "GitHub", href: config.github }] : [])].map(({ label, href }) => (
+					<li>
+						<a href={href} class="block rounded-lg px-2.5 py-2 text-sm text-ink-soft hover:bg-hover">{label}</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+	<slot name="menu" />
+</dialog>
+
+<style>
+	[data-header="floating"] [data-header-inner] {
+		border: 1px solid transparent;
+		border-radius: 1rem;
+		transition:
+			max-width 300ms ease,
+			background-color 300ms ease,
+			border-color 300ms ease,
+			translate 300ms ease;
+	}
+
+	[data-header="floating"].is-scrolled [data-header-inner] {
+		max-width: min(1080px, calc(100% - 1.5rem));
+		translate: 0 0.625rem;
+		border-color: var(--rule);
+		background: color-mix(in srgb, var(--canvas) 88%, transparent);
+		backdrop-filter: blur(12px);
+	}
+</style>
+
+<script>
+	const header = document.querySelector('[data-header="floating"]');
+	if (header) {
+		const update = () => header.classList.toggle("is-scrolled", scrollY > 24);
+		addEventListener("scroll", update, { passive: true });
+		update();
+	}
+
+	const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
+	document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu?.showModal());
+	menu?.addEventListener("click", (event) => {
+		const target = event.target as Element;
+		if (target === menu || target.closest("[data-menu-close], a")) menu.close();
+	});
+</script>

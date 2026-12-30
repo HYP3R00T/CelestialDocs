@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+minimumReleaseAgeExclude:
+  - "@astrojs/runtime@0.1.7"
+  - "@fontsource-variable/geist-mono@6.0.2"
+  - "@fontsource-variable/inter@6.0.2"
+  - "@lucide/astro@1.97.0"
+  - astro@7.5.5

@@ -1,0 +1,45 @@
+<div class="steps"><slot /></div>
+
+<style>
+	.steps > :global(ol) {
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+
+	.steps > :global(ol > li) {
+		position: relative;
+		margin: 0;
+		padding: 0 0 1.75rem 2.75rem;
+		counter-increment: step;
+	}
+
+	.steps > :global(ol > li::before) {
+		content: counter(step);
+		position: absolute;
+		left: 0;
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border: 1px solid var(--rule);
+		border-radius: 50%;
+		background: var(--raised);
+		color: var(--ink);
+		font-size: 0.8125rem;
+	}
+
+	.steps > :global(ol > li:not(:last-child)::after) {
+		content: "";
+		position: absolute;
+		top: 2.125rem;
+		bottom: 0.375rem;
+		left: 0.875rem;
+		width: 1px;
+		background: var(--rule);
+	}
+
+	.steps > :global(ol > li > * + *) {
+		margin-top: 0.75rem;
+	}
+</style>

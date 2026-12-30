@@ -1,0 +1,63 @@
+---
+import { Check } from "@lucide/astro";
+import type { CardVisual } from "../../../lib/types.ts";
+
+interface Props {
+	visual: CardVisual;
+}
+
+const { visual } = Astro.props;
+---
+
+{
+	visual.type === "terminal" && (
+		<div class="font-mono text-[12.5px]">
+			<p class="border-b pb-3">
+				<span class="mr-2 text-accent" aria-hidden="true">$</span>{visual.command}
+			</p>
+			<ul class="reveal mt-3 space-y-1.5">
+				{visual.lines.map(({ text, detail, depth = 0 }, index) => (
+					<li style={`--i: ${index}; padding-left: ${depth * 1.25}rem`}>
+						{text} {detail && <span class="ml-1.5 text-ink-muted">{detail}</span>}
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}
+
+{
+	visual.type === "flow" && (
+		<div class="text-[12.5px]">
+			<p class="w-fit rounded-lg border bg-hover px-2.5 py-1.5 font-mono">{visual.from}</p>
+			<ul class="reveal mt-3">
+				{visual.steps.map(({ name, detail }, index) => (
+					<li style={`--i: ${index * 2}`} class="flex items-center gap-2.5 border-b py-2.5">
+						<span class="grid size-4 shrink-0 place-items-center rounded-full bg-accent text-canvas">
+							<Check size={10} stroke-width={3.5} />
+						</span>
+						<span class="font-mono">{name}</span>
+						<span class="ml-auto text-right text-ink-muted">{detail}</span>
+					</li>
+				))}
+				<li style={`--i: ${visual.steps.length * 2}`} class="pt-3.5 text-ink-muted">{visual.result}</li>
+			</ul>
+		</div>
+	)
+}
+
+{
+	visual.type === "table" && (
+		<div class="text-[12.5px]">
+			<dl class="reveal overflow-hidden rounded-lg border">
+				{visual.rows.map(({ key, value }, index) => (
+					<div style={`--i: ${index * 2}`} class="flex gap-3 border-b px-3 py-2.5 last:border-b-0">
+						<dt class="w-20 shrink-0 text-ink-muted">{key}</dt>
+						<dd class="font-mono">{value}</dd>
+					</div>
+				))}
+			</dl>
+			<p class="mt-5 ml-auto w-fit max-w-[85%] rounded-xl bg-hover px-3.5 py-2.5 text-[13px] leading-relaxed">{visual.message}</p>
+		</div>
+	)
+}

@@ -1,0 +1,15 @@
+---
+import config from "virtual:celestialdocs/config";
+
+const mask = config.logo
+	? `url(${config.logo}) center / contain no-repeat`
+	: "";
+---
+
+{
+	config.logo ? (
+		<span class="block size-5 bg-ink" style={{ mask }} aria-hidden="true" />
+	) : (
+		<span class="text-sm font-semibold">{config.name}</span>
+	)
+}

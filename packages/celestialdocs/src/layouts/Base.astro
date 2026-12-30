@@ -1,0 +1,41 @@
+---
+import config from "virtual:celestialdocs/config";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title, description = config.description } = Astro.props;
+const fullTitle = title ? `${title} · ${config.name}` : config.name;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const accent =
+	config.accent &&
+	`--accent-light: ${config.accent.light}; --accent-dark: ${config.accent.dark}`;
+---
+
+<!doctype html>
+<html lang="en" style={accent}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		{canonical && <link rel="canonical" href={canonical} />}
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script is:inline>
+			// Runs before the first paint, so the page never flashes the wrong theme.
+			document.documentElement.classList.add("js");
+			document.documentElement.dataset.theme =
+				localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+		</script>
+	</head>
+	<body>
+		<a href="#content" class="fixed top-3 left-3 z-50 -translate-y-20 rounded-lg bg-ink px-4 py-2 text-sm text-canvas focus:translate-y-0">Skip to content</a>
+		<slot />
+	</body>
+</html>
