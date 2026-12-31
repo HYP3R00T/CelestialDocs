@@ -1,0 +1,25 @@
+---
+import { Hero } from "celestialdocs/components";
+
+const code = `import { nextClearNight } from "stargazer";
+
+const night = await nextClearNight({
+	place: "Reykjavik",
+	moon: "below 20%",
+});
+
+console.log(night.date);
+// 2027-01-08`;
+---
+
+<Hero
+	variant="split"
+	title="Forecasts for clear skies."
+	lead="Stargazer tells you when to look up."
+	text="Give it a place, and it finds the next night that is dark, dry and free of clouds."
+	actions={[
+		{ label: "Get started", href: "/docs" },
+		{ label: "See examples", href: "/docs" },
+	]}
+	visual={{ type: "code", file: "tonight.ts", language: "ts", code }}
+/>

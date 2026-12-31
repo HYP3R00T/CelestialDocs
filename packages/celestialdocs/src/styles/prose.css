@@ -165,9 +165,12 @@
 
 .prose .code-block code {
 	display: block;
+	padding-inline: 1.125rem;
+}
+
+.prose .code-block[data-unwrapped] code {
 	width: max-content;
 	min-width: 100%;
-	padding-inline: 1.125rem;
 }
 
 .prose .code-block figcaption {
@@ -227,7 +230,7 @@
 	user-select: none;
 }
 
-.prose .code-block .glyph {
+.prose .glyph {
 	display: block;
 	flex: none;
 	width: 0.875rem;
@@ -248,7 +251,11 @@
 	--glyph: url("../assets/icons/copy.svg");
 }
 
-.prose [data-copied] .glyph {
+.prose .glyph[data-glyph="wrap"] {
+	--glyph: url("../assets/icons/wrap.svg");
+}
+
+.prose [data-copied] .glyph[data-glyph] {
 	--glyph: url("../assets/icons/check.svg");
 	animation: swap 240ms var(--glide);
 }
@@ -258,7 +265,13 @@
 	height: 0.75rem;
 }
 
-.prose [data-copy-code] {
+.prose .code-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+}
+
+.prose .code-button {
 	display: flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -273,30 +286,40 @@
 		scale var(--quick);
 }
 
-.prose [data-copy-code]:is(:hover, [data-copied]) {
+.prose .code-button:is(:hover, [data-copied]) {
 	color: var(--ink);
 }
 
-.prose [data-copy-code]:hover {
+.prose .code-button:hover {
 	background: var(--hover);
 }
 
-.prose [data-copy-code]:active {
+.prose .code-button:active {
 	scale: 0.95;
 }
 
-.prose .code-block > [data-copy-code] {
+.prose .code-block > .code-actions {
 	position: absolute;
 	top: 0.6875rem;
 	right: 0.5rem;
 	background: var(--code);
 }
 
-/* The first line leaves room for the button in the corner. */
+/* The first line leaves room for the buttons in the corner. */
 .prose .code-block:not(:has(figcaption)) .line:first-child {
 	padding-right: 2.5rem;
 }
 
-html:not(.js) .prose [data-copy-code] {
+.prose
+	.code-block:not(:has(figcaption)):has([data-wrap-code]:not([hidden]))
+	.line:first-child {
+	padding-right: 4.25rem;
+}
+
+.prose :is(.code-button, .code-actions)[hidden] {
+	display: none;
+}
+
+html:not(.js) .prose .code-actions {
 	display: none;
 }

@@ -4,6 +4,7 @@ import type { SvgComponent } from "astro/types";
 const internal = [
 	"check",
 	"copy",
+	"fullscreen",
 	"info",
 	"moon",
 	"pause",
@@ -12,6 +13,7 @@ const internal = [
 	"tag",
 	"tip",
 	"warning",
+	"wrap",
 ];
 
 /**

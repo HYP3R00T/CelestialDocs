@@ -1,27 +1,32 @@
 ---
-import type { TourSection } from "../../../lib/types.ts";
-import CardVisual from "./CardVisual.astro";
+import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
+import type { Block, Visual as Picture } from "./types.ts";
+import Visual from "./Visual.astro";
 
-type Props = TourSection;
+interface Props extends Block {
+	/** They scroll past a picture, which changes with them. */
+	chapters: { name: string; title: string; text: string; visual: Picture }[];
+}
 
-const { chapters, ...heading } = Astro.props;
+const { id = "tour", chapters, ...heading } = Astro.props;
 ---
 
+<Section id={id} flush>
 <div data-tour class="grid grid-cols-[minmax(0,1fr)] gap-x-16 pt-20 pb-10 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] xl:gap-x-24">
 	<div>
 		<SectionHeading {...heading} />
 		<ol>
 			{
 				chapters.map(({ name, title, text, visual }, index) => (
-					<li data-chapter id={`tour-${index + 1}`} class="flex scroll-mt-24 flex-col justify-center py-12 lg:min-h-[max(32rem,72svh)]">
+					<li data-chapter id={`${id}-${index + 1}`} class="flex scroll-mt-24 flex-col justify-center py-12 lg:min-h-[max(32rem,72svh)]">
 						<p class="eyebrow flex items-center gap-3">
 							<span class="font-pixel text-[28px] leading-none text-accent">{index + 1}</span>
 							{name}
 						</p>
 						<h3 class="mt-5 max-w-md font-pixel text-[28px] leading-[1.15] text-balance sm:text-[34px]">{title}</h3>
 						<p class="mt-4 max-w-md leading-[1.7] text-pretty text-ink-muted">{text}</p>
-						<div class="picture mt-8 rounded-2xl border p-4 sm:p-5 lg:hidden"><CardVisual visual={visual} /></div>
+						<div class="picture mt-8 rounded-2xl border p-4 sm:p-5 lg:hidden"><Visual visual={visual} /></div>
 					</li>
 				))
 			}
@@ -30,12 +35,12 @@ const { chapters, ...heading } = Astro.props;
 
 	<div class="hidden lg:block">
 		<div class="sticky top-24 pb-16">
-			<nav aria-label={heading.title}>
+			<nav aria-label={heading.title ?? "Chapters"}>
 				<ul data-tour-nav class="relative flex justify-between border-b">
 					{
 						chapters.map(({ name }, index) => (
 							<li>
-								<a href={`#tour-${index + 1}`} class="flex items-center gap-2.5 px-2 pt-1 pb-3.5 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink aria-[current]:text-ink">
+								<a href={`#${id}-${index + 1}`} class="flex items-center gap-2.5 px-2 pt-1 pb-3.5 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink aria-[current]:text-ink">
 									<span class="font-pixel text-[22px] leading-none">{index + 1}</span>
 									{name}
 								</a>
@@ -51,7 +56,7 @@ const { chapters, ...heading } = Astro.props;
 					chapters.map(({ visual }) => (
 						<div data-frame aria-hidden="true" class="col-start-1 row-start-1 flex min-h-0 flex-col justify-center p-8 xl:p-12">
 							<div class:list={["relative w-full", visual.type === "page" ? "h-full" : "mx-auto max-w-xl"]}>
-								<CardVisual visual={visual} manual />
+								<Visual visual={visual} manual />
 							</div>
 						</div>
 					))
@@ -60,6 +65,7 @@ const { chapters, ...heading } = Astro.props;
 		</div>
 	</div>
 </div>
+</Section>
 
 <style>
 	.field {

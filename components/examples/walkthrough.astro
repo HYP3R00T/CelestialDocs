@@ -1,0 +1,26 @@
+---
+import { Walkthrough } from "celestialdocs/components";
+
+const code = `import { nextClearNight } from "stargazer";
+
+const night = await nextClearNight({
+	place: "Reykjavik",
+	moon: "below 20%",
+});
+
+console.log(night.date);`;
+---
+
+<Walkthrough
+	eyebrow="Walkthrough"
+	title="From a place to a date."
+	caption="Find the next clear night"
+	file="tonight.ts"
+	language="ts"
+	code={code}
+	steps={[
+		{ title: "Import it", text: "One function does the work.", lines: [1, 1] },
+		{ title: "Say where", text: "A name or coordinates, and how much moonlight is fine.", lines: [3, 6] },
+		{ title: "Use the answer", text: "You get a date, the hours and the reasons.", lines: [8, 8] },
+	]}
+/>

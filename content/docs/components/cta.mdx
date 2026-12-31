@@ -1,0 +1,26 @@
+---
+title: Closing line
+description: A last sentence with buttons, in two versions.
+icon: pen
+---
+
+import Example from "../../../components/Example.astro";
+
+The block is called `Cta`, short for "call to action".
+
+## Row
+
+<Example name="cta-row" height={320} />
+
+## Center
+
+<Example name="cta-center" height={540} />
+
+## Options
+
+| Option | Purpose |
+| --- | --- |
+| `title` | The sentence. Required |
+| `actions` | Buttons: a list of `{ label, href }`. The first one is filled. Required |
+| `text` | A sentence below the title |
+| `id` | Name for links to the block |

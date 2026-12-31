@@ -59,7 +59,7 @@
 	--print: 850ms;
 }
 
-@theme inline {
+@theme inline static {
 	--default-transition-duration: var(--quick);
 	--default-transition-timing-function: var(--glide);
 	--shadow-panel: var(--shadow);
@@ -330,6 +330,27 @@
 				transparent 60%
 			)
 			var(--canvas);
+	}
+
+	/* Code whose long lines wrap, and continue further in than they start. */
+	.wrapped .line {
+		--hang: calc(min(var(--indent, 0), 12) * 1ch + 4ch);
+
+		display: inline-block;
+		width: 100%;
+		padding-left: var(--hang);
+		text-indent: calc(-1 * var(--hang));
+		vertical-align: top;
+	}
+
+	.wrapped:not([data-unwrapped]) pre {
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+	}
+
+	/* Nothing is above the first block of a page to separate it from. */
+	#content > .draw:first-child::before {
+		display: none;
 	}
 
 	.dots {

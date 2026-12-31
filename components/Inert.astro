@@ -1,0 +1,17 @@
+---
+// Shows blocks whose links lead nowhere. Without an address there is nothing to
+// open, by mouse, by keyboard or from a menu. Links within the page still work.
+const html = await Astro.slots.render("default");
+const inert = html.replace(
+	/(<a\b[^>]*?)\shref="(?!#)[^"]*"/g,
+	'$1 role="link" aria-disabled="true"',
+);
+---
+
+<Fragment set:html={inert} />
+
+<style is:global>
+	a[aria-disabled] {
+		cursor: default;
+	}
+</style>

@@ -1,0 +1,37 @@
+---
+title: Pictures
+description: Pictures made from text, which follow the theme and stay sharp.
+icon: palette
+---
+
+The hero, the features and the tour take a `visual`. Most kinds are drawn from a few words that you write, so there is no image to make or update.
+
+```astro
+<Hero
+	variant="split"
+	title="Forecasts for clear skies."
+	visual={{
+		type: "terminal",
+		command: "stargazer Reykjavik",
+		lines: [{ text: "Jan 8", detail: "clear" }],
+	}}
+/>
+```
+
+| `type` | Shows | Fields |
+| --- | --- | --- |
+| `terminal` | A command and its output | `command`, `lines` as a list of `{ text, detail, depth }` |
+| `code` | Highlighted code | `language`, `code`, `file` |
+| `flow` | A list that gets ticked off | `from`, `steps` as a list of `{ name, detail }`, `result` |
+| `table` | Names and values | `rows` as a list of `{ key, value }`, `message` |
+| `search` | A search box with results | `query`, `results` as a list of `{ title, detail }` |
+| `page` | A small page with a sidebar | `sidebar`, `current`, `text`, `command`, `bothThemes` |
+| `image` | An image file | `src`, `alt` |
+
+For `image`, `src` is a path in `public`, such as `/screenshot.png`, or an image that you import.
+
+To use a picture anywhere else on a page, import `Visual`:
+
+```astro
+<Visual visual={{ type: "table", rows: [{ key: "License", value: "MIT" }] }} />
+```

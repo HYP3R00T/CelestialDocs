@@ -1,11 +1,19 @@
 ---
-import type { DiagramSection } from "../../../lib/types.ts";
 import Logo from "../Logo.astro";
-import SectionHeading from "./SectionHeading.astro";
+import Section from "./Section.astro";
+import type { Block } from "./types.ts";
 
-type Props = DiagramSection;
+interface Props extends Block {
+	paragraphs?: string[];
+	/** Closing paragraph, in a stronger color. */
+	conclusion?: string;
+	/** The center, with the logo of the website. */
+	hub: { label: string; detail?: string };
+	/** The parts around the center. Six to eight fit best. */
+	nodes: { label: string; detail?: string }[];
+}
 
-const { paragraphs, conclusion, hub, nodes, ...heading } = Astro.props;
+const { paragraphs = [], conclusion, hub, nodes, ...block } = Astro.props;
 
 // Spread the nodes evenly around an ellipse, in percent of the drawing.
 const placed = nodes.map((node, index) => {
@@ -18,11 +26,11 @@ const placed = nodes.map((node, index) => {
 });
 ---
 
-<SectionHeading {...heading} />
-<div class="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+<Section {...block}>
+<div class="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
 	<div class="rise max-w-md space-y-5 text-[17px] leading-relaxed text-ink-muted">
 		{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-		<p class="text-ink">{conclusion}</p>
+		{conclusion && <p class="text-ink">{conclusion}</p>}
 	</div>
 
 	<div data-diagram class="relative mx-auto h-[440px] w-full max-w-[720px]">
@@ -33,7 +41,7 @@ const placed = nodes.map((node, index) => {
 		<div class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-2 rounded-xl border bg-raised px-3 py-3 max-sm:flex-col max-sm:text-center sm:gap-3 sm:px-4">
 			<Logo />
 			<p class="text-sm leading-tight font-medium whitespace-nowrap">
-				{hub.label}<span class="mt-1 block text-xs font-normal text-ink-muted">{hub.detail}</span>
+				{hub.label}{hub.detail && <span class="mt-1 block text-xs font-normal text-ink-muted">{hub.detail}</span>}
 			</p>
 		</div>
 		{placed.map(({ x, y }) => <span data-pulse style={`--x: ${x}%; --y: ${y}%`} class="absolute size-1.5 -translate-1/2 rounded-full bg-accent opacity-0" />)}
@@ -45,7 +53,7 @@ const placed = nodes.map((node, index) => {
 							<span class="block size-1.5 rounded-full bg-current" />
 						</span>
 						<p class:list={["absolute -translate-x-1/2 text-center text-[12.5px] leading-tight font-medium whitespace-nowrap sm:text-[13px]", y < 47 ? "bottom-3" : "top-3"]}>
-							{label}<span class="mt-0.5 block text-[11px] font-normal text-ink-muted sm:text-xs">{detail}</span>
+							{label}{detail && <span class="mt-0.5 block text-[11px] font-normal text-ink-muted sm:text-xs">{detail}</span>}
 						</p>
 					</li>
 				))
@@ -53,6 +61,7 @@ const placed = nodes.map((node, index) => {
 		</ul>
 	</div>
 </div>
+</Section>
 
 <style>
 	.field {

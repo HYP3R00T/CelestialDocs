@@ -1,0 +1,22 @@
+---
+import { Hero } from "celestialdocs/components";
+---
+
+<Hero
+	badge={{ tag: "New", label: "Read about version 2", href: "/docs" }}
+	title={["Forecasts for", "clear skies."]}
+	lead="Stargazer tells you when to look up."
+	text="Give it a place, and it finds the next night that is dark, dry and free of clouds."
+	commands={[
+		{
+			label: "Install",
+			icon: "terminal",
+			variants: [
+				{ label: "npm", command: "npm install stargazer" },
+				{ label: "pnpm", command: "pnpm add stargazer" },
+			],
+			note: "Works with Node.js 22 and newer.",
+			link: { label: "Quickstart", href: "/docs" },
+		},
+	]}
+/>

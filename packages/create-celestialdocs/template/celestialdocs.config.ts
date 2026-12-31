@@ -1,5 +1,4 @@
 import { defineConfig } from "celestialdocs/config";
-import { home } from "./content/home";
 
 export default defineConfig({
 	name: "My project",
@@ -15,5 +14,4 @@ export default defineConfig({
 			],
 		},
 	],
-	home,
 });

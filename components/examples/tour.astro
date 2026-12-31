@@ -1,0 +1,47 @@
+---
+import { Tour } from "celestialdocs/components";
+---
+
+<Tour
+	eyebrow="The tour"
+	title="An evening with Stargazer."
+	chapters={[
+		{
+			name: "Ask",
+			title: "Name a place.",
+			text: "A city, a mountain or a pair of coordinates all work.",
+			visual: {
+				type: "search",
+				query: "Reykjavik",
+				results: [
+					{ title: "Reykjavik, Iceland", detail: "64.1 north, 21.9 west" },
+					{ title: "Reykjanes, Iceland", detail: "63.8 north, 22.7 west" },
+				],
+			},
+		},
+		{
+			name: "Plan",
+			title: "Pick a night.",
+			text: "Each night comes with the hours that are clear and the reason why.",
+			visual: {
+				type: "table",
+				rows: [
+					{ key: "Date", value: "January 8" },
+					{ key: "Clear", value: "21:40 to 04:15" },
+					{ key: "Moon", value: "below the horizon" },
+				],
+				message: "The best night of the week.",
+			},
+		},
+		{
+			name: "Go",
+			title: "Look up.",
+			text: "Get a last check an hour before, in case the clouds changed their mind.",
+			visual: {
+				type: "terminal",
+				command: "stargazer check",
+				lines: [{ text: "Reykjavik", detail: "still clear" }],
+			},
+		},
+	]}
+/>

@@ -143,6 +143,10 @@ async function create(args, command) {
 	ui.showEnd(isInstalled ? "Your docs are ready" : "Your docs are in place", [
 		{ label: "Start", lines: start.map(ui.mint) },
 		{ label: "Write", lines: [inSite("content")] },
+		{
+			label: "Home page",
+			lines: [inSite(isSource ? "src/pages/index.astro" : "pages/index.astro")],
+		},
 		{ label: "Settings", lines: [inSite("celestialdocs.config.ts")] },
 		...(isSource ? [{ label: "Code", lines: [inSite("src")] }] : []),
 	]);

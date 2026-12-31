@@ -42,7 +42,8 @@
 		"./config": {
 			"types": "./lib/types.ts",
 			"default": "./lib/define-config.js"
-		}
+		},
+		"./components": "./src/components/index.ts"
 	},
 	"scripts": {
 		"typecheck": "astro check"

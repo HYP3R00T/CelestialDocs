@@ -1,0 +1,22 @@
+---
+title: Diagram
+description: Parts connected to a center, with text beside them.
+icon: layout
+---
+
+import Example from "../../../components/Example.astro";
+
+<Example name="diagram" height={820} />
+
+The parts connect one by one when the drawing comes on screen.
+
+## Options
+
+Besides the [shared options](/docs/components#shared-options):
+
+| Option | Purpose |
+| --- | --- |
+| `hub` | The center: `{ label, detail }`. It shows your logo. Required |
+| `nodes` | The parts: a list of `{ label, detail }`. Six to eight fit best. Required |
+| `paragraphs` | Text beside the drawing, as a list |
+| `conclusion` | A last paragraph, in a stronger color |

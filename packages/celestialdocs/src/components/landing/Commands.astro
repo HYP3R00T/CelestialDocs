@@ -1,0 +1,107 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import Icon from "../Icon.astro";
+import type { Command } from "./types.ts";
+
+interface Props {
+	/** Keeps the tabs apart from others on the page. */
+	id: string;
+	commands: Command[];
+	centered?: boolean;
+}
+
+const { id, commands, centered = false } = Astro.props;
+---
+
+<div data-tabs style="--i: 1" class="rise w-full max-w-[680px]">
+	<div role="tablist" aria-label="What to do" class:list={["relative mb-5 flex w-fit rounded-full border bg-raised p-1", centered && "mx-auto", commands.length === 1 && "hidden"]}>
+		<span class="slider inset-y-1! rounded-full bg-hover" aria-hidden="true"></span>
+		{
+			commands.map(({ label, icon }, index) => (
+				<button type="button" role="tab" id={`${id}-command-${index}`} aria-controls={`${id}-command-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} class="flex h-8 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium text-ink-muted transition-colors aria-selected:text-ink sm:px-6">
+					{icon && <Icon name={icon} size={14} />}
+					{label}
+				</button>
+			))
+		}
+	</div>
+
+	{
+		commands.map(({ variants, note, link }, index) => (
+			<div role="tabpanel" id={`${id}-command-panel-${index}`} aria-labelledby={`${id}-command-${index}`} hidden={index !== 0} class="swap text-left">
+				<div data-tabs class="overflow-hidden rounded-2xl border bg-raised shadow-panel">
+					<div class="flex items-center border-b bg-hover px-2.5 py-2">
+						<div role="tablist" aria-label="Package manager" class="flex gap-1">
+							{variants.map(({ label }, variant) => (
+								<button type="button" role="tab" id={`${id}-variant-${index}-${variant}`} aria-controls={`${id}-variant-panel-${index}-${variant}`} aria-selected={variant === 0} tabindex={variant === 0 ? 0 : -1} class="h-8 rounded-lg border border-transparent px-3 text-[13px] text-ink-muted aria-selected:border-rule aria-selected:bg-canvas aria-selected:text-ink">
+									{label}
+								</button>
+							))}
+						</div>
+						<button type="button" data-copy-command class="ml-auto flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] text-ink-muted hover:text-ink">
+							<Icon name="copy" size={13} />
+							<span aria-live="polite">Copy</span>
+						</button>
+					</div>
+					{variants.map(({ command }, variant) => (
+						<div role="tabpanel" id={`${id}-variant-panel-${index}-${variant}`} aria-labelledby={`${id}-variant-${index}-${variant}`} hidden={variant !== 0} class="swap overflow-x-auto px-5 py-5 font-mono text-[13.5px] whitespace-nowrap">
+							<span class="mr-3 text-accent select-none" aria-hidden="true">$</span><code>{command}</code>
+						</div>
+					))}
+				</div>
+				{(note || link) && <div class="rounded-lg bg-canvas py-1.5 mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-[13px] text-ink-muted">
+					<p>{note}</p>
+					{link && (
+						<a href={link.href} class="flex items-center gap-1.5 hover:text-ink">
+							{link.label} <ArrowRight size={13} />
+						</a>
+					)}
+				</div>}
+			</div>
+		))
+	}
+</div>
+
+<script>
+	import { copy } from "../../lib/copy.ts";
+	import { slideTo } from "../../lib/motion.ts";
+
+	// Each tab names its panel with aria-controls, so nested groups stay apart.
+	for (const list of document.querySelectorAll<HTMLElement>("[data-tabs] > [role=tablist], [data-tabs] > div > [role=tablist]")) {
+		const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+		const select = (selected: HTMLButtonElement) => {
+			for (const tab of tabs) {
+				const active = tab === selected;
+				tab.setAttribute("aria-selected", String(active));
+				tab.tabIndex = active ? 0 : -1;
+				const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+				if (panel) panel.hidden = !active;
+			}
+			slideTo(list, selected);
+		};
+		slideTo(list, tabs[0]);
+		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("click", () => select(tab));
+			tab.addEventListener("keydown", (event) => {
+				const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+				if (!step) return;
+				const next = tabs[(index + step + tabs.length) % tabs.length];
+				select(next);
+				next.focus();
+			});
+		}
+	}
+
+	for (const button of document.querySelectorAll("[data-copy-command]")) {
+		const label = button.querySelector("span");
+		button.addEventListener("click", async () => {
+			const command = button.closest("[data-tabs]")?.querySelector(":scope > [role=tabpanel]:not([hidden]) code");
+			if (!command || !label) return;
+			await copy(command.textContent ?? "");
+			label.textContent = "Copied";
+			setTimeout(() => {
+				label.textContent = "Copy";
+			}, 1600);
+		});
+	}
+</script>

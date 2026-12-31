@@ -1,0 +1,124 @@
+---
+// A block at the width of a computer, scaled to fit the page, beside its code.
+import { Code } from "astro:components";
+import { Icon } from "celestialdocs/components";
+
+interface Props {
+	/** The name of a file in `components/examples`. */
+	name: string;
+	/** Height of the block at full size, in pixels. */
+	height: number;
+}
+
+const { name, height } = Astro.props;
+const files = import.meta.glob<string>("./examples/*.astro", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const code = files[`./examples/${name}.astro`]?.trim();
+if (!code) throw new Error(`There is no example "${name}" in components/examples.`);
+const lines = code.split("\n");
+const href = `/previews/${name}`;
+const tabs = [
+	{ id: `${name}-preview`, label: "Preview", icon: "play" },
+	{ id: `${name}-code`, label: "Code", icon: "code" },
+];
+---
+
+<figure data-example class="wrapped overflow-hidden rounded-xl border">
+	<div class="flex h-11 items-center border-b bg-tint pr-1.5 pl-1.5">
+		<div role="tablist" aria-label="Example" class="flex gap-1">
+			{
+				tabs.map(({ id, label, icon }, index) => (
+					<button type="button" role="tab" id={`${id}-tab`} aria-controls={id} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} class="flex h-8 items-center gap-2 rounded-lg border border-transparent px-3 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink aria-selected:border-rule aria-selected:bg-canvas aria-selected:text-ink">
+						<Icon name={icon} size={13} />
+						{label}
+					</button>
+				))
+			}
+		</div>
+		<div class="ml-auto">
+			<span data-for={tabs[0].id} class="code-actions">
+				<a href={href} target="_blank" aria-label="Open full screen" data-tip class="code-button"><Icon name="fullscreen" size={14} /></a>
+			</span>
+			<span data-for={tabs[1].id} class="code-actions" hidden>
+				<button type="button" data-wrap-code aria-label="Don't wrap lines" class="code-button" hidden><span class="glyph" data-glyph="wrap" aria-hidden="true"></span></button>
+				<button type="button" data-copy-code aria-label="Copy code" class="code-button"><span class="glyph" data-glyph="copy" aria-hidden="true"></span></button>
+			</span>
+		</div>
+	</div>
+
+	<!-- The code scrolls within the size of the preview, so the page keeps still. -->
+	<div class="relative grid min-h-80 items-center bg-canvas">
+		<div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} data-frame class="relative overflow-hidden" style={`aspect-ratio: 1280 / ${height}`}>
+			<iframe src={href} title={`Preview of ${name}`} loading="lazy" tabindex="-1" width="1280" height={height} class="absolute top-0 left-0 max-w-none origin-top-left"></iframe>
+		</div>
+		<div role="tabpanel" id={tabs[1].id} aria-labelledby={`${tabs[1].id}-tab`} hidden class="code absolute inset-0 overflow-auto bg-code px-4.5 py-3.5 text-[13px] leading-[1.7]">
+			<Code code={code} lang="astro" wrap={null} themes={{ light: "github-light", dark: "vesper" }} defaultColor={false} transformers={[{
+				line(node, line) {
+					const [space] = lines[line - 1].match(/^\t*/) ?? [""];
+					node.properties.style = `--indent: ${space.length * 4}`;
+				},
+			}]} />
+		</div>
+	</div>
+</figure>
+
+<style>
+	.code :global(pre) {
+		margin: 0;
+		font-family: var(--font-mono);
+	}
+</style>
+
+<script>
+	const examples = [...document.querySelectorAll<HTMLElement>("[data-example]")];
+
+	for (const example of examples) {
+		const tabs = [...example.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+		const select = (selected: HTMLButtonElement) => {
+			for (const tab of tabs) {
+				const isSelected = tab === selected;
+				const id = tab.getAttribute("aria-controls") ?? "";
+				tab.ariaSelected = String(isSelected);
+				tab.tabIndex = isSelected ? 0 : -1;
+				const panel = document.getElementById(id);
+				// The preview keeps its place below the code, so that nothing moves.
+				if (panel?.matches("[data-frame]")) panel.style.visibility = isSelected ? "" : "hidden";
+				else if (panel) panel.hidden = !isSelected;
+				example.querySelector(`[data-for="${id}"]`)?.toggleAttribute("hidden", !isSelected);
+			}
+		};
+		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("click", () => select(tab));
+			tab.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+				const other = tabs[(index + 1) % tabs.length];
+				select(other);
+				other.focus();
+			});
+		}
+	}
+
+	const frames = examples.flatMap((example) => example.querySelector<HTMLElement>("[data-frame]") ?? []);
+	const observer = new ResizeObserver((entries) => {
+		for (const { target, contentRect } of entries) {
+			const frame = target.querySelector("iframe");
+			if (frame) frame.style.scale = String(contentRect.width / 1280);
+		}
+	});
+
+	// The previews are pages of their own, so pass a change of theme on to them.
+	const syncTheme = () => {
+		for (const frame of frames) {
+			const page = frame.querySelector("iframe")?.contentDocument?.documentElement;
+			if (page) page.dataset.theme = document.documentElement.dataset.theme;
+		}
+	};
+	new MutationObserver(syncTheme).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+	for (const frame of frames) {
+		observer.observe(frame);
+		frame.querySelector("iframe")?.addEventListener("load", syncTheme);
+	}
+</script>

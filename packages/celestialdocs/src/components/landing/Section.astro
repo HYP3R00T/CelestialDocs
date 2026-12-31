@@ -1,13 +1,19 @@
 ---
-interface Props {
-	id: string;
-	/** Leave out the space above and below, for sections that set their own. */
+import SectionHeading from "./SectionHeading.astro";
+import type { Block } from "./types.ts";
+
+interface Props extends Block {
+	/** Leave out the space above and below, for content that sets its own. */
 	flush?: boolean;
 }
 
-const { id, flush = false } = Astro.props;
+const { id, flush = false, eyebrow, title, text } = Astro.props;
+const hasHeading = Boolean(eyebrow || title || text);
 ---
 
 <section id={id} class="draw relative">
-	<div class:list={["wide", !flush && "py-20 sm:py-28"]}><slot /></div>
+	<div class:list={["wide", !flush && "py-20 sm:py-28"]}>
+		{hasHeading && <SectionHeading eyebrow={eyebrow} title={title} text={text} />}
+		{hasHeading ? <div class="mt-12 lg:mt-14"><slot /></div> : <slot />}
+	</div>
 </section>

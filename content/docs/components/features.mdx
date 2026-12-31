@@ -1,0 +1,38 @@
+---
+title: Features
+description: What your project does, in three versions.
+icon: layers
+---
+
+import Example from "../../../components/Example.astro";
+
+## Cards
+
+Three cards, each with a picture above its text.
+
+<Example name="features-cards" height={950} />
+
+## Rows
+
+One feature for each row, with more room for its picture.
+
+<Example name="features-rows" height={1500} />
+
+## Grid
+
+Short texts without pictures, for when there are many.
+
+<Example name="features-grid" height={720} />
+
+## Options
+
+Besides the [shared options](/docs/components#shared-options), `items` is a list with these fields.
+
+| Field | Purpose |
+| --- | --- |
+| `title` | Name of the feature. Required |
+| `text` | One or two sentences. Required |
+| `icon` | One of the [icons](/docs/components/custom#icons) |
+| `tag` | A word or two beside the title |
+| `href` | Makes the feature a link |
+| `visual` | A [picture](/docs/components/pictures). `grid` doesn't show it |

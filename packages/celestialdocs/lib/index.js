@@ -1,13 +1,20 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { searchForWorkspaceRoot } from "vite";
+import { transformers } from "./code.js";
 import { loadConfig } from "./load-config.js";
+import { findPages, isPage } from "./pages.js";
 
 export { defineConfig } from "./define-config.js";
 
-const virtualId = "virtual:celestialdocs/config";
+const source = fileURLToPath(new URL("../src", import.meta.url));
+
+/** What a project's own pages import, by the name they use for it. */
+const components = "celestialdocs/components";
 
 /**
  * Folders that the dev server may read. The website and its fonts are outside
@@ -17,93 +24,12 @@ const virtualId = "virtual:celestialdocs/config";
  */
 const readable = (root) => [
 	searchForWorkspaceRoot(root),
-	fileURLToPath(new URL("../src", import.meta.url)),
+	source,
 	...["geist", "geist-mono"].map((font) =>
 		fileURLToPath(
 			new URL(".", import.meta.resolve(`@fontsource-variable/${font}`)),
 		),
 	),
-];
-
-/** @typedef {NonNullable<import("astro").ShikiConfig["transformers"]>[number]} Transformer */
-/** @typedef {Parameters<NonNullable<Transformer["pre"]>>[0]} Element */
-
-/**
- * @param {string} tagName
- * @param {Record<string, string>} properties
- * @param {Element["children"]} children
- * @returns {Element}
- */
-const element = (tagName, properties, ...children) => ({
-	type: "element",
-	tagName,
-	properties,
-	children,
-});
-
-/** @param {string} value @returns {Element["children"][number]} */
-const text = (value) => ({ type: "text", value });
-
-/** @param {string} name */
-const glyph = (name) =>
-	element("span", {
-		class: "glyph",
-		"data-glyph": name,
-		"aria-hidden": "true",
-	});
-
-/**
- * Puts each code block in a figure with a copy button, styled in `prose.css`.
- * A `title="file.ts"` from the code fence and shell commands get a caption, and
- * one-line commands get a prompt.
- *
- * @type {import("astro").ShikiConfig["transformers"]}
- */
-const transformers = [
-	{
-		name: "celestialdocs:code-blocks",
-		root(root) {
-			const [pre] = root.children;
-			if (pre?.type !== "element") return;
-
-			const title = this.options.meta?.__raw?.match(/title="([^"]+)"/)?.[1];
-			const isShell = ["sh", "bash", "shell"].includes(this.options.lang);
-			const isTerminal = isShell && !title;
-			if (isShell && !this.source.trim().includes("\n")) {
-				pre.properties["data-prompt"] = "";
-			}
-
-			const label = isTerminal
-				? [element("span", { "data-copy-label": "" }, text("Copy"))]
-				: [];
-			const copy = element(
-				"button",
-				{ type: "button", "data-copy-code": "", "aria-label": "Copy code" },
-				glyph("copy"),
-				...label,
-			);
-			const caption =
-				(title || isTerminal) &&
-				element(
-					"figcaption",
-					{},
-					element(
-						"span",
-						{ class: "code-tile" },
-						glyph(isShell ? "terminal" : "file"),
-					),
-					element("span", { class: "code-title" }, text(title ?? "Terminal")),
-					copy,
-				);
-			root.children = [
-				element(
-					"figure",
-					{ class: isTerminal ? "code-block is-terminal" : "code-block" },
-					...(caption ? [caption, pre] : [pre, copy]),
-				),
-			];
-		},
-	},
 ];
 
 /**
@@ -117,19 +43,74 @@ export default function celestialdocs() {
 		hooks: {
 			// The config is read here, not by the caller, so that a dev server
 			// restart picks up edits to it.
-			"astro:config:setup": async ({ config, updateConfig, addWatchFile }) => {
+			"astro:config:setup": async ({
+				config,
+				updateConfig,
+				addWatchFile,
+				injectRoute,
+			}) => {
 				const root = fileURLToPath(config.root);
 				const project = await loadConfig(root);
 				for (const file of project.files) addWatchFile(file);
 
+				const pagesDir = path.join(root, "pages");
+				const pages = findPages(pagesDir);
+				addWatchFile(pagesDir);
+				for (const page of pages.astro) injectRoute(page);
+				if (pages.markdown.length > 0) {
+					injectRoute({
+						pattern: "/[...page]",
+						entrypoint: path.join(source, "defaults/markdown.astro"),
+					});
+				}
+				// Pages that every website has, unless the project brings its own.
+				const own = fileURLToPath(new URL("pages", config.srcDir));
+				for (const name of ["index", "404"]) {
+					const address = name === "index" ? "" : name;
+					const isTaken =
+						pages.addresses.has(address) ||
+						[".astro", ".mdx", ".md"].some((extension) =>
+							existsSync(path.join(own, name + extension)),
+						);
+					if (isTaken) continue;
+					injectRoute({
+						pattern: `/${address}`,
+						entrypoint: path.join(source, `defaults/${name}.astro`),
+					});
+				}
+
+				/** @type {Record<string, string>} */
+				const modules = {
+					"virtual:celestialdocs/config": `export default ${JSON.stringify(project.config)}`,
+					"virtual:celestialdocs/pages": [
+						...pages.markdown.map(
+							({ file }, index) =>
+								`import * as page${index} from ${JSON.stringify(file)};`,
+						),
+						`export default [${pages.markdown.map(({ address }, index) => `{ address: ${JSON.stringify(address)}, ...page${index} }`)}];`,
+					].join("\n"),
+				};
+
 				const site = project.config.site ?? config.site;
 
-				// The sitemap leads to the stable version only.
+				// The sitemap leads to the stable version only, and leaves out hidden pages.
 				const others = project.config.versions.filter(({ folder }) => folder);
-				const isListed = (/** @type {string} */ page) =>
-					!others.some(({ folder }) =>
-						new URL(page).pathname.startsWith(`/docs/${folder}/`),
+				const isListed = (/** @type {string} */ page) => {
+					const { pathname } = new URL(page);
+					if (
+						others.some(({ folder }) => pathname.startsWith(`/docs/${folder}/`))
+					)
+						return false;
+					const file = path.join(
+						fileURLToPath(config.outDir),
+						decodeURI(pathname),
+						"index.html",
 					);
+					return (
+						!existsSync(file) ||
+						!readFileSync(file, "utf8").includes('<meta name="robots"')
+					);
+				};
 
 				updateConfig({
 					site,
@@ -148,7 +129,26 @@ export default function celestialdocs() {
 					},
 					vite: {
 						server: { fs: { allow: readable(root) } },
+						// Astro only finds this package by itself in an ordinary project.
+						ssr: { noExternal: ["celestialdocs"] },
 						plugins: [
+							{
+								// Lets a project's own pages use the classes of the design.
+								name: "celestialdocs:project-styles",
+								enforce: "pre",
+								transform(code, id) {
+									if (
+										path.normalize(id) !==
+										path.join(source, "styles/global.css")
+									)
+										return;
+									const folders = ["pages", "components"].map(
+										(name) =>
+											`@source ${JSON.stringify(`${root.replaceAll("\\", "/").replace(/\/$/, "")}/${name}`)};`,
+									);
+									return `${code}\n${folders.join("\n")}\n`;
+								},
+							},
 							tailwindcss(),
 							{
 								// Astro's generated modules import "astro/…" as if from the
@@ -178,14 +178,31 @@ export default function celestialdocs() {
 								},
 							},
 							{
-								name: "celestialdocs:config",
+								name: "celestialdocs:modules",
+								enforce: "pre",
 								resolveId(id) {
-									if (id === virtualId) return `\0${virtualId}`;
+									if (id in modules) return `\0${id}`;
+									// The project may not have the package, when the command is
+									// installed on its own.
+									if (id === components) {
+										return path.join(source, "components/index.ts");
+									}
 								},
 								load(id) {
-									if (id === `\0${virtualId}`) {
-										return `export default ${JSON.stringify(project.config)}`;
-									}
+									if (id.startsWith("\0")) return modules[id.slice(1)];
+								},
+							},
+							{
+								// Routes are set when the server starts, so restart it when a
+								// page is added or removed.
+								name: "celestialdocs:watch-pages",
+								configureServer({ watcher }) {
+									const update = (/** @type {string} */ file) => {
+										if (isPage(pagesDir, file))
+											watcher.emit("change", pagesDir);
+									};
+									watcher.on("add", update);
+									watcher.on("unlink", update);
 								},
 							},
 						],

@@ -65,7 +65,6 @@ export function planProject({ project, mode, into }) {
 			'"My project"',
 			JSON.stringify(title(folder)),
 		),
-		"content/home.ts": readTemplate("content/home.ts"),
 	};
 	/** Files and folders to copy, by their path in the website. */
 	/** @type {Record<string, string>} */
@@ -88,6 +87,7 @@ export function planProject({ project, mode, into }) {
 			isPublished ? `^${website.version}` : `link:${source}`,
 			own,
 		));
+		files["pages/index.astro"] = readTemplate("pages/index.astro");
 		files["tsconfig.json"] = toJson({
 			compilerOptions: {
 				strict: true,
@@ -99,7 +99,12 @@ export function planProject({ project, mode, into }) {
 				skipLibCheck: true,
 				noEmit: true,
 			},
-			include: ["celestialdocs.config.ts", "content/**/*.ts"],
+			include: [
+				"celestialdocs.config.ts",
+				"components/**/*",
+				"content/**/*.ts",
+				"pages/**/*",
+			],
 		});
 	} else {
 		const { "create-celestialdocs": _, ...dependencies } = website.dependencies;
@@ -122,9 +127,9 @@ export function planProject({ project, mode, into }) {
 			"celestialdocs/config",
 			"./lib/define-config.js",
 		);
-		files["content/home.ts"] = files["content/home.ts"].replace(
-			"celestialdocs/config",
-			"../lib/types.ts",
+		files["src/pages/index.astro"] = readTemplate("pages/index.astro").replace(
+			"celestialdocs/components",
+			"../components/index.ts",
 		);
 		for (const entry of sourceEntries) copies[entry] = path.join(source, entry);
 		copies["LICENSE-celestialdocs"] = path.join(packageRoot, "LICENSE");

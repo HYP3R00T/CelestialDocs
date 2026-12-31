@@ -1,19 +1,36 @@
 ---
-import { ArrowRight } from "@lucide/astro";
-import type { CtaSection } from "../../../lib/types.ts";
+import Button from "../Button.astro";
+import Section from "./Section.astro";
+import type { Block, Link } from "./types.ts";
 
-type Props = CtaSection;
+interface Props extends Omit<Block, "eyebrow"> {
+	/** "row" puts the buttons beside the text, and "center" puts them below it. */
+	variant?: "row" | "center";
+	title: string;
+	/** Buttons. The first one is filled. */
+	actions: Link[];
+}
 
-const { title, text, primary, secondary } = Astro.props;
+const { variant = "row", id, title, text, actions } = Astro.props;
+const isCentered = variant === "center";
 ---
 
-<div class="flex flex-wrap items-center justify-between gap-8">
-	<div>
-		<h2 class="print font-pixel text-[32px] leading-[1.1] sm:text-[44px]"><span>{title}</span></h2>
-		<p class="rise mt-3 text-[17px] text-ink-muted">{text}</p>
+<Section id={id}>
+	<div class:list={["relative isolate flex gap-8", isCentered ? "flex-col items-center py-6 text-center sm:py-10" : "flex-wrap items-center justify-between"]}>
+		{isCentered && <div class="field dots absolute -inset-x-6 -inset-y-20 -z-10" aria-hidden="true" />}
+		<div>
+			<h2 class:list={["print font-pixel leading-[1.1] text-balance", isCentered ? "text-[36px] sm:text-[60px]" : "text-[32px] sm:text-[44px]"]}><span>{title}</span></h2>
+			{text && <p class="rise mt-3 text-[17px] text-ink-muted">{text}</p>}
+		</div>
+		<div class:list={["rise flex flex-wrap gap-3", isCentered ? "justify-center" : "max-sm:w-full max-sm:*:flex-1 max-sm:*:justify-center"]}>
+			{actions.map(({ label, href }, index) => <Button href={href} solid={index === 0} arrow={index === 0} class={index > 0 && isCentered ? "bg-canvas" : undefined}>{label}</Button>)}
+		</div>
 	</div>
-	<div class="rise flex flex-wrap gap-3 max-sm:w-full max-sm:*:flex-1 max-sm:*:justify-center">
-		<a href={primary.href} class="button button-solid">{primary.label} <ArrowRight size={15} /></a>
-		{secondary && <a href={secondary.href} class="button">{secondary.label}</a>}
-	</div>
-</div>
+</Section>
+
+<style>
+	.field {
+		--dot: var(--rule-strong);
+		mask-image: radial-gradient(closest-side, transparent 30%, black 60%, transparent);
+	}
+</style>

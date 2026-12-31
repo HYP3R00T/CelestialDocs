@@ -1,0 +1,40 @@
+---
+import config from "virtual:celestialdocs/config";
+import Base from "../layouts/Base.astro";
+import Button from "./Button.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+
+interface Props {
+	/** Shown in the browser tab, before the name of the website. */
+	title?: string;
+	/** For search engines and link previews. Defaults to the one in the config. */
+	description?: string;
+	/** Keep the page out of search engines. */
+	hidden?: boolean;
+	/** Leave out the header and the footer. */
+	bare?: boolean;
+}
+
+const { title, description, hidden, bare = false } = Astro.props;
+const start = config.nav.find(({ href }) => href === "/docs");
+---
+
+<Base title={title} description={description} hidden={hidden}>
+	{
+		!bare && (
+			<Header variant="floating">
+				{start && <Button slot="action" href={start.href} solid class="ml-1.5 hidden h-8! rounded-[10px]! px-3.5! text-[13px]! sm:inline-flex!">Get started</Button>}
+			</Header>
+		)
+	}
+	<main id="content" class="relative overflow-x-clip"><slot /></main>
+	{!bare && <Footer />}
+</Base>
+
+<script>
+	import "../lib/code-blocks.ts";
+	import { watchArrivals } from "../lib/motion.ts";
+
+	watchArrivals();
+</script>

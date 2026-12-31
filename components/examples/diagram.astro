@@ -1,0 +1,19 @@
+---
+import { Diagram } from "celestialdocs/components";
+---
+
+<Diagram
+	eyebrow="How it works"
+	title="Many sources. One answer."
+	paragraphs={["A good night for the stars depends on more than clouds.", "Stargazer reads each source, compares them and tells you when to go outside."]}
+	conclusion="You ask one question and get one date."
+	hub={{ label: "stargazer", detail: "compares them all" }}
+	nodes={[
+		{ label: "Clouds", detail: "hourly" },
+		{ label: "Moon", detail: "phase and height" },
+		{ label: "Humidity", detail: "for lenses" },
+		{ label: "Wind", detail: "for tripods" },
+		{ label: "Twilight", detail: "by latitude" },
+		{ label: "City lights", detail: "by place" },
+	]}
+/>

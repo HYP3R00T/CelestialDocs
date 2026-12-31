@@ -1,79 +1,90 @@
 ---
 import { ArrowRight } from "@lucide/astro";
-import type { Hero } from "../../../lib/types.ts";
-import Icon from "../Icon.astro";
+import Button from "../Button.astro";
+import Commands from "./Commands.astro";
+import type { Command, Link, Visual as Picture } from "./types.ts";
+import Visual from "./Visual.astro";
 
-type Props = Hero;
+interface Props {
+	/**
+	 * "center" has a moon behind the text, "split" has the picture beside it, and
+	 * "showcase" has a wide picture below it.
+	 */
+	variant?: "center" | "split" | "showcase";
+	/** Lets links such as "#top" lead to the hero. */
+	id?: string;
+	/** A small link above the title, such as for a new release. */
+	badge?: Link & { tag?: string };
+	/** One string for each line, or one string that wraps by itself. */
+	title: string | string[];
+	/** Opening words of the text below the title, in a stronger color. */
+	lead?: string;
+	text?: string;
+	/** Buttons. The first one is filled. */
+	actions?: Link[];
+	commands?: Command[];
+	/** The picture. To use your own HTML instead, put it inside the hero. */
+	visual?: Picture;
+}
 
-const { badge, title, lead, text, commands } = Astro.props;
+const { variant = "center", id = "hero", badge, title, lead, text, actions = [], commands = [], visual } = Astro.props;
+const lines = Array.isArray(title) ? title : [title];
+const isCentered = variant === "center";
+const hasSlot = Astro.slots.has("default");
+const hasPicture = hasSlot || Boolean(visual);
+// Beside the text there is always something, so the command moves there if need be.
+const besideText = variant === "split" && !hasPicture;
+// Images and people's own HTML fill the frame. Pictures made from text need space in it.
+const isPadded = visual && visual.type !== "image" && !hasSlot;
+// Beside the text, pictures that are a panel already don't need another one around them.
+const isPanel = isPadded && ["code", "search", "page"].includes(visual.type);
+const isFramed = !(variant === "split" && isPanel);
 ---
 
-<section class="relative isolate mx-auto flex max-w-[840px] flex-col items-center px-5 pt-24 pb-24 text-center sm:pt-32 sm:pb-32">
-	<div class="moon" aria-hidden="true"></div>
-	{
-		badge && (
-			<a href={badge.href} class="rise group flex items-center gap-2 rounded-full border bg-raised p-1 pr-3 text-[13px] text-ink-soft">
-				<span class="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-canvas">{badge.tag}</span>
-				{badge.label}
-				<ArrowRight size={13} class="text-ink-muted transition-transform group-hover:translate-x-0.5" />
-			</a>
-		)
-	}
+<section id={id} class:list={["relative isolate", isCentered ? "mx-auto flex max-w-[840px] flex-col items-center px-5 pt-24 pb-24 text-center sm:pt-32 sm:pb-32" : "wide pt-16 pb-20 sm:pt-24 sm:pb-28", variant === "split" && "grid items-center gap-x-16 gap-y-14 lg:min-h-[min(46rem,calc(100svh-3.5rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-24"]}>
+	{isCentered && <div class="moon" aria-hidden="true" />}
 
-	<h1 class="print mt-8 font-pixel text-[clamp(2.125rem,8.2vw,4.25rem)] leading-[1.04] tracking-[-0.02em]">
-		<span>{title.map((line) => <span class="block">{line}</span>)}</span>
-	</h1>
-
-	<p class="rise mt-7 max-w-[560px] leading-[1.6] text-ink-muted"><span class="text-ink">{lead}</span> {text}</p>
-
-	<div data-tabs style="--i: 1" class="rise mt-9 w-full max-w-[680px]">
-		<div role="tablist" aria-label="What to do" class="relative mx-auto flex w-fit rounded-full border bg-raised p-1">
-			<span class="slider inset-y-1! rounded-full bg-hover" aria-hidden="true"></span>
+	<div class:list={["min-w-0", isCentered && "contents", variant === "showcase" && "grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"]}>
+		<div class:list={[isCentered && "flex flex-col items-center"]}>
 			{
-				commands.map(({ label, icon }, index) => (
-					<button type="button" role="tab" id={`command-${index}`} aria-controls={`command-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} class="flex h-8 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium text-ink-muted transition-colors aria-selected:text-ink sm:px-6">
-						<Icon name={icon} size={14} />
-						{label}
-					</button>
-				))
+				badge && (
+					<a href={badge.href} class:list={["rise group mb-8 flex w-fit items-center gap-2 rounded-full border bg-raised p-1 pr-3 text-[13px] text-ink-soft", !badge.tag && "pl-3"]}>
+						{badge.tag && <span class="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-canvas">{badge.tag}</span>}
+						{badge.label}
+						<ArrowRight size={13} class="text-ink-muted transition-transform group-hover:translate-x-0.5" />
+					</a>
+				)
 			}
+			<h1 class:list={["print font-pixel leading-[1.04] tracking-[-0.02em] text-balance", variant === "split" ? "text-[clamp(2.125rem,4.6vw,4.25rem)]" : "text-[clamp(2.125rem,8.2vw,4.25rem)]"]}>
+				<span>{lines.map((line) => <span class="block">{line}</span>)}</span>
+			</h1>
 		</div>
 
-		{
-			commands.map(({ variants, note, link }, index) => (
-				<div role="tabpanel" id={`command-panel-${index}`} aria-labelledby={`command-${index}`} hidden={index !== 0} class="swap mt-5 text-left">
-					<div data-tabs class="overflow-hidden rounded-2xl border bg-raised shadow-panel">
-						<div class="flex items-center border-b bg-hover px-2.5 py-2">
-							<div role="tablist" aria-label="Package manager" class="flex gap-1">
-								{variants.map(({ label }, variant) => (
-									<button type="button" role="tab" id={`variant-${index}-${variant}`} aria-controls={`variant-panel-${index}-${variant}`} aria-selected={variant === 0} tabindex={variant === 0 ? 0 : -1} class="h-8 rounded-lg border border-transparent px-3 text-[13px] text-ink-muted aria-selected:border-rule aria-selected:bg-canvas aria-selected:text-ink">
-										{label}
-									</button>
-								))}
-							</div>
-							<button type="button" data-copy-command class="ml-auto flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] text-ink-muted hover:text-ink">
-								<Icon name="copy" size={13} />
-								<span aria-live="polite">Copy</span>
-							</button>
-						</div>
-						{variants.map(({ command }, variant) => (
-							<div role="tabpanel" id={`variant-panel-${index}-${variant}`} aria-labelledby={`variant-${index}-${variant}`} hidden={variant !== 0} class="swap overflow-x-auto px-5 py-5 font-mono text-[13.5px] whitespace-nowrap">
-								<span class="mr-3 text-accent select-none" aria-hidden="true">$</span><code>{command}</code>
-							</div>
-						))}
+		<div class:list={["min-w-0", isCentered && "flex w-full flex-col items-center"]}>
+			{(lead || text) && <p class:list={["rise max-w-[560px] leading-[1.6] text-ink-muted", variant !== "showcase" && "mt-7", !isCentered && "text-[17px]"]}>{lead && <span class="text-ink">{lead}</span>} {text}</p>}
+			{
+				actions.length > 0 && (
+					<div class:list={["rise mt-8 flex flex-wrap gap-3", isCentered && "justify-center"]}>
+						{actions.map(({ label, href }, index) => <Button href={href} solid={index === 0} arrow={index === 0}>{label}</Button>)}
 					</div>
-					<div class="rounded-lg bg-canvas py-1.5 mt-3.5 flex flex-wrap justify-between gap-2 px-1 text-[13px] text-ink-muted">
-						<p>{note}</p>
-						{link && (
-							<a href={link.href} class="flex items-center gap-1.5 hover:text-ink">
-								{link.label} <ArrowRight size={13} />
-							</a>
-						)}
-					</div>
-				</div>
-			))
-		}
+				)
+			}
+			{commands.length > 0 && !besideText && <div class="mt-9 w-full max-w-[680px]"><Commands id={id} commands={commands} centered={isCentered} /></div>}
+		</div>
 	</div>
+
+	{besideText && commands.length > 0 && <div class="min-w-0"><Commands id={id} commands={commands} /></div>}
+
+	{
+		hasPicture && (
+			<div style="--i: 1" class:list={["rise relative w-full min-w-0 text-left", variant !== "split" && "mt-14 sm:mt-16"]}>
+				{variant === "split" && <div class="moon beside" aria-hidden="true" />}
+				<div class:list={[isFramed && "picture overflow-hidden rounded-2xl border shadow-panel", isFramed && isPadded && "p-5 sm:p-8", isPadded && variant === "showcase" && "sm:px-10 sm:py-14"]}>
+					{hasSlot ? <slot /> : visual && <div class:list={[variant === "showcase" && isPadded && "mx-auto max-w-4xl", visual.type === "page" && variant === "showcase" && "h-105"]}><Visual visual={visual} /></div>}
+				</div>
+			</div>
+		)
+	}
 </section>
 
 <style>
@@ -94,6 +105,22 @@ const { badge, title, lead, text, commands } = Astro.props;
 		pointer-events: none;
 	}
 
+	/* Behind the picture, lit from the lower right. */
+	.beside {
+		bottom: auto;
+		top: 50%;
+		width: min(44rem, 118%);
+		translate: -50% -50%;
+		mask-image: radial-gradient(circle farthest-side at 34% 30%, transparent 62%, black 118%);
+		animation-name: appear;
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+	}
+
 	@keyframes rise {
 		from {
 			opacity: 0;
@@ -101,47 +128,3 @@ const { badge, title, lead, text, commands } = Astro.props;
 		}
 	}
 </style>
-
-<script>
-	import { copy } from "../../lib/copy.ts";
-	import { slideTo } from "../../lib/motion.ts";
-
-	// Each tab names its panel with aria-controls, so nested groups stay apart.
-	for (const list of document.querySelectorAll<HTMLElement>("[data-tabs] > [role=tablist], [data-tabs] > div > [role=tablist]")) {
-		const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-		const select = (selected: HTMLButtonElement) => {
-			for (const tab of tabs) {
-				const active = tab === selected;
-				tab.setAttribute("aria-selected", String(active));
-				tab.tabIndex = active ? 0 : -1;
-				const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
-				if (panel) panel.hidden = !active;
-			}
-			slideTo(list, selected);
-		};
-		slideTo(list, tabs[0]);
-		for (const [index, tab] of tabs.entries()) {
-			tab.addEventListener("click", () => select(tab));
-			tab.addEventListener("keydown", (event) => {
-				const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-				if (!step) return;
-				const next = tabs[(index + step + tabs.length) % tabs.length];
-				select(next);
-				next.focus();
-			});
-		}
-	}
-
-	for (const button of document.querySelectorAll("[data-copy-command]")) {
-		const label = button.querySelector("span");
-		button.addEventListener("click", async () => {
-			const command = button.closest("[data-tabs]")?.querySelector(":scope > [role=tabpanel]:not([hidden]) code");
-			if (!command || !label) return;
-			await copy(command.textContent ?? "");
-			label.textContent = "Copied";
-			setTimeout(() => {
-				label.textContent = "Copy";
-			}, 1600);
-		});
-	}
-</script>

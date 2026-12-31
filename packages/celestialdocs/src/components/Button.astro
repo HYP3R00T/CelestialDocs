@@ -1,0 +1,15 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+	href: string;
+	/** Fill the button, for the most important action on the page. */
+	solid?: boolean;
+	arrow?: boolean;
+}
+
+const { solid = false, arrow = false, class: className, ...attributes } = Astro.props;
+---
+
+<a {...attributes} class:list={["button", solid && "button-solid", className]}><slot />{arrow && <ArrowRight size={15} />}</a>

@@ -1,0 +1,34 @@
+---
+// Shows the `.mdx` and `.md` files in a project's `pages` folder.
+import pages from "virtual:celestialdocs/pages";
+import type { GetStaticPaths } from "astro";
+import * as blocks from "../components/index.ts";
+import Page from "../components/Page.astro";
+import { components } from "../lib/mdx.ts";
+
+export const getStaticPaths = (() =>
+	pages.map(({ address, Content, frontmatter }) => ({
+		params: { page: address || undefined },
+		props: { address, Content, frontmatter },
+	}))) satisfies GetStaticPaths;
+
+const { address, Content, frontmatter } = Astro.props;
+const { title, description, hidden, landing = false } = frontmatter;
+if (!title && address) {
+	throw new Error(`The page "/${address}" needs a "title" at the top of its file.`);
+}
+---
+
+<Page title={title} description={description} hidden={hidden}>
+	{
+		landing ? (
+			<Content components={{ ...components, ...blocks }} />
+		) : (
+			<article class="mx-auto max-w-[740px] px-5 pt-16 pb-28 sm:pt-24">
+				<h1 class="text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] text-balance sm:text-[44px]">{title}</h1>
+				{description && <p class="mt-4 text-[17px] leading-[1.6] text-ink-muted">{description}</p>}
+				<div class="prose mt-10"><Content components={{ ...components, ...blocks }} /></div>
+			</article>
+		)
+	}
+</Page>

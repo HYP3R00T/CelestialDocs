@@ -1,13 +1,13 @@
 ---
-interface Props {
-	eyebrow: string;
-	title: string;
-	text?: string;
-}
+import type { Block } from "./types.ts";
+
+type Props = Omit<Block, "id">;
 
 const { eyebrow, title, text } = Astro.props;
 ---
 
-<p class="eyebrow rise">{eyebrow}</p>
-<h2 class="print mt-4 max-w-3xl font-pixel text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px]"><span>{title}</span></h2>
-{text && <p class="rise mt-4 max-w-xl text-[17px] leading-relaxed text-ink-muted">{text}</p>}
+<div class="space-y-4">
+	{eyebrow && <p class="eyebrow rise">{eyebrow}</p>}
+	{title && <h2 class="print max-w-3xl font-pixel text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px]"><span>{title}</span></h2>}
+	{text && <p class="rise max-w-xl text-[17px] leading-relaxed text-ink-muted">{text}</p>}
+</div>

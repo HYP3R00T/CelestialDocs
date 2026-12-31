@@ -1,0 +1,23 @@
+---
+import { Hero } from "celestialdocs/components";
+---
+
+<Hero
+	variant="showcase"
+	badge={{ label: "Read about version 2", href: "/docs" }}
+	title={["Forecasts for", "clear skies."]}
+	lead="Stargazer tells you when to look up."
+	text="Give it a place, and it finds the next night that is dark, dry and free of clouds."
+	actions={[
+		{ label: "Get started", href: "/docs" },
+		{ label: "See examples", href: "/docs" },
+	]}
+	visual={{
+		type: "page",
+		sidebar: ["Tonight", "This week", "Places", "Alerts"],
+		current: 0,
+		text: "Clear from 21:40 until 04:15, with the moon below the horizon.",
+		command: "stargazer Reykjavik",
+		bothThemes: true,
+	}}
+/>

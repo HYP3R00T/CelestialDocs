@@ -1,0 +1,58 @@
+---
+import { Features } from "celestialdocs/components";
+---
+
+<Features
+	variant="cards"
+	eyebrow="What it does"
+	title="Look up at the right time."
+	text="Three ways to never miss a clear night."
+	items={[
+		{
+			icon: "search",
+			title: "Find a dark night",
+			tag: "Forecast",
+			text: "Clouds, moonlight and humidity in one answer, for any place on Earth.",
+			visual: {
+				type: "search",
+				query: "Reykjavik",
+				results: [
+					{ title: "Friday, January 8", detail: "Clear from 21:40 until 04:15" },
+					{ title: "Saturday, January 9", detail: "Clear after midnight" },
+					{ title: "Tuesday, January 12", detail: "Some high clouds" },
+				],
+			},
+		},
+		{
+			icon: "clock",
+			title: "Get a reminder",
+			tag: "Alerts",
+			text: "Say what counts as a good night, and hear about it a day ahead.",
+			visual: {
+				type: "flow",
+				from: "good-night.yaml",
+				steps: [
+					{ name: "clouds", detail: "below 10%" },
+					{ name: "moon", detail: "below 20%" },
+					{ name: "wind", detail: "calm" },
+				],
+				result: "A match sends one message.",
+			},
+		},
+		{
+			icon: "terminal",
+			title: "Use it in a script",
+			tag: "Command line",
+			text: "Every answer is also plain text, ready for your own tools.",
+			visual: {
+				type: "terminal",
+				command: "stargazer Reykjavik --days 3",
+				lines: [
+					{ text: "Jan 8", detail: "clear" },
+					{ text: "Jan 9", detail: "clear after 00:00" },
+					{ text: "Jan 10", detail: "cloudy" },
+				],
+			},
+		},
+	]}
+/>

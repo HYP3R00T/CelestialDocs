@@ -49,6 +49,7 @@ test("package mode creates a project with the website in docs", () => {
 		".gitignore",
 		"celestialdocs.config.ts",
 		"content",
+		"pages",
 		"public",
 		"tsconfig.json",
 	]);
@@ -101,8 +102,8 @@ test("source mode writes the website code, without the package", () => {
 	]) {
 		assert.ok(existsSync(path.join(root, "site", file)), file);
 	}
-	for (const file of ["celestialdocs.config.ts", "content/home.ts"]) {
-		assert.doesNotMatch(read("site", file), /"celestialdocs\/config"/);
+	for (const file of ["celestialdocs.config.ts", "src/pages/index.astro"]) {
+		assert.doesNotMatch(read("site", file), /"celestialdocs\//);
 	}
 	const { dependencies } = JSON.parse(read("site", "package.json"));
 	assert.ok(dependencies.astro);
@@ -128,7 +129,7 @@ test("nothing is written when a file is in the way", () => {
 	assert.equal(again.status, 0, again.stderr);
 	const { scripts } = JSON.parse(read(app, "package.json"));
 	assert.equal(scripts["docs:dev"], "celestialdocs dev website");
-	assert.ok(existsSync(path.join(root, app, "website/content/home.ts")));
+	assert.ok(existsSync(path.join(root, app, "website/pages/index.astro")));
 });
 
 test("wrong or missing arguments stop with an explanation", () => {

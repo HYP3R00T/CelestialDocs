@@ -10,8 +10,9 @@ icon: folder
 package.json
 docs/
   celestialdocs.config.ts
+  pages/
+    index.astro
   content/
-    home.ts
     docs/
       index.mdx
       quickstart.mdx
@@ -27,10 +28,11 @@ The paths below start in the folder of the website, which is `docs` here.
 | `celestialdocs.config.ts` | Name, navigation, sidebar, colors and other settings |
 | `content/docs` | Documentation pages, as Markdown or MDX |
 | `content/versions` | Pages of other versions, if you have any. See [Sections and versions](/docs/customize/versions) |
-| `content/home.ts` | Landing page text, imported by the config file |
+| `pages` | Your home page and any others. See [Home page](/docs/customize/landing-page) |
+| `components` | Your own components for those pages, if you have any |
 | `public` | Files served as they are, such as images and the logo |
 
-You can also write the landing page directly in the config file. A separate file keeps the settings short.
+In source mode, your pages and components are in `src` instead.
 
 ## The website
 
@@ -45,20 +47,16 @@ The code of the website is the same in both modes. In package mode, it stays in 
 
 ## Add your own pages
 
-In source mode, each file in `src/pages` is a page. `src/pages/contact.astro` has the address `/contact`:
+In package mode, [add them to `pages`](/docs/customize/landing-page#other-pages). In source mode, each file in `src/pages` is a page. `src/pages/contact.astro` has the address `/contact`:
 
 ```astro title="src/pages/contact.astro"
 ---
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import Base from "../layouts/Base.astro";
+import { Page, Section } from "../components/index.ts";
 ---
 
-<Base title="Contact">
-	<Header variant="bar" />
-	<main id="content" class="mx-auto max-w-3xl px-6 py-24">Write to us.</main>
-	<Footer />
-</Base>
+<Page title="Contact">
+	<Section title="Write to us.">We read every message.</Section>
+</Page>
 ```
 
 The [Astro documentation](https://docs.astro.build/en/basics/astro-pages/) explains pages in full.

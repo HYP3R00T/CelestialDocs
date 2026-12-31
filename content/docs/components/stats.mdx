@@ -1,0 +1,26 @@
+---
+title: Stats
+description: Large numbers, in two versions.
+icon: list
+---
+
+import Example from "../../../components/Example.astro";
+
+Whole numbers count up when they come on screen.
+
+## Grid
+
+<Example name="stats-grid" height={600} />
+
+## Row
+
+<Example name="stats-row" height={560} />
+
+## Options
+
+Besides the [shared options](/docs/components#shared-options):
+
+| Option | Purpose |
+| --- | --- |
+| `items` | A list of `{ value, label, detail, unit }`. `value` is text, such as `"14"` |
+| `note` | Small print below, such as where the numbers come from |

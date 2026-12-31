@@ -130,28 +130,12 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 </Base>
 
 <script>
-	import { copy } from "../lib/copy.ts";
+	import "../lib/code-blocks.ts";
 
 	// Each page is a new document, so carry the sidebar's position across.
 	const sidebar = document.querySelector("[data-sidebar] [data-pages]");
 	if (sidebar) {
 		sidebar.scrollTop = Number(sessionStorage.getItem("sidebar") ?? 0);
 		addEventListener("pagehide", () => sessionStorage.setItem("sidebar", String(sidebar.scrollTop)));
-	}
-
-	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-code]")) {
-		button.dataset.tip = "";
-		const label = button.querySelector("[data-copy-label]");
-		const show = (copied: boolean) => {
-			button.toggleAttribute("data-copied", copied);
-			button.ariaLabel = copied ? "Copied" : "Copy code";
-			if (label) label.textContent = copied ? "Copied" : "Copy";
-		};
-		button.addEventListener("click", async () => {
-			const code = button.closest("figure")?.querySelector("code")?.textContent ?? "";
-			await copy(code.trimEnd());
-			show(true);
-			setTimeout(() => show(false), 1600);
-		});
 	}
 </script>

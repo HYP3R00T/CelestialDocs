@@ -1,0 +1,48 @@
+---
+title: Hero
+description: The title at the top of your home page, in three versions.
+icon: rocket
+---
+
+import Example from "../../../components/Example.astro";
+
+## Center
+
+A short title with a moon behind it. It suits a project that people start with one command.
+
+<Example name="hero-center" height={760} />
+
+## Split
+
+The text at the left and a picture at the right. It suits a library, where the picture is a few lines of code. Without a picture, `commands` take its place.
+
+<Example name="hero-split" height={760} />
+
+## Showcase
+
+A wide picture below the text. It suits a product with something to look at, such as an app.
+
+<Example name="hero-showcase" height={1010} />
+
+## Options
+
+| Option | Purpose |
+| --- | --- |
+| `variant` | `center`, `split` or `showcase` |
+| `title` | One string, or a list with a string for each line. Required |
+| `lead` | Opening words, in a stronger color |
+| `text` | The rest of the text |
+| `badge` | A small link above the title: `{ label, href, tag }` |
+| `actions` | Buttons: a list of `{ label, href }`. The first one is filled |
+| `commands` | Commands to copy: a list of `{ label, icon, variants, note, link }` |
+| `visual` | A [picture](/docs/components/pictures) |
+
+## Use your own picture
+
+Put any HTML inside the hero to show it in place of `visual`.
+
+```astro title="pages/index.astro"
+<Hero variant="showcase" title="See it at work.">
+	<img src="/screenshot.png" alt="The app with a project open" />
+</Hero>
+```

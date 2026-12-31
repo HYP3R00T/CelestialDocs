@@ -1,5 +1,4 @@
 import { defineConfig } from "celestialdocs/config";
-import { home } from "./content/home.ts";
 import { sections as v1 } from "./content/versions/v1/sections.ts";
 import { sections as v2 } from "./content/versions/v2/sections.ts";
 
@@ -15,7 +14,7 @@ export default defineConfig({
 	editBase: `${github}/edit/main/content`,
 	nav: [
 		{ label: "Docs", href: "/docs" },
-		{ label: "Components", href: "/docs/writing/components" },
+		{ label: "Components", href: "/docs/components" },
 		{ label: "Configuration", href: "/docs/reference/configuration" },
 	],
 	menu: [
@@ -23,7 +22,7 @@ export default defineConfig({
 			title: "Documentation",
 			links: [
 				{ label: "Quickstart", href: "/docs/quickstart" },
-				{ label: "Components", href: "/docs/writing/components" },
+				{ label: "Components", href: "/docs/components" },
 				{ label: "Configuration", href: "/docs/reference/configuration" },
 			],
 		},
@@ -57,6 +56,31 @@ export default defineConfig({
 						"customize/theme",
 						"customize/versions",
 					],
+				},
+			],
+		},
+		{
+			label: "Components",
+			icon: "components",
+			hint: "Home page",
+			groups: [
+				{
+					label: "Blocks",
+					pages: [
+						"components/index",
+						"components/hero",
+						"components/features",
+						"components/stats",
+						"components/walkthrough",
+						"components/tour",
+						"components/diagram",
+						"components/faq",
+						"components/cta",
+					],
+				},
+				{
+					label: "Parts",
+					pages: ["components/pictures", "components/custom"],
 				},
 			],
 		},
@@ -121,5 +145,4 @@ export default defineConfig({
 			links: [{ label: "Astro", href: "https://astro.build" }],
 		},
 	],
-	home,
 });

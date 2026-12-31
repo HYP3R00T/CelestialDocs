@@ -1,0 +1,23 @@
+---
+title: Walkthrough
+description: Steps that highlight lines of code, one after the other.
+icon: play
+---
+
+import Example from "../../../components/Example.astro";
+
+<Example name="walkthrough" height={780} />
+
+It moves on by itself while it is on screen, and has a button to pause it.
+
+## Options
+
+Besides the [shared options](/docs/components#shared-options), these are all required:
+
+| Option | Purpose |
+| --- | --- |
+| `caption` | What the steps achieve |
+| `file` | Name of the file, above the code |
+| `language` | Language of the code, such as `ts` or `python` |
+| `code` | The code, as one string |
+| `steps` | A list of `{ title, text, lines }`. `lines` is the first and last line to highlight, such as `[3, 6]` |

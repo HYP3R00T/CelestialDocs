@@ -1,10 +1,13 @@
 ---
+import { Code } from "astro:components";
 import { Check } from "@lucide/astro";
-import type { CardVisual } from "../../../lib/types.ts";
+import type { ComponentProps } from "astro/types";
+import { indent } from "../../../lib/code.js";
 import Icon from "../Icon.astro";
+import type { Visual } from "./types.ts";
 
 interface Props {
-	visual: CardVisual;
+	visual: Visual;
 	/** Let the caller start the arrival, instead of the page. */
 	manual?: boolean;
 }
@@ -26,6 +29,23 @@ const { visual, manual = false } = Astro.props;
 				))}
 			</ul>
 		</div>
+	)
+}
+
+{
+	visual.type === "code" && (
+		<div class="code wrapped overflow-hidden rounded-xl border bg-raised font-mono text-[12.5px] leading-6 shadow-panel">
+			{visual.file && <p class="border-b px-4 py-2.5 text-ink-muted">{visual.file}</p>}
+			<div class="overflow-x-auto p-4"><Code code={visual.code} lang={visual.language as ComponentProps<typeof Code>["lang"]} themes={{ light: "github-light", dark: "vesper" }} defaultColor={false} transformers={[indent]} /></div>
+		</div>
+	)
+}
+
+{
+	visual.type === "image" && (
+		typeof visual.src === "string"
+			? <img src={visual.src} alt={visual.alt} class="block size-full object-cover object-top-left" />
+			: <img src={visual.src.src} width={visual.src.width} height={visual.src.height} alt={visual.alt} class="block size-full object-cover object-top-left" />
 	)
 }
 
@@ -60,7 +80,7 @@ const { visual, manual = false } = Astro.props;
 					</div>
 				))}
 			</dl>
-			<p class="mt-5 ml-auto w-fit max-w-[85%] rounded-xl bg-hover px-3.5 py-2.5 text-[13px] leading-relaxed">{visual.message}</p>
+			{visual.message && <p class="mt-5 ml-auto w-fit max-w-[85%] rounded-xl bg-hover px-3.5 py-2.5 text-[13px] leading-relaxed">{visual.message}</p>}
 		</div>
 	)
 }
@@ -100,7 +120,7 @@ const { visual, manual = false } = Astro.props;
 						<p style="--i: 2" class="mt-2 leading-relaxed text-ink-muted">{visual.text}</p>
 						<p style="--i: 3" class="mt-5 h-2 w-11/12 rounded-full bg-hover" />
 						<p style="--i: 4" class="mt-2.5 h-2 w-4/5 rounded-full bg-hover" />
-						<p style="--i: 5" class="mt-6 rounded-lg border bg-code px-3 py-3 font-mono text-[11.5px] whitespace-nowrap sm:px-3.5"><span class="mr-2 text-accent">$</span>pnpm dev</p>
+						{visual.command && <p style="--i: 5" class="mt-6 rounded-lg border bg-code px-3 py-3 font-mono text-[11.5px] whitespace-nowrap sm:px-3.5"><span class="mr-2 text-accent">$</span>{visual.command}</p>}
 						<p style="--i: 6" class="mt-6 h-2 w-10/12 rounded-full bg-hover" />
 						<p style="--i: 7" class="mt-2.5 h-2 w-2/3 rounded-full bg-hover" />
 					</div>
@@ -111,6 +131,10 @@ const { visual, manual = false } = Astro.props;
 }
 
 <style>
+	.code :global(pre) {
+		font-family: var(--font-mono);
+	}
+
 	/* The dark half lies over the light one, cut along a slant. */
 	.page[data-theme="dark"] {
 		clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);

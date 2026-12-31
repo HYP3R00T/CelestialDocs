@@ -1,50 +1,70 @@
 ---
-title: Landing page
-description: Choose the sections of the landing page and write their text.
+title: Home page
+description: Make the home page your own, and add other pages.
 icon: layout
 ---
 
-## Set it up
+## The home page
 
-The `home` option describes the landing page. It has a `hero` at the top and a list of `sections` below it. Sections appear in the order that you list them, and you can use a type more than once.
+Your home page is `pages/index.astro`. A new project starts with a finished page, so you can change its text first and its structure later.
 
-```ts title="content/home.ts"
-import type { CelestialConfig } from "celestialdocs/config";
+```astro title="pages/index.astro"
+---
+import { Cta, Hero, Page } from "celestialdocs/components";
+---
 
-export const home: CelestialConfig["home"] = {
-	hero: {
-		title: ["Your product.", "In two lines."],
-		lead: "The most important sentence.",
-		text: "Then a little more detail.",
-		commands: [],
-	},
-	sections: [
-		{
-			type: "cta",
-			title: "Ready to start?",
-			text: "It takes a few minutes.",
-			primary: { label: "Read the docs", href: "/docs" },
-		},
-	],
-};
+<Page>
+	<Hero
+		title={["Your product.", "In two lines."]}
+		lead="The most important sentence."
+		text="Then a little more detail."
+		actions={[{ label: "Read the docs", href: "/docs" }]}
+	/>
+	<Cta
+		title="Ready to start?"
+		text="It takes a few minutes."
+		actions={[{ label: "Read the docs", href: "/docs" }]}
+	/>
+</Page>
 ```
 
-If you leave out `home`, the front page sends visitors to the documentation.
+You don't need to know Astro for this. The part between the lines of dashes says what the page uses, and the rest is the page, from top to bottom. The [blocks](/docs/components) show what you can put there.
 
-## Section types
+The file can hold any HTML, CSS and JavaScript as well. [Your own blocks](/docs/components/custom) lists the colors and fonts that match the website.
 
-| Type | Shows |
-| --- | --- |
-| `cards` | Cards with an animated picture: a terminal, a list of results or a table |
-| `stats` | Large numbers in a grid |
-| `diagram` | Text beside a drawing of parts connected to a center |
-| `tour` | Chapters that scroll past a picture, which changes with them |
-| `walkthrough` | Steps that highlight lines of code, with a pause button |
-| `faq` | Questions that open to show the answer |
-| `cta` | A closing line with one or two buttons |
+If you delete the file, the front page sends visitors to the documentation.
 
-Your editor lists the fields of each type as you write.
+## Other pages
+
+Each file in `pages` is a page, and its name is its address. `pages/pricing.astro` is at `/pricing`.
+
+For a page that is mostly text, use MDX. It gets the header, the footer and a title, and the [components](/docs/writing/components) for documentation pages work there too.
+
+```mdx title="pages/privacy.mdx"
+---
+title: Privacy
+description: What we collect, and what we don't.
+---
+
+We don't collect anything.
+```
+
+You can also build the home page in MDX, as `pages/index.mdx`. Add `landing: true` at the top to use the full width. The blocks then work without an import.
+
+```mdx title="pages/index.mdx"
+---
+landing: true
+---
+
+<Hero title="Your product." actions={[{ label: "Read the docs", href: "/docs" }]} />
+```
+
+Add `hidden: true` to keep a page out of search engines. Names that start with an underscore don't become pages. To replace the page for wrong addresses, add `pages/404.astro` or `pages/404.mdx`.
+
+## In source mode
+
+Your home page is `src/pages/index.astro`, and it imports the blocks from `../components/index.ts`. The code of the blocks is in `src/components/landing`, so you can change them too.
 
 ## Motion
 
-The animations start when a section comes into view. Visitors who ask their system for less motion see the finished state instead.
+The animations start when a block comes into view. Visitors who ask their system for less motion see the finished state instead.

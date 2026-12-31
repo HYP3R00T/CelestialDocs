@@ -1,26 +1,46 @@
 ---
 import { ChevronDown } from "@lucide/astro";
-import type { FaqSection } from "../../../lib/types.ts";
+import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
+import type { Block } from "./types.ts";
 
-type Props = FaqSection;
+interface Props extends Block {
+	/** "list" opens each answer on a click, and "columns" shows them all. */
+	variant?: "list" | "columns";
+	items: { question: string; answer: string }[];
+}
 
-const { questions, ...heading } = Astro.props;
+const { variant = "list", id, items, ...heading } = Astro.props;
 ---
 
-<div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-	<div><SectionHeading {...heading} /></div>
-	<div class="rise border-t">
-		{
-			questions.map(({ question, answer }) => (
-				<details class="group border-b">
-					<summary class="flex items-center justify-between gap-6 py-5 font-medium">
-						{question}
-						<ChevronDown size={16} class="shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
-					</summary>
-					<p class="swap max-w-xl pb-6 text-[15px] leading-relaxed text-ink-muted">{answer}</p>
-				</details>
-			))
-		}
-	</div>
-</div>
+{
+	variant === "list" ? (
+		<Section id={id}>
+			<div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+				<div><SectionHeading {...heading} /></div>
+				<div class="rise border-t">
+					{items.map(({ question, answer }) => (
+						<details class="group border-b">
+							<summary class="flex items-center justify-between gap-6 py-5 font-medium">
+								{question}
+								<ChevronDown size={16} class="shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
+							</summary>
+							<p class="swap max-w-xl pb-6 text-[15px] leading-relaxed text-ink-muted">{answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</Section>
+	) : (
+		<Section id={id} {...heading}>
+			<dl class="rise grid gap-x-16 gap-y-10 md:grid-cols-2 lg:gap-y-12 xl:gap-x-24">
+				{items.map(({ question, answer }) => (
+					<div class="border-t pt-6">
+						<dt class="text-[17px] font-medium tracking-[-0.012em]">{question}</dt>
+						<dd class="mt-2.5 max-w-xl text-[15px] leading-relaxed text-pretty text-ink-muted">{answer}</dd>
+					</div>
+				))}
+			</dl>
+		</Section>
+	)
+}
