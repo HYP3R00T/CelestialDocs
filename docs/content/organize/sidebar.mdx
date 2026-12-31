@@ -15,16 +15,21 @@ The pictures on this page come from the real sidebar, so they show what you will
 
 Files directly in `content` are single pages at the top. Each folder becomes a group with the pages in it.
 
-```text title="content"
-index.mdx           a single page
-guides/             the group "Guides"
-  install.mdx       order: 1
-  first-night.mdx   order: 2
-  alerts.mdx
-reference/          the group "Reference"
-  api.mdx
-  commands.mdx
-```
+<FileTree>
+
+- content/
+  - index.mdx A single page
+  - guides/ The group "Guides"
+    - install.mdx `order: 1`
+    - first-night.mdx `order: 2`
+    - alerts.mdx
+  - reference/ The group "Reference"
+    - api.mdx
+    - commands.mdx
+
+</FileTree>
+
+It becomes this sidebar:
 
 <SidebarExample label="A sidebar with the page Welcome, the group Guides with Install, Your first night and Alerts, and the group Reference with API and Commands." />
 
@@ -41,7 +46,7 @@ These are all the rules:
 
 Pages are sorted by title until you give them an `order`. Write it at the top of the page:
 
-```mdx title="content/guides/install.mdx"
+```mdx title="content/guides/install.mdx" {4}
 ---
 title: Install
 description: Get Stargazer on your computer.

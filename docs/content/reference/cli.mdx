@@ -10,21 +10,45 @@ icon: window-console
 	CelestialDocs is not on npm yet, so `npm create celestialdocs` does not work today. For now, [use it from the repository](/docs/quickstart#until-celestialdocs-is-on-npm).
 </Callout>
 
-```sh
-npm create celestialdocs@latest my-project -- --mode package
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
 
-The folder is the one of your project, and `.` is the current folder. The command asks for what you leave out.
+	```sh
+	npm create celestialdocs@latest my-project -- --mode package
+	```
 
-It works the same with other package managers, and the steps it shows use the one that you ran it with:
+	</Tab>
+	<Tab label="pnpm">
 
-| Package manager | Command |
-| --- | --- |
-| npm | `npm create celestialdocs@latest my-project -- --mode package` |
-| pnpm | `pnpm create celestialdocs@latest my-project --mode package` |
-| Bun | `bun create celestialdocs@latest my-project --mode package` |
-| Deno | `deno run -A npm:create-celestialdocs@latest my-project --mode package` |
-| Yarn | `yarn create celestialdocs my-project --mode package` |
+	```sh
+	pnpm create celestialdocs@latest my-project --mode package
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun create celestialdocs@latest my-project --mode package
+	```
+
+	</Tab>
+	<Tab label="Deno">
+
+	```sh
+	deno run -A npm:create-celestialdocs@latest my-project --mode package
+	```
+
+	</Tab>
+	<Tab label="Yarn">
+
+	```sh
+	yarn create celestialdocs my-project --mode package
+	```
+
+	</Tab>
+</Tabs>
+
+The folder is the one of your project, and `.` is the current folder. The command asks for what you leave out. The steps that it shows at the end use the package manager that you ran it with. Only npm needs the `--` before the options.
 
 | Option | What it does | Default |
 | --- | --- | --- |

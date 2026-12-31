@@ -1,0 +1,56 @@
+---
+title: Badge
+description: A word that says what state something is in, such as new, beta or deprecated.
+icon: tag
+order: 6
+---
+
+Some facts are too short for a sentence and too important to leave out: this option is new, that command will be gone soon. A badge puts such a word beside the thing that it is about.
+
+```mdx preview
+The `--watch` option <Badge type="tip">New</Badge> keeps the forecast open and updates it.
+```
+
+It works in the middle of a sentence, in a list, in a table and in a heading:
+
+```mdx preview
+| Command | What it does |
+| --- | --- |
+| `stargazer tonight` | Shows the forecast |
+| `stargazer watch` <Badge type="note">Beta</Badge> | Updates it every minute |
+| `stargazer sky` <Badge type="warning">Deprecated</Badge> | Use `stargazer tonight` instead |
+```
+
+## Choose a type
+
+The types are the same as for a [callout](/docs/components/docs-pages/callout#choose-a-type), and the colors mean the same thing:
+
+| | Type | Good for |
+| --- | --- | --- |
+| <Badge>Optional</Badge> | Left out | A plain fact: optional, a version, a platform |
+| <Badge type="note">Beta</Badge> | `note` | Something to know before using it: beta, experimental |
+| <Badge type="tip">New</Badge> | `tip` | Good news: new, stable, recommended |
+| <Badge type="warning">Deprecated</Badge> | `warning` | Something that will cause trouble later: deprecated |
+| <Badge type="danger">Removed</Badge> | `danger` | Something that no longer works, or is not safe |
+
+Not everyone can tell the colors apart, so the word has to say it all. "New" works in any color. A red badge with "Attention" says nothing.
+
+## When to use it
+
+Use the same word for the same thing on every page, and only where it helps someone decide. If every line of a table has a badge, a column with a name is clearer.
+
+Look at your badges at each release. "New" is only true for a while, and readers notice when it has been new for a year.
+
+If the reader has to do something about it, a badge is not enough. Write a sentence, or a [callout](/docs/components/docs-pages/callout).
+
+<Callout type="note" title="In a heading">The word becomes a part of the heading. It is in "On this page", and also in its link: `## Alerts <Badge>New</Badge>` has the address `#alerts-new`. When you remove the badge later, old links to that heading only lead to the page. If people link to it, put the badge in the first sentence instead.</Callout>
+
+To lead people from your home page to some news, use the [hero badge](/docs/components/basics/badge), which is a link.
+
+## Options
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `type` | `note`, `tip`, `warning` or `danger` | Left out: a grey badge |
+
+The word goes between the tags.

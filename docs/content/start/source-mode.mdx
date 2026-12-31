@@ -29,9 +29,31 @@ If the command isn't found, or the number is lower, install the current version 
 
 Open a terminal in the folder where you keep your projects, and run:
 
-```sh
-npm create celestialdocs@latest
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm create celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm create celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun create celestialdocs@latest
+	```
+
+	</Tab>
+</Tabs>
+
+Choose the package manager that you use. These docs remember it, and show the right commands from here on.
 
 It asks three questions:
 
@@ -43,25 +65,30 @@ If you run it in a project that already has a `package.json`, it also asks for a
 
 ## 3. See what you got
 
-```text title="stargazer"
-celestialdocs.config.ts
-content/
-  index.mdx
-  guides/
-    writing.mdx
-public/
-  favicon.svg
-src/
-  pages/
-    index.astro
-  components/
-  layouts/
-  styles/
-lib/
-astro.config.mjs
-package.json
-tsconfig.json
-```
+<FileTree>
+
+- stargazer/
+  - **celestialdocs.config.ts** Your settings
+  - **content/** The documentation
+    - index.mdx
+    - guides/
+      - writing.mdx
+  - public/
+    - favicon.svg
+  - src/ The website
+    - pages/
+      - **index.astro** The home page
+      - ...
+    - components/
+    - layouts/
+    - styles/
+    - ...
+  - lib/ Reads your settings
+  - astro.config.mjs
+  - package.json
+  - tsconfig.json
+
+</FileTree>
 
 It helps to think of it as two halves. The first half is yours to fill, and it's the same as in package mode:
 
@@ -84,9 +111,29 @@ Go to the folder of the website and start the development server:
 cd stargazer
 ```
 
-```sh
-npm run dev
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run dev
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run dev
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run dev
+	```
+
+	</Tab>
+</Tabs>
 
 The terminal shows an address, usually `http://localhost:4321`. Open it in your browser. You see a home page with placeholder text, and the documentation is one click away. The browser updates when you save a file, both for your text and for the code.
 
@@ -117,7 +164,7 @@ npm install --global stargazer
 </Callout>
 ````
 
-Save it, and the page is in the sidebar, in the group "Guides". The path of the file decides the address and the group, the lines between the dashes describe the page, and everything below is the text. `<Callout>` is one of the [components](/docs/writing/components) that work in every page.
+Save it, and the page is in the sidebar, in the group "Guides". The path of the file decides the address and the group, the lines between the dashes describe the page, and everything below is the text. `<Callout>` is one of the [components for docs pages](/docs/components#for-docs-pages), which work in every page.
 
 To see everything that a page can hold, open the [demonstration page](/docs/writing/demo).
 
@@ -125,7 +172,7 @@ To see everything that a page can hold, open the [demonstration page](/docs/writ
 
 Do this in `celestialdocs.config.ts`, even though you have the code. The config file takes care of many details, such as code blocks that match and text that stays readable.
 
-```ts title="celestialdocs.config.ts"
+```ts title="celestialdocs.config.ts" {1}
 import { defineConfig } from "./lib/define-config.js";
 
 export default defineConfig({
@@ -145,7 +192,7 @@ export default defineConfig({
 });
 ```
 
-The first line is the only difference from package mode. The examples in these docs import from `celestialdocs/config`. In your project, that is `./lib/define-config.js`.
+The highlighted line is the only difference from package mode. The examples in these docs import from `celestialdocs/config`. In your project, that is `./lib/define-config.js`.
 
 [Themes](/docs/customize/theme) shows the included themes, and [Configuration](/docs/reference/configuration) has every option.
 
@@ -167,21 +214,81 @@ Every other part works the same way: find the file, change it, look at the resul
 
 Before you go on, check that nothing is broken. This looks for mistakes in the code and in your config file:
 
-```sh
-npm run typecheck
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run typecheck
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run typecheck
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run typecheck
+	```
+
+	</Tab>
+</Tabs>
 
 ## 8. Build it
 
-```sh
-npm run build
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run build
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run build
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run build
+	```
+
+	</Tab>
+</Tabs>
 
 The finished website is now in `dist`. The build stops with a message if something is wrong, such as a page without a title. Look at the result before you publish it:
 
-```sh
-npm run preview
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run preview
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run preview
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run preview
+	```
+
+	</Tab>
+</Tabs>
 
 ## 9. Put it online
 

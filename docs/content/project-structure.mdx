@@ -8,20 +8,25 @@ A project has two parts: your files, and the code of the website. In package mod
 
 ## Your files
 
-```text title="A project in package mode"
-package.json
-docs/
-  celestialdocs.config.ts
-  index.astro
-  tsconfig.json
-  content/
-    index.mdx
-    quickstart.mdx
-  public/
-    images/
-    logo.svg
-    favicon.svg
-```
+This is a project in package mode:
+
+<FileTree>
+
+- package.json
+- docs/
+  - celestialdocs.config.ts Name, menus, colors
+  - index.astro The home page
+  - tsconfig.json
+  - content/ The documentation
+    - index.mdx
+    - quickstart.mdx
+    - ...
+  - public/
+    - images/
+    - logo.svg
+    - favicon.svg
+
+</FileTree>
 
 The paths below start in the folder of the website, which is `docs` here.
 
@@ -48,7 +53,30 @@ In source mode, your home page and your components are in `src`, and there is no
 
 ## The website
 
-The code of the website is the same in both modes. In package mode, it stays in the `celestialdocs` package. In source mode, it is in your project, and [Change the code](/docs/going-further/source-mode) shows where to change what.
+The code of the website is the same in both modes. In package mode, it stays in the `celestialdocs` package. In source mode, it is in your project, beside your own files:
+
+<FileTree>
+
+- stargazer/
+  - celestialdocs.config.ts
+  - content/
+  - public/
+  - **src/** The website
+    - pages/
+      - index.astro Your home page
+      - ...
+    - components/
+    - layouts/
+    - styles/
+    - ...
+  - **lib/**
+  - **astro.config.mjs**
+  - package.json
+  - tsconfig.json
+
+</FileTree>
+
+[Change the code](/docs/going-further/source-mode) shows where to change what.
 
 | Path | Purpose |
 | --- | --- |

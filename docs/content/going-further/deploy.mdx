@@ -21,25 +21,36 @@ The finished website is a folder of ordinary files. Any host for static websites
 
 ## Build and check
 
-**In package mode**, run these in the folder of your project. The first builds the website, and the second shows the result at `http://localhost:4321`.
+The first command builds the website, and the second shows the result at `http://localhost:4321`.
 
-```sh
-npm run docs:build
-```
+<Tabs group="mode">
+	<Tab label="Package mode">
 
-```sh
-npm run docs:preview
-```
+	Run these in the folder of your project:
 
-**In source mode**, run these in the folder of the website:
+	```sh
+	npm run docs:build
+	```
 
-```sh
-npm run build
-```
+	```sh
+	npm run docs:preview
+	```
 
-```sh
-npm run preview
-```
+	</Tab>
+	<Tab label="Source mode">
+
+	Run these in the folder of the website:
+
+	```sh
+	npm run build
+	```
+
+	```sh
+	npm run preview
+	```
+
+	</Tab>
+</Tabs>
 
 The build stops when something is wrong, such as a page without a title or an unknown icon. The message names the file or the option.
 

@@ -27,9 +27,31 @@ If the command isn't found, or the number is lower, install the current version 
 
 Open a terminal in the folder where you keep your projects, or in a project that you already have, and run:
 
-```sh
-npm create celestialdocs@latest
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm create celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm create celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun create celestialdocs@latest
+	```
+
+	</Tab>
+</Tabs>
+
+Choose the package manager that you use. These docs remember it, and show the right commands from here on.
 
 It asks three questions:
 
@@ -41,19 +63,22 @@ If you already have a project, nothing in it gets overwritten. The website goes 
 
 ## 3. See what you got
 
-```text title="stargazer"
-package.json
-docs/
-  celestialdocs.config.ts
-  index.astro
-  tsconfig.json
-  content/
-    index.mdx
-    guides/
-      writing.mdx
-  public/
-    favicon.svg
-```
+<FileTree>
+
+- stargazer/
+  - package.json
+  - docs/
+    - **celestialdocs.config.ts** Your settings
+    - **index.astro** The home page
+    - tsconfig.json
+    - **content/** The documentation
+      - index.mdx
+      - guides/
+        - writing.mdx
+    - public/
+      - favicon.svg
+
+</FileTree>
 
 Three of these are where you will spend your time:
 
@@ -71,9 +96,29 @@ Go to the folder of your project, the one with `package.json`, and start the dev
 cd stargazer
 ```
 
-```sh
-npm run docs:dev
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run docs:dev
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run docs:dev
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run docs:dev
+	```
+
+	</Tab>
+</Tabs>
 
 The terminal shows an address, usually `http://localhost:4321`. Open it in your browser. You see a home page with placeholder text, and the documentation is one click away.
 
@@ -110,7 +155,7 @@ Save it, and look at your documentation. The page is in the sidebar already, in 
 
 - The **path of the file** decides the address and the group. `guides/install.mdx` is at `/docs/guides/install`, and the `guides` folder becomes the group "Guides".
 - The **lines between the dashes** describe the page. `title` and `description` are required, `icon` is for the sidebar, and `order: 1` puts it before the other pages in its folder.
-- **Everything below** is the page. It is Markdown, and `<Callout>` is one of the [components](/docs/writing/components) that you can use without setting anything up.
+- **Everything below** is the page. It is Markdown, and `<Callout>` is one of the [components for docs pages](/docs/components#for-docs-pages) that you can use without setting anything up.
 
 To see everything that a page can hold, open the [demonstration page](/docs/writing/demo).
 
@@ -160,15 +205,55 @@ You can go much further from here:
 
 So far, the website only exists while the development server runs. To get files that you can put online, build it:
 
-```sh
-npm run docs:build
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run docs:build
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run docs:build
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run docs:build
+	```
+
+	</Tab>
+</Tabs>
 
 The finished website is now in `docs/dist`. The build also checks your work: it stops with a message if a page has no title or an icon doesn't exist. Look at the result before you publish it:
 
-```sh
-npm run docs:preview
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm run docs:preview
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm run docs:preview
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun run docs:preview
+	```
+
+	</Tab>
+</Tabs>
 
 ## 8. Put it online
 
@@ -189,9 +274,29 @@ Then choose one of two ways:
 
 Improvements come with new versions of the package. Update it from the folder of your project:
 
-```sh
-npm install --save-dev celestialdocs@latest
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm install --save-dev celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm add --save-dev celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun add --dev celestialdocs@latest
+	```
+
+	</Tab>
+</Tabs>
 
 Your pages, your home page and your config file stay as they are. Start the development server afterwards and look at a few pages.
 

@@ -1,0 +1,139 @@
+---
+title: Tabs
+description: The same step for different tools or systems, where each reader sees only their own.
+icon: tab-desktop
+order: 3
+---
+
+Your readers don't all use the same tools. One has npm and another has Bun, one is on Windows and another on Linux. Tabs hold a version for each of them in the space of one, and everyone reads only theirs.
+
+````mdx preview
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm install stargazer
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm add stargazer
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun add stargazer
+	```
+
+	</Tab>
+</Tabs>
+````
+
+`Tabs` goes around everything, and each choice is a `Tab` with a `label`. Leave an empty line after each opening `<Tab>` and before its end, so that what is inside is read as Markdown.
+
+## Choose once, for every page
+
+Someone who uses pnpm uses it on every page. Give tabs a `group`, and they remember that. Choose another package manager here, and look at the one at the top of this page:
+
+````mdx preview /group="package-manager"/
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm update stargazer
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm update stargazer
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun update stargazer
+	```
+
+	</Tab>
+</Tabs>
+````
+
+All tabs with the same `group` change together. The choice also holds on your other pages, and it is still there when the reader comes back next week.
+
+The name is up to you, such as `package-manager` or `system`. Two things make it work:
+
+- **Write the labels the same way everywhere.** `Bun` and `bun` are two different choices.
+- **Use one name for one question.** Tabs for the system and tabs for the package manager need different groups.
+
+Not every place needs the same tabs. If one has no tab for Bun, it stays as it is when somebody chooses Bun elsewhere.
+
+Without `group`, tabs stand alone and start with the first one each time. That is right for a choice that only makes sense once.
+
+## Put anything in a tab
+
+A tab can hold text, lists, images and other components, not only a command. A single code block fills the tab from edge to edge, and other content gets some space around it.
+
+````mdx preview {2,9}
+<Tabs>
+	<Tab label="On a phone" icon="phone">
+
+	Open the app and allow it to use your location. It finds the closest dark place by itself.
+
+	<Callout type="tip">Turn on night mode first. It keeps your eyes used to the dark.</Callout>
+
+	</Tab>
+	<Tab label="On a computer" icon="laptop">
+
+	Write your place in the settings:
+
+	```ts title="stargazer.config.ts" {2}
+	export default {
+		place: "Reykjavik",
+		alerts: "sms",
+	};
+	```
+
+	</Tab>
+</Tabs>
+````
+
+An `icon` before the label helps when the choices are places or systems that people recognize. For words that are clear on their own, such as npm and pnpm, leave it out.
+
+## When not to use them
+
+Tabs hide things. That is good for what a reader doesn't need, and bad for everything else.
+
+- **To compare**, show the versions below each other or in a [table](/docs/writing/markdown#tables). Nobody can compare what they can't see at the same time.
+- **For steps in order**, use [`Steps`](/docs/components/docs-pages/steps). People who don't click miss the second one.
+- **For a detail that few people need**, use [a part that opens](/docs/writing/markdown#parts-that-open).
+
+Put the choice that most people make first, because that is what new visitors see. Keep labels to a word or two. On a phone, a long row of tabs scrolls to the side.
+
+## Options
+
+`Tabs` takes:
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `group` | A name that is the same for all tabs that belong together | Left out: the tabs stand alone |
+
+`Tab` takes:
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `label` | The text of the tab | **Required** |
+| `icon` | Any [icon](/docs/components/basics/icon) | Left out |
+
+## Good to know
+
+- With the keyboard, <kbd>←</kbd> and <kbd>→</kbd> move between the tabs, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last.
+- "Copy page" and the search have the text of every tab, each with its label.
+- A link to a heading inside a tab opens that tab. In most browsers, so does searching the page with <kbd>Ctrl</kbd> <kbd>F</kbd>.
+- Without JavaScript, all tabs show below each other with their labels.

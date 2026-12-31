@@ -1,0 +1,132 @@
+---
+title: Code blocks
+description: Name the file, number the lines, point at those that matter, and show commands and changes.
+icon: code-block
+order: 7
+---
+
+A code block is part of Markdown, so you need no component for it: three backticks before the code, and three after it. Name the language, and the code gets colors. Here and below, the Code tab of each box shows what you write.
+
+````md preview
+```ts
+const sky = await forecast("Reykjavik");
+```
+````
+
+[Shiki](https://shiki.style/languages) lists the languages. The colors come from [your theme](/docs/customize/create-a-theme#code). Every block has a button to copy it, and a long line continues on the next one. If there is such a line, a second button turns that off.
+
+What follows the language, on the same line, does the rest.
+
+## Name the file
+
+People need to know where the code goes. `title` puts the name of the file above it, so you don't have to write "open this file" each time.
+
+````md preview /title="src\/forecast.ts"/
+```ts title="src/forecast.ts"
+export function isClear(clouds: number) {
+	return clouds < 0.2;
+}
+```
+````
+
+## Highlight lines
+
+When a block is long and your text is about one line of it, point at that line. Write its number in braces:
+
+````md preview /{3}/
+```ts title="stargazer.config.ts" {3}
+export default {
+	place: "Reykjavik",
+	alerts: "sms",
+	hours: [21, 4],
+};
+```
+````
+
+A dash is for several lines in a row, and a comma for more than one place: `{2,4-6}` highlights line 2 and lines 4, 5 and 6. The first line of the code is number 1. The line with the backticks doesn't count.
+
+Showing the whole file and highlighting one line is often better than showing the line alone. People see what to change, and also where it is. If you highlight half of the block, nothing stands out, so shorten the code instead.
+
+When you change the code later, check the numbers. They don't move by themselves.
+
+## Highlight words
+
+Sometimes a line is still too much. Put the exact text between slashes to highlight it wherever it appears:
+
+````md preview /\/place\//
+```ts /place/
+const place = "Reykjavik";
+const sky = await forecast(place);
+```
+````
+
+It has to match with capitals and spaces. For a slash in the text, write `\/`. You can name several words, and lines too: `/place/ /sky/ {2}`.
+
+## Number the lines
+
+When people talk about code, they need a way to say where: "the error is in line 44". `numbers` shows a number beside every line:
+
+````md preview /numbers/
+```ts title="forecast.ts" numbers
+export function isClear(clouds: number) {
+	return clouds < 0.2;
+}
+```
+````
+
+If you show a part of a longer file, start with the number that its first line has there. Then people find the place in their own editor:
+
+````md preview /numbers=42/ /{44}/
+```ts title="alerts.ts" numbers=42 {44}
+export async function alert(place: string) {
+	const sky = await forecast(place);
+	if (isClear(sky.clouds)) send(`Clear sky over ${place}`);
+}
+```
+````
+
+<Callout title="Highlight the number that you see">Here `{44}` is the line with 44 beside it, which is the third one. Without `numbers`, lines count from 1, so it would be `{3}`.</Callout>
+
+Leave the numbers out when nobody has to find a line, such as in a short example or a command. They only add something to read. To point at a line, [highlight it](#highlight-lines).
+
+The numbers are not part of the code, so they are never selected or copied.
+
+## Commands
+
+With `sh`, `bash` or `shell`, the block looks like a terminal. A single command also gets a `$`, which isn't copied. With `numbers`, the number takes its place.
+
+````md preview
+```sh
+npm install --global stargazer
+```
+````
+
+Put commands that people run one after the other in blocks of their own, so that each has its own copy button. If the command depends on the package manager, use [tabs](/docs/components/docs-pages/tabs).
+
+## What changed
+
+With `diff`, lines that start with `+` are green and those with `-` are red. Use it to show an edit to code that people have already.
+
+````md preview
+```diff
+- place: "London",
++ place: "Reykjavik",
+```
+````
+
+Nobody can paste this as it is, because the signs are part of the text. For code to copy, use a normal block with highlighted lines.
+
+## Options
+
+These go after the language, on the line with the first backticks, in any order.
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `title="forecast.ts"` | Shows a name above the code | No name. Commands show "Terminal" |
+| `{2,4-6}` | Highlights these lines | None |
+| `/word/` | Highlights this text wherever it is in the block | None |
+| `numbers` | Shows line numbers, from 1 | No numbers |
+| `numbers=42` | Shows line numbers, from 42. `{44}` is then the line with 44 beside it | No numbers |
+| `preview` | Shows the result of `mdx`, `md` or `astro` code, see [Previews](/docs/components/docs-pages/previews) | Only the code |
+
+Copying a block gives the code alone, without any highlight or number. All of this works in `.md` files too, except for previews.

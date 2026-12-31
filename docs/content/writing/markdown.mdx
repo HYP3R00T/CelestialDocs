@@ -5,34 +5,35 @@ icon: document-text
 order: 3
 ---
 
-Everything on this page is Markdown. It works in `.mdx` and in `.md` files, and [Markdown, MDX and Astro](/docs/writing/markdown-and-mdx) explains the difference. Each part shows what you write, and then what readers see.
+Everything on this page is Markdown. It works in `.mdx` and in `.md` files, and [Markdown, MDX and Astro](/docs/writing/markdown-and-mdx) explains the difference. Each box shows what readers see, and its Code tab has what you write.
 
-To see it all together with the components, open the [demonstration page](/docs/writing/demo).
+For what Markdown can't do, such as callouts, tabs and file trees, there are [components](/docs/components#for-docs-pages). To see it all together, open the [demonstration page](/docs/writing/demo).
 
 ## Text
 
-```md
+```md preview
 **Bold**, *italic*, ~~crossed out~~ and `inline code`.
 
 Leave an empty line to start a new paragraph.\
 End a line with a backslash to start a new line.
 ```
 
-**Bold**, *italic*, ~~crossed out~~ and `inline code`.
-
-Leave an empty line to start a new paragraph.\
-End a line with a backslash to start a new line.
-
 Straight quotation marks become curly ones by themselves, `--` becomes a dash and `...` becomes one character.
 
 ## Headings
 
-```md
+```md preview
 ## A main heading
+
+Some text.
 
 ### A smaller one
 
+Some more text.
+
 #### The smallest one
+
+And the rest.
 ```
 
 Start at level two, because the title of the page is level one. Levels two and three are in "On this page", and get a link of their own.
@@ -54,7 +55,7 @@ A web address on its own, such as https://astro.build, becomes a link too.
 
 ## Lists
 
-```md
+```md preview
 - An item
 - Another item
   - An item inside it
@@ -63,46 +64,29 @@ A web address on its own, such as https://astro.build, becomes a link too.
 2. The second step
 ```
 
-- An item
-- Another item
-  - An item inside it
-
-1. The first step
-2. The second step
-
-For steps with more than a line, use [`Steps`](/docs/writing/components#steps).
+For steps with more than a line, use [`Steps`](/docs/components/docs-pages/steps).
 
 With `[ ]` and `[x]`, a list has checkboxes. Readers can't change them.
 
-```md
+```md preview
 - [x] Install Stargazer
 - [ ] Find a dark place
 ```
-
-- [x] Install Stargazer
-- [ ] Find a dark place
 
 ## Quotations
 
-```md
+```md preview
 > A quotation starts with a greater-than sign.
 ```
-
-> A quotation starts with a greater-than sign.
 
 ## Tables
 
-```md
+```md preview
 | Place | Clear nights | Best month |
 | --- | :---: | ---: |
 | Reykjavik | 9 | January |
 | Tenerife | 24 | July |
 ```
-
-| Place | Clear nights | Best month |
-| --- | :---: | ---: |
-| Reykjavik | 9 | January |
-| Tenerife | 24 | July |
 
 The colons in the second line align a column: `:---:` in the center and `---:` at the right. On a phone, a table with three or more columns becomes a list, so nothing scrolls to the side.
 
@@ -122,7 +106,7 @@ This image is `public/images/settings.png`.
 
 Name the language after the opening backticks to color the code. Add a `title` to show a file name.
 
-````md
+````md preview
 ```ts title="greet.ts"
 export function greet(name: string) {
 	return `Hello, ${name}`;
@@ -130,71 +114,62 @@ export function greet(name: string) {
 ```
 ````
 
-```ts title="greet.ts"
-export function greet(name: string) {
-	return `Hello, ${name}`;
-}
-```
-
 Every block has a copy button. Long lines wrap, and such a block also has a button to turn that off. [Shiki](https://shiki.style/languages) lists the languages. The colors come from [your theme](/docs/customize/create-a-theme#code).
+
+To point at a line, add its number in braces after the language: ` ```ts {2} `. [Code blocks](/docs/components/docs-pages/code-blocks) explains this and everything else that a block can do.
 
 ### Commands
 
 With `sh`, `bash` or `shell`, the block looks like a terminal. A single command also gets a `$`, which isn't copied.
 
-````md
+````md preview
 ```sh
 npm install
 ```
 ````
-
-```sh
-npm install
-```
 
 ### Changes
 
 With `diff`, lines that start with `+` and `-` are green and red.
 
-````md
+````md preview
 ```diff
 - place: "London"
 + place: "Reykjavik"
 ```
 ````
 
-```diff
-- place: "London"
-+ place: "Reykjavik"
-```
-
 ### Previews
 
-An `astro` block with `preview` shows its result. See [Previews](/docs/writing/components#previews).
+A block of `mdx`, `md` or `astro` with `preview` shows its result, like the boxes on this page. See [Previews](/docs/components/docs-pages/previews).
 
 ## Footnotes
 
-```md
+```md preview
 The first forecast was wrong.[^1]
 
 [^1]: It rained.
 ```
 
-The number leads to the note at the bottom of the page, and the note leads back.
+The number leads to the note, and the note leads back. On a page, all notes are at the bottom.
 
 ## A line
 
 Three dashes with an empty line above and below draw a line across the page.
 
-```md
+```md preview {3}
+The last night of the trip was clear.
+
 ---
+
+A few notes about the camera.
 ```
 
 ## Parts that open
 
 Hide details that few people need. They open on a click.
 
-```md
+```md preview
 <details>
 <summary>Which coordinates can I use?</summary>
 
@@ -202,13 +177,6 @@ Decimal ones, such as `64.15, -21.94`. You can use **Markdown** here.
 
 </details>
 ```
-
-<details>
-<summary>Which coordinates can I use?</summary>
-
-Decimal ones, such as `64.15, -21.94`. You can use **Markdown** here.
-
-</details>
 
 Keep the empty lines, so that the text is read as Markdown.
 

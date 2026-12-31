@@ -7,13 +7,24 @@ order: 2
 
 A website often needs a few pages that are not documentation: prices, a privacy notice, a page about the team. They have your header and footer, and no sidebar.
 
-Make a folder named `pages` next to the config file. Each file in it is a page, and its name is its address: `pages/pricing.astro` is at `/pricing`, and `pages/about/team.mdx` is at `/about/team`.
+Make a folder named `pages` next to the config file. Each file in it is a page, and its name is its address:
+
+<FileTree>
+
+- celestialdocs.config.ts
+- index.astro
+- **pages/**
+  - pricing.astro Is at `/pricing`
+  - about/
+    - team.mdx Is at `/about/team`
+
+</FileTree>
 
 There are two kinds, and the content decides which one you need.
 
 ## A page to read
 
-Use MDX for text. The page gets a title, and you can use Markdown and the [page components](/docs/writing/components):
+Use MDX for text. The page gets a title, and you can use Markdown and the [components for docs pages](/docs/components#for-docs-pages):
 
 ```mdx title="pages/privacy.mdx"
 ---
@@ -51,7 +62,7 @@ import { Page, Section, Text, Title } from "celestialdocs/components";
 
 You can write the home page in MDX as well. Name it `index.mdx` in place of `index.astro`, and add `landing: true`, which uses the full width and shows no title. In this kind of file, all blocks work without an import:
 
-```mdx title="index.mdx"
+```mdx title="index.mdx" {2}
 ---
 landing: true
 ---

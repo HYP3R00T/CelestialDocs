@@ -1,26 +1,20 @@
 ---
 title: Demonstration page
-description: Everything that a page can hold, in one place. Look for what you like, and copy the code below it.
+description: Everything that a page can hold, in one place. Look for what you like, and copy its code.
 icon: slide-text
 order: 5
 ---
 
-import { Button, Icon, Visual } from "celestialdocs/components";
+This page exists to be looked at. Each box shows something, and its Code tab has what you write for it. Copy what you need into a page of your own.
 
-This page exists to be looked at. Each part shows something first, and then the code that made it. Copy what you need into a page of your own.
-
-All of it is ordinary MDX, in [this file](https://github.com/HYP3R00T/CelestialDocs/blob/main/docs/content/writing/demo.mdx). For explanations, see [Text and formatting](/docs/writing/markdown) and [Page components](/docs/writing/components).
+All of it is ordinary MDX, in [this file](https://github.com/HYP3R00T/CelestialDocs/blob/main/docs/content/writing/demo.mdx). For explanations, see [Text and formatting](/docs/writing/markdown) and [Components](/docs/components#for-docs-pages).
 
 ## Text
 
-A paragraph is a few lines of text. It can have **bold** words for what matters, *italic* ones for emphasis, ~~words that are no longer true~~, and `code` such as a file name. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search.
+A paragraph is a few lines of text. It can have words that stand out, and names of files or keys.
 
-An empty line starts a new paragraph.\
-A backslash at the end only starts a new line.
-
-```mdx
-A paragraph can have **bold** words, *italic* ones, ~~crossed out~~ ones
-and `code`. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search.
+```mdx preview
+A paragraph can have **bold** words for what matters, *italic* ones for emphasis, ~~words that are no longer true~~, and `code` such as a file name. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search.
 
 An empty line starts a new paragraph.\
 A backslash at the end only starts a new line.
@@ -28,36 +22,33 @@ A backslash at the end only starts a new line.
 
 ## Headings
 
-The heading above is at level two. Below are the two smaller ones.
+Levels two and three are in "On this page", at the right. Level four splits a long part, and isn't there.
 
-### A heading at level three
-
-Levels two and three are in "On this page", at the right.
-
-#### A heading at level four
-
-Use it to split a long part. It isn't in "On this page".
-
-```mdx
+```mdx preview
 ## A heading at level two
 
+Some text.
+
 ### A heading at level three
 
+Some more text.
+
 #### A heading at level four
+
+And the rest.
 ```
 
 ## Links
 
-You can lead people to [another page](/docs/writing/pages), to [a heading on this page](#tables), or to [another website](https://astro.build). An address such as https://astro.build becomes a link by itself.
+They lead to another page, to a heading or to another website. An address becomes a link by itself.
 
-```mdx
-[Another page](/docs/writing/pages)
-[A heading on this page](#tables)
-[Another website](https://astro.build)
+```mdx preview
+You can lead people to [another page](/docs/writing/pages), to [a heading on this page](#tables), or to [another website](https://astro.build). An address such as https://astro.build becomes a link too.
 ```
 
 ## Lists
 
+```mdx preview
 - Things without an order
 - Each line starts with a dash
   - Two more spaces put an item inside another
@@ -69,26 +60,11 @@ You can lead people to [another page](/docs/writing/pages), to [a heading on thi
 
 - [x] Something that is done
 - [ ] Something that isn't
-
-```mdx
-- Things without an order
-- Each line starts with a dash
-  - Two more spaces put an item inside another
-
-1. Things that happen in order
-2. Each line starts with a number
-
-- [x] Something that is done
-- [ ] Something that isn't
 ```
 
 ## Quotations
 
-> The best telescope is the one that you take outside.
->
-> A quotation can have more than one paragraph.
-
-```mdx
+```mdx preview
 > The best telescope is the one that you take outside.
 >
 > A quotation can have more than one paragraph.
@@ -96,15 +72,9 @@ You can lead people to [another page](/docs/writing/pages), to [a heading on thi
 
 ## Tables
 
-| Place | Clear nights | Best month |
-| --- | :---: | ---: |
-| Reykjavik | 9 | January |
-| Tenerife | 24 | July |
-| Atacama | 27 | May |
-
 The colons in the second line put a column in the center or at the right.
 
-```mdx
+```mdx preview {2}
 | Place | Clear nights | Best month |
 | --- | :---: | ---: |
 | Reykjavik | 9 | January |
@@ -114,11 +84,9 @@ The colons in the second line put a column in the center or at the right.
 
 ## Images
 
-![A crescent moon and stars above dark mountains](/images/night-sky.svg)
-
 The words in the square brackets describe the image for people who can't see it. The file is in the `public` folder.
 
-```mdx
+```mdx preview
 ![A crescent moon and stars above dark mountains](/images/night-sky.svg)
 ```
 
@@ -126,14 +94,7 @@ The words in the square brackets describe the image for people who can't see it.
 
 With a language after the backticks, the code gets colors. A `title` shows the name of the file.
 
-```ts title="forecast.ts"
-export function isClear(clouds: number, moon: number) {
-	// Clouds matter more than the moon.
-	return clouds < 0.2 && moon < 0.5;
-}
-```
-
-````mdx
+````mdx preview
 ```ts title="forecast.ts"
 export function isClear(clouds: number, moon: number) {
 	// Clouds matter more than the moon.
@@ -142,13 +103,35 @@ export function isClear(clouds: number, moon: number) {
 ```
 ````
 
+### Lines and words that matter
+
+Numbers in braces highlight lines, and slashes highlight a word.
+
+````mdx preview
+```ts title="stargazer.config.ts" {3} /Reykjavik/
+export default {
+	place: "Reykjavik",
+	alerts: "sms",
+};
+```
+````
+
+### Line numbers
+
+They start at 1, or at the number that you give. Lines to highlight are named by the number beside them.
+
+````mdx preview
+```ts title="alerts.ts" numbers=42 {44}
+export async function alert(place: string) {
+	const sky = await forecast(place);
+	if (isClear(sky.clouds)) send(`Clear sky over ${place}`);
+}
+```
+````
+
 ### A command
 
-```sh
-npm install --global stargazer
-```
-
-````mdx
+````mdx preview
 ```sh
 npm install --global stargazer
 ```
@@ -156,12 +139,7 @@ npm install --global stargazer
 
 ### What changed
 
-```diff
-- place: "London"
-+ place: "Reykjavik"
-```
-
-````mdx
+````mdx preview
 ```diff
 - place: "London"
 + place: "Reykjavik"
@@ -170,6 +148,7 @@ npm install --global stargazer
 
 ## Callouts
 
+```mdx preview
 <Callout>This is a note. It adds something that is good to know.</Callout>
 
 <Callout type="tip" title="A tip can have a title">It suggests a better way.</Callout>
@@ -183,38 +162,12 @@ A warning prevents a mistake. A callout can hold a list too:
 
 </Callout>
 
-```mdx
-<Callout>This is a note. It adds something that is good to know.</Callout>
-
-<Callout type="tip" title="A tip can have a title">It suggests a better way.</Callout>
-
-<Callout type="warning" title="Before you update">
-
-A warning prevents a mistake. A callout can hold a list too:
-
-- Make a copy of `content`
-- Make a copy of the config file
-
-</Callout>
+<Callout type="danger">This one is for what can't be undone, such as lost data.</Callout>
 ```
 
 ## Steps
 
-<Steps>
-
-1. Find a dark place, away from the city.
-
-2. Ask for the forecast.
-
-    ```sh
-    stargazer tonight
-    ```
-
-3. Wait twenty minutes, until your eyes are used to the dark.
-
-</Steps>
-
-````mdx
+````mdx preview
 <Steps>
 
 1. Find a dark place, away from the city.
@@ -230,38 +183,81 @@ A warning prevents a mistake. A callout can hold a list too:
 </Steps>
 ````
 
+## Tabs
+
+Each reader sees the version for their own tools. The choice stays, here and on other pages.
+
+````mdx preview
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm install stargazer
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm add stargazer
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun add stargazer
+	```
+
+	</Tab>
+</Tabs>
+````
+
+## Folders and files
+
+```mdx preview
+<FileTree>
+
+- stargazer/
+  - src/
+    - **alerts.ts** The file that you create
+    - ...
+  - package.json
+
+</FileTree>
+```
+
+## Badges
+
+```mdx preview
+The `watch` command <Badge type="tip">New</Badge> can still change <Badge type="note">Beta</Badge>, and you don't need it <Badge>Optional</Badge>. The `sky` command <Badge type="warning">Deprecated</Badge> works for now, and `moon` <Badge type="danger">Removed</Badge> doesn't.
+```
+
 ## Cards
 
+```mdx preview
 <CardGrid>
 	<Card title="With an icon" href="/docs/components/basics/icon" icon="star">
 		Any of the Fluent icons works.
 	</Card>
-	<Card title="Without one" href="/docs/writing/components#cards">
-		A card always leads to another page.
+	<Card title="Without one" href="/docs/components/docs-pages/cards">
+		The icon is optional.
 	</Card>
 </CardGrid>
+```
 
-```mdx
+Without `href`, a card isn't a link. It only shows something.
+
+```mdx preview
 <CardGrid>
-	<Card title="With an icon" href="/docs/components/basics/icon" icon="star">
-		Any of the Fluent icons works.
-	</Card>
-	<Card title="Without one" href="/docs/writing/components#cards">
-		A card always leads to another page.
-	</Card>
+	<Card title="Clouds" icon="weather-cloudy">Checked every hour.</Card>
+	<Card title="Moon" icon="weather-moon">When it rises and sets.</Card>
 </CardGrid>
 ```
 
 ## Parts that open
 
-<details>
-<summary>Which coordinates can I use?</summary>
-
-Decimal ones, such as `64.15, -21.94`. There can be **anything** in here, also code and lists.
-
-</details>
-
-```mdx
+```mdx preview
 <details>
 <summary>Which coordinates can I use?</summary>
 
@@ -272,7 +268,7 @@ Decimal ones, such as `64.15, -21.94`. There can be **anything** in here, also c
 
 ## Previews
 
-This shows a piece of Astro code and its result. The tabs switch between them.
+All the boxes on this page are previews: write an example once, and readers see its result and its code. With `astro` in place of `mdx`, it shows Astro code:
 
 ```astro preview small
 ---
@@ -281,6 +277,8 @@ import { Button } from "celestialdocs/components";
 
 <Button href="/docs" solid arrow>Plan your first night</Button>
 ```
+
+This is what the page has for it:
 
 ````mdx
 ```astro preview small
@@ -294,45 +292,29 @@ import { Button } from "celestialdocs/components";
 
 ## Blocks from the home page
 
-A few blocks also fit between paragraphs. They need an import at the top of the page:
-
-```mdx
-import { Button, Icon, Visual } from "celestialdocs/components";
-```
+A few blocks also fit between paragraphs. They need an import, which goes at the top of your page, below the lines with the title.
 
 ### An icon
 
-Look for the <Icon name="weather-moon" size={18} class="inline-block align-[-3px] text-purple" /> in the forecast.
+```mdx preview
+import { Icon } from "celestialdocs/components";
 
-```mdx
 Look for the <Icon name="weather-moon" size={18} class="inline-block align-[-3px] text-purple" /> in the forecast.
 ```
 
 ### A button
 
-<Button href="/docs/quickstart" solid arrow>Get started</Button>
+```mdx preview
+import { Button } from "celestialdocs/components";
 
-```mdx
 <Button href="/docs/quickstart" solid arrow>Get started</Button>
 ```
 
 ### A picture made of text
 
-<div class="rounded-xl border bg-raised p-5">
-	<Visual
-		visual={{
-			type: "terminal",
-			command: "stargazer tonight",
-			lines: [
-				{ text: "Clouds", detail: "none" },
-				{ text: "Moon", detail: "sets at 22:40" },
-				{ text: "Best time", detail: "23:00 to 03:00" },
-			],
-		}}
-	/>
-</div>
+```mdx preview
+import { Visual } from "celestialdocs/components";
 
-```mdx
 <div class="rounded-xl border bg-raised p-5">
 	<Visual
 		visual={{
@@ -352,15 +334,10 @@ Look for the <Icon name="weather-moon" size={18} class="inline-block align-[-3px
 
 ## Your own HTML
 
+```mdx preview
 <div class="rounded-xl border bg-raised p-5">
 	<p class="font-medium text-ink">This box is plain HTML.</p>
 	<p class="mt-1 text-sm text-ink-muted">Its colors follow the theme. Change the theme in the header to see it.</p>
-</div>
-
-```mdx
-<div class="rounded-xl border bg-raised p-5">
-	<p class="font-medium text-ink">This box is plain HTML.</p>
-	<p class="mt-1 text-sm text-ink-muted">Its colors follow the theme.</p>
 </div>
 ```
 
@@ -368,25 +345,25 @@ The classes are from [Tailwind CSS](https://tailwindcss.com/docs), and [Colors a
 
 ## A line
 
-The line below separates two parts that have nothing to do with each other.
+It separates two parts that have nothing to do with each other.
+
+```mdx preview {3}
+The last night of the trip was clear.
 
 ---
 
-```mdx
----
+A few notes about the camera.
 ```
 
 Leave an empty line above it. Without one, the text above becomes a heading.
 
 ## Footnotes
 
-A footnote keeps a detail out of the way.[^1] The number leads to the bottom of the page, and the arrow there leads back.[^moon]
+A footnote keeps a detail out of the way. The number leads to the note, and the arrow there leads back. On a page, all notes are at the bottom.
 
-[^1]: Like this one.
+```mdx preview
+The sky was clear for nine nights.[^1] The best one was the last.[^moon]
+
+[^1]: In January, away from the city.
 [^moon]: A footnote can have a name. Readers still see a number.
-
-```mdx
-A footnote keeps a detail out of the way.[^1]
-
-[^1]: Like this one.
 ```

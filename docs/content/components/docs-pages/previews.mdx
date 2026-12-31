@@ -1,0 +1,117 @@
+---
+title: Previews
+description: An example and its code in one box, with a tab for each.
+icon: play
+order: 8
+---
+
+People want to see a thing before they read its code. Mark a code block with `preview`, and they get both: the result first, and the code one click away.
+
+You write the example once. The result is made from it, so the two can never disagree, and it follows the theme of the reader.
+
+## Markdown and components
+
+With `mdx`, the box shows a part of a page: text, a table, [tabs](/docs/components/docs-pages/tabs) or any other component. Use it to show the people who write your docs how something is done.
+
+```mdx preview
+<Callout type="tip">Bring a **red light**. It keeps your eyes used to the dark.</Callout>
+```
+
+This is what the page has for it:
+
+````mdx /preview/
+```mdx preview
+<Callout type="tip">Bring a **red light**. It keeps your eyes used to the dark.</Callout>
+```
+````
+
+- **To show a code block in the example**, put four backticks around it in place of three. The fence outside has to be longer than the one inside.
+- **Components of your own** need an `import`, which goes into the example too. Its path is the same as in the rest of the page.
+- **Headings** in an example stay out of "On this page".
+- **Links** lead nowhere, so people can click around safely. Those to a place on the same page work.
+
+`md` does the same as `mdx`, for examples that are only text. A preview can't have another one inside.
+
+## Astro code
+
+With `astro`, the box shows what a component or a block of the [home page](/docs/components#for-the-home-page) looks like. It works for [your own components](/docs/components/docs-pages/your-own) too.
+
+```astro preview small height=122
+---
+import { Actions, Button } from "celestialdocs/components";
+---
+
+<Actions>
+	<Button href="/docs" solid arrow>Plan your first night</Button>
+</Actions>
+```
+
+````mdx /preview small height=122/
+```astro preview small height=122
+---
+import { Actions, Button } from "celestialdocs/components";
+---
+
+<Actions>
+	<Button href="/docs" solid arrow>Plan your first night</Button>
+</Actions>
+```
+````
+
+### Two sizes
+
+**`preview small`** shows a single component close to its real size, with some space around it. That is the one above.
+
+**`preview`** alone is for a part of a page. It has the width of a computer screen and is scaled down to fit:
+
+```astro preview height=520 {6}
+---
+import { Actions, Button, Hero, Title } from "celestialdocs/components";
+---
+
+<Hero>
+	<Title>Hello there.</Title>
+	<Actions>
+		<Button href="/docs" solid arrow>Read the docs</Button>
+	</Actions>
+</Hero>
+```
+
+````mdx
+```astro preview height=520 {6}
+---
+import { Actions, Button, Hero, Title } from "celestialdocs/components";
+---
+
+<Hero>
+	<Title>Hello there.</Title>
+	<Actions>
+		<Button href="/docs" solid arrow>Read the docs</Button>
+	</Actions>
+</Hero>
+```
+````
+
+Open its Code tab, and the title is [highlighted](/docs/components/docs-pages/code-blocks#highlight-lines). That works here as in any other block.
+
+### Write the code
+
+- Write it as if it were your home page. In package mode, a component of yours is at `./components/Name.astro`. In source mode, it is at `../components/Name.astro`.
+- [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup.
+- Links lead nowhere, so people can click around safely. The button at the top right opens the preview at full size.
+
+## Where they work
+
+Previews work in `.mdx` pages, and not in `.md`. For other languages, show the code and then an image or a description of the result.
+
+## Options
+
+These go after `preview`, in any order. The first two are for `astro` only.
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `small` | Shows a single component close to its real size, with space around it | The width of a computer screen |
+| `height=600` | Sets the height in pixels, so the page doesn't move while it loads | Measured in the browser |
+| `title="A button"` | Names the preview for screen readers | The heading above it |
+| `{2,4-6}` and `/word/` | Highlight lines and words in the Code tab | None |
+| `numbers` or `numbers=42` | Shows [line numbers](/docs/components/docs-pages/code-blocks#number-the-lines) in the Code tab | No numbers |

@@ -1,19 +1,50 @@
 ---
 title: Overview
-description: What a home page is made of, and where to start.
+description: Everything that you can put on a page, for your documentation and for your home page.
 icon: puzzle-piece
 ---
 
-The components in this section are blocks for your home page and your [other pages](/docs/customize/other-pages). They need the width of the whole page. For callouts, steps and cards in your documentation, see [Page components](/docs/writing/components). [Which components go where](/docs/writing/markdown-and-mdx#which-components-go-where) explains the difference.
+Components are the parts that plain text doesn't have: a warning that stands out, tabs for different tools, a large title with a picture beside it. You write them like HTML tags with a capital letter, and the website takes care of how they look in every theme and on every screen.
 
-There are two kinds of blocks:
+There are two sets, because the two kinds of pages have different jobs:
+
+- **[For docs pages](#for-docs-pages).** They help people read. They fit into a column of text, and you use them in any `.mdx` page without an import.
+- **[For the home page](#for-the-home-page).** They make an impression. They use the full width, and you import them in `index.astro`.
+
+[Which components go where](/docs/writing/markdown-and-mdx#which-components-go-where) explains why they are apart, and how to use one in the place of the other.
+
+## For docs pages
+
+Write the tag in a page, and it works. The Code tab shows all that it takes:
+
+```mdx preview
+<Callout type="tip">Bring a red light. It keeps your eyes used to the dark.</Callout>
+```
+
+| You want to | Use |
+| --- | --- |
+| Make sure that nobody misses something | [Callout](/docs/components/docs-pages/callout) |
+| Lead people through a task, one thing at a time | [Steps](/docs/components/docs-pages/steps) |
+| Show the same thing for npm and pnpm, or for macOS and Windows | [Tabs](/docs/components/docs-pages/tabs) |
+| Send people to the next page, or show a few facts side by side | [Cards](/docs/components/docs-pages/cards) |
+| Show which file goes in which folder | [File tree](/docs/components/docs-pages/file-tree) |
+| Mark something as new, beta or deprecated | [Badge](/docs/components/docs-pages/badge) |
+| Show code, and point at the line that matters | [Code blocks](/docs/components/docs-pages/code-blocks) |
+| Show an example together with its code | [Previews](/docs/components/docs-pages/previews) |
+| Do something else | [Your own components](/docs/components/docs-pages/your-own) |
+
+Most of a good page is still text. Use a component where it saves the reader time, not to fill a page with boxes. The [demonstration page](/docs/writing/demo) shows all of them together, with their code.
+
+## For the home page
+
+These are blocks for your [home page](/docs/customize/landing-page) and your [other pages](/docs/customize/other-pages). There are two kinds:
 
 - **Presets** are finished pieces of a page, such as a hero or a list of features. Copy one and change the text.
 - **Basics** are the small components that every preset is made of, such as a title, a button or a picture. Use them to change a preset or to build your own.
 
 A preset is only code to copy. Nothing in it is hidden, so you can move, remove or add any part.
 
-## Put a page together
+### Put a page together
 
 Your home page is `index.astro`. Paste the presets that you want inside `<Page>`, from top to bottom:
 
@@ -51,7 +82,7 @@ import { Actions, Button, Cta, Feature, FeatureGrid, FeatureIcon, Hero, Page, Se
 
 To move something, move its tag. To remove it, delete the tag. Your editor lists the options of each component as you write.
 
-## Which one do I need?
+### Which block do I need?
 
 | You want to | Use |
 | --- | --- |
@@ -66,7 +97,7 @@ To move something, move its tag. To remove it, delete the tag. Your editor lists
 
 Four or five of these make a complete page. More is rarely better.
 
-### Pages that work
+#### Pages that work
 
 These orders are a good start:
 
@@ -76,7 +107,7 @@ These orders are a good start:
 
 Links in the previews lead nowhere, so you can click around safely. The button at the top right of a preview opens it at full size.
 
-## Every component
+### Every block
 
 This is everything that you can import from `celestialdocs/components`. Each page has the options and an example.
 
@@ -85,7 +116,7 @@ This is everything that you can import from `celestialdocs/components`. Each pag
 | [Page and sections](/docs/components/basics/layout) | `Page`, `Section`, `SectionColumns`, `SectionColumn`, `Hero`, `HeroColumns`, `HeroColumn`, `Cta` |
 | [Titles and text](/docs/components/basics/text) | `Title`, `Text`, `SectionEyebrow`, `SectionNote` |
 | [Button](/docs/components/basics/button) | `Button`, `Actions` |
-| [Badge](/docs/components/basics/badge) | `HeroBadge` |
+| [Hero badge](/docs/components/basics/badge) | `HeroBadge` |
 | [Icon](/docs/components/basics/icon) | `Icon` |
 | [Picture](/docs/components/basics/picture) | `Visual`, `HeroPicture`, `FeaturePicture`, `TourPicture` |
 | [Background](/docs/components/basics/background) | `HeroBackground`, `CtaBackground` |
@@ -99,7 +130,7 @@ This is everything that you can import from `celestialdocs/components`. Each pag
 
 Every one except `Page` also takes a `class`, to [change how it looks](/docs/components/basics/colors#change-how-a-component-looks).
 
-## Build your own
+### Build your own
 
 When no preset fits, put a [section](/docs/components/basics/layout#section) on the page and fill it with basics and your own HTML. They can be mixed freely. [Colors and fonts](/docs/components/basics/colors) lists what matches the rest of the website.
 

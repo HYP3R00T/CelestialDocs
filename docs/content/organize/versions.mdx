@@ -15,20 +15,22 @@ Most projects don't need this at the start. Add it when a release changes so muc
 
 The stable version stays in `content`, at `/docs`. Each other version has a folder in `versions`, next to `content`, with the same layout.
 
-```text title="A project with versions"
-content/
-  index.mdx
-  install.mdx
-versions/
-  next/
-    index.mdx
-    install.mdx
-  v1.9/
-    index.mdx
-    install.mdx
-  v1.8/
-    index.mdx
-```
+<FileTree>
+
+- content/ The stable version
+  - index.mdx
+  - install.mdx
+- versions/
+  - next/
+    - index.mdx
+    - install.mdx
+  - v1.9/
+    - index.mdx
+    - install.mdx
+  - v1.8/
+    - index.mdx
+
+</FileTree>
 
 List the versions in the config file, newest first.
 

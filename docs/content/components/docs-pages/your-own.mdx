@@ -1,0 +1,61 @@
+---
+title: Your own components
+description: Make a component when none of the others fits, and use it in any page.
+icon: puzzle-piece
+order: 9
+---
+
+When you need something that isn't here, or write the same piece of HTML for the third time, make a component. It is one small file, and then a tag like the others.
+
+## Create the file
+
+A component is an `.astro` file with some HTML, and it can take values from the page. Put it in a folder named `components`, next to the config file:
+
+<FileTree>
+
+- celestialdocs.config.ts
+- components/
+  - **Price.astro**
+- content/
+  - guides/
+    - install.mdx The page that uses it
+    - ...
+
+</FileTree>
+
+```astro title="components/Price.astro" {2,6}
+---
+const { amount } = Astro.props;
+---
+
+<p class="rounded-xl border bg-raised p-4">
+	It costs <strong class="text-accent">{amount}</strong> a month.
+</p>
+```
+
+Between the dashes, the component takes `amount` from the tag. Below them, `{amount}` puts it in the text. The classes are from [Tailwind CSS](https://tailwindcss.com/docs), and [Colors and fonts](/docs/components/basics/colors) lists those that follow the theme.
+
+## Use it in a page
+
+Import it below the lines with the title, and then write it like any other component:
+
+```mdx title="content/guides/install.mdx" {6,8}
+---
+title: Install
+description: Get Stargazer on your computer.
+---
+
+import Price from "../../components/Price.astro";
+
+<Price amount="$5" />
+```
+
+The path starts at the page. From `content/guides`, two steps up lead to the folder with the config file, so it is `../../components`. In source mode, components are in `src/components`, so it is `../../src/components`.
+
+To pass on what is between the tags, put `<slot />` in the component where it should go. `<Price>For students</Price>` then shows its text there.
+
+## Use what is there
+
+- You can use blocks of the home page in a page too, with `import { Button } from "celestialdocs/components";`. [Some of them fit](/docs/writing/markdown-and-mdx#blocks-that-fit-in-a-documentation-page) between paragraphs.
+- In your [other pages](/docs/customize/other-pages), MDX files need no import for the blocks.
+- To change a component that comes with the website, such as the callout, use [source mode](/docs/going-further/source-mode), where you can edit its file.

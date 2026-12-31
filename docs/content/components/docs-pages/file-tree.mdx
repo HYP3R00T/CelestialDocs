@@ -1,0 +1,75 @@
+---
+title: File tree
+description: Folders and files as people see them in their editor, written as a list.
+icon: folder-open
+order: 5
+---
+
+"Create `alerts.ts` in `src/lib`, next to `places.ts`" is hard to picture. A file tree shows it: which folder is in which, what is new, and what each file is for.
+
+```mdx preview
+<FileTree>
+
+- stargazer/
+  - src/
+    - lib/
+      - **alerts.ts** The file that you create
+      - places.ts
+    - index.ts
+  - public/
+  - package.json
+
+</FileTree>
+```
+
+You write it as a list with dashes. Two more spaces put a file inside the folder above it.
+
+Readers can close a folder that they don't care about, with a click or with <kbd>Enter</kbd>. Each file gets an icon that follows its ending, such as `.ts`, `.md` or `.png`.
+
+## What you can write in a line
+
+**A folder** ends with a slash, such as `public/`. If there is something inside it, it is a folder with or without the slash.
+
+**A comment** is everything after the name. It stands at the right edge, or below the name where there is no room, such as on a phone. Keep it to a few words, and use it only for the files that need one.
+
+**Two stars around the name** highlight the line. Point at the file that the text is about, or at the ones that are new. One or two are enough.
+
+**Three dots** stand for files that you leave out. They tell people that their folder has more in it than the picture, and that this is fine.
+
+```mdx preview
+<FileTree>
+
+- content/ Your pages
+  - index.mdx
+  - guides/
+    - **install.mdx** Has `order: 1`
+    - ...
+- ...
+
+</FileTree>
+```
+
+### Names with spaces or signs
+
+The name ends at the first space. If the name itself has one, or has signs that mean something in Markdown or MDX, such as `_`, `[` or `{`, put it in backticks:
+
+```mdx preview
+<FileTree>
+
+- pages/
+  - `First Night.mdx`
+  - `[...slug].astro` Every other address
+  - `__init__.py`
+
+</FileTree>
+```
+
+## When to use it
+
+Show a tree when the place of a file matters: a new project, a folder that people have to create, a structure that they should follow. Leave out what doesn't matter for the point that you are making. A tree with six lines is understood at once, and one with forty is only looked at.
+
+For a single file, write its path in the sentence, or as the [title of the code block](/docs/components/docs-pages/code-blocks#name-the-file) that shows what is in it.
+
+## Options
+
+There are none. The list has everything. "Copy page" and the search get it as the list that you wrote.

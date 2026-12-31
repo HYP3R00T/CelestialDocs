@@ -1,0 +1,60 @@
+---
+title: Callout
+description: A box for the one thing on a page that readers should not miss.
+icon: comment
+order: 1
+---
+
+People skim. They jump to the command they need and skip the sentence that says to make a copy first. A callout puts that sentence in a colored box, so that it is seen even by those who read nothing else.
+
+```mdx preview
+<Callout type="warning" title="Before you update">Stop all alerts first. An update in the middle of the night can miss one.</Callout>
+```
+
+## Choose a type
+
+The type sets the color and the icon. It tells readers how serious it is before they have read a word, so choose it by what happens to someone who skips the box.
+
+```mdx preview
+<Callout>Forecasts are updated every hour.</Callout>
+
+<Callout type="tip">Add a second place, and Stargazer compares them for you.</Callout>
+
+<Callout type="warning">Without a time zone, alerts arrive at the wrong hour.</Callout>
+
+<Callout type="danger">This deletes every saved place. There is no way to get them back.</Callout>
+```
+
+- **`note`** adds something that is good to know. Nothing goes wrong without it. This is the default, so you can leave `type` out.
+- **`tip`** shows a better or quicker way. Skipping it costs some comfort.
+- **`warning`** prevents a mistake. Skipping it costs time, but it can be repaired.
+- **`danger`** is for what can't be undone: lost data, a bill, a door left open for strangers. Keep it for that, so that people still stop when they see it.
+
+## Write more than a sentence
+
+A callout can hold everything that a page can: lists, links, even code. Leave an empty line after the opening tag and before the closing one. That tells the website to read what is between them as Markdown.
+
+```mdx preview {2,6}
+<Callout type="tip" title="Good places to start">
+
+- A hill outside the city
+- The coast, looking away from the harbor
+- Any [place without street lights](https://darksky.org)
+
+</Callout>
+```
+
+If it grows past a few lines, it is a section of its own. Give it a heading instead.
+
+## When to leave it out
+
+One callout on a page stands out. With five, none of them does, and people learn to look past the boxes. Before you add one, try to put the sentence in the right place: "Make a copy, then run the update" needs no box, because nobody can miss the first half.
+
+## Options
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `type` | `note`, `tip`, `warning` or `danger` | `note` |
+| `title` | A few words above the text | Left out |
+
+Screen readers say the type before the text. "Copy page" and the search keep it too, so "Danger" is not lost when the color is.

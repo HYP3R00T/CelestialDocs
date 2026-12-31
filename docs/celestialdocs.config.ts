@@ -84,11 +84,12 @@ export default defineConfig({
 		{
 			label: "Components",
 			icon: "puzzle-piece",
-			hint: "Home page",
+			hint: "Ready to use",
 			groups: [
 				"components/index",
-				{ label: "Presets", folder: "components/presets" },
-				{ label: "Basics", folder: "components/basics" },
+				{ label: "For docs pages", folder: "components/docs-pages" },
+				{ label: "Home page: presets", folder: "components/presets" },
+				{ label: "Home page: basics", folder: "components/basics" },
 			],
 		},
 		{

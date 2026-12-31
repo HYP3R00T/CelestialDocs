@@ -11,9 +11,29 @@ New versions bring improvements and fixes. How you get them depends on the mode,
 
 The whole website is in one package, so an update is one command. Run it in the folder with your `package.json`:
 
-```sh
-npm install --save-dev celestialdocs@latest
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm install --save-dev celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm add --save-dev celestialdocs@latest
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun add --dev celestialdocs@latest
+	```
+
+	</Tab>
+</Tabs>
 
 Your pages, your home page and your config file are not touched. Afterwards:
 
@@ -49,8 +69,28 @@ To make this easier, keep your own changes small, and put new things in files of
 
 The packages that the website uses are in your `package.json`. Update them like in any other project:
 
-```sh
-npm update
-```
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm update
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm update
+	```
+
+	</Tab>
+	<Tab label="Bun">
+
+	```sh
+	bun update
+	```
+
+	</Tab>
+</Tabs>
 
 This stays within the versions that fit together. Before you move to a new major version of Astro, read its [upgrade guide](https://docs.astro.build/en/upgrade-astro/).

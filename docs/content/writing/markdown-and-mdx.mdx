@@ -39,7 +39,7 @@ You can write HTML in a Markdown file, but no components. If you try, the websit
 
 An MDX file can do everything that Markdown can. On top of that, you can use components, which are written like HTML tags with a capital letter:
 
-```mdx title="content/guides/install.mdx"
+```mdx preview
 ---
 title: Install
 description: Get Stargazer on your computer.
@@ -54,19 +54,15 @@ You need **Node.js** first.
 </Callout>
 ```
 
-This is the result of the last part:
+The Code tab has the whole file. The lines between the dashes describe the page, so they are not in the text.
 
-<Callout type="tip" title="Not sure?">
-	Run `node --version` to see if you have it.
-</Callout>
-
-`Callout` needs no import, and neither do `Steps`, `Card` and `CardGrid`. They are there in every MDX page. You can also import more: blocks of the home page, or components that you made yourself.
+`Callout` needs no import, and neither do `Steps`, `Tabs`, `Card`, `FileTree` and `Badge`. They are there in every MDX page, and [Components](/docs/components#for-docs-pages) has a guide for each. You can also import more: blocks of the home page, or components that you made yourself.
 
 ## What changes when you rename .md to .mdx
 
 You can switch at any time: rename the file, and its address stays the same. Most text needs no change. These things behave differently:
 
-**You gain components.** Callouts, steps and cards work, code blocks can [show a preview](/docs/writing/components#previews), and `import` works.
+**You gain components.** Callouts, tabs and file trees work, code blocks can [show a preview](/docs/components/docs-pages/previews), and `import` works.
 
 **Pages also get a little nicer.** Headings get a link that readers can copy, and tables with three or more columns turn into a list on phones.
 
@@ -107,13 +103,13 @@ There are two differences to notice:
 
 CelestialDocs has two sets of components, and this is the reason why there are two:
 
-- **Page components** help people read. They fit into a column of text: `Callout`, `Steps`, `Card` and `CardGrid`, and code previews.
-- **Blocks** make an impression. They use the full width of the home page: `Hero`, `Feature`, `Tour` and [many more](/docs/components).
+- **[Components for docs pages](/docs/components#for-docs-pages)** help people read. They fit into a column of text: `Callout`, `Steps`, `Tabs`, `Card`, `FileTree`, `Badge` and code previews.
+- **[Components for the home page](/docs/components#for-the-home-page)**, or blocks, make an impression. They use the full width: `Hero`, `Feature`, `Tour` and many more.
 
 | | Documentation pages, `.mdx` | Home page, `index.astro` | Other pages, `.mdx` |
 | --- | --- | --- | --- |
 | Markdown | Yes | No, use HTML | Yes |
-| Page components | Yes, without an import | No | Yes, without an import |
+| Components for docs pages | Yes, without an import | No | Yes, without an import |
 | Blocks | A few, with an import | Yes, with an import | Yes, without an import |
 | Your own components | Yes, with an import | Yes, with an import | Yes, with an import |
 | HTML and Tailwind CSS classes | Yes | Yes | Yes |
@@ -143,9 +139,9 @@ You are ready to start.
 
 `Page`, `Hero`, `Section` and `Cta` are the frame of a home page. Leave them out of the documentation, which has its own frame.
 
-### If you want page components on the home page
+### If you want a callout or tabs on the home page
 
-They only work in MDX, and the home page can be MDX too. Use `index.mdx` in place of `index.astro`, and you have Markdown, page components and all blocks in one file. [Other pages](/docs/customize/other-pages#a-home-page-in-mdx) shows how.
+Components for docs pages only work in MDX, and the home page can be MDX too. Use `index.mdx` in place of `index.astro`, and you have Markdown and all components in one file. [Other pages](/docs/customize/other-pages#a-home-page-in-mdx) shows how.
 
 ## See it all in one place
 
@@ -153,7 +149,7 @@ They only work in MDX, and the home page can be MDX too. Use `index.mdx` in plac
 	<Card title="Demonstration page" href="/docs/writing/demo" icon="slide-text">
 		Everything that a page can hold, with its code.
 	</Card>
-	<Card title="Home page blocks" href="/docs/components" icon="puzzle-piece">
-		Every block, with a live preview.
+	<Card title="Components" href="/docs/components" icon="puzzle-piece">
+		Each one with its options, and when to use it.
 	</Card>
 </CardGrid>

@@ -1,0 +1,46 @@
+---
+title: Steps
+description: A numbered list for things that people do one after the other.
+icon: text-number-list
+order: 2
+---
+
+Instructions are read with one eye on the screen and one on the keyboard. `Steps` gives each step a clear number and some room, so that people find their place again after every command.
+
+````mdx preview
+<Steps>
+
+1. Find a dark place, away from the city.
+
+2. Ask for the forecast.
+
+    ```sh
+    stargazer tonight
+    ```
+
+3. Wait twenty minutes, until your eyes are used to the dark.
+
+    Look at a red light if you need one. White light makes you start again.
+
+</Steps>
+````
+
+It is an ordinary numbered list with `<Steps>` around it.
+
+## Put more in a step
+
+Everything that belongs to a step starts four spaces further in, like the command and the second paragraph above. That works for code, images, callouts and [tabs](/docs/components/docs-pages/tabs) alike. Without the spaces, the list ends there, and the next step starts at one again.
+
+Keep the empty lines after `<Steps>` and before `</Steps>`. They let the website read the list as Markdown.
+
+## When to use it
+
+Use it when the order matters and people do something in each step. Start with the verb: "Open", "Run", "Wait".
+
+- For things without an order, use a list with dashes.
+- For two or three short actions, a sentence is enough: "Save the file and reload the page."
+- For more than about eight steps, split the page with headings and give each part its own steps.
+
+## Options
+
+There are none. The numbers come from the list.

@@ -1,0 +1,60 @@
+---
+title: Cards
+description: Boxes that lead to other pages, or that put a few short facts side by side.
+icon: board
+order: 4
+---
+
+At the end of a page, readers ask themselves where to go next. A link in a sentence answers that for one page. Cards do it for several: each has a name, a line about what is behind it, and a large area to click.
+
+```mdx preview
+<CardGrid>
+	<Card title="Pages" href="/docs/writing/pages" icon="edit">
+		Add a page to the website.
+	</Card>
+	<Card title="Themes" href="/docs/customize/theme" icon="color">
+		Change the colors.
+	</Card>
+</CardGrid>
+```
+
+`CardGrid` puts two cards beside each other, and below each other on a phone. It also gives each icon a color of its own. A single card works without it, and then takes the full width.
+
+## Cards without a link
+
+Leave out `href`, and the card only shows something. It has no arrow and doesn't react to the pointer, so nobody tries to click it. Use this for a few facts that are easier to take in side by side than in a paragraph:
+
+```mdx preview
+<CardGrid>
+	<Card title="Clouds" icon="weather-cloudy">
+		Checked every hour, for the next fourteen days.
+	</Card>
+	<Card title="Moon" icon="weather-moon">
+		When it rises and sets, and how bright it is.
+	</Card>
+</CardGrid>
+```
+
+In a card without `href`, the text can have [links](/docs/writing/markdown#links) of its own. In a card with one, it can't, because the whole card is the link already.
+
+Don't mix the two kinds in one grid. Readers would have to try each card to find out which ones lead somewhere.
+
+## Write a good card
+
+- Name the page in `title`, in the words that it uses itself.
+- Say what people can do there, in one sentence. "Add a page to the website" helps more than "Everything about pages".
+- Two to six cards are enough. A longer list is what the sidebar is for.
+
+If the link belongs to what you are explaining, keep it in the sentence. People follow it there at the moment when they need it.
+
+## Options
+
+`Card` takes these. What is between the tags is the text below the title.
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `title` | Text | **Required** |
+| `href` | The address that the card leads to | Left out: the card is not a link |
+| `icon` | Any [icon](/docs/components/basics/icon) | Left out |
+
+`CardGrid` has no options.
