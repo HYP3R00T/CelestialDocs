@@ -205,7 +205,10 @@ export interface CelestialConfig {
 	nav?: MenuLink[];
 	/** Groups of links in the phone menu of the landing page. Defaults to `nav` and the repository. */
 	menu?: { title: string; links: MenuLink[] }[];
-	/** The documentation sections, each with its own sidebar. */
+	/**
+	 * The documentation sections, each with its own sidebar. Without it, there is
+	 * one section with everything in `content`.
+	 */
 	docs?: DocsSection[];
 	/**
 	 * Versions of the documentation, newest first, for the picker in the sidebar.
@@ -223,11 +226,31 @@ export interface DocsSection {
 	icon: IconName;
 	/** A few words at the right of the label, such as "Learn the basics". */
 	hint?: string;
+	/** The folder in `content` that this section is about, such as "components". */
+	folder?: string;
 	/**
 	 * The sidebar, from top to bottom: groups of pages, and single pages that need
 	 * no group. A page is its file path in `content`, without the extension.
+	 * "..." stands for every page that no section mentions. Without `groups`, the
+	 * folders decide.
 	 */
-	groups: (string | { label: string; pages: string[] })[];
+	groups?: (string | SidebarGroup | SidebarFolder)[];
+}
+
+/** A group with the pages that you list. */
+export interface SidebarGroup {
+	label: string;
+	pages: string[];
+}
+
+/** A group with the pages of a folder. Folders in it become groups below it. */
+export interface SidebarFolder {
+	/** Defaults to the name of the folder. */
+	label?: string;
+	/** The folder in `content`, such as "guides". */
+	folder: string;
+	/** Pages in the folder that come first, such as "install". */
+	first?: string[];
 }
 
 export interface DocsVersion {

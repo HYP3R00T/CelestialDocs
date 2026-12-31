@@ -52,7 +52,9 @@ export async function loadConfig(root) {
 			contentDir,
 			versionsDir,
 			nav: user.nav ?? [],
-			docs: user.docs ?? [],
+			docs:
+				user.docs ??
+				(existsSync(contentDir) ? [{ label: "Docs", icon: "book" }] : []),
 			versions: resolveVersions(user.versions ?? [], {
 				contentDir,
 				versionsDir,

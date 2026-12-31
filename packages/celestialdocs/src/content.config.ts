@@ -54,6 +54,10 @@ const docs = defineCollection({
 				if (message) context.addIssue({ code: "custom", message });
 			})
 			.transform((name) => name as IconName),
+		/** The place among the pages of the same folder. Those without it come after. */
+		order: z.number().optional(),
+		/** Whether the sidebar shows the page. */
+		sidebar: z.boolean().default(true),
 	}),
 });
 

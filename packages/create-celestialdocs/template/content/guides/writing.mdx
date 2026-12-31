@@ -1,6 +1,6 @@
 ---
 title: Write a page
-description: Add a page, place it in the sidebar and use the components.
+description: Add a page, set its place in the sidebar and use the components.
 icon: edit
 ---
 
@@ -21,13 +21,32 @@ icon: edit
     Your text goes here.
     ```
 
-3. Add its path to `groups` in `celestialdocs.config.ts`, without the extension. It can go in a group or on its own.
-
-    ```ts title="celestialdocs.config.ts"
-    { label: "Guides", pages: ["guides/writing", "guides/deploy"] },
-    ```
+3. Save it. The page is now in the sidebar, in the "Guides" group, because it is in the `guides` folder.
 
 </Steps>
+
+## Change the sidebar
+
+The sidebar follows the folders in `content`. Two optional lines at the top of a page change its place.
+
+| Line | What it does |
+| --- | --- |
+| `order: 1` | Puts the page before the others in its folder. Pages without a number follow by title |
+| `sidebar: false` | Keeps the page out of the sidebar |
+
+To name a group yourself or change the order of groups, add `docs` to `celestialdocs.config.ts`.
+
+```ts title="celestialdocs.config.ts"
+docs: [
+	{
+		label: "Docs",
+		icon: "book",
+		groups: ["index", { label: "Start here", folder: "guides" }, "..."],
+	},
+],
+```
+
+`"..."` stands for every page that you don't mention.
 
 ## Use components
 

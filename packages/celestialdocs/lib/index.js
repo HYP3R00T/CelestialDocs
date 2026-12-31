@@ -48,9 +48,23 @@ const readable = (root) => [
  * @returns {import("astro").AstroIntegration}
  */
 export default function celestialdocs() {
+	/** @type {import("vite").FSWatcher | undefined} */
+	let watcher;
+	/** @type {string} */
+	let moduleList;
+
 	return {
 		name: "celestialdocs",
 		hooks: {
+			"astro:server:setup": ({ server }) => {
+				watcher = server.watcher;
+			},
+			// Astro lists the MDX files in a file of its own. In a new project, that
+			// file is written too late for Vite to watch it by itself, and a page added
+			// then would give an error until the server restarts.
+			"astro:server:start": () => {
+				watcher?.add(moduleList);
+			},
 			// The config is read here, not by the caller, so that a dev server
 			// restart picks up edits to it.
 			"astro:config:setup": async ({
@@ -61,6 +75,7 @@ export default function celestialdocs() {
 				logger,
 			}) => {
 				const root = fileURLToPath(config.root);
+				moduleList = path.join(root, ".astro/dev-content-modules.mjs");
 				const project = await loadConfig(root);
 				checkIcons(loadIcons(iconFiles.fluent, iconFiles.own), project.config);
 				for (const file of project.files) addWatchFile(file);

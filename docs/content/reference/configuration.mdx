@@ -2,6 +2,7 @@
 title: Configuration
 description: Every option in celestialdocs.config.ts.
 icon: settings
+order: 1
 ---
 
 ## Example
@@ -11,13 +12,7 @@ import { defineConfig } from "celestialdocs/config";
 
 export default defineConfig({
 	name: "My project",
-	docs: [
-		{
-			label: "Docs",
-			icon: "book",
-			groups: ["index"],
-		},
-	],
+	nav: [{ label: "Docs", href: "/docs" }],
 });
 ```
 
@@ -42,7 +37,7 @@ The development server restarts when you save the file.
 | --- | --- | --- |
 | `nav` | `{ label, href, icon, detail }[]` | Links in the header |
 | `menu` | `{ title, links }[]` | Groups of links in the phone menu of the landing page. The default is `nav` and the repository |
-| `docs` | `{ label, icon, hint, groups }[]` | Documentation sections and their sidebars. `groups` takes groups and [single pages](/docs/writing/pages#place-it-in-the-sidebar). See [Sections and versions](/docs/customize/versions) |
+| `docs` | `{ label, icon, hint, folder, groups }[]` | Documentation sections and their sidebars. The default is one section that follows the folders in `content`. `groups` [changes the sidebar](/docs/writing/pages#change-the-sidebar). See [Sections and versions](/docs/customize/versions) |
 | `versions` | `{ label, status, folder, branch, released, docs }[]` | Versions of the documentation, newest first |
 | `changelog` | `string` | Address of the page that lists what changed, linked from the version picker |
 | `footer` | `{ title, links }[]` | Columns of links in the footer |

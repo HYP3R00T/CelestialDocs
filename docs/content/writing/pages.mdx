@@ -1,7 +1,8 @@
 ---
 title: Pages
-description: Add a page, describe it and place it in the sidebar.
+description: Add a page, describe it and set its place in the sidebar.
 icon: edit
+order: 1
 ---
 
 ## Add a page
@@ -31,12 +32,31 @@ The lines between the dashes at the top of the file describe the page.
 | `title` | Yes | Page heading, sidebar label and browser tab |
 | `description` | Yes | Introduction, search result and link preview |
 | `icon` | No | Sidebar icon, `document-text` by default |
+| `order` | No | Place in the sidebar among the pages of the same folder, such as `1` |
+| `sidebar` | No | `false` keeps the page out of the sidebar |
 
 `icon` takes the name of any [icon](/docs/components/basics/icon), such as `rocket` or `heart`.
 
 ## Place it in the sidebar
 
-Add the path, without the extension, to `groups` in the config file. Put it in a group with related pages, or list it on its own if it needs no group. Pages appear in the order that you list them, and the previous and next links follow the same order.
+The sidebar follows your folders, so a new page appears by itself. The previous and next links follow the same order.
+
+```text title="content"
+index.mdx        a single page
+guides/          the group "Guides"
+  install.mdx
+  deploy.mdx
+```
+
+- A page directly in `content` needs no group. Each folder is a group, named after the folder: `getting-started` becomes "Getting started".
+- The `index` page of a folder comes first, then pages with an `order`, from low to high, then the others by title.
+- Groups come after the single pages, by name. A folder inside another one is a group of its own, below it.
+- A folder with only an `index` page is a single page.
+- A page with `sidebar: false` stays out. It still has an address and appears in search.
+
+## Change the sidebar
+
+To name a group yourself, or to choose the order of groups, add `groups` to a section in the config file. Write only what should differ from the folders.
 
 ```ts title="celestialdocs.config.ts"
 docs: [
@@ -45,13 +65,21 @@ docs: [
 		icon: "book",
 		groups: [
 			"index",
-			{ label: "Guides", pages: ["guides/writing", "guides/deploy"] },
+			{ label: "Start building", folder: "guides", first: ["install"] },
+			"...",
 		],
 	},
 ],
 ```
 
-A page that you don't list still has an address and appears in search.
+| In `groups` | What it adds |
+| --- | --- |
+| `"index"` | One page, by its path in `content` without the extension |
+| `{ label, folder, first }` | A group with every page of a folder. `label` and `first` are optional. The pages in `first` come before the others |
+| `{ label, pages }` | A group with only the pages that you list, in that order |
+| `"..."` | Every page that you don't mention anywhere else |
+
+The sidebar follows the order of `groups`. Without `"..."`, pages that you don't mention stay out of the sidebar, so you can also list every page by hand.
 
 ## Hide a draft
 

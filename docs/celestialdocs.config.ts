@@ -64,71 +64,22 @@ export default defineConfig({
 					label: "Getting started",
 					pages: ["index", "quickstart", "project-structure"],
 				},
-				{
-					label: "Writing",
-					pages: ["writing/pages", "writing/markdown", "writing/components"],
-				},
-				{
-					label: "Customizing",
-					pages: [
-						"customize/landing-page",
-						"customize/theme",
-						"customize/versions",
-					],
-				},
+				{ folder: "writing" },
+				{ label: "Customizing", folder: "customize" },
+				"...",
 			],
 		},
 		{
 			label: "Components",
 			icon: "puzzle-piece",
 			hint: "Home page",
-			groups: [
-				"components/index",
-				{
-					label: "Basics",
-					pages: [
-						"components/basics/layout",
-						"components/basics/text",
-						"components/basics/button",
-						"components/basics/badge",
-						"components/basics/icon",
-						"components/basics/picture",
-						"components/basics/background",
-						"components/basics/commands",
-						"components/basics/features",
-						"components/basics/numbers",
-						"components/basics/questions",
-						"components/basics/walkthrough",
-						"components/basics/tour",
-						"components/basics/diagram",
-						"components/basics/colors",
-					],
-				},
-				{
-					label: "Presets",
-					pages: [
-						"components/presets/hero",
-						"components/presets/features",
-						"components/presets/stats",
-						"components/presets/walkthrough",
-						"components/presets/tour",
-						"components/presets/diagram",
-						"components/presets/faq",
-						"components/presets/cta",
-					],
-				},
-			],
+			folder: "components",
 		},
 		{
 			label: "Reference",
 			icon: "code-block",
 			hint: "Options",
-			groups: [
-				{
-					label: "Look up",
-					pages: ["reference/configuration", "reference/cli"],
-				},
-			],
+			groups: [{ label: "Look up", folder: "reference" }],
 		},
 		{
 			label: "Changelog",
@@ -142,9 +93,7 @@ export default defineConfig({
 			label: "Next",
 			status: "upcoming",
 			folder: "next",
-			docs: [
-				{ label: "Docs", icon: "book", hint: "Guides", groups: ["index"] },
-			],
+			docs: [{ label: "Docs", icon: "book", hint: "Guides" }],
 		},
 		{ label: "v3", status: "stable" },
 		{
