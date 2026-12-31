@@ -18,3 +18,9 @@ npm create celestialdocs@next my-project -- --mode package --install
 ```
 
 You need Node.js 22.23.4 or newer.
+
+This is an early version, and it can still change. The website still describes v2. Until v3 is released, read its [documentation on GitHub](https://github.com/HYP3R00T/CelestialDocs/tree/dev/docs/content).
+
+## License
+
+MIT. Source mode copies the website with the licenses of the fonts, icons and theme colors in it.

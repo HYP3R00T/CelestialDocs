@@ -16,27 +16,33 @@ The whole website is in one package, so an update is one command. Run it in the 
 	<Tab label="npm">
 
 	```sh
-	npm install --save-dev celestialdocs@latest
+	npm install --save-dev celestialdocs@next
 	```
 
 	</Tab>
 	<Tab label="pnpm">
 
 	```sh
-	pnpm add --save-dev celestialdocs@latest
+	pnpm add --save-dev celestialdocs@next
 	```
 
 	</Tab>
 	<Tab label="Bun">
 
 	```sh
-	bun add --dev celestialdocs@latest
+	bun add --dev celestialdocs@next
 	```
 
 	</Tab>
 </Tabs>
 
-Your pages, your home page and your config file are not touched. Afterwards:
+Your pages, your home page and your config file are not touched.
+
+<Callout title="With pnpm, a new version can take a day">
+	pnpm skips versions that are less than 24 hours old, and keeps the one that you have without a message. To get a new version at once, write its number, such as `celestialdocs@0.1.1`.
+</Callout>
+
+Afterwards:
 
 <Steps>
 

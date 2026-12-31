@@ -47,34 +47,12 @@ Start with package mode. It has fewer files to understand, and everything you ma
 
 Both guides go from an empty folder to a website that is online, and explain each step on the way.
 
-## Until CelestialDocs is on npm
+## Why the commands say next
 
-CelestialDocs is not on npm yet, so the command `npm create celestialdocs` in the guides does not work today. Until then, you can run the same setup from a copy of the repository. You need [pnpm](https://pnpm.io) for this.
+CelestialDocs v3 is still being tested. Its versions start with `0.1`, and npm offers them under the name `next`:
 
-<Steps>
+```sh
+npm create celestialdocs@next
+```
 
-1. Get the repository, and install what it needs.
-
-    ```sh
-    git clone https://github.com/HYP3R00T/CelestialDocs.git
-    ```
-
-    ```sh
-    cd CelestialDocs && pnpm install
-    ```
-
-2. Link the command from a folder that your terminal searches. On Linux and macOS, that can be `~/.local/bin`.
-
-    ```sh
-    ln -s "$PWD/packages/celestialdocs/bin/celestialdocs.js" ~/.local/bin/celestialdocs
-    ```
-
-3. Go to the folder of your own project, and run this wherever a guide says `npm create celestialdocs@latest`. It asks the same questions.
-
-    ```sh
-    celestialdocs init
-    ```
-
-</Steps>
-
-Use `pnpm` in place of `npm` for the other commands in the guides, because your project then uses the copy on your computer.
+Keep the `@next` when you install or update. `celestialdocs@latest` is a template from 2024 that has nothing in common with these docs. Things can still change between the versions, so read the [changelog](/docs/changelog) before you update.

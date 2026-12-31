@@ -10,7 +10,7 @@ In this guide you create a website, write your first page, give it your own name
 In package mode, your project only holds what is yours: your text, your home page and your settings. The website itself is in the `celestialdocs` package. If you would rather have its code too, follow [source mode](/docs/start/source-mode) instead.
 
 <Callout title="Early version">
-	CelestialDocs is not on npm yet. For now, [set it up from the repository](/docs/quickstart#until-celestialdocs-is-on-npm) in step 2, and come back here for the rest.
+	Keep the `@next` in the commands. Without it, npm can give you an [older version](/docs/quickstart#why-the-commands-say-next).
 </Callout>
 
 ## 1. Check Node.js
@@ -31,21 +31,21 @@ Open a terminal in the folder where you keep your projects, or in a project that
 	<Tab label="npm">
 
 	```sh
-	npm create celestialdocs@latest
+	npm create celestialdocs@next
 	```
 
 	</Tab>
 	<Tab label="pnpm">
 
 	```sh
-	pnpm create celestialdocs@latest
+	pnpm create celestialdocs@next
 	```
 
 	</Tab>
 	<Tab label="Bun">
 
 	```sh
-	bun create celestialdocs@latest
+	bun create celestialdocs@next
 	```
 
 	</Tab>
@@ -278,21 +278,21 @@ Improvements come with new versions of the package. Update it from the folder of
 	<Tab label="npm">
 
 	```sh
-	npm install --save-dev celestialdocs@latest
+	npm install --save-dev celestialdocs@next
 	```
 
 	</Tab>
 	<Tab label="pnpm">
 
 	```sh
-	pnpm add --save-dev celestialdocs@latest
+	pnpm add --save-dev celestialdocs@next
 	```
 
 	</Tab>
 	<Tab label="Bun">
 
 	```sh
-	bun add --dev celestialdocs@latest
+	bun add --dev celestialdocs@next
 	```
 
 	</Tab>

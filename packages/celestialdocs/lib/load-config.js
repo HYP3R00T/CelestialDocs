@@ -26,6 +26,8 @@ export async function loadConfig(root) {
 				{ command: "build", mode: "production" },
 				file,
 				root,
+				// Hides advice about Vite configs, which this file is not.
+				"error",
 			)
 		: null;
 

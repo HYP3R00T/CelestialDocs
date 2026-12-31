@@ -8,48 +8,48 @@ icon: window-console
 ## Set up a website
 
 <Callout title="Early version">
-	CelestialDocs is not on npm yet, so `npm create celestialdocs` does not work today. For now, [use it from the repository](/docs/quickstart#until-celestialdocs-is-on-npm).
+	Keep the `@next` in the commands. Without it, npm can give you an [older version](/docs/quickstart#why-the-commands-say-next).
 </Callout>
 
 <Tabs group="package-manager">
 	<Tab label="npm">
 
 	```sh
-	npm create celestialdocs@latest my-project -- --mode package
+	npm create celestialdocs@next my-project -- --mode package
 	```
 
 	</Tab>
 	<Tab label="pnpm">
 
 	```sh
-	pnpm create celestialdocs@latest my-project --mode package
+	pnpm create celestialdocs@next my-project --mode package
 	```
 
 	</Tab>
 	<Tab label="Bun">
 
 	```sh
-	bun create celestialdocs@latest my-project --mode package
+	bun create celestialdocs@next my-project --mode package
 	```
 
 	</Tab>
 	<Tab label="Deno">
 
 	```sh
-	deno run -A npm:create-celestialdocs@latest my-project --mode package
+	deno run -A npm:create-celestialdocs@next my-project --mode package
 	```
 
 	</Tab>
 	<Tab label="Yarn">
 
 	```sh
-	yarn create celestialdocs my-project --mode package
+	yarn create celestialdocs@next my-project --mode package
 	```
 
 	</Tab>
 </Tabs>
 
-The folder is the one of your project, and `.` is the current folder. The command asks for what you leave out. The steps that it shows at the end use the package manager that you ran it with. Only npm needs the `--` before the options.
+The folder is the one of your project, and `.` is the current folder. The command asks for what you leave out. The steps that it shows at the end use the package manager that you ran it with. Only npm needs the `--` before the options. Yarn 1 can't use `@next`, so leave it out there.
 
 | Option | What it does | Default |
 | --- | --- | --- |
