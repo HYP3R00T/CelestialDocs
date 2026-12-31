@@ -1,5 +1,6 @@
 ---
 import config from "virtual:celestialdocs/config";
+import { withBase } from "../../lib/base.js";
 import type { Version } from "../lib/docs.ts";
 import Icon from "./Icon.astro";
 
@@ -23,7 +24,7 @@ const placeholder = version?.folder ? `Search ${version.label} docs…` : "Searc
 				<kbd class="ml-auto hidden rounded border bg-raised px-1.5 font-sans text-[11px] lg:inline">Ctrl K</kbd>
 			</button>
 
-			<dialog data-search={source} aria-label="Search docs" class="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] overflow-hidden rounded-2xl border bg-raised p-0 text-ink shadow-2xl">
+			<dialog data-search={withBase(source, import.meta.env.BASE_URL)} aria-label="Search docs" class="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] overflow-hidden rounded-2xl border bg-raised p-0 text-ink shadow-2xl">
 				<label class="flex items-center gap-3 border-b px-4">
 					<Icon name="search" size={16} class="text-ink-muted" />
 					<input type="search" placeholder={placeholder} autocomplete="off" aria-label="Search docs" class="h-13 w-full bg-transparent text-[15px] outline-none placeholder:text-ink-muted" />

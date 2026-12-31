@@ -6,6 +6,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { searchForWorkspaceRoot } from "vite";
+import { baseOf } from "./base.js";
 import { transformers } from "./code.js";
 import { checkIcons, loadIcons } from "./icons.js";
 import { loadConfig } from "./load-config.js";
@@ -85,6 +86,7 @@ export default function celestialdocs() {
 				config,
 				updateConfig,
 				addWatchFile,
+				addMiddleware,
 				injectRoute,
 				logger,
 			}) => {
@@ -142,11 +144,20 @@ export default function celestialdocs() {
 				};
 
 				const site = project.config.site ?? config.site;
+				// The address can have a folder, which Astro wants on its own.
+				const base = baseOf(project.config.site) || config.base;
+				const folder = base.replace(/^\/*|\/+$/g, "/").slice(0, -1);
+				if (folder) {
+					addMiddleware({
+						order: "pre",
+						entrypoint: path.join(source, "defaults/base.ts"),
+					});
+				}
 
 				// The sitemap leads to the stable version only, and leaves out hidden pages.
 				const others = project.config.versions.filter(({ folder }) => folder);
 				const isListed = (/** @type {string} */ page) => {
-					const { pathname } = new URL(page);
+					const pathname = new URL(page).pathname.slice(folder.length);
 					if (
 						others.some(({ folder }) => pathname.startsWith(`/docs/${folder}/`))
 					)
@@ -163,7 +174,8 @@ export default function celestialdocs() {
 				};
 
 				updateConfig({
-					site,
+					site: site && new URL(site).origin,
+					base,
 					prefetch: true,
 					devToolbar: { enabled: false },
 					integrations: [

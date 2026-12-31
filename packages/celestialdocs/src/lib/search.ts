@@ -1,5 +1,7 @@
 import { getCollection } from "astro:content";
+import { withBase } from "../../lib/base.js";
 import { docHref, type Version, versionOf } from "./docs.ts";
+import { toMarkdown } from "./markdown.ts";
 
 export interface SearchPage {
 	title: string;
@@ -13,8 +15,6 @@ export interface SearchPage {
 function toText(markdown: string) {
 	return (
 		markdown
-			// What a page imports, before its text starts.
-			.replace(/^(?:\s*import .*\n)+/, "")
 			// The words in an example are not about the page.
 			.replace(/^(`{3,})astro .*\bpreview\b[\s\S]*?^\1$/gm, "")
 			.replace(/^```.*$/gm, "")
@@ -35,11 +35,11 @@ export async function getSearchPages(version?: Version): Promise<SearchPage[]> {
 		({ id }) => versionOf(id) === version,
 	);
 	return docs.map((doc) => {
-		const body = doc.body ?? "";
+		const body = toMarkdown(doc);
 		return {
 			title: doc.data.title,
 			description: doc.data.description,
-			href: docHref(doc.id),
+			href: withBase(docHref(doc.id), import.meta.env.BASE_URL),
 			headings: [...body.matchAll(/^#{2,3} (.+)$/gm)].map(([, text]) => text),
 			text: toText(body),
 		};

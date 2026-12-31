@@ -79,12 +79,15 @@ If the source code is in a folder of a larger project, such as `docs`, set that 
 
 ## GitHub Pages
 
-The website has to be at the top of its address, and most websites on GitHub Pages are in a folder. These work:
+A website for a project is in a folder of the address, which has the name of the repository. Include it in `site`:
 
-- A repository named `your-name.github.io`, which gets that address.
-- [Your own domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages).
+```ts title="celestialdocs.config.ts"
+site: "https://your-name.github.io/stargazer",
+```
 
-An address such as `your-name.github.io/project` doesn't work, because the links and styles would lead to the wrong place.
+The website adds the folder to your links and images, so keep writing `/docs` and `/images/settings.png`. Only in JavaScript of your own, add it yourself with `import.meta.env.BASE_URL`.
+
+With [your own domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages), or a repository named `your-name.github.io`, there is no folder.
 
 If you publish from a branch, add an empty file named `.nojekyll` to `public`. Without it, GitHub leaves out the styles, because their folder starts with an underscore.
 
@@ -97,5 +100,7 @@ User-agent: *
 Allow: /
 Sitemap: https://stargazer.example.com/sitemap-index.xml
 ```
+
+Search engines only read this file at the top of an address, so it has no effect for a website in a folder.
 
 The sitemap has the stable version of the documentation, and leaves out pages with [`hidden`](/docs/reference/page-options#other-pages).

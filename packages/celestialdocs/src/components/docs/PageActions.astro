@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, ChevronDown } from "@lucide/astro";
+import { withBase } from "../../../lib/base.js";
 import Icon from "../Icon.astro";
 
 interface Props {
@@ -13,7 +14,7 @@ const item =
 ---
 
 <div class="relative mt-6 flex w-fit rounded-lg sm:mt-1.5 border bg-canvas text-[12.5px] font-medium">
-	<button type="button" data-copy-page={markdownHref} class="flex h-8 items-center gap-1.5 rounded-l-[7px] px-2.5 transition-colors hover:bg-tint">
+	<button type="button" data-copy-page={withBase(markdownHref, import.meta.env.BASE_URL)} class="flex h-8 items-center gap-1.5 rounded-l-[7px] px-2.5 transition-colors hover:bg-tint">
 		<Icon name="copy" size={14} class="-scale-y-100 opacity-75" />
 		<span aria-live="polite" class="min-w-[4.25rem] text-left">Copy page</span>
 	</button>

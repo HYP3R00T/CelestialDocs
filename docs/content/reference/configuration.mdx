@@ -149,7 +149,13 @@ The address where people will find the website, with `https://`. Set it before y
 site: "https://stargazer.example.com",
 ```
 
-The website has to be at the top of its address. A folder, such as `https://example.com/stargazer`, doesn't work.
+If the website is in a folder of the address, include the folder. This is usual on [GitHub Pages](/docs/going-further/deploy#github-pages):
+
+```ts
+site: "https://your-name.github.io/stargazer",
+```
+
+Keep writing links as before, such as `/docs`. The website adds the folder to them, and to the addresses of images. The development server uses the folder too, so open the address that the terminal shows.
 
 ### logo
 
@@ -572,6 +578,12 @@ Many mistakes stop the website, and the message in the terminal says what to cha
 nav[0].icon in the config: Unknown icon "rokcet". Did you mean rocket?
 ```
 
-The website ignores an option that it doesn't know, such as `titel`. If an option seems to do nothing, open the file in an editor that checks TypeScript, such as VS Code, and look for a red line.
+An option that doesn't exist changes nothing, so the website still works. The terminal then shows a warning:
+
+```text title="Terminal"
+"gitHub" in the config does nothing, because there is no option with that name. Did you mean "github"?
+```
+
+You get one too for an option that needs another theme `mode`. An editor that checks TypeScript, such as VS Code, marks these mistakes as you write.
 
 The file can also be called `celestialdocs.config.mts`, `.js` or `.mjs`.

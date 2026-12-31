@@ -1,5 +1,6 @@
 ---
 import config from "virtual:celestialdocs/config";
+import { withBase } from "../../lib/base.js";
 import "../styles/global.css";
 
 interface Props {
@@ -15,7 +16,7 @@ const { title, description = config.description, hidden = false } = Astro.props;
 const fullTitle = title ? `${title} · ${config.name}` : config.name;
 // Built pages are folders, so their addresses end with a slash.
 const slash = Astro.url.pathname.endsWith("/") ? "/" : "";
-const address = Astro.props.canonical ? `${Astro.props.canonical}${slash}` : Astro.url.pathname;
+const address = Astro.props.canonical ? `${withBase(Astro.props.canonical, import.meta.env.BASE_URL)}${slash}` : Astro.url.pathname;
 const canonical = Astro.site ? new URL(address, Astro.site).href : Astro.props.canonical && address;
 const { theme } = config;
 const start = theme.themes.find(({ id }) => id === theme.start) ?? theme.themes[0];

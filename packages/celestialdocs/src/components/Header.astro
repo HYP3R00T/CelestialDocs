@@ -17,7 +17,8 @@ interface Props {
 }
 
 const { variant, version } = Astro.props;
-const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const path = Astro.url.pathname.slice(base.length);
 // "/docs" also matches its subpages, so only the closest link is current.
 const current = config.nav
 	.map(({ href }) => href)
