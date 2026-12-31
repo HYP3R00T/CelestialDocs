@@ -1,24 +1,57 @@
 ---
 title: Commands
-description: Run, build and preview the website from a terminal.
+description: Create, run, build and preview a website from a terminal.
 icon: terminal
 ---
 
+## Set up a website
+
+```sh
+npm create celestialdocs@latest my-project -- --mode package
+```
+
+The folder is the one of your project, and `.` is the current folder. The command asks for what you leave out.
+
+It works the same with other package managers, and the steps it shows use the one that you ran it with:
+
+| Package manager | Command |
+| --- | --- |
+| npm | `npm create celestialdocs@latest my-project -- --mode package` |
+| pnpm | `pnpm create celestialdocs@latest my-project --mode package` |
+| Bun | `bun create celestialdocs@latest my-project --mode package` |
+| Deno | `deno run -A npm:create-celestialdocs@latest my-project --mode package` |
+| Yarn | `yarn create celestialdocs my-project --mode package` |
+
+| Option | Purpose |
+| --- | --- |
+| `--mode package` | Your content and one config file, in `docs` |
+| `--mode source` | The same, with the full code of the website |
+| `--into <folder>` | Folder in the project for the website. The default is `docs`, or the project folder itself for source mode in a new project |
+| `--install` | Installs the dependencies. `--no-install` skips that |
+| `--help` | Lists the options |
+
+Your files stay as they are, except that package mode adds the package and its scripts to your `package.json`. If a file is in the way, the command asks for another folder.
+
+In a script, where there is nobody to ask, give at least the folder and the mode. The command then installs nothing unless you add `--install`, and stops without changing anything if a file is in the way.
+
+If the `celestialdocs` command is installed on your computer, `celestialdocs init` does the same.
+
 ## Commands
 
-| Command | Result |
-| --- | --- |
-| `celestialdocs dev` | Starts a server that updates as you edit |
-| `celestialdocs build` | Writes the finished website to `dist` |
-| `celestialdocs preview` | Serves the contents of `dist` |
+| Command | Script | Result |
+| --- | --- | --- |
+| `celestialdocs dev docs` | `docs:dev` | Starts a server that updates as you edit |
+| `celestialdocs build docs` | `docs:build` | Writes the finished website to `docs/dist` |
+| `celestialdocs preview docs` | `docs:preview` | Serves the contents of `docs/dist` |
 
-In a project, you usually run them through scripts, such as `pnpm dev`.
+`docs` is the folder that holds the config file. The default is the current folder.
+
+In source mode, the scripts are `dev`, `build` and `preview`. They run the same commands of Astro, which also take `--port` and `--host`.
 
 ## Options
 
 | Option | Purpose |
 | --- | --- |
-| `--root <folder>` | Folder that holds the config file. The default is the current folder |
 | `--port <number>` | Port for `dev` and `preview`. The default is `4321` |
 | `--host` | Makes the server available to other devices on your network |
 | `--help` | Lists the commands and options |

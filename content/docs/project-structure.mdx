@@ -1,22 +1,26 @@
 ---
 title: Project structure
-description: What each file in a project is for, and which parts belong to the package.
+description: What each file in a project is for, and where the code of the website is.
 icon: folder
 ---
 
 ## Your files
 
-```text title="A project"
-celestialdocs.config.ts
-content/
-  home.ts
-  docs/
-    index.mdx
-    quickstart.mdx
-public/
-  logo.svg
-  favicon.svg
+```text title="A project in package mode"
+package.json
+docs/
+  celestialdocs.config.ts
+  content/
+    home.ts
+    docs/
+      index.mdx
+      quickstart.mdx
+  public/
+    logo.svg
+    favicon.svg
 ```
+
+The paths below start in the folder of the website, which is `docs` here.
 
 | Path | Purpose |
 | --- | --- |
@@ -28,12 +32,33 @@ public/
 
 You can also write the landing page directly in the config file. A separate file keeps the settings short.
 
-## The package
+## The website
 
-The `celestialdocs` package holds the website itself. In this repository, it is in `packages/celestialdocs`.
+The code of the website is the same in both modes. In package mode, it stays in the `celestialdocs` package. In source mode, it is in your project.
 
 | Path | Purpose |
 | --- | --- |
 | `src` | Pages, layouts, components and styles, as an ordinary Astro website |
 | `lib` | Reads your config file and connects it to Astro |
-| `bin` | The `celestialdocs` command |
+| `bin` | The `celestialdocs` command. Package mode only |
+| `astro.config.mjs` | Settings for Astro. Source mode only |
+
+## Add your own pages
+
+In source mode, each file in `src/pages` is a page. `src/pages/contact.astro` has the address `/contact`:
+
+```astro title="src/pages/contact.astro"
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact">
+	<Header variant="bar" />
+	<main id="content" class="mx-auto max-w-3xl px-6 py-24">Write to us.</main>
+	<Footer />
+</Base>
+```
+
+The [Astro documentation](https://docs.astro.build/en/basics/astro-pages/) explains pages in full.

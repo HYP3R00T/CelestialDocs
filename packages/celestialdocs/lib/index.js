@@ -2,11 +2,28 @@ import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { searchForWorkspaceRoot } from "vite";
 import { loadConfig } from "./load-config.js";
 
 export { defineConfig } from "./define-config.js";
 
 const virtualId = "virtual:celestialdocs/config";
+
+/**
+ * Folders that the dev server may read. The website and its fonts are outside
+ * the project when the `celestialdocs` command is installed on its own.
+ *
+ * @param {string} root
+ */
+const readable = (root) => [
+	searchForWorkspaceRoot(root),
+	fileURLToPath(new URL("../src", import.meta.url)),
+	...["geist", "geist-mono"].map((font) =>
+		fileURLToPath(
+			new URL(".", import.meta.resolve(`@fontsource-variable/${font}`)),
+		),
+	),
+];
 
 /** @typedef {NonNullable<import("astro").ShikiConfig["transformers"]>[number]} Transformer */
 /** @typedef {Parameters<NonNullable<Transformer["pre"]>>[0]} Element */
@@ -101,7 +118,8 @@ export default function celestialdocs() {
 			// The config is read here, not by the caller, so that a dev server
 			// restart picks up edits to it.
 			"astro:config:setup": async ({ config, updateConfig, addWatchFile }) => {
-				const project = await loadConfig(fileURLToPath(config.root));
+				const root = fileURLToPath(config.root);
+				const project = await loadConfig(root);
 				for (const file of project.files) addWatchFile(file);
 
 				const site = project.config.site ?? config.site;
@@ -129,6 +147,7 @@ export default function celestialdocs() {
 						},
 					},
 					vite: {
+						server: { fs: { allow: readable(root) } },
 						plugins: [
 							tailwindcss(),
 							{

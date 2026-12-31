@@ -1,0 +1,54 @@
+{
+	"name": "create-celestialdocs",
+	"version": "0.1.0",
+	"description": "Creates a CelestialDocs website, as a package or as source code.",
+	"license": "MIT",
+	"author": "Rajesh Das",
+	"homepage": "https://celestialdocs.hyperoot.dev",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HYP3R00T/CelestialDocs.git",
+		"directory": "packages/create-celestialdocs"
+	},
+	"bugs": "https://github.com/HYP3R00T/CelestialDocs/issues",
+	"keywords": [
+		"documentation",
+		"docs",
+		"landing-page",
+		"astro"
+	],
+	"preferUnplugged": true,
+	"publishConfig": {
+		"access": "public",
+		"tag": "next"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"bin": {
+		"create-celestialdocs": "./bin/create-celestialdocs.js"
+	},
+	"files": [
+		"bin",
+		"lib",
+		"template",
+		"source"
+	],
+	"exports": {
+		".": "./lib/cli.js"
+	},
+	"scripts": {
+		"prepack": "node scripts/bundle-source.js",
+		"postpack": "node scripts/bundle-source.js --clean",
+		"test": "node --test",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@clack/core": "^1.6.1"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"typescript": "^6.0.0"
+	}
+}

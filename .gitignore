@@ -142,3 +142,6 @@ vite.config.ts.timestamp-*
 
 # astro
 .astro
+
+# Copy of the website, made while create-celestialdocs is packed
+packages/create-celestialdocs/source

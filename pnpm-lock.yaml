@@ -42,6 +42,9 @@ importers:
       astro:
         specifier: ^7.5.5
         version: 7.5.5(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+      create-celestialdocs:
+        specifier: workspace:*
+        version: link:../create-celestialdocs
       github-slugger:
         specifier: ^2.0.0
         version: 2.0.0
@@ -55,6 +58,19 @@ importers:
       '@astrojs/check':
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.5
+      typescript:
+        specifier: ^6.0.0
+        version: 6.0.3
+
+  packages/create-celestialdocs:
+    dependencies:
+      '@clack/core':
+        specifier: ^1.6.1
+        version: 1.6.1
+    devDependencies:
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5

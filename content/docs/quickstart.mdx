@@ -1,18 +1,73 @@
 ---
 title: Quickstart
-description: Run the website on your computer and change your first page.
+description: Create a website, run it on your computer and change your first page.
 icon: rocket
 ---
 
 <Callout title="Early version">
-	CelestialDocs is not on npm yet, and the command that creates a new project is still to come. For now, you run it from the repository.
+	CelestialDocs is not on npm yet, so the first command below does not work today. For now, [use it from the repository](#use-it-from-the-repository).
 </Callout>
 
 ## Before you start
 
-You need [Node.js](https://nodejs.org) 22.23.4 or newer and [pnpm](https://pnpm.io).
+You need [Node.js](https://nodejs.org) 22.23.4 or newer.
 
-## Run the website
+## Choose a mode
+
+You get the same website in both modes. The difference is who looks after its code.
+
+| Mode | Your project holds | Choose it to |
+| --- | --- | --- |
+| Package | Your content and one config file | Write, and get improvements by updating the `celestialdocs` package |
+| Source | The same, and the full code of the website | Change any part and add your own pages. You maintain the code yourself |
+
+## Create the website
+
+You can add the website to a project that you have, or start with an empty folder.
+
+<Steps>
+
+1. Run this command in the folder of your project. It asks for the folder and the mode, and offers to install the dependencies.
+
+    ```sh
+    npm create celestialdocs@latest
+    ```
+
+2. If you didn't install the dependencies yet, do it now.
+
+    ```sh
+    npm install
+    ```
+
+3. Start the development server.
+
+    ```sh
+    npm run docs:dev
+    ```
+
+4. Open `http://localhost:4321` in your browser.
+
+</Steps>
+
+In package mode, the website is in the `docs` folder. The command adds the `celestialdocs` package and three scripts to your `package.json`, and creates that file if you have none.
+
+In source mode, the website has its own `package.json`. In a project that you have, it goes in `docs` or another folder that you choose, so install and start it from there. In an empty folder, it goes in the folder itself. The script is `npm run dev` in both cases.
+
+## Change a page
+
+Open `docs/content/docs/index.mdx`, change a sentence and save the file. The browser shows the new text.
+
+## Build it
+
+This command writes the finished website to `docs/dist`. You can upload that folder to any static host.
+
+```sh
+npm run docs:build
+```
+
+## Use it from the repository
+
+Until CelestialDocs is on npm, you can use the command from a copy of the repository. You need [pnpm](https://pnpm.io) for this.
 
 <Steps>
 
@@ -22,24 +77,16 @@ You need [Node.js](https://nodejs.org) 22.23.4 or newer and [pnpm](https://pnpm.
     pnpm install
     ```
 
-2. Start the development server.
+2. Link the command from a folder that your terminal searches. On Linux and macOS, that can be `~/.local/bin`.
 
     ```sh
-    pnpm dev
+    ln -s "$PWD/packages/celestialdocs/bin/celestialdocs.js" ~/.local/bin/celestialdocs
     ```
 
-3. Open `http://localhost:4321` in your browser.
+3. Run it in the folder of your project, and follow the steps that it shows.
+
+    ```sh
+    celestialdocs init
+    ```
 
 </Steps>
-
-## Change a page
-
-Open `content/docs/index.mdx`, change a sentence and save the file. The browser shows the new text without a restart.
-
-## Build it
-
-This command writes the finished website to the `dist` folder. You can upload that folder to any static host.
-
-```sh
-pnpm build
-```
