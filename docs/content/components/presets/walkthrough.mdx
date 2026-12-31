@@ -1,0 +1,36 @@
+---
+title: Walkthrough
+description: A heading and the steps through a piece of code.
+icon: play
+---
+
+Copy this into your home page and change it.
+
+```astro preview height=780
+---
+import { Section, SectionEyebrow, SectionTitle, Walkthrough, WalkthroughStep } from "celestialdocs/components";
+
+const code = `import { nextClearNight } from "stargazer";
+
+const night = await nextClearNight({
+	place: "Reykjavik",
+	moon: "below 20%",
+});
+
+console.log(night.date);`;
+---
+
+<Section>
+	<SectionEyebrow>Walkthrough</SectionEyebrow>
+	<SectionTitle>From a place to a date.</SectionTitle>
+	<Walkthrough caption="Find the next clear night" file="tonight.ts" language="ts" code={code}>
+		<WalkthroughStep title="Import it" lines={[1, 1]}>One function does the work.</WalkthroughStep>
+		<WalkthroughStep title="Say where" lines={[3, 6]}>A name or coordinates, and how much moonlight is fine.</WalkthroughStep>
+		<WalkthroughStep title="Use the answer" lines={[8, 8]}>You get a date, the hours and the reasons.</WalkthroughStep>
+	</Walkthrough>
+</Section>
+```
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text) and [Walkthrough](/docs/components/basics/walkthrough). Follow a link for its options.

@@ -1,7 +1,7 @@
 ---
 title: Page components
 description: Callouts, steps, cards and previews that work in every MDX page without an import.
-icon: components
+icon: puzzle-piece
 ---
 
 ## Callout
@@ -49,17 +49,17 @@ Keep the empty lines, so that the list is read as Markdown.
 Use cards to send the reader to other pages.
 
 <CardGrid>
-	<Card title="Pages" href="/docs/writing/pages" icon="pen">
+	<Card title="Pages" href="/docs/writing/pages" icon="edit">
 		Add a page to the website.
 	</Card>
-	<Card title="Theme" href="/docs/customize/theme" icon="palette">
+	<Card title="Theme" href="/docs/customize/theme" icon="color">
 		Change the logo and colors.
 	</Card>
 </CardGrid>
 
 ```mdx
 <CardGrid>
-	<Card title="Pages" href="/docs/writing/pages" icon="pen">
+	<Card title="Pages" href="/docs/writing/pages" icon="edit">
 		Add a page to the website.
 	</Card>
 </CardGrid>
@@ -102,4 +102,5 @@ import { Button, Hero, HeroActions, HeroTitle } from "celestialdocs/components";
 - Write the block as if it were your home page. In package mode, a component of yours is at `./components/Name.astro`. In source mode, it is at `../components/Name.astro`.
 - [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup.
 - The preview has the width of a computer screen, scaled down to fit. Links lead nowhere.
+- For a single component, such as a button, write `preview small`. It shows the component close to its real size, with space around it.
 - The height is measured in the browser, so the page can move a little while it loads. To prevent that, add the height in pixels, such as `preview height=600`.

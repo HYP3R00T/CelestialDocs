@@ -1,0 +1,38 @@
+---
+title: Diagram
+description: A drawing of how things connect, with text beside it.
+icon: board
+---
+
+Copy this into your home page and change it. To swap the sides, move `Diagram` above `SectionColumn`.
+
+```astro preview height=820
+---
+import { Diagram, DiagramCenter, DiagramNode, Section, SectionColumn, SectionColumns, SectionEyebrow, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>How it works</SectionEyebrow>
+	<SectionTitle>Many sources. One answer.</SectionTitle>
+	<SectionColumns>
+		<SectionColumn>
+			<p>A good night for the stars depends on more than clouds.</p>
+			<p>Stargazer reads each source, compares them and tells you when to go outside.</p>
+			<p><strong>You ask one question and get one date.</strong></p>
+		</SectionColumn>
+		<Diagram>
+			<DiagramCenter detail="compares them all">stargazer</DiagramCenter>
+			<DiagramNode detail="hourly">Clouds</DiagramNode>
+			<DiagramNode detail="phase and height">Moon</DiagramNode>
+			<DiagramNode detail="for lenses">Humidity</DiagramNode>
+			<DiagramNode detail="for tripods">Wind</DiagramNode>
+			<DiagramNode detail="by latitude">Twilight</DiagramNode>
+			<DiagramNode detail="by place">City lights</DiagramNode>
+		</Diagram>
+	</SectionColumns>
+</Section>
+```
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text) and [Diagram](/docs/components/basics/diagram). Follow a link for its options.

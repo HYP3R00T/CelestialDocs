@@ -1,0 +1,64 @@
+---
+title: Titles and text
+description: Headings, paragraphs and small print.
+icon: edit
+---
+
+What you write between the tags is what people see. Each place on the page has its own set, so the sizes fit together.
+
+## In a hero
+
+```astro preview small height=284
+---
+import { HeroText, HeroTitle } from "celestialdocs/components";
+---
+
+<HeroTitle>Forecasts for<br />clear skies.</HeroTitle>
+<HeroText>
+	<strong>Stargazer tells you when to look up.</strong>
+	Give it a place, and it finds the next night that is dark, dry and free of clouds.
+</HeroText>
+```
+
+| Component | What it is |
+| --- | --- |
+| `HeroTitle` | The title of the page. Use `<br />` for a new line, and only one title on a page |
+| `HeroText` | A paragraph. Words in `<strong>` get the color of the title |
+
+## In a section
+
+```astro preview small height=255
+---
+import { SectionEyebrow, SectionNote, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<SectionEyebrow>What it does</SectionEyebrow>
+<SectionTitle>Look up at the right time.</SectionTitle>
+<SectionText>Three ways to never miss a clear night.</SectionText>
+<SectionNote>Forecasts are updated every hour.</SectionNote>
+```
+
+| Component | What it is |
+| --- | --- |
+| `SectionEyebrow` | A few words above the title |
+| `SectionTitle` | The heading |
+| `SectionText` | A sentence or two |
+| `SectionNote` | Small print |
+
+## In a closing line
+
+```astro preview small height=174
+---
+import { CtaText, CtaTitle } from "celestialdocs/components";
+---
+
+<CtaTitle>Find tonight's sky.</CtaTitle>
+<CtaText>It takes one command.</CtaText>
+```
+
+| Component | What it is |
+| --- | --- |
+| `CtaTitle` | The sentence, in large text |
+| `CtaText` | A softer line |
+
+[Features](/docs/components/basics/features), [numbers](/docs/components/basics/numbers) and the [tour](/docs/components/basics/tour) have text of their own.

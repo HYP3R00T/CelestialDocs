@@ -1,0 +1,43 @@
+---
+title: Background
+description: A moon, dots or your own image behind a hero or a closing line.
+icon: layer-diagonal
+---
+
+## Behind a hero
+
+```astro preview height=327
+---
+import { Hero, HeroBackground, HeroTitle } from "celestialdocs/components";
+---
+
+<Hero>
+	<HeroBackground type="moon" />
+	<HeroTitle>Forecasts for clear skies.</HeroTitle>
+</Hero>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `type` | `moon` or `dots` | **Required**, without your own | Behind the hero |
+
+For your own background, put an image between the tags. It fills the hero and is faded, so the text stays readable.
+
+```astro
+<HeroBackground><img src="/sky.jpg" alt="" /></HeroBackground>
+```
+
+## Behind a closing line
+
+```astro preview height=370
+---
+import { Cta, CtaBackground, CtaTitle } from "celestialdocs/components";
+---
+
+<Cta align="center">
+	<CtaBackground />
+	<CtaTitle>Find tonight's sky.</CtaTitle>
+</Cta>
+```
+
+`CtaBackground` is a field of dots, or what you put between the tags.

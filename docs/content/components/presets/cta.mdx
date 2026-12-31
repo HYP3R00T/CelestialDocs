@@ -1,0 +1,50 @@
+---
+title: Closing line
+description: A last sentence with buttons, at the end of the page.
+icon: edit
+---
+
+Copy one of these into your home page and change it.
+
+## Side by side
+
+A single line, with the buttons at the right.
+
+```astro preview height=320
+---
+import { Button, Cta, CtaActions, CtaText, CtaTitle } from "celestialdocs/components";
+---
+
+<Cta>
+	<CtaTitle>Find tonight's sky.</CtaTitle>
+	<CtaText>It takes one command.</CtaText>
+	<CtaActions>
+		<Button href="/docs" solid arrow>Get started</Button>
+		<Button href="/docs">See examples</Button>
+	</CtaActions>
+</Cta>
+```
+
+## Centered
+
+Large text in the middle, on a field of dots.
+
+```astro preview height=540
+---
+import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle } from "celestialdocs/components";
+---
+
+<Cta align="center">
+	<CtaBackground />
+	<CtaTitle>Find tonight's sky.</CtaTitle>
+	<CtaText>It takes one command.</CtaText>
+	<CtaActions>
+		<Button href="/docs" solid arrow>Get started</Button>
+		<Button href="/docs">See examples</Button>
+	</CtaActions>
+</Cta>
+```
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text), [Button](/docs/components/basics/button) and [Background](/docs/components/basics/background). Follow a link for its options.

@@ -1,28 +1,11 @@
-// This file imports nothing: a project that checks its config file would then check
+// This file imports no packages: a project that checks its config file would then check
 // the types of those packages too.
 
-export type IconName =
-	| "book"
-	| "clock"
-	| "code"
-	| "components"
-	| "file"
-	| "folder"
-	| "github"
-	| "home"
-	| "layers"
-	| "layout"
-	| "list"
-	| "package"
-	| "palette"
-	| "pen"
-	| "play"
-	| "rocket"
-	| "search"
-	| "server"
-	| "settings"
-	| "terminal"
-	| "tutorial";
+/**
+ * Any Fluent icon, such as "rocket", or "rocket-regular" for its outline. All
+ * of them are at https://icon-sets.iconify.design/fluent.
+ */
+export type IconName = import("./icon-names.js").FluentIcon | "github";
 
 export interface Link {
 	label: string;

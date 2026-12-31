@@ -297,23 +297,23 @@
 }
 
 .prose .glyph[data-glyph="file"] {
-	--glyph: url("../assets/icons/file.svg");
+	--glyph: url("../assets/glyphs/file.svg");
 }
 
 .prose .glyph[data-glyph="terminal"] {
-	--glyph: url("../assets/icons/terminal.svg");
+	--glyph: url("../assets/glyphs/terminal.svg");
 }
 
 .prose .glyph[data-glyph="copy"] {
-	--glyph: url("../assets/icons/copy.svg");
+	--glyph: url("../assets/glyphs/copy.svg");
 }
 
 .prose .glyph[data-glyph="wrap"] {
-	--glyph: url("../assets/icons/wrap.svg");
+	--glyph: url("../assets/glyphs/wrap.svg");
 }
 
 .prose [data-copied] .glyph[data-glyph] {
-	--glyph: url("../assets/icons/check.svg");
+	--glyph: url("../assets/glyphs/check.svg");
 	animation: swap 240ms var(--glide);
 }
 

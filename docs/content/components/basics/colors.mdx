@@ -1,0 +1,46 @@
+---
+title: Colors and fonts
+description: What to use in your own HTML, so it matches the rest of the website.
+icon: color
+---
+
+## Change how a component looks
+
+Every basic component, except `Page`, takes a `class` with [Tailwind CSS](https://tailwindcss.com/docs) classes. Yours win over the ones that it has.
+
+```astro
+<HeroTitle class="font-sans text-6xl font-semibold text-accent">Forecasts for clear skies.</HeroTitle>
+```
+
+## Colors
+
+These follow the [theme](/docs/customize/theme#your-own-colors) by themselves, in light and dark. Use the class in your HTML, or the variable in a `<style>`. [Tailwind CSS](https://tailwindcss.com/docs) classes work on every page, and a color goes after `bg-`, `text-` or `border-`.
+
+| Class | Variable | In the config | For |
+| --- | --- | --- | --- |
+| `bg-canvas` | `--canvas` | `background` | The page |
+| `bg-raised` | `--raised` | `surface` | Cards and panels |
+| `bg-hover` | `--hover` | From the text | The item under the pointer |
+| `text-ink` | `--ink` | `text` | Titles and text |
+| `text-ink-muted` | `--ink-muted` | `muted` | Less important text |
+| `border-rule` | `--rule` | `border` | Lines. This is the default color of a border |
+| `text-accent` | `--accent` | `accent` | Links and small details |
+| `text-blue` | `--blue` | `blue` | Telling things apart. There is also `red`, `orange`, `yellow`, `green` and `purple` |
+
+## Fonts
+
+| Class | Variable | For |
+| --- | --- | --- |
+| `font-pixel` | `--font-pixel` | Large titles, made of dots |
+| `font-sans` | `--font-sans` | Text. This is the default |
+| `font-mono` | `--font-mono` | Code |
+
+## Your own components
+
+Keep components in a `components` folder next to `index.astro`, and import them with their path. Classes work there too.
+
+```astro title="index.astro"
+---
+import Sponsors from "./components/Sponsors.astro";
+---
+```

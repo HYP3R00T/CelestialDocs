@@ -1,0 +1,32 @@
+---
+title: Button
+description: A link that looks like a button, alone or in a row.
+icon: play
+---
+
+```astro preview small height=122
+---
+import { Button, SectionActions } from "celestialdocs/components";
+---
+
+<SectionActions>
+	<Button href="/docs" solid arrow>Get started</Button>
+	<Button href="/docs">See examples</Button>
+</SectionActions>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `href` | An address | **Required** | Where the button leads |
+| `solid` | Nothing: write `solid` to turn it on | Off | Fills the button, for the most important action |
+| `arrow` | Nothing: write `arrow` to turn it on | Off | An arrow after the text |
+
+## A row of buttons
+
+These keep the space between buttons, and wrap them on a phone.
+
+| Component | What it is |
+| --- | --- |
+| `HeroActions` | In a hero |
+| `SectionActions` | In a section |
+| `CtaActions` | In a closing line |

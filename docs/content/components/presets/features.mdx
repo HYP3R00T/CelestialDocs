@@ -1,0 +1,211 @@
+---
+title: Features
+description: What your project does, as cards, rows or a grid of short texts.
+icon: layer-diagonal
+---
+
+Copy one of these into your home page and change it.
+
+## Cards
+
+Three in a row, with a picture above the text.
+
+```astro preview height=950
+---
+import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureTag, FeatureText, FeatureTitle, Section, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>What it does</SectionEyebrow>
+	<SectionTitle>Look up at the right time.</SectionTitle>
+	<SectionText>Three ways to never miss a clear night.</SectionText>
+	<FeatureCards>
+		<Feature>
+			<FeaturePicture
+				visual={{
+					type: "search",
+					query: "Reykjavik",
+					results: [
+						{ title: "Friday, January 8", detail: "Clear from 21:40 until 04:15" },
+						{ title: "Saturday, January 9", detail: "Clear after midnight" },
+						{ title: "Tuesday, January 12", detail: "Some high clouds" },
+					],
+				}}
+			/>
+			<FeatureBody>
+				<FeatureIcon name="search" />
+				<FeatureTitle>Find a dark night</FeatureTitle>
+				<FeatureTag>Forecast</FeatureTag>
+				<FeatureText>Clouds, moonlight and humidity in one answer, for any place on Earth.</FeatureText>
+			</FeatureBody>
+		</Feature>
+		<Feature>
+			<FeaturePicture
+				visual={{
+					type: "flow",
+					from: "good-night.yaml",
+					steps: [
+						{ name: "clouds", detail: "below 10%" },
+						{ name: "moon", detail: "below 20%" },
+						{ name: "wind", detail: "calm" },
+					],
+					result: "A match sends one message.",
+				}}
+			/>
+			<FeatureBody>
+				<FeatureIcon name="clock" />
+				<FeatureTitle>Get a reminder</FeatureTitle>
+				<FeatureTag>Alerts</FeatureTag>
+				<FeatureText>Say what counts as a good night, and hear about it a day ahead.</FeatureText>
+			</FeatureBody>
+		</Feature>
+		<Feature>
+			<FeaturePicture
+				visual={{
+					type: "terminal",
+					command: "stargazer Reykjavik --days 3",
+					lines: [
+						{ text: "Jan 8", detail: "clear" },
+						{ text: "Jan 9", detail: "clear after 00:00" },
+						{ text: "Jan 10", detail: "cloudy" },
+					],
+				}}
+			/>
+			<FeatureBody>
+				<FeatureIcon name="window-console" />
+				<FeatureTitle>Use it in a script</FeatureTitle>
+				<FeatureTag>Command line</FeatureTag>
+				<FeatureText>Every answer is also plain text, ready for your own tools.</FeatureText>
+			</FeatureBody>
+		</Feature>
+	</FeatureCards>
+</Section>
+```
+
+## Rows
+
+One feature for each row, with more room for its picture. To swap the sides of a row, move `FeaturePicture` above `FeatureBody`.
+
+```astro preview height=1500
+---
+import { Feature, FeatureBody, FeatureIcon, FeaturePicture, FeatureRows, FeatureTag, FeatureText, FeatureTitle, Section, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>What it does</SectionEyebrow>
+	<SectionTitle>Look up at the right time.</SectionTitle>
+	<SectionText>Three ways to never miss a clear night.</SectionText>
+	<FeatureRows>
+		<Feature>
+			<FeatureBody>
+				<FeatureIcon name="search" />
+				<FeatureTag>Forecast</FeatureTag>
+				<FeatureTitle>Find a dark night</FeatureTitle>
+				<FeatureText>Clouds, moonlight and humidity in one answer, for any place on Earth.</FeatureText>
+			</FeatureBody>
+			<FeaturePicture
+				visual={{
+					type: "search",
+					query: "Reykjavik",
+					results: [
+						{ title: "Friday, January 8", detail: "Clear from 21:40 until 04:15" },
+						{ title: "Saturday, January 9", detail: "Clear after midnight" },
+						{ title: "Tuesday, January 12", detail: "Some high clouds" },
+					],
+				}}
+			/>
+		</Feature>
+		<Feature>
+			<FeatureBody>
+				<FeatureIcon name="clock" />
+				<FeatureTag>Alerts</FeatureTag>
+				<FeatureTitle>Get a reminder</FeatureTitle>
+				<FeatureText>Say what counts as a good night, and hear about it a day ahead.</FeatureText>
+			</FeatureBody>
+			<FeaturePicture
+				visual={{
+					type: "flow",
+					from: "good-night.yaml",
+					steps: [
+						{ name: "clouds", detail: "below 10%" },
+						{ name: "moon", detail: "below 20%" },
+						{ name: "wind", detail: "calm" },
+					],
+					result: "A match sends one message.",
+				}}
+			/>
+		</Feature>
+		<Feature>
+			<FeatureBody>
+				<FeatureIcon name="window-console" />
+				<FeatureTag>Command line</FeatureTag>
+				<FeatureTitle>Use it in a script</FeatureTitle>
+				<FeatureText>Every answer is also plain text, ready for your own tools.</FeatureText>
+			</FeatureBody>
+			<FeaturePicture
+				visual={{
+					type: "terminal",
+					command: "stargazer Reykjavik --days 3",
+					lines: [
+						{ text: "Jan 8", detail: "clear" },
+						{ text: "Jan 9", detail: "clear after 00:00" },
+						{ text: "Jan 10", detail: "cloudy" },
+					],
+				}}
+			/>
+		</Feature>
+	</FeatureRows>
+</Section>
+```
+
+## Grid
+
+Short texts without pictures, for when there are many.
+
+```astro preview height=720
+---
+import { Feature, FeatureGrid, FeatureIcon, FeatureTag, FeatureText, FeatureTitle, Section, SectionEyebrow, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>What it does</SectionEyebrow>
+	<SectionTitle>Look up at the right time.</SectionTitle>
+	<FeatureGrid>
+		<Feature>
+			<FeatureIcon name="search" />
+			<FeatureTitle href="/docs">Any place</FeatureTitle>
+			<FeatureText>Search by name, or give the coordinates of a field that has none.</FeatureText>
+		</Feature>
+		<Feature>
+			<FeatureIcon name="clock" />
+			<FeatureTitle href="/docs">A day ahead</FeatureTitle>
+			<FeatureText>Get a message the evening before, while there is still time to plan.</FeatureText>
+		</Feature>
+		<Feature>
+			<FeatureIcon name="window-console" />
+			<FeatureTitle>Made for scripts</FeatureTitle>
+			<FeatureText>Every answer is also plain text, ready for your own tools.</FeatureText>
+		</Feature>
+		<Feature>
+			<FeatureIcon name="layer-diagonal" />
+			<FeatureTitle>Three forecasts</FeatureTitle>
+			<FeatureText>Clouds, moonlight and humidity, combined into one answer.</FeatureText>
+		</Feature>
+		<Feature>
+			<FeatureIcon name="server" />
+			<FeatureTitle>Runs anywhere</FeatureTitle>
+			<FeatureText>One small program, on your computer or on a server.</FeatureText>
+		</Feature>
+		<Feature>
+			<FeatureIcon name="book" />
+			<FeatureTitle>Explained</FeatureTitle>
+			<FeatureTag>New</FeatureTag>
+			<FeatureText>Each forecast says why, so you can decide for yourself.</FeatureText>
+		</Feature>
+	</FeatureGrid>
+</Section>
+```
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text), [Picture](/docs/components/basics/picture) and [Feature](/docs/components/basics/features). Follow a link for its options.

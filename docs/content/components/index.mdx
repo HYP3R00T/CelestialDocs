@@ -1,10 +1,19 @@
 ---
-title: Home page blocks
-description: Ready-made parts for your home page. Copy an example, change the text and put the parts in any order.
-icon: components
+title: Overview
+description: What a home page is made of, and where to start.
+icon: puzzle-piece
 ---
 
-A home page is a file of yours, `index.astro`. You build it from blocks, and each block is put together from small parts:
+There are two kinds of components for your home page:
+
+- **Presets** are finished pieces of a page, such as a hero or a list of features. Copy one and change the text.
+- **Basics** are the small components that every preset is made of, such as a title, a button or a picture. Use them to change a preset or to build your own.
+
+A preset is only code to copy. Nothing in it is hidden, so you can move, remove or add any part.
+
+## Put a page together
+
+Your home page is `index.astro`. Paste the presets that you want inside `<Page>`, from top to bottom:
 
 ```astro title="index.astro"
 ---
@@ -38,27 +47,25 @@ import { Button, Cta, CtaActions, CtaTitle, Feature, FeatureGrid, FeatureIcon, F
 </Page>
 ```
 
-To move something, move its tag. To remove it, delete the tag. Your editor lists the options of each part as you write.
+To move something, move its tag. To remove it, delete the tag. Your editor lists the options of each component as you write.
 
-## Blocks
+## Presets
 
-| Block | Shows | Ready-made versions |
+| Preset | Shows | Versions |
 | --- | --- | --- |
-| [Hero](/docs/components/hero) | The title at the top of the page | Centered, beside a picture, above a picture |
-| [Features](/docs/components/features) | What your project does | Cards, rows, grid |
-| [Stats](/docs/components/stats) | Large numbers | Grid, row |
-| [Walkthrough](/docs/components/walkthrough) | Steps that highlight lines of code | One |
-| [Tour](/docs/components/tour) | Chapters that scroll past a picture | One |
-| [Diagram](/docs/components/diagram) | Parts connected to a center | One |
-| [Questions](/docs/components/faq) | Questions and their answers | List, columns |
-| [Closing line](/docs/components/cta) | A last sentence with buttons | Side by side, centered |
+| [Hero](/docs/components/presets/hero) | The title at the top of the page | Centered, beside a picture, above a picture |
+| [Features](/docs/components/presets/features) | What your project does | Cards, rows, grid |
+| [Numbers](/docs/components/presets/stats) | Large numbers | Grid, row |
+| [Walkthrough](/docs/components/presets/walkthrough) | Steps that highlight lines of code | One |
+| [Tour](/docs/components/presets/tour) | Chapters that scroll past a picture | One |
+| [Diagram](/docs/components/presets/diagram) | Parts connected to a center | One |
+| [Questions](/docs/components/presets/faq) | Questions and their answers | List, columns |
+| [Closing line](/docs/components/presets/cta) | A last sentence with buttons | Side by side, centered |
 
-A version is an example to copy, and a starting point. You can mix the parts of all blocks, and add your own HTML between them.
-
-The code of each example goes inside `<Page>`. Links in the previews lead nowhere, so you can click around safely. [Page components](/docs/writing/components#previews) explains how to add a preview to your own pages.
+Links in the previews lead nowhere, so you can click around safely. [Page components](/docs/writing/components#previews) explains how to add a preview to your own pages.
 
 ## Build your own
 
-Blocks and your own HTML can be on the same page. See [Your own blocks](/docs/components/custom) for the parts, colors and fonts that match the rest of the website.
+Basics and your own HTML can be mixed freely. [Colors and fonts](/docs/components/basics/colors) lists what matches the rest of the website.
 
-If you need to change how a block itself works, use [source mode](/docs/quickstart#choose-a-mode), where the code of every block is in your project.
+If you need to change how a component itself works, use [source mode](/docs/quickstart#choose-a-mode), where all the code is in your project.

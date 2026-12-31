@@ -1,0 +1,18 @@
+---
+title: Badge
+description: A small link in a hero, such as for a new release.
+icon: box
+---
+
+```astro preview small height=111
+---
+import { HeroBadge } from "celestialdocs/components";
+---
+
+<HeroBadge href="/docs" tag="New">Read about version 2</HeroBadge>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `href` | An address | **Required** | Where the badge leads |
+| `tag` | A word, such as `New` | Left out | In a dark pill before the text |

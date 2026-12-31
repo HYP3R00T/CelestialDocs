@@ -1,0 +1,23 @@
+---
+title: Question
+description: A question and its answer.
+icon: book
+---
+
+```astro preview small height=211
+---
+import { Faq, FaqList } from "celestialdocs/components";
+---
+
+<FaqList>
+	<Faq question="Does it need an account?">No. Install it and ask for a place.</Faq>
+	<Faq question="Is it free?">Yes. See the <a href="/docs">license</a>.</Faq>
+</FaqList>
+```
+
+`question` is required. What is between the tags is the answer, and it can hold any HTML. The questions go inside one of these:
+
+| Component | What it is |
+| --- | --- |
+| `FaqList` | A line for each question. Its answer opens on a click |
+| `FaqColumns` | Two columns with every answer visible |

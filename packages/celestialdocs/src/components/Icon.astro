@@ -3,14 +3,14 @@ import type { HTMLAttributes } from "astro/types";
 import { type AnyIcon, getIcon } from "../lib/icons.ts";
 
 interface Props extends HTMLAttributes<"svg"> {
-	/** The icon to show, such as "rocket". */
+	/** Any Fluent icon, such as "rocket", or "rocket-regular" for its outline. */
 	name: AnyIcon;
 	/** Width and height in pixels. Defaults to 16. */
 	size?: number;
 }
 
 const { name, size = 16, ...attributes } = Astro.props;
-const Glyph = getIcon(name);
+const { body, width, height } = getIcon(name, size);
 ---
 
-<Glyph width={size} height={size} {...attributes} />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} width={size} height={size} aria-hidden="true" {...attributes} set:html={body} />

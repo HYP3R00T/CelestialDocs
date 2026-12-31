@@ -1,0 +1,48 @@
+---
+title: Walkthrough
+description: Steps that highlight lines of code, one after the other.
+icon: play
+---
+
+```astro preview height=573
+---
+import { Section, Walkthrough, WalkthroughStep } from "celestialdocs/components";
+
+const code = `import { nextClearNight } from "stargazer";
+
+const night = await nextClearNight({
+	place: "Reykjavik",
+	moon: "below 20%",
+});
+
+console.log(night.date);`;
+---
+
+<Section>
+	<Walkthrough caption="Find the next clear night" file="tonight.ts" language="ts" code={code}>
+		<WalkthroughStep title="Import it" lines={[1, 1]}>One function does the work.</WalkthroughStep>
+		<WalkthroughStep title="Say where" lines={[3, 6]}>A name or coordinates, and how much moonlight is fine.</WalkthroughStep>
+		<WalkthroughStep title="Use the answer" lines={[8, 8]}>You get a date, the hours and the reasons.</WalkthroughStep>
+	</Walkthrough>
+</Section>
+```
+
+It moves on by itself while it is on screen, and has a button to pause it.
+
+## Walkthrough
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `caption` | A few words | **Required** | What the steps achieve, beside the play button |
+| `file` | A file name | **Required** | Above the code |
+| `language` | A language, such as `ts` or `python` | **Required** | The colors of the code |
+| `code` | The code, as one text | **Required** | The panel with the code |
+
+## WalkthroughStep
+
+What is between the tags explains the step.
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | The name of the step |
+| `lines` | The first and last line, such as `{[3, 6]}` | **Required** | The lines that light up |

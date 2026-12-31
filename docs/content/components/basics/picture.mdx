@@ -1,0 +1,74 @@
+---
+title: Picture
+description: Pictures made from text, which follow the theme and stay sharp.
+icon: color
+---
+
+A picture is drawn from a few words that you write, so there is no image to make or update.
+
+```astro preview small height=167
+---
+import { Visual } from "celestialdocs/components";
+---
+
+<div class="mx-auto max-w-xl">
+	<Visual
+		visual={{
+			type: "terminal",
+			command: "stargazer Reykjavik",
+			lines: [
+				{ text: "Jan 8", detail: "clear" },
+				{ text: "Jan 9", detail: "clear after 00:00" },
+			],
+		}}
+	/>
+</div>
+```
+
+## Kinds of pictures
+
+| `type` | Shows | Fields |
+| --- | --- | --- |
+| `terminal` | A command and its output | `command`, `lines` as a list of `{ text, detail, depth }` |
+| `code` | Highlighted code | `language`, `code`, `file` |
+| `flow` | A list that gets ticked off | `from`, `steps` as a list of `{ name, detail }`, `result` |
+| `table` | Names and values | `rows` as a list of `{ key, value }`, `message` |
+| `search` | A search box with results | `query`, `results` as a list of `{ title, detail }` |
+| `page` | A small page with a sidebar | `sidebar`, `current`, `text`, `command`, `bothThemes` |
+| `image` | An image file | `src`, `alt` |
+
+For `image`, `src` is a path in `public`, such as `/screenshot.png`, or an image that you import.
+
+## In a frame
+
+These put a frame around the picture. They take the same `visual`, or your own HTML between the tags.
+
+```astro preview small height=336
+---
+import { HeroPicture } from "celestialdocs/components";
+---
+
+<HeroPicture
+	visual={{
+		type: "table",
+		rows: [
+			{ key: "Date", value: "January 8" },
+			{ key: "Clear", value: "21:40 to 04:15" },
+		],
+		message: "The best night of the week.",
+	}}
+/>
+```
+
+| Component | What it is |
+| --- | --- |
+| `Visual` | A picture without a frame, for any place |
+| `HeroPicture` | In a hero. With `moon`, there is a moon behind a picture beside text |
+| `FeaturePicture` | In a [feature](/docs/components/basics/features) |
+| `TourPicture` | In a [tour](/docs/components/basics/tour) |
+
+For an image of your own, put it between the tags:
+
+```astro
+<HeroPicture><img src="/screenshot.png" alt="The app with a project open" /></HeroPicture>
+```

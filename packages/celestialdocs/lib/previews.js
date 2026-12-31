@@ -8,6 +8,8 @@ import path from "node:path";
  * @property {number} length How many lines the block takes, with its fences.
  * @property {string} title The heading above it, or its own `title`.
  * @property {number} [height] The height at full size, in pixels.
+ * @property {boolean} small For one component: close to its real size, with
+ * space around it, and not at the width of a computer.
  */
 
 /**
@@ -48,6 +50,7 @@ export function findPreviews(markdown) {
 			length: index - start + 1,
 			title: info.match(/title="([^"]+)"/)?.[1] ?? heading,
 			height: height ? Number(height) : undefined,
+			small: options.includes("small"),
 		});
 	}
 	return previews;
@@ -99,11 +102,14 @@ export function previews({ contentDir, versionsDir, pagesDir, homes }) {
 		return markdown
 			.filter((file) => file.endsWith(".mdx"))
 			.flatMap((file) =>
-				findPreviews(readFileSync(file, "utf8")).map(({ title }, index) => ({
-					id: toId(file, index),
-					title,
-					module: slashed(`${file}.preview${index + 1}.astro`),
-				})),
+				findPreviews(readFileSync(file, "utf8")).map(
+					({ title, small }, index) => ({
+						id: toId(file, index),
+						title,
+						small,
+						module: slashed(`${file}.preview${index + 1}.astro`),
+					}),
+				),
 			);
 	};
 
@@ -147,10 +153,10 @@ export function previews({ contentDir, versionsDir, pagesDir, homes }) {
 				const found = findPreviews(code);
 				if (found.length === 0) return;
 				const lines = code.split("\n");
-				for (const [index, { line, length, code, title, height }] of [
+				for (const [index, { line, length, ...preview }] of [
 					...found.entries(),
 				].reverse()) {
-					const props = { id: toId(id, index), code, title, height };
+					const props = { id: toId(id, index), ...preview };
 					const space = lines[line - 1].match(/^\s*/)?.[0] ?? "";
 					// The empty lines keep the line numbers right in other errors.
 					lines.splice(

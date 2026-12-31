@@ -1,0 +1,34 @@
+---
+title: Diagram
+description: Parts connected to a center.
+icon: board
+---
+
+```astro preview small height=540
+---
+import { Diagram, DiagramCenter, DiagramNode } from "celestialdocs/components";
+---
+
+<Diagram>
+	<DiagramCenter detail="compares them all">stargazer</DiagramCenter>
+	<DiagramNode detail="hourly">Clouds</DiagramNode>
+	<DiagramNode detail="phase and height">Moon</DiagramNode>
+	<DiagramNode detail="for lenses">Humidity</DiagramNode>
+	<DiagramNode detail="for tripods">Wind</DiagramNode>
+</Diagram>
+```
+
+`Diagram` places what is inside by itself. The parts connect one by one when the drawing comes on screen. Six to eight fit best.
+
+## DiagramCenter
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `detail` | A few words | Left out | Below the name, in a softer color |
+| `plain` | Nothing: write `plain` to turn it on | Off | Leaves out the logo |
+
+## DiagramNode
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `detail` | A few words | Left out | Below the name, in a softer color |

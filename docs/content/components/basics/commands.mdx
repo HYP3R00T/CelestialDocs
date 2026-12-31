@@ -1,0 +1,35 @@
+---
+title: Commands
+description: A box to copy commands from, with a tab for each package manager.
+icon: window-console
+---
+
+```astro preview small height=237
+---
+import { HeroCommands } from "celestialdocs/components";
+---
+
+<HeroCommands
+	commands={[
+		{
+			label: "Install",
+			variants: [
+				{ label: "npm", command: "npm install stargazer" },
+				{ label: "pnpm", command: "pnpm add stargazer" },
+			],
+			note: "Works with Node.js 22 and newer.",
+			link: { label: "Quickstart", href: "/docs" },
+		},
+	]}
+/>
+```
+
+`commands` is a list, and is required. Each command takes:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `label` | Text | **Required** | A tab above the box. With one command, there are no tabs |
+| `variants` | A list of `{ label, command }` | **Required** | A tab in the box for each one, such as npm and pnpm |
+| `icon` | Any [icon](/docs/components/basics/icon) | Left out | Beside the label |
+| `note` | Text | Left out | Small print below the box |
+| `link` | A link: `{ label, href }` | Left out | At the right of the note |

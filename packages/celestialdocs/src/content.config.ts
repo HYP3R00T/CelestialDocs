@@ -5,6 +5,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { slug } from "github-slugger";
 import type { IconName } from "../lib/types.ts";
+import { iconProblem } from "./lib/icons.ts";
 import { versions } from "./lib/versions.ts";
 
 const { root, contentDir, versionsDir } = config;
@@ -47,8 +48,11 @@ const docs = defineCollection({
 		description: z.string(),
 		icon: z
 			.string()
-			.default("file")
-			// A wrong name stops the page with the list of icons.
+			.default("document-text")
+			.superRefine((name, context) => {
+				const message = iconProblem(name);
+				if (message) context.addIssue({ code: "custom", message });
+			})
 			.transform((name) => name as IconName),
 	}),
 });

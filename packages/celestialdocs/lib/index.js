@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
@@ -6,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { searchForWorkspaceRoot } from "vite";
 import { transformers } from "./code.js";
+import { checkIcons, loadIcons } from "./icons.js";
 import { loadConfig } from "./load-config.js";
 import { findPages, homeFiles, isPage } from "./pages.js";
 import { previews } from "./previews.js";
@@ -13,6 +15,13 @@ import { previews } from "./previews.js";
 export { defineConfig } from "./define-config.js";
 
 const source = fileURLToPath(new URL("../src", import.meta.url));
+
+const iconFiles = {
+	fluent: createRequire(import.meta.url).resolve(
+		"@iconify-json/fluent/icons.json",
+	),
+	own: path.join(source, "assets/icons"),
+};
 
 /** What a project's own pages import, by the name they use for it. */
 const components = "celestialdocs/components";
@@ -53,6 +62,7 @@ export default function celestialdocs() {
 			}) => {
 				const root = fileURLToPath(config.root);
 				const project = await loadConfig(root);
+				checkIcons(loadIcons(iconFiles.fluent, iconFiles.own), project.config);
 				for (const file of project.files) addWatchFile(file);
 				for (const warning of project.warnings) logger.warn(warning);
 
@@ -91,6 +101,7 @@ export default function celestialdocs() {
 
 				/** @type {Record<string, string>} */
 				const modules = {
+					"virtual:celestialdocs/icons": `export default ${JSON.stringify(iconFiles)}`,
 					"virtual:celestialdocs/config": `export default ${JSON.stringify(project.config)}`,
 					"virtual:celestialdocs/pages": [
 						...pages.markdown.map(

@@ -13,14 +13,19 @@ interface Props {
 	title: string;
 	/** Height at full size, in pixels. Measured in the browser when left out. */
 	height?: number;
+	/** Shows one component close to its real size. */
+	small?: boolean;
 }
 
-const { id: name, code, title, height } = Astro.props;
+const { id: name, code, title, height, small = false } = Astro.props;
 const lines = code.split("\n");
+const width = small ? 760 : 1280;
+// Small previews are lower, but always leave room to read some code.
+const room = small ? Math.min(20, lines.length * 1.4 + 2) : 20;
 const href = `/previews/${name}`;
 const tabs = [
 	{ id: `${name}-preview`, label: "Preview", icon: "play" },
-	{ id: `${name}-code`, label: "Code", icon: "code" },
+	{ id: `${name}-code`, label: "Code", icon: "code-block" },
 ] as const;
 ---
 
@@ -38,7 +43,7 @@ const tabs = [
 		</div>
 		<div class="ml-auto">
 			<span data-for={tabs[0].id} class="code-actions">
-				<a href={href} target="_blank" aria-label="Open full screen" data-tip class="code-button"><Icon name="fullscreen" size={14} /></a>
+				<a href={href} target="_blank" aria-label="Open full screen" data-tip class="code-button"><Icon name="full-screen-maximize" size={14} /></a>
 			</span>
 			<span data-for={tabs[1].id} class="code-actions" hidden>
 				<button type="button" data-wrap-code aria-label="Don't wrap lines" class="code-button" hidden><span class="glyph" data-glyph="wrap" aria-hidden="true"></span></button>
@@ -48,9 +53,9 @@ const tabs = [
 	</div>
 
 	<!-- The code scrolls within the size of the preview, so the page keeps still. -->
-	<div class="relative grid min-h-80 items-center bg-canvas">
-		<div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} data-frame class="relative overflow-hidden" data-measure={height ? undefined : ""} style={`aspect-ratio: 1280 / ${height ?? 640}`}>
-			<iframe src={href} title={`Preview of ${title || name}`} loading="lazy" tabindex="-1" width="1280" height={height ?? 640} class="absolute top-0 left-0 max-w-none origin-top-left"></iframe>
+	<div class="relative grid items-center bg-canvas" style={`min-height: ${room}rem`}>
+		<div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} data-frame class="relative overflow-hidden" data-measure={height ? undefined : ""} style={`aspect-ratio: ${width} / ${height ?? width / 2}`}>
+			<iframe src={href} title={`Preview of ${title || name}`} loading="lazy" tabindex="-1" width={width} height={height ?? width / 2} class="absolute top-0 left-0 max-w-none origin-top-left"></iframe>
 		</div>
 		<div role="tabpanel" id={tabs[1].id} aria-labelledby={`${tabs[1].id}-tab`} hidden class="code absolute inset-0 overflow-auto bg-code px-4.5 py-3.5 text-[13px] leading-[1.7]">
 			<Code code={code} lang="astro" wrap={null} themes={config.codeThemes} defaultColor={false} transformers={[{
@@ -103,7 +108,7 @@ const tabs = [
 	const observer = new ResizeObserver((entries) => {
 		for (const { target, contentRect } of entries) {
 			const frame = target.querySelector("iframe");
-			if (frame) frame.style.scale = String(contentRect.width / 1280);
+			if (frame) frame.style.scale = String(contentRect.width / Number(frame.width));
 		}
 	});
 
@@ -130,7 +135,7 @@ const tabs = [
 			const height = document.getElementById("content")?.offsetHeight;
 			if (!height) return;
 			page.height = String(height);
-			frame.style.aspectRatio = `1280 / ${height}`;
+			frame.style.aspectRatio = `${page.width} / ${height}`;
 		});
 	}
 </script>

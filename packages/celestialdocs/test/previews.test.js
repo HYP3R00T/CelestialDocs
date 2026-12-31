@@ -6,7 +6,7 @@ test("only blocks marked preview are found, with their place and heading", () =>
 	const found = findPreviews(
 		[
 			"## One",
-			"```astro preview height=300",
+			"```astro preview small height=300",
 			"<A />",
 			"```",
 			"```astro",
@@ -25,13 +25,21 @@ test("only blocks marked preview are found, with their place and heading", () =>
 		].join("\n"),
 	);
 	assert.deepEqual(found, [
-		{ code: "<A />", line: 2, length: 3, title: "One", height: 300 },
+		{
+			code: "<A />",
+			line: 2,
+			length: 3,
+			title: "One",
+			height: 300,
+			small: true,
+		},
 		{
 			code: "<C />\n```",
 			line: 14,
 			length: 4,
 			title: "Mine",
 			height: undefined,
+			small: false,
 		},
 	]);
 });

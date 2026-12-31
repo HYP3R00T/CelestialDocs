@@ -3,6 +3,12 @@ declare module "virtual:celestialdocs/config" {
 	export default config;
 }
 
+declare module "virtual:celestialdocs/icons" {
+	/** Where the icons are on this computer. */
+	const files: { fluent: string; own: string };
+	export default files;
+}
+
 declare module "virtual:celestialdocs/pages" {
 	/** The Markdown files in the project's `pages` folder. */
 	const pages: {
@@ -35,6 +41,7 @@ declare module "virtual:celestialdocs/previews" {
 	const previews: {
 		id: string;
 		title: string;
+		small: boolean;
 		load: () => Promise<{
 			default: import("astro/runtime/server/index.js").AstroComponentFactory;
 		}>;

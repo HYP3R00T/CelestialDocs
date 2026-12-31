@@ -1,0 +1,59 @@
+---
+title: Questions
+description: Questions and their answers, as a list or in columns.
+icon: book
+---
+
+Copy one of these into your home page and change it.
+
+## List
+
+The questions at the right of the heading. It suits longer answers, because each one opens on a click.
+
+```astro preview height=560
+---
+import { Faq, FaqList, Section, SectionColumn, SectionColumns, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionColumns>
+		<SectionColumn>
+			<SectionEyebrow>Questions</SectionEyebrow>
+			<SectionTitle>Before you look up.</SectionTitle>
+			<SectionText>The short answers.</SectionText>
+		</SectionColumn>
+		<FaqList>
+			<Faq question="Which places does it cover?">All of them. Forecasts near the poles are less certain, and say so.</Faq>
+			<Faq question="Does it need an account?">No. Install it and ask for a place.</Faq>
+			<Faq question="How far ahead does it look?">Fourteen days. The first five are the most reliable.</Faq>
+			<Faq question="Can I use it at work?">Yes. The license allows personal and commercial use.</Faq>
+		</FaqList>
+	</SectionColumns>
+</Section>
+```
+
+## Columns
+
+All answers are visible, which suits short ones.
+
+```astro preview height=660
+---
+import { Faq, FaqColumns, Section, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>Questions</SectionEyebrow>
+	<SectionTitle>Before you look up.</SectionTitle>
+	<SectionText>The short answers.</SectionText>
+	<FaqColumns>
+		<Faq question="Which places does it cover?">All of them. Forecasts near the poles are less certain, and say so.</Faq>
+		<Faq question="Does it need an account?">No. Install it and ask for a place.</Faq>
+		<Faq question="How far ahead does it look?">Fourteen days. The first five are the most reliable.</Faq>
+		<Faq question="Can I use it at work?">Yes. The license allows personal and commercial use.</Faq>
+	</FaqColumns>
+</Section>
+```
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text) and [Question](/docs/components/basics/questions). Follow a link for its options.

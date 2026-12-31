@@ -15,8 +15,8 @@ const button = ["moves grid size-8 shrink-0 place-items-center rounded-lg text-i
 	config.theme.mode === "toggle" ? (
 		<button type="button" data-theme-toggle aria-label="Theme: system" data-tip data-side="bottom" class:list={button} style="--moves: header-theme">
 			<Icon name="screen" size={16} class="hidden in-data-[choice=system]:block" />
-			<Icon name="sun" size={16} class="hidden in-data-[choice=light]:block" />
-			<Icon name="moon" size={16} class="hidden in-data-[choice=dark]:block" />
+			<Icon name="weather-sunny" size={16} class="hidden in-data-[choice=light]:block" />
+			<Icon name="weather-moon" size={16} class="hidden in-data-[choice=dark]:block" />
 		</button>
 	) : (
 		<ThemeMenu class={button} />

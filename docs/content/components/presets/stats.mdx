@@ -1,0 +1,75 @@
+---
+title: Numbers
+description: Large numbers, in a frame or side by side.
+icon: text-bullet-list-square
+---
+
+Copy one of these into your home page and change it.
+
+## Grid
+
+A frame with a cell for each number. Three or six fill it.
+
+```astro preview height=600
+---
+import { Section, SectionEyebrow, SectionTitle, Stat, StatLabel, StatText, StatValue, StatsGrid } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>Numbers</SectionEyebrow>
+	<SectionTitle>Small and quick.</SectionTitle>
+	<StatsGrid>
+		<Stat>
+			<StatValue>3</StatValue>
+			<StatLabel>Forecasts</StatLabel>
+			<StatText>Clouds, moonlight and humidity</StatText>
+		</Stat>
+		<Stat>
+			<StatValue unit="days">14</StatValue>
+			<StatLabel>Ahead</StatLabel>
+			<StatText>Updated every hour</StatText>
+		</Stat>
+		<Stat>
+			<StatValue>0</StatValue>
+			<StatLabel>Accounts</StatLabel>
+			<StatText>Install it and ask</StatText>
+		</Stat>
+	</StatsGrid>
+</Section>
+```
+
+## Row
+
+The numbers side by side, without a frame. It suits two to four.
+
+```astro preview height=560
+---
+import { Section, SectionEyebrow, SectionTitle, Stat, StatLabel, StatText, StatValue, StatsRow } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>Numbers</SectionEyebrow>
+	<SectionTitle>Small and quick.</SectionTitle>
+	<StatsRow>
+		<Stat>
+			<StatValue>3</StatValue>
+			<StatLabel>Forecasts</StatLabel>
+			<StatText>Clouds, moonlight and humidity</StatText>
+		</Stat>
+		<Stat>
+			<StatValue unit="days">14</StatValue>
+			<StatLabel>Ahead</StatLabel>
+			<StatText>Updated every hour</StatText>
+		</Stat>
+		<Stat>
+			<StatValue>0</StatValue>
+			<StatLabel>Accounts</StatLabel>
+			<StatText>Install it and ask</StatText>
+		</Stat>
+	</StatsRow>
+</Section>
+```
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text) and [Number](/docs/components/basics/numbers). Follow a link for its options.

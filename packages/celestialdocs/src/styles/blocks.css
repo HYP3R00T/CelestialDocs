@@ -438,6 +438,10 @@
 	@apply sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8;
 }
 
+.cta[data-align="left"] > .cta-stack > :not(.cta-actions, .cta-background) {
+	@apply sm:col-start-1;
+}
+
 .cta[data-align="left"] .cta-actions {
 	@apply max-sm:mt-8 max-sm:*:flex-1 max-sm:*:justify-center sm:col-start-2 sm:row-span-4 sm:row-start-1 sm:self-center;
 }

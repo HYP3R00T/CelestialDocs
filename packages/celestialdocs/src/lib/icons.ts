@@ -1,49 +1,16 @@
-import type { SvgComponent } from "astro/types";
+import files from "virtual:celestialdocs/icons";
+import { findIcon, loadIcons, unknownIcon } from "../../lib/icons.js";
 import type { IconName } from "../../lib/types.ts";
 
-/** Icons that our own components use, besides the ones people can choose. */
-const internal = [
-	"check",
-	"copy",
-	"fullscreen",
-	"info",
-	"moon",
-	"pause",
-	"screen",
-	"shield",
-	"sun",
-	"tag",
-	"tip",
-	"warning",
-	"wrap",
-] as const;
+/** Every icon there is. "screen" is a drawing that only our own components use. */
+export type AnyIcon = IconName | "screen";
 
-/** Every icon there is. */
-export type AnyIcon = IconName | (typeof internal)[number];
+/** The drawing of an icon for a size in pixels. This only runs during the build. */
+export const getIcon = (name: AnyIcon, size: number) =>
+	findIcon(loadIcons(files.fluent, files.own), name, size);
 
-/**
- * Filled icons, one file each. Thin symbols such as arrows and chevrons would
- * be hard to read filled, so those come from Lucide.
- */
-const files = import.meta.glob<SvgComponent>("../assets/icons/*.svg", {
-	eager: true,
-	import: "default",
-});
-
-const icons = new Map(
-	Object.entries(files).map(([path, icon]) => [
-		path.replace(/^.*\/|\.svg$/g, ""),
-		icon,
-	]),
-);
-
-export function getIcon(name: string) {
-	const icon = icons.get(name);
-	if (!icon) {
-		const names = [...icons.keys()].filter(
-			(key) => !internal.some((name) => name === key),
-		);
-		throw new Error(`Unknown icon "${name}". Use one of: ${names.join(", ")}.`);
-	}
-	return icon;
+/** What is wrong with the name of an icon, or nothing. */
+export function iconProblem(name: string) {
+	const icons = loadIcons(files.fluent, files.own);
+	return icons.has(name) ? undefined : unknownIcon(icons, name);
 }

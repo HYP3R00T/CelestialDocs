@@ -1,0 +1,34 @@
+---
+title: Number
+description: A large number and what it counts.
+icon: text-bullet-list-square
+---
+
+```astro preview small height=202
+---
+import { Stat, StatLabel, StatText, StatValue, StatsRow } from "celestialdocs/components";
+---
+
+<StatsRow>
+	<Stat>
+		<StatValue unit="days">14</StatValue>
+		<StatLabel>Ahead</StatLabel>
+		<StatText>Updated every hour</StatText>
+	</Stat>
+</StatsRow>
+```
+
+Whole numbers count up when they come on screen. The numbers go inside one of these:
+
+| Component | What it is |
+| --- | --- |
+| `StatsRow` | The numbers side by side |
+| `StatsGrid` | A frame with three cells in a row |
+
+And these go inside each `Stat`:
+
+| Component | What it is |
+| --- | --- |
+| `StatValue` | The number. `unit` is a short word at its right, such as `days` |
+| `StatLabel` | What it counts |
+| `StatText` | A few more words, in a softer color |

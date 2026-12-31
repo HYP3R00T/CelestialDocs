@@ -25,7 +25,7 @@ const groups = (config.menu ?? defaults)
 		title,
 		links: links.map((link) => ({
 			...link,
-			icon: link.icon ?? icons.get(link.href) ?? "file",
+			icon: link.icon ?? icons.get(link.href) ?? "document-text",
 			external: /^https?:/.test(link.href),
 		})),
 	}));

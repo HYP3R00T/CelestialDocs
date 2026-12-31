@@ -34,7 +34,7 @@ export const sections: DocsSection[] = [
 	},
 	{
 		label: "Reference",
-		icon: "code",
+		icon: "code-block",
 		hint: "Options",
 		groups: [
 			{

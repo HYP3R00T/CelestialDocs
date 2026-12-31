@@ -1,0 +1,66 @@
+---
+title: Tour
+description: A few chapters beside a picture, with a heading.
+icon: hat-graduation
+---
+
+Copy this into your home page and change it.
+
+```astro preview height=850
+---
+import { Section, SectionEyebrow, SectionTitle, Tour, TourChapter, TourPicture, TourText, TourTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<Tour>
+		<SectionEyebrow>The tour</SectionEyebrow>
+		<SectionTitle>An evening with Stargazer.</SectionTitle>
+		<TourChapter name="Ask">
+			<TourTitle>Name a place.</TourTitle>
+			<TourText>A city, a mountain or a pair of coordinates all work.</TourText>
+			<TourPicture
+				visual={{
+					type: "search",
+					query: "Reykjavik",
+					results: [
+						{ title: "Reykjavik, Iceland", detail: "64.1 north, 21.9 west" },
+						{ title: "Reykjanes, Iceland", detail: "63.8 north, 22.7 west" },
+					],
+				}}
+			/>
+		</TourChapter>
+		<TourChapter name="Plan">
+			<TourTitle>Pick a night.</TourTitle>
+			<TourText>Each night comes with the hours that are clear and the reason why.</TourText>
+			<TourPicture
+				visual={{
+					type: "table",
+					rows: [
+						{ key: "Date", value: "January 8" },
+						{ key: "Clear", value: "21:40 to 04:15" },
+						{ key: "Moon", value: "below the horizon" },
+					],
+					message: "The best night of the week.",
+				}}
+			/>
+		</TourChapter>
+		<TourChapter name="Go">
+			<TourTitle>Look up.</TourTitle>
+			<TourText>Get a last check an hour before, in case the clouds changed their mind.</TourText>
+			<TourPicture
+				visual={{
+					type: "terminal",
+					command: "stargazer check",
+					lines: [{ text: "Reykjavik", detail: "still clear" }],
+				}}
+			/>
+		</TourChapter>
+	</Tour>
+</Section>
+```
+
+Open the preview at full size and scroll to see the picture change.
+
+## Made from
+
+[Page and sections](/docs/components/basics/layout), [Titles and text](/docs/components/basics/text), [Picture](/docs/components/basics/picture) and [Tour](/docs/components/basics/tour). Follow a link for its options.

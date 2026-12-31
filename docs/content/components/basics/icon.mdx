@@ -1,0 +1,49 @@
+---
+title: Icon
+description: More than 3,000 icons, as a solid shape or an outline.
+icon: rocket
+---
+
+```astro preview small height=150
+---
+import { Icon } from "celestialdocs/components";
+---
+
+<div class="flex gap-8">
+	<Icon name="rocket" size={32} />
+	<Icon name="heart" size={32} class="text-red" />
+	<Icon name="weather-moon" size={32} />
+	<Icon name="rocket-regular" size={32} />
+	<Icon name="heart-regular" size={32} class="text-red" />
+	<Icon name="weather-moon-regular" size={32} />
+</div>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `name` | The name of an icon | **Required** | The icon |
+| `size` | A number of pixels | `16` | Its width and height |
+
+An icon has the color of the text around it.
+
+## Find an icon
+
+You can use any of the [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft. [Search them on Iconify](https://icon-sets.iconify.design/fluent), or start typing in your editor, which suggests the names.
+
+The names there end with a size and a style, such as `rocket-24-filled`. Leave those out: `rocket` is the solid icon, and `rocket-regular` is its outline. The website picks the drawing that fits the size.
+
+There is one more, `github`, for links to your code.
+
+## Where you can use them
+
+The same names work everywhere:
+
+| Place | How |
+| --- | --- |
+| Your home page | `<Icon name="rocket" />` or `<FeatureIcon name="rocket" />` |
+| The sidebar | `icon: rocket` at the top of a page |
+| The config file | `icon: "rocket"` for a section of the docs or a link in the menu |
+| A [card](/docs/writing/components#cards) | `<Card icon="rocket">` |
+| [Commands](/docs/components/basics/commands) | `icon: "rocket"` for a tab |
+
+Icons become part of the page when you build the website, so visitors download only the ones that you use. With a wrong name, the build stops and suggests the closest names.

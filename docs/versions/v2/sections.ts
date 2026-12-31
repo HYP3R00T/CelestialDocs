@@ -38,7 +38,7 @@ export const sections: DocsSection[] = [
 	},
 	{
 		label: "Navigation",
-		icon: "layers",
+		icon: "layer-diagonal",
 		hint: "Sidebar and tabs",
 		groups: [
 			{

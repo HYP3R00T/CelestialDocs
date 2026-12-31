@@ -19,7 +19,7 @@
 }
 
 .hero-stack {
-	align-items: var(--items);
+	align-items: var(--items, flex-start);
 
 	@apply flex min-w-0 flex-col;
 }
@@ -69,7 +69,7 @@
 }
 
 .hero-title {
-	font-size: var(--title);
+	font-size: var(--title, clamp(2.125rem, 8.2vw, 4.25rem));
 
 	@apply max-w-[50rem] font-pixel leading-[1.04] tracking-[-0.02em] text-balance;
 }
@@ -83,7 +83,7 @@
 }
 
 .hero-actions {
-	justify-content: var(--items);
+	justify-content: var(--items, flex-start);
 
 	@apply flex flex-wrap gap-3;
 }

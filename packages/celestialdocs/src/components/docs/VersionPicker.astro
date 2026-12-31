@@ -12,7 +12,7 @@ const { versions } = Astro.props;
 const current = versions.find(({ isCurrent }) => isCurrent) ?? versions[0];
 
 const statuses = {
-	stable: { name: "Stable", icon: "shield", dot: "bg-green", tile: "bg-green/14 text-green" },
+	stable: { name: "Stable", icon: "shield-checkmark", dot: "bg-green", tile: "bg-green/14 text-green" },
 	upcoming: {
 		name: "Upcoming",
 		icon: "rocket",

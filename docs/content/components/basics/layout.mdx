@@ -1,0 +1,98 @@
+---
+title: Page and sections
+description: The frame of a page, its sections and columns.
+icon: board
+---
+
+## Page
+
+`Page` goes around everything else. It brings the header, the footer, the theme and the fonts.
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | Left out | In the browser tab, before the name of the website |
+| `description` | Text | The one in your config file | For search engines |
+| `hidden` | Nothing: write `hidden` to turn it on | Off | Keeps the page out of search engines and the sitemap |
+| `bare` | Nothing: write `bare` to turn it on | Off | Leaves out the header and the footer |
+
+## Section
+
+A part of the page with a line above it, enough space, and the same width as the rest. Put anything inside.
+
+```astro preview height=462
+---
+import { Section, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionTitle>Come and say hello.</SectionTitle>
+	<SectionText>Questions and ideas are welcome.</SectionText>
+	<div class="rounded-2xl border bg-raised p-8">Your own HTML</div>
+</Section>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to it |
+
+## Hero
+
+The first part of a page. It has more space than a section, and no line above it.
+
+```astro preview height=334
+---
+import { Hero, HeroText, HeroTitle } from "celestialdocs/components";
+---
+
+<Hero align="left">
+	<HeroTitle>Forecasts for clear skies.</HeroTitle>
+	<HeroText>Give it a place, and it finds the next good night.</HeroText>
+</Hero>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `align` | `center` or `left` | `center` | Where everything lines up |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to it |
+
+## Cta
+
+The last part of a page, with one sentence and a button. `Cta` is short for "call to action".
+
+```astro preview height=272
+---
+import { Button, Cta, CtaActions, CtaTitle } from "celestialdocs/components";
+---
+
+<Cta>
+	<CtaTitle>Find tonight's sky.</CtaTitle>
+	<CtaActions>
+		<Button href="/docs" solid arrow>Get started</Button>
+	</CtaActions>
+</Cta>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `align` | `left` or `center` | `left` | With `left`, the buttons are at the right of the text |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to it |
+
+## Columns
+
+Puts what is inside side by side, and below each other on a phone. Use `SectionColumns` in a section and `HeroColumns` in a hero. To keep several things together in one column, put them in a `SectionColumn` or `HeroColumn`.
+
+```astro preview height=316
+---
+import { Section, SectionColumn, SectionColumns, SectionText, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionColumns>
+		<SectionColumn>
+			<SectionTitle>At the left.</SectionTitle>
+			<SectionText>These two stay together.</SectionText>
+		</SectionColumn>
+		<div class="rounded-2xl border bg-raised p-8">At the right</div>
+	</SectionColumns>
+</Section>
+```

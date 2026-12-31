@@ -6,15 +6,15 @@ import Inert from "../components/Inert.astro";
 import Page from "../components/Page.astro";
 
 export const getStaticPaths = (() =>
-	previews.map(({ id, title, load }) => ({
+	previews.map(({ id, title, small, load }) => ({
 		params: { preview: id },
-		props: { title, load },
+		props: { title, small, load },
 	}))) satisfies GetStaticPaths;
 
-const { title, load } = Astro.props;
+const { title, small, load } = Astro.props;
 const { default: Example } = await load();
 ---
 
 <Page title={title} bare hidden>
-	<Inert><Example /></Inert>
+	<Inert>{small ? <div class="space-y-5 p-10"><Example /></div> : <Example />}</Inert>
 </Page>

@@ -38,9 +38,9 @@ const action =
 
 <ul>
 	<li>
-		<button type="button" data-copy-page={markdownHref} class={action}><Icon name="copy" size={14} /> <span>Copy page as Markdown</span></button>
+		<button type="button" data-copy-page={markdownHref} class={action}><Icon name="copy" size={14} class="-scale-y-100" /> <span>Copy page as Markdown</span></button>
 	</li>
-	{editHref && <li><a href={editHref} class={action}><Icon name="pen" size={14} /> Edit this page on GitHub</a></li>}
+	{editHref && <li><a href={editHref} class={action}><Icon name="edit" size={14} /> Edit this page on GitHub</a></li>}
 	<li><a href="#top" data-to-top class={`${action} back-to-top`}><ArrowUp size={14} /> Back to top</a></li>
 </ul>
 
