@@ -109,9 +109,27 @@
 	@apply relative min-w-0;
 }
 
+/*
+ * An icon, a title and a tag can share a line. Everything else has a line of its
+ * own, however short the title is and however narrow the text.
+ */
 .feature-body,
 .feature-grid > .feature {
-	@apply flex flex-wrap content-start items-center gap-x-2.5;
+	@apply grid grid-cols-[minmax(0,auto)_minmax(0,auto)_1fr] content-start items-center gap-x-2.5;
+}
+
+:is(.feature-body, .feature-grid > .feature) > * {
+	@apply col-span-full;
+}
+
+:is(.feature-body, .feature-grid > .feature) > :is(.feature-icon, .feature-tag),
+:is(.feature-body, .feature-grid > .feature)
+	> .block-title:has(+ .feature-tag) {
+	@apply col-auto justify-self-start;
+}
+
+.feature-body > .block-title:not(:has(+ .feature-tag)) {
+	@apply col-span-2;
 }
 
 .feature .block-title {
@@ -155,7 +173,7 @@
 }
 
 .feature-cards .feature-body > .feature-tag {
-	@apply ml-auto;
+	@apply col-end-[-1] justify-self-end;
 }
 
 .feature-cards .block-title a {
@@ -204,6 +222,10 @@
 	@apply rounded-none border-0 p-0 text-[13px];
 }
 
+.feature-rows .feature-body > .block-title {
+	@apply col-span-full;
+}
+
 .feature-rows .block-title {
 	@apply w-full font-pixel text-[26px] leading-[1.15] font-normal tracking-normal text-balance sm:text-[32px];
 }
@@ -242,11 +264,8 @@
 	@apply grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14 xl:gap-x-16;
 }
 
-/* The margin keeps the rest of the line empty. */
-.feature-grid .feature-icon {
-	margin-right: calc(100% - 2.5rem);
-
-	@apply mb-4 size-10 rounded-xl;
+.feature-grid > .feature > .feature-icon {
+	@apply col-span-full mb-4 size-10 rounded-xl;
 }
 
 .feature-grid .feature-icon svg {
