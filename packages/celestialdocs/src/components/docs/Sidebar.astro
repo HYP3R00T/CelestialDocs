@@ -14,9 +14,11 @@ interface Props {
 
 const { sections, section = sections[0], versions, current } = Astro.props;
 // The link of a section also leads to its first page, so a section with only a page of
-// the same name needs no list.
-const pages = section?.groups.flatMap((group) => group.pages) ?? [];
-const hasList = sections.length < 2 || pages.length > 1 || pages[0]?.data.title !== section?.label;
+// the same name needs no list. A group always shows, even with one page.
+const [first, ...others] = section?.groups ?? [];
+const repeats =
+	first?.label === undefined && others.length === 0 && first?.pages.length === 1 && first.pages[0].data.title === section?.label;
+const hasList = sections.length < 2 || !repeats;
 const link =
 	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-tint aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:text-(--hue,var(--accent)) aria-[current]:[&>svg]:opacity-100";
 ---
