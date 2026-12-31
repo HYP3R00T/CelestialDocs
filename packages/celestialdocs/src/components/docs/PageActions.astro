@@ -12,49 +12,35 @@ const item =
 	"flex items-center gap-2.5 rounded-lg px-2 py-2 text-[13px] transition-colors hover:bg-hover [&>svg]:opacity-70";
 ---
 
-<div class="relative mt-1.5 flex rounded-lg border bg-canvas text-[12.5px] font-medium">
+<div class="relative mt-6 flex w-fit rounded-lg sm:mt-1.5 border bg-canvas text-[12.5px] font-medium">
 	<button type="button" data-copy-page={markdownHref} class="flex h-8 items-center gap-1.5 rounded-l-[7px] px-2.5 transition-colors hover:bg-tint">
 		<Icon name="copy" size={14} class="opacity-75" />
 		<span aria-live="polite" class="min-w-[4.25rem] text-left">Copy page</span>
 	</button>
-	<details data-page-menu class="border-l">
+	<details data-popup data-page-menu class="border-l">
 		<summary aria-label="More page actions" class="grid h-8 w-7 place-items-center rounded-r-[7px] text-ink-muted transition-colors hover:bg-tint hover:text-ink"><ChevronDown size={14} /></summary>
-		<div class="absolute right-0 z-10 mt-1.5 w-56 origin-top-right animate-[page-menu_150ms_var(--glide)] rounded-xl border bg-raised p-1 font-normal shadow-panel">
+		<div class="absolute left-0 z-10 mt-1.5 w-56 origin-top-left sm:right-0 sm:left-auto sm:origin-top-right pop rounded-xl border bg-raised p-1 font-normal shadow-panel">
 			<a href={markdownHref} class={item}><Icon name="file" size={16} /> View as Markdown</a>
 			{editHref && <a href={editHref} class={item}><Icon name="pen" size={16} /> <span class="flex-1">Edit on GitHub</span><ArrowUpRight size={12} /></a>}
 		</div>
 	</details>
 </div>
 
-<style is:global>
-	@keyframes page-menu {
-		from {
-			opacity: 0;
-			scale: 0.98;
-		}
-	}
-</style>
-
 <script>
+	import { copy } from "../../lib/copy.ts";
+	import "../../lib/popups.ts";
+
 	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-page]")) {
 		const label = button.querySelector("span") ?? button;
 		const text = label.textContent;
 		button.addEventListener("click", async () => {
 			const response = await fetch(button.dataset.copyPage ?? "");
 			if (!response.ok) return;
-			await navigator.clipboard.writeText(await response.text());
+			await copy(await response.text());
 			label.textContent = "Copied";
 			setTimeout(() => {
 				label.textContent = text;
 			}, 1600);
 		});
 	}
-
-	const menu = document.querySelector<HTMLDetailsElement>("[data-page-menu]");
-	addEventListener("click", (event) => {
-		if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
-	});
-	addEventListener("keydown", (event) => {
-		if (event.key === "Escape" && menu?.open) menu.open = false;
-	});
 </script>

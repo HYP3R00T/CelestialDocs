@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadConfigFromFile } from "vite";
+import { resolveVersions } from "./versions.js";
 
 const configNames = ["ts", "mts", "js", "mjs"].map(
 	(extension) => `celestialdocs.config.${extension}`,
@@ -33,13 +34,16 @@ export async function loadConfig(root) {
 		throw new Error(`${file} needs a "name" for the website.`);
 	}
 
+	const contentDir = path.resolve(root, user.contentDir ?? "content");
+
 	return {
 		config: {
 			...user,
 			description: user.description ?? "",
-			contentDir: path.resolve(root, user.contentDir ?? "content"),
+			contentDir,
 			nav: user.nav ?? [],
 			docs: user.docs ?? [],
+			versions: resolveVersions(user.versions ?? [], contentDir),
 			footer: user.footer ?? [],
 		},
 		files: file

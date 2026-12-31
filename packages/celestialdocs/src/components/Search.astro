@@ -1,21 +1,32 @@
 ---
 import config from "virtual:celestialdocs/config";
+import type { Version } from "../lib/docs.ts";
 import Icon from "./Icon.astro";
+
+interface Props {
+	/** Search in this version instead of the stable one. */
+	version?: Version;
+	class?: string | false;
+}
+
+const { class: className, version } = Astro.props;
+const source = version?.folder ? `/docs/${version.folder}/search.json` : "/search.json";
+const placeholder = version?.folder ? `Search ${version.label} docs…` : "Search docs…";
 ---
 
 {
 	config.docs.length > 0 && (
 		<>
-			<button type="button" data-search-open aria-label="Search docs" class="moves flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-ink-muted transition-colors hover:text-ink lg:w-56 lg:border lg:bg-tint lg:pr-1.5 lg:pl-2.5 lg:hover:border-rule-strong" style="--moves: header-search">
+			<button type="button" data-search-open aria-label="Search docs" class:list={["moves flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-ink-muted transition-colors hover:text-ink lg:w-56 lg:border lg:bg-tint lg:pr-1.5 lg:pl-2.5 lg:hover:border-rule-strong", className]} style="--moves: header-search">
 				<Icon name="search" size={15} />
-				<span class="hidden lg:inline">Search docs…</span>
+				<span class="hidden truncate lg:inline">{placeholder}</span>
 				<kbd class="ml-auto hidden rounded border bg-raised px-1.5 font-sans text-[11px] lg:inline">Ctrl K</kbd>
 			</button>
 
-			<dialog data-search aria-label="Search docs" class="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] overflow-hidden rounded-2xl border bg-raised p-0 text-ink shadow-2xl">
+			<dialog data-search={source} aria-label="Search docs" class="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] overflow-hidden rounded-2xl border bg-raised p-0 text-ink shadow-2xl">
 				<label class="flex items-center gap-3 border-b px-4">
 					<Icon name="search" size={16} class="text-ink-muted" />
-					<input type="search" placeholder="Search docs…" autocomplete="off" aria-label="Search docs" class="h-13 w-full bg-transparent text-[15px] outline-none placeholder:text-ink-muted" />
+					<input type="search" placeholder={placeholder} autocomplete="off" aria-label="Search docs" class="h-13 w-full bg-transparent text-[15px] outline-none placeholder:text-ink-muted" />
 				</label>
 				<ul data-search-results class="max-h-[50vh] overflow-y-auto p-2" />
 				<p data-search-status role="status" class="px-4 pb-4 text-sm text-ink-muted">Type to search titles, headings and text.</p>
@@ -25,7 +36,7 @@ import Icon from "./Icon.astro";
 }
 
 <script>
-	import type { SearchPage } from "../pages/search.json.ts";
+	import type { SearchPage } from "../lib/search.ts";
 
 	const dialog = document.querySelector<HTMLDialogElement>("[data-search]");
 	const input = dialog?.querySelector("input");
@@ -34,7 +45,7 @@ import Icon from "./Icon.astro";
 	let pages: Promise<SearchPage[]> | undefined;
 
 	function open() {
-		pages ??= fetch("/search.json").then((response) => response.json());
+		pages ??= fetch(dialog?.dataset.search ?? "").then((response) => response.json());
 		dialog?.showModal();
 		input?.select();
 	}
@@ -93,7 +104,7 @@ import Icon from "./Icon.astro";
 		status.classList.toggle("hidden", found.length > 0);
 	}
 
-	document.querySelector("[data-search-open]")?.addEventListener("click", open);
+	for (const button of document.querySelectorAll("[data-search-open]")) button.addEventListener("click", open);
 	input?.addEventListener("input", search);
 	dialog?.addEventListener("click", (event) => {
 		if (event.target === dialog) dialog.close();

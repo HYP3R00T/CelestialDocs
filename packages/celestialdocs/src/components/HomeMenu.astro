@@ -1,0 +1,117 @@
+---
+import { getCollection } from "astro:content";
+import config from "virtual:celestialdocs/config";
+import { ArrowUpRight } from "@lucide/astro";
+import type { MenuLink } from "../../lib/types.ts";
+import { docHref } from "../lib/docs.ts";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import MenuLines from "./MenuLines.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const defaults: { title: string; links: MenuLink[] }[] = [
+	{ title: "Pages", links: config.nav },
+	{
+		title: "Project",
+		links: config.github ? [{ label: "GitHub", href: config.github, icon: "github" }] : [],
+	},
+];
+
+// A link to a documentation page has that page's icon, unless it names another.
+const icons = new Map((await getCollection("docs")).map((doc) => [docHref(doc.id), doc.data.icon]));
+const groups = (config.menu ?? defaults)
+	.filter(({ links }) => links.length > 0)
+	.map(({ title, links }) => ({
+		title,
+		links: links.map((link) => ({
+			...link,
+			icon: link.icon ?? icons.get(link.href) ?? "file",
+			external: /^https?:/.test(link.href),
+		})),
+	}));
+const button = "grid size-10 shrink-0 place-items-center rounded-xl border text-ink-soft transition-colors hover:bg-hover";
+let index = 0;
+---
+
+<dialog data-menu aria-label="Menu" class="panel fixed inset-x-5 top-2.5 bottom-auto m-0 w-auto max-w-none overflow-hidden rounded-2xl border bg-raised/85 p-0 text-ink shadow-panel backdrop-blur-xl">
+	<div class="flex h-12 items-center justify-between pr-1 pl-3.5">
+		<a href="/" aria-label={`${config.name} home`} class="rounded-md"><Logo /></a>
+		<button type="button" data-menu-close aria-label="Close menu" class="grid size-9 place-items-center rounded-lg"><MenuLines crossed /></button>
+	</div>
+	<div class="body border-t">
+		<div class="max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain px-1.5 pt-2 pb-3">
+			{
+				groups.map(({ title, links }) => (
+					<nav aria-label={title} class="py-2">
+						<h2 class="px-2 pb-1 text-[11px] tracking-[0.08em] text-ink-muted uppercase">{title}</h2>
+						<ul>
+							{links.map(({ label, href, icon, detail, external }) => (
+								<li class="row" style={`--i: ${index++}`}>
+									<a href={href} class="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] transition-colors active:bg-hover">
+										<Icon name={icon} size={18} class="opacity-80" />
+										<span class="min-w-0 flex-1 truncate">{label}</span>
+										{detail && <span class="text-xs text-ink-muted tabular-nums">{detail}</span>}
+										{external && !detail && <ArrowUpRight size={13} class="text-ink-muted" />}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))
+			}
+			<div class="row flex gap-2 px-1.5 pt-2" style={`--i: ${index}`}>
+				{
+					config.docs.length > 0 && (
+						<>
+							<a href="/docs" class="button button-solid h-10! flex-1 justify-center">Get started</a>
+							<button type="button" data-search-open aria-label="Search docs" class={button}><Icon name="search" size={16} /></button>
+						</>
+					)
+				}
+				<ThemeToggle class="size-10! rounded-xl! border" />
+			</div>
+		</div>
+	</div>
+</dialog>
+
+<style>
+	/* The header's own bar, growing down to hold the links. */
+	.panel {
+		interpolate-size: allow-keywords;
+		height: 3rem;
+		opacity: 0;
+		translate: 0 -0.625rem;
+		transition:
+			height 360ms var(--glide),
+			translate 360ms var(--glide),
+			opacity 200ms,
+			display 360ms allow-discrete,
+			overlay 360ms allow-discrete;
+	}
+
+	.panel[open] {
+		height: fit-content;
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	@starting-style {
+		.panel[open] {
+			height: 3rem;
+			opacity: 0;
+			translate: 0 -0.625rem;
+		}
+	}
+
+	.panel[open] .row {
+		animation: row 350ms var(--glide) backwards;
+		animation-delay: calc(60ms + var(--i) * 25ms);
+	}
+
+	@keyframes row {
+		from {
+			opacity: 0;
+			translate: 0 -0.375rem;
+		}
+	}
+</style>

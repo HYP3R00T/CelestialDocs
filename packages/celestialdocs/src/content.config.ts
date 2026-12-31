@@ -1,13 +1,36 @@
 import { defineCollection } from "astro:content";
-import path from "node:path";
 import config from "virtual:celestialdocs/config";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { slug } from "github-slugger";
+import { versions } from "./lib/versions.ts";
+
+const folders = [
+	"docs",
+	...versions
+		.filter(({ folder }) => folder)
+		.map(({ folder }) => `versions/${folder}`),
+];
+
+/**
+ * Turns a file path into the part of the address after "/docs/":
+ * "docs/guides/deploy.mdx" is "guides/deploy", and the same file in
+ * "versions/v1.3" is "v1.3/guides/deploy". A version's name stays as written.
+ */
+function toId(entry: string) {
+	const segments = entry.replace(/\.mdx?$/, "").split("/");
+	const [root, ...rest] = segments;
+	const prefix = root === "versions" ? rest.splice(0, 1) : [];
+	return [...prefix, ...rest.map((segment) => slug(segment))]
+		.join("/")
+		.replace(/\/index$/, "");
+}
 
 const docs = defineCollection({
 	loader: glob({
-		base: path.join(config.contentDir, "docs"),
-		pattern: "**/[^_]*.{md,mdx}",
+		base: config.contentDir,
+		pattern: folders.map((folder) => `${folder}/**/[^_]*.{md,mdx}`),
+		generateId: ({ entry }) => toId(entry),
 	}),
 	schema: z.object({
 		title: z.string(),

@@ -1,34 +1,31 @@
 ---
 import { ChevronDown } from "@lucide/astro";
-import { type DocsGroup, docHref } from "../../lib/docs.ts";
+import { type DocsSection, docHref, type VersionLink } from "../../lib/docs.ts";
 import Icon from "../Icon.astro";
-
-interface Section {
-	label: string;
-	icon: string;
-	groups: DocsGroup[];
-}
+import VersionPicker from "./VersionPicker.astro";
 
 interface Props {
-	sections: Section[];
-	section?: Section;
+	sections: DocsSection[];
+	section?: DocsSection;
+	versions: VersionLink[];
 	current: string;
 }
 
-const { sections, section = sections[0], current } = Astro.props;
+const { sections, section = sections[0], versions, current } = Astro.props;
 const link =
 	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:opacity-100";
 ---
 
 {
 	sections.length > 1 && (
-		<nav aria-label="Documentation sections" class="mb-4 border-b pb-4">
+		<nav aria-label="Documentation sections" class="shrink-0">
 			<ul class="space-y-0.5">
 				{sections.map((item) => (
 					<li>
-						<a href={docHref(item.groups[0].pages[0].id)} aria-current={item.label === section?.label ? "true" : undefined} class={`${link} not-aria-[current]:hover:bg-tint`}>
+						<a href={docHref(item.groups[0].pages[0].id)} aria-current={item.label === section?.label ? "true" : undefined} class={`group/section ${link} not-aria-[current]:hover:bg-tint`}>
 							<Icon name={item.icon} size={16} />
-							{item.label}
+							<span class="flex-1">{item.label}</span>
+							{item.hint && <span class="text-xs font-normal text-ink-muted opacity-0 transition-opacity group-hover/section:opacity-100 group-aria-[current]/section:opacity-100">{item.hint}</span>}
 						</a>
 					</li>
 				))}
@@ -37,7 +34,10 @@ const link =
 	)
 }
 
-<nav aria-label={section?.label}>
+{versions.length > 0 && <VersionPicker versions={versions} />}
+{(sections.length > 1 || versions.length > 0) && <hr class="mt-4 shrink-0" />}
+
+<nav aria-label={section?.label} data-pages class="pages -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pt-4 pb-8 [scrollbar-width:thin]">
 	{
 		section?.groups.map(({ label, pages }) => (
 			<details open class="folding group mb-5">
@@ -61,23 +61,8 @@ const link =
 </nav>
 
 <style>
-	/* Groups open and close smoothly where the browser can animate to "auto". */
-	.folding {
-		interpolate-size: allow-keywords;
-	}
-
-	.folding::details-content {
-		height: 0;
-		overflow: clip;
-		opacity: 0;
-		transition:
-			height 220ms var(--glide),
-			opacity 220ms var(--glide),
-			content-visibility 220ms allow-discrete;
-	}
-
-	.folding[open]::details-content {
-		height: auto;
-		opacity: 1;
+	/* The list fades out where it scrolls under its neighbors. */
+	.pages {
+		mask-image: linear-gradient(transparent, black 12px, black calc(100% - 32px), transparent);
 	}
 </style>

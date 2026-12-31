@@ -158,7 +158,7 @@ export const home: CelestialConfig["home"] = {
 					detail: "Callout, Steps, Card and CardGrid",
 				},
 				{
-					value: "19",
+					value: "21",
 					label: "Icons",
 					detail: "For the sidebar, cards and landing page",
 				},

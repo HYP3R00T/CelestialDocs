@@ -7,7 +7,9 @@ const internal = [
 	"info",
 	"moon",
 	"pause",
+	"shield",
 	"sun",
+	"tag",
 	"tip",
 	"warning",
 ];

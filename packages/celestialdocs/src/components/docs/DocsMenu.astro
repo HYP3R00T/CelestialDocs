@@ -1,0 +1,52 @@
+---
+import config from "virtual:celestialdocs/config";
+import Icon from "../Icon.astro";
+
+// The page groups fill the menu, so only links that lead elsewhere go below them.
+const links = [
+	...config.nav
+		.filter(({ href }) => !`${href}/`.startsWith("/docs/"))
+		.map((link) => ({ ...link, icon: link.icon ?? "file" })),
+	...(config.github ? [{ label: "GitHub", href: config.github, icon: "github" }] : []),
+];
+---
+
+<dialog data-menu aria-label="Documentation menu" class="drawer fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(320px,88vw)] max-w-none border-r bg-canvas p-0 text-ink">
+	<div class="flex h-full flex-col px-3 pt-4">
+		<button type="button" data-menu-close class="sr-only mb-3 rounded-lg border px-3 py-2 text-sm focus-visible:not-sr-only">Close menu</button>
+		<slot />
+		{
+			links.length > 0 && (
+				<ul class="flex gap-1 border-t py-2">
+					{links.map(({ label, href, icon }) => (
+						<li>
+							<a href={href} class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-ink-muted transition-colors hover:text-ink">
+								<Icon name={icon} size={15} /> {label}
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</dialog>
+
+<style>
+	.drawer {
+		translate: -100% 0;
+		transition:
+			translate 320ms var(--glide),
+			display 320ms allow-discrete,
+			overlay 320ms allow-discrete;
+	}
+
+	.drawer[open] {
+		translate: 0 0;
+	}
+
+	@starting-style {
+		.drawer[open] {
+			translate: -100% 0;
+		}
+	}
+</style>

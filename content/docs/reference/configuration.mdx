@@ -33,16 +33,21 @@ The development server restarts when you save the file.
 | `logo` | `string` | Path of a single-color SVG in `public` |
 | `accent` | `{ light, dark }` | Accent color for each theme |
 | `github` | `string` | Address of the repository, linked from the header |
-| `editBase` | `string` | Address that a file path is added to for the edit link |
-| `contentDir` | `string` | Folder that holds `docs`. The default is `content` |
+| `editBase` | `string` | Address of the `content` folder on GitHub, for the edit links |
+| `contentDir` | `string` | Folder that holds `docs` and `versions`. The default is `content` |
 
 ## Navigation
 
 | Option | Type | Purpose |
 | --- | --- | --- |
-| `nav` | `{ label, href }[]` | Links in the header |
-| `docs` | `{ label, icon, groups }[]` | Documentation sections and their sidebars |
+| `nav` | `{ label, href, icon, detail }[]` | Links in the header |
+| `menu` | `{ title, links }[]` | Groups of links in the phone menu of the landing page. The default is `nav` and the repository |
+| `docs` | `{ label, icon, hint, groups }[]` | Documentation sections and their sidebars. See [Sections and versions](/docs/customize/versions) |
+| `versions` | `{ label, status, folder, released, docs }[]` | Versions of the documentation, newest first |
+| `changelog` | `string` | Address of the page that lists what changed, linked from the version picker |
 | `footer` | `{ title, links }[]` | Columns of links in the footer |
+
+In `menu` and `nav`, `icon` and `detail` are optional. They show in the phone menu, with `detail` as short text at the right.
 
 ## Landing page
 

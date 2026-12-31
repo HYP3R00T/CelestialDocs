@@ -42,6 +42,9 @@ importers:
       astro:
         specifier: ^7.5.5
         version: 7.5.5(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+      github-slugger:
+        specifier: ^2.0.0
+        version: 2.0.0
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5

@@ -6,7 +6,7 @@
 		"node": ">=22.23.4"
 	},
 	"scripts": {
-		"dev": "celestialdocs dev",
+		"dev": "node --watch-path=packages/celestialdocs/lib --watch-preserve-output packages/celestialdocs/bin/celestialdocs.js dev",
 		"build": "celestialdocs build",
 		"preview": "celestialdocs preview",
 		"check": "biome check .",

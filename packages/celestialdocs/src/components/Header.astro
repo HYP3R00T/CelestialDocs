@@ -1,17 +1,22 @@
 ---
 import config from "virtual:celestialdocs/config";
-import { Menu, X } from "@lucide/astro";
+import type { Version } from "../lib/docs.ts";
+import DocsMenu from "./docs/DocsMenu.astro";
+import HomeMenu from "./HomeMenu.astro";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
+import MenuLines from "./MenuLines.astro";
 import Search from "./Search.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
 	/** "floating" turns into a rounded bar on scroll; "bar" stays full width. */
 	variant: "floating" | "bar";
+	/** The version of the documentation being read. */
+	version?: Version;
 }
 
-const { variant } = Astro.props;
+const { variant, version } = Astro.props;
 const path = Astro.url.pathname;
 // "/docs" also matches its subpages, so only the closest link is current.
 const current = config.nav
@@ -20,8 +25,8 @@ const current = config.nav
 	.sort((a, b) => b.length - a.length)[0];
 ---
 
-<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" && "moves border-b bg-canvas/85 backdrop-blur-md"]} style={variant === "bar" && "--moves: header-bar"}>
-	<div data-header-inner class:list={["flex h-14 items-center gap-2 px-5", "mx-auto", variant === "floating" ? "moves max-w-[1240px]" : "max-w-[1440px]"]} style={variant === "floating" && "--moves: header-bar"}>
+<header data-header={variant} class:list={["sticky top-0 z-30", variant === "bar" ? "moves border-b bg-canvas/85 backdrop-blur-md" : "px-5 md:px-4"]} style={variant === "bar" && "--moves: header-bar"}>
+	<div data-header-inner class:list={["mx-auto flex items-center gap-2", variant === "floating" ? "moves h-12 max-w-[1240px] pr-1 pl-3.5 md:h-14 md:px-5" : "h-14 max-w-[1440px] pr-3 pl-4 md:px-5"]} style={variant === "floating" && "--moves: header-bar"}>
 		<a href="/" aria-label={`${config.name} home`} class="moves mr-4 rounded-md" style="--moves: header-logo"><Logo /></a>
 
 		<nav aria-label="Main" class="moves hidden md:block" style="--moves: header-nav">
@@ -40,7 +45,7 @@ const current = config.nav
 		</nav>
 
 		<div class="ml-auto flex items-center gap-1.5">
-			<Search />
+			<Search version={version} class={variant === "floating" && "max-md:hidden"} />
 			{
 				config.github && (
 					<a href={config.github} aria-label="GitHub repository" class="moves hidden size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover sm:grid" style="--moves: header-github">
@@ -48,32 +53,16 @@ const current = config.nav
 					</a>
 				)
 			}
-			<ThemeToggle />
+			<ThemeToggle class={variant === "floating" && "max-md:hidden"} />
 			{Astro.slots.has("action") && <div class="moves" style="--moves: header-action"><slot name="action" /></div>}
-			<button type="button" data-menu-open aria-label="Open menu" class:list={["grid size-8 place-items-center rounded-lg hover:bg-hover", "moves", variant === "bar" ? "lg:hidden" : "md:hidden"]} style="--moves: header-menu">
-				<Menu size={18} />
+			<button type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog" class:list={["moves grid place-items-center rounded-lg transition-colors hover:bg-hover", variant === "bar" ? "size-8 text-ink-soft lg:hidden" : "size-9 md:hidden"]} style="--moves: header-menu">
+				<MenuLines />
 			</button>
 		</div>
 	</div>
 </header>
 
-<dialog data-menu aria-label="Menu" class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-80 max-w-[88vw] overflow-y-auto border-l bg-canvas p-5 text-ink">
-	<button type="button" data-menu-close aria-label="Close menu" class="ml-auto grid size-8 place-items-center rounded-lg hover:bg-hover">
-		<X size={18} />
-	</button>
-	<nav aria-label="Main, mobile" class="mb-6">
-		<ul>
-			{
-				[...config.nav, ...(config.github ? [{ label: "GitHub", href: config.github }] : [])].map(({ label, href }) => (
-					<li>
-						<a href={href} class="block rounded-lg px-2.5 py-2 text-sm text-ink-soft hover:bg-hover">{label}</a>
-					</li>
-				))
-			}
-		</ul>
-	</nav>
-	<slot name="menu" />
-</dialog>
+{variant === "floating" ? <HomeMenu /> : <DocsMenu><slot name="menu" /></DocsMenu>}
 
 <style>
 	[data-header="floating"] [data-header-inner] {
@@ -87,7 +76,7 @@ const current = config.nav
 	}
 
 	[data-header="floating"].is-scrolled [data-header-inner] {
-		max-width: min(1080px, calc(100% - 1.5rem));
+		max-width: 1080px;
 		translate: 0 0.625rem;
 		border-color: var(--rule);
 		background: color-mix(in srgb, var(--canvas) 88%, transparent);
@@ -112,9 +101,17 @@ const current = config.nav
 	}
 
 	const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
-	document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu?.showModal());
+	const opener = document.querySelector<HTMLElement>("[data-menu-open]");
+	opener?.addEventListener("click", () => {
+		menu?.showModal();
+		menu?.querySelector('[data-pages] [aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+	});
 	menu?.addEventListener("click", (event) => {
 		const target = event.target as Element;
-		if (target === menu || target.closest("[data-menu-close], a")) menu.close();
+		if (target === menu || target.closest("[data-menu-close], [data-search-open], a")) menu.close();
+	});
+	// Wider screens show the links on the page, so the menu has nothing to add.
+	addEventListener("resize", () => {
+		if (menu?.open && opener?.checkVisibility() === false) menu.close();
 	});
 </script>

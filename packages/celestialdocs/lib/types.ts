@@ -2,6 +2,7 @@ import type { AstroIntegration } from "astro";
 
 export type IconName =
 	| "book"
+	| "clock"
 	| "code"
 	| "components"
 	| "file"
@@ -19,11 +20,19 @@ export type IconName =
 	| "search"
 	| "server"
 	| "settings"
-	| "terminal";
+	| "terminal"
+	| "tutorial";
 
 export interface Link {
 	label: string;
 	href: string;
+}
+
+export interface MenuLink extends Link {
+	/** Defaults to the icon of the documentation page that it leads to. */
+	icon?: IconName;
+	/** Short text at the right, such as a count. */
+	detail?: string;
 }
 
 export interface CelestialConfig {
@@ -37,16 +46,25 @@ export interface CelestialConfig {
 	logo?: string;
 	/** Address of the GitHub repository, linked from the header. */
 	github?: string;
-	/** Address that a page's file path is added to for its "Edit" link. */
+	/** Address of the `content` folder on GitHub, for the "Edit" link of each page. */
 	editBase?: string;
 	/** Folder that holds `docs/`. Defaults to "content". */
 	contentDir?: string;
 	/** Accent color for each theme, as any CSS color. */
 	accent?: { light: string; dark: string };
 	/** Links in the header. */
-	nav?: Link[];
+	nav?: MenuLink[];
+	/** Groups of links in the phone menu of the landing page. Defaults to `nav` and the repository. */
+	menu?: { title: string; links: MenuLink[] }[];
 	/** The documentation sections, each with its own sidebar. */
 	docs?: DocsSection[];
+	/**
+	 * Versions of the documentation, newest first, for the picker in the sidebar.
+	 * Leave it out for documentation without versions.
+	 */
+	versions?: DocsVersion[];
+	/** Address of the page that lists what changed, linked from the version picker. */
+	changelog?: string;
 	/** Columns of links in the footer. */
 	footer?: { title: string; links: Link[] }[];
 	/** The landing page. Without it, "/" goes to the documentation. */
@@ -56,8 +74,29 @@ export interface CelestialConfig {
 export interface DocsSection {
 	label: string;
 	icon: IconName;
+	/** A few words at the right of the label, such as "Learn the basics". */
+	hint?: string;
 	/** Sidebar groups. `pages` are file paths in `content/docs`, without the extension. */
 	groups: { label: string; pages: string[] }[];
+}
+
+export interface DocsVersion {
+	/** The version as readers know it, such as "v1.4". */
+	label: string;
+	/**
+	 * One version is "stable": the one in `content/docs`, at `/docs`. "upcoming"
+	 * is for a version that isn't released. Leave it out for earlier versions.
+	 */
+	status?: "stable" | "upcoming";
+	/** Folder in `content/versions`, and the name in the address. Defaults to `label`. */
+	folder?: string;
+	/** Release date, such as "2026-12-31". Earlier versions are grouped by month. */
+	released?: string;
+	/**
+	 * The sections of this version. Defaults to those of the stable version,
+	 * without the pages that this version doesn't have.
+	 */
+	docs?: DocsSection[];
 }
 
 export interface Home {
@@ -185,13 +224,13 @@ export interface CtaSection {
 	secondary?: Link;
 }
 
-export type ResolvedConfig = CelestialConfig &
+export type ResolvedConfig = Omit<CelestialConfig, "versions"> &
 	Required<
 		Pick<
 			CelestialConfig,
 			"description" | "contentDir" | "nav" | "docs" | "footer"
 		>
-	>;
+	> & { versions: (DocsVersion & { folder: string })[] };
 
 export declare function defineConfig(config: CelestialConfig): CelestialConfig;
 declare const celestialdocs: () => AstroIntegration;

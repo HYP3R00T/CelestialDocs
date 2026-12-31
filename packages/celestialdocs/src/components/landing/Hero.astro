@@ -103,6 +103,7 @@ const { badge, title, lead, text, commands } = Astro.props;
 </style>
 
 <script>
+	import { copy } from "../../lib/copy.ts";
 	import { slideTo } from "../../lib/motion.ts";
 
 	// Each tab names its panel with aria-controls, so nested groups stay apart.
@@ -136,7 +137,7 @@ const { badge, title, lead, text, commands } = Astro.props;
 		button.addEventListener("click", async () => {
 			const command = button.closest("[data-tabs]")?.querySelector(":scope > [role=tabpanel]:not([hidden]) code");
 			if (!command || !label) return;
-			await navigator.clipboard.writeText(command.textContent ?? "");
+			await copy(command.textContent ?? "");
 			label.textContent = "Copied";
 			setTimeout(() => {
 				label.textContent = "Copy";

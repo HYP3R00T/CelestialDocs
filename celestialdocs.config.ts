@@ -10,16 +10,35 @@ export default defineConfig({
 	site: "https://celestialdocs.hyperoot.dev",
 	logo: "/logo.svg",
 	github,
-	editBase: `${github}/edit/main/content/docs`,
+	editBase: `${github}/edit/main/content`,
 	nav: [
 		{ label: "Docs", href: "/docs" },
 		{ label: "Components", href: "/docs/writing/components" },
 		{ label: "Configuration", href: "/docs/reference/configuration" },
 	],
+	menu: [
+		{
+			title: "Documentation",
+			links: [
+				{ label: "Quickstart", href: "/docs/quickstart" },
+				{ label: "Components", href: "/docs/writing/components" },
+				{ label: "Configuration", href: "/docs/reference/configuration" },
+			],
+		},
+		{
+			title: "Project",
+			links: [
+				{ label: "GitHub", href: github, icon: "github" },
+				{ label: "Issues", href: `${github}/issues`, icon: "list" },
+				{ label: "License", href: `${github}/blob/main/LICENSE`, icon: "file" },
+			],
+		},
+	],
 	docs: [
 		{
 			label: "Docs",
 			icon: "book",
+			hint: "Guides",
 			groups: [
 				{
 					label: "Getting started",
@@ -31,13 +50,18 @@ export default defineConfig({
 				},
 				{
 					label: "Customizing",
-					pages: ["customize/landing-page", "customize/theme"],
+					pages: [
+						"customize/landing-page",
+						"customize/theme",
+						"customize/versions",
+					],
 				},
 			],
 		},
 		{
 			label: "Reference",
 			icon: "code",
+			hint: "Options",
 			groups: [
 				{
 					label: "Look up",

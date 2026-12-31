@@ -1,0 +1,61 @@
+---
+interface Props {
+	/** Turn the two lines into a cross as the menu opens. */
+	crossed?: boolean;
+}
+
+const { crossed = false } = Astro.props;
+---
+
+<span class:list={["lines", crossed && "is-crossed"]} aria-hidden="true"></span>
+
+<style>
+	.lines {
+		position: relative;
+		display: block;
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.lines::before,
+	.lines::after {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		top: calc(50% - 0.75px);
+		height: 1.5px;
+		border-radius: 1px;
+		background: currentColor;
+		translate: 0 var(--y);
+	}
+
+	.lines::before {
+		--y: -3.5px;
+	}
+
+	.lines::after {
+		--y: 3.5px;
+	}
+
+	.is-crossed::before,
+	.is-crossed::after {
+		translate: 0 0;
+		rotate: var(--turn);
+		animation: cross 300ms var(--glide);
+	}
+
+	.is-crossed::before {
+		--turn: 45deg;
+	}
+
+	.is-crossed::after {
+		--turn: -45deg;
+	}
+
+	@keyframes cross {
+		from {
+			translate: 0 var(--y);
+			rotate: 0deg;
+		}
+	}
+</style>

@@ -5,11 +5,18 @@ import "../styles/global.css";
 interface Props {
 	title?: string;
 	description?: string;
+	/** Address of the page that search engines should show in place of this one. */
+	canonical?: string;
+	/** Keep the page out of search engines. */
+	hidden?: boolean;
 }
 
-const { title, description = config.description } = Astro.props;
+const { title, description = config.description, hidden = false } = Astro.props;
 const fullTitle = title ? `${title} · ${config.name}` : config.name;
-const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+// Built pages are folders, so their addresses end with a slash.
+const slash = Astro.url.pathname.endsWith("/") ? "/" : "";
+const address = Astro.props.canonical ? `${Astro.props.canonical}${slash}` : Astro.url.pathname;
+const canonical = Astro.site ? new URL(address, Astro.site).href : Astro.props.canonical && address;
 const accent =
 	config.accent &&
 	`--accent-light: ${config.accent.light}; --accent-dark: ${config.accent.dark}`;
@@ -25,6 +32,7 @@ const accent =
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
+		{hidden && <meta name="robots" content="noindex" />}
 		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<!-- Hold the first paint until the header is there, so the page change can move it. -->

@@ -106,11 +106,21 @@ export default function celestialdocs() {
 
 				const site = project.config.site ?? config.site;
 
+				// The sitemap leads to the stable version only.
+				const others = project.config.versions.filter(({ folder }) => folder);
+				const isListed = (/** @type {string} */ page) =>
+					!others.some(({ folder }) =>
+						new URL(page).pathname.startsWith(`/docs/${folder}/`),
+					);
+
 				updateConfig({
 					site,
 					prefetch: true,
 					devToolbar: { enabled: false },
-					integrations: [mdx(), ...(site ? [sitemap()] : [])],
+					integrations: [
+						mdx(),
+						...(site ? [sitemap({ filter: isListed })] : []),
+					],
 					markdown: {
 						shikiConfig: {
 							themes: { light: "github-light", dark: "vesper" },

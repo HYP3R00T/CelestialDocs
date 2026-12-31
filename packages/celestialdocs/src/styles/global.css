@@ -115,16 +115,58 @@
 		display: none;
 	}
 
+	/* The page behind a dialog blurs and keeps still. */
 	dialog::backdrop {
-		background: rgb(0 0 0 / 0.5);
+		background: color-mix(in srgb, var(--canvas) 60%, transparent);
+		backdrop-filter: blur(6px);
+		opacity: 0;
+		transition:
+			opacity 300ms,
+			display 300ms allow-discrete,
+			overlay 300ms allow-discrete;
+	}
+
+	dialog[open]::backdrop {
+		opacity: 1;
+	}
+
+	@starting-style {
+		dialog[open]::backdrop {
+			opacity: 0;
+		}
+	}
+
+	html:has(dialog[open]) {
+		overflow: hidden;
+		scrollbar-gutter: stable;
 	}
 }
 
 @layer components {
 	.wide {
-		width: 90%;
+		width: min(90%, 100% - 2.5rem);
 		max-width: 1600px;
 		margin-inline: auto;
+	}
+
+	/* A <details> that opens and closes smoothly, where the browser can animate to "auto". */
+	.folding {
+		interpolate-size: allow-keywords;
+	}
+
+	.folding::details-content {
+		height: 0;
+		overflow: clip;
+		opacity: 0;
+		transition:
+			height 220ms var(--glide),
+			opacity 220ms var(--glide),
+			content-visibility 220ms allow-discrete;
+	}
+
+	.folding[open]::details-content {
+		height: auto;
+		opacity: 1;
 	}
 
 	.eyebrow {
@@ -224,6 +266,11 @@
 		animation: swap 240ms var(--glide);
 	}
 
+	/* A menu that opens over the page. */
+	.pop {
+		animation: pop 150ms var(--glide);
+	}
+
 	/* A highlight that slides to the hovered or selected item. */
 	.slider {
 		position: absolute;
@@ -259,6 +306,13 @@
 	}
 }
 
+@keyframes pop {
+	from {
+		opacity: 0;
+		scale: 0.98;
+	}
+}
+
 @keyframes swap {
 	from {
 		opacity: 0;
@@ -278,7 +332,7 @@
 }
 
 /* While the theme changes, the header belongs to the page around it. */
-:root:not(.is-switching-theme) .moves {
+:root:not(.is-switching-theme) .moves:not(dialog *) {
 	view-transition-name: var(--moves);
 	view-transition-class: header;
 }
@@ -330,7 +384,9 @@
 
 	*,
 	::before,
-	::after {
+	::after,
+	::backdrop,
+	::details-content {
 		/* biome-ignore lint/complexity/noImportantStyles: must win over every component. */
 		animation: none !important;
 		/* biome-ignore lint/complexity/noImportantStyles: must win over every component. */

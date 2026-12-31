@@ -1,4 +1,5 @@
 ---
+import path from "node:path";
 import config from "virtual:celestialdocs/config";
 import { ChevronDown, ChevronLeft, ChevronRight, TextAlignStart } from "@lucide/astro";
 import type { MarkdownHeading } from "astro";
@@ -6,7 +7,7 @@ import PageActions from "../components/docs/PageActions.astro";
 import Sidebar from "../components/docs/Sidebar.astro";
 import TableOfContents from "../components/docs/TableOfContents.astro";
 import Header from "../components/Header.astro";
-import { type Doc, docHref, getPlace } from "../lib/docs.ts";
+import { type Doc, docHref, findIn, getPlace, getVersionLinks, keepVersion, stable } from "../lib/docs.ts";
 import Base from "./Base.astro";
 
 interface Props {
@@ -15,41 +16,58 @@ interface Props {
 }
 
 const { doc, headings } = Astro.props;
-const { sections, section, group, previous, next } = await getPlace(doc.id);
+const { version, sections, section, group, previous, next } = await getPlace(doc.id);
+const versions = await getVersionLinks(doc.id);
+const sidebar = { sections, section, versions, current: doc.id };
+
+// Search engines should send people to the stable version of a page, if it has one.
+const isStable = version === stable;
+const stableHref = isStable ? undefined : await findIn(stable, doc.id);
+const stableLink = versions.find(({ status }) => status === "stable");
 
 const markdownHref = `/docs/${doc.id}.md`;
-const fileName = doc.filePath?.split("/docs/").pop();
+const file = doc.filePath && path.relative(config.contentDir, path.resolve(doc.filePath));
 const editHref =
-	config.editBase && fileName
-		? `${config.editBase.replace(/\/$/, "")}/${fileName}`
+	config.editBase && file
+		? `${config.editBase.replace(/\/$/, "")}/${file.split(path.sep).join("/")}`
 		: undefined;
+const content = await keepVersion(await Astro.slots.render("default"), version);
 const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 
-<Base title={doc.data.title} description={doc.data.description}>
-	<Header variant="bar">
-		<Sidebar slot="menu" sections={sections} section={section} current={doc.id} />
+<Base title={version && !isStable ? `${doc.data.title} (${version.label})` : doc.data.title} description={doc.data.description} canonical={stableHref} hidden={version?.status === "upcoming" && !stableHref}>
+	<Header variant="bar" version={version}>
+		<Sidebar slot="menu" {...sidebar} />
 	</Header>
 
 	<div class="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[284px_minmax(0,1fr)] xl:grid-cols-[284px_minmax(0,1fr)_260px]">
-		<aside data-sidebar class="sticky top-[57px] hidden h-[calc(100dvh-57px)] overflow-y-auto [scrollbar-width:thin] py-7 pr-4 pl-5 lg:block">
-			<Sidebar sections={sections} section={section} current={doc.id} />
+		<aside data-sidebar class="sticky top-[57px] hidden h-[calc(100dvh-57px)] flex-col pt-7 pr-4 pl-5 lg:flex">
+			<Sidebar {...sidebar} />
 		</aside>
 
-		<main id="content" class="mx-auto w-full max-w-[788px] px-6 pt-9 pb-24">
+		<main id="content" class="mx-auto w-full max-w-[788px] px-5 pt-7 pb-24 sm:px-8 lg:px-6 lg:pt-9">
+			{
+				version && !isStable && (
+					<p class="mb-7 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-lg border bg-tint px-3 py-2 text-[13px] text-ink-muted">
+						<span class="rounded-[5px] bg-ink px-1.5 py-px text-[11px] font-medium text-canvas">{version.label}</span>
+						{version.status === "upcoming" ? "This version isn't released yet." : "This is an earlier version."}
+						<a href={stableLink?.href} class="font-medium text-ink underline-offset-4 sm:ml-auto hover:underline">Go to {stableLink?.label} (stable)</a>
+					</p>
+				)
+			}
 			<p class="flex items-center gap-1 text-[13.5px] text-ink-muted">
 				{section?.label ?? "Docs"}
 				{group && <><ChevronRight size={12} class="opacity-70" /><span class="text-ink">{group.label}</span></>}
 			</p>
-			<div class="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
-				<h1 class="text-[32px] leading-[1.12] font-semibold tracking-[-0.03em] text-balance sm:text-[38px]">{doc.data.title}</h1>
+			<div class="mt-3 grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+				<h1 class="text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-balance sm:text-[38px]">{doc.data.title}</h1>
+				<p class="mt-4 text-[17px] leading-[1.6] text-ink-muted sm:order-last sm:col-span-2 sm:text-[17.5px]">{doc.data.description}</p>
 				<PageActions markdownHref={markdownHref} editHref={editHref} />
 			</div>
-			<p class="mt-4 text-[17.5px] leading-[1.6] text-ink-muted">{doc.data.description}</p>
 
 			{
-				contents.length > 0 && (
-					<details class="group mt-6 rounded-xl border bg-tint px-3.5 xl:hidden">
+				contents.length > 1 && (
+					<details class="folding group mt-3 sm:mt-6 rounded-xl border bg-tint px-3.5 xl:hidden">
 						<summary class="flex items-center gap-2.5 py-2.5 text-sm font-medium">
 							<TextAlignStart size={14} class="text-ink-muted" />
 							<span class="flex-1">On this page</span>
@@ -58,14 +76,14 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 						</summary>
 						<ul class="space-y-2.5 pb-4 text-sm text-ink-muted">
 							{contents.map(({ slug, text, depth }) => (
-								<li class:list={[depth === 3 && "pl-4"]}><a href={`#${slug}`} class="hover:text-ink">{text}</a></li>
+								<li class:list={[depth === 3 && "pl-4"]}><a href={`#${slug}`} class="block transition-colors hover:text-ink">{text}</a></li>
 							))}
 						</ul>
 					</details>
 				)
 			}
 
-			<article class="prose mt-10"><slot /></article>
+			<article class="prose mt-10" set:html={content} />
 
 			<nav aria-label="Previous and next page" class="mt-16 grid gap-3 border-t pt-8 sm:grid-cols-2">
 				{previous && (
@@ -90,8 +108,10 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 </Base>
 
 <script>
+	import { copy } from "../lib/copy.ts";
+
 	// Each page is a new document, so carry the sidebar's position across.
-	const sidebar = document.querySelector("[data-sidebar]");
+	const sidebar = document.querySelector("[data-sidebar] [data-pages]");
 	if (sidebar) {
 		sidebar.scrollTop = Number(sessionStorage.getItem("sidebar") ?? 0);
 		addEventListener("pagehide", () => sessionStorage.setItem("sidebar", String(sidebar.scrollTop)));
@@ -106,7 +126,7 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 		};
 		button.addEventListener("click", async () => {
 			const code = button.closest("figure")?.querySelector("code")?.textContent ?? "";
-			await navigator.clipboard.writeText(code.trimEnd());
+			await copy(code.trimEnd());
 			show(true);
 			setTimeout(() => show(false), 1600);
 		});

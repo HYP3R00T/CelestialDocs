@@ -21,11 +21,11 @@ const { caption, file, language, code, steps, ...heading } = Astro.props;
 	</div>
 
 	<div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-		<ol class="border-b p-3 lg:border-r lg:border-b-0">
+		<ol data-steps class="relative flex snap-x snap-mandatory scroll-px-3 overflow-x-auto overscroll-x-contain border-b p-3 [scrollbar-width:none] lg:block lg:border-r lg:border-b-0">
 			{
 				steps.map(({ title, text, lines }, index) => (
-					<li>
-						<button type="button" data-step data-from={lines[0]} data-to={lines[1]} aria-current={index === 0 ? "step" : undefined} class="flex w-full gap-4 rounded-xl border border-transparent p-4 text-left text-ink-muted hover:text-ink aria-[current]:border-rule aria-[current]:bg-canvas aria-[current]:text-ink">
+					<li class="w-[86%] shrink-0 snap-start sm:w-1/2 lg:w-auto">
+						<button type="button" data-step data-from={lines[0]} data-to={lines[1]} aria-current={index === 0 ? "step" : undefined} class="flex h-full w-full gap-4 rounded-xl border border-transparent p-4 text-left text-ink-muted hover:text-ink aria-[current]:border-rule aria-[current]:bg-canvas aria-[current]:text-ink">
 							<span class="font-pixel text-xl leading-6">{index + 1}</span>
 							<span>
 								<span class="block text-[15px] leading-6 font-medium">{title}</span>
@@ -87,13 +87,16 @@ const { caption, file, language, code, steps, ...heading } = Astro.props;
 </style>
 
 <script>
+	import { prefersStillness } from "../../lib/motion.ts";
+
 	for (const demo of document.querySelectorAll("[data-walkthrough]")) {
 		const steps = [...demo.querySelectorAll<HTMLButtonElement>("[data-step]")];
+		const list = demo.querySelector("[data-steps]");
 		const lines = demo.querySelectorAll(".line");
 		const pause = demo.querySelector("[data-pause]");
 		let current = 0;
 		let timer: ReturnType<typeof setInterval> | undefined;
-		let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		let paused = prefersStillness();
 		let visible = false;
 
 		const show = (index: number) => {
@@ -102,6 +105,9 @@ const { caption, file, language, code, steps, ...heading } = Astro.props;
 				if (at === index) step.setAttribute("aria-current", "step");
 				else step.removeAttribute("aria-current");
 			}
+			// On phones the steps are in a row, so bring the current one into it.
+			const item = steps[index].parentElement;
+			if (list && item) list.scrollTo({ left: item.offsetLeft - 12, behavior: prefersStillness() ? "auto" : "smooth" });
 			const { from, to } = steps[index].dataset;
 			for (const [at, line] of lines.entries()) {
 				line.classList.toggle("is-active", at + 1 >= Number(from) && at + 1 <= Number(to));

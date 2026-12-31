@@ -12,7 +12,7 @@ const { title, text, primary, secondary } = Astro.props;
 		<h2 class="print font-pixel text-[32px] leading-[1.1] sm:text-[44px]"><span>{title}</span></h2>
 		<p class="rise mt-3 text-[17px] text-ink-muted">{text}</p>
 	</div>
-	<div class="rise flex flex-wrap gap-3">
+	<div class="rise flex flex-wrap gap-3 max-sm:w-full max-sm:*:flex-1 max-sm:*:justify-center">
 		<a href={primary.href} class="button button-solid">{primary.label} <ArrowRight size={15} /></a>
 		{secondary && <a href={secondary.href} class="button">{secondary.label}</a>}
 	</div>

@@ -30,7 +30,7 @@ const placed = nodes.map((node, index) => {
 		<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full" aria-hidden="true">
 			{placed.map(({ x, y }) => <line x1="50" y1="50" x2={x} y2={y} vector-effect="non-scaling-stroke" />)}
 		</svg>
-		<div class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-3 rounded-xl border bg-raised px-4 py-3">
+		<div class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-2 rounded-xl border bg-raised px-3 py-3 max-sm:flex-col max-sm:text-center sm:gap-3 sm:px-4">
 			<Logo />
 			<p class="text-sm leading-tight font-medium whitespace-nowrap">
 				{hub.label}<span class="mt-1 block text-xs font-normal text-ink-muted">{hub.detail}</span>
