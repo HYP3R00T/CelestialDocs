@@ -4,6 +4,7 @@
 @import "@fontsource-variable/geist-mono";
 @import "./prose.css";
 @import "./hero.css" layer(components);
+@import "./blocks.css" layer(components);
 
 /* Tailwind skips node_modules by default, so name this folder. */
 @source "../";

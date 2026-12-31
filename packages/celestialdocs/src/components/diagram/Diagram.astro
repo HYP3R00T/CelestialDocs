@@ -1,0 +1,129 @@
+---
+// Parts connected to a center. The nodes go around it in the order they are written.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const html = await Astro.slots.render("default");
+const marker = "data-node";
+const count = html.split(marker).length - 1;
+if (count === 0) throw new Error("Diagram needs at least one DiagramNode inside it.");
+
+// Spread the nodes evenly around an ellipse, in percent of the drawing.
+const places = Array.from({ length: count }, (_, index) => {
+	const angle = (index / count) * 2 * Math.PI - Math.PI / 2;
+	return { x: 50 + 36 * Math.cos(angle), y: 50 + 36 * Math.sin(angle) };
+});
+let index = 0;
+// Tells the nodes apart by color.
+const hues = ["blue", "purple", "orange", "green", "yellow", "red"];
+const placed = html.replaceAll(marker, () => {
+	const { x, y } = places[index];
+	const hue = hues[index++ % hues.length];
+	return `${marker} data-side="${y < 47 ? "top" : "bottom"}" style="left: ${x}%; top: ${y}%; --hue: var(--${hue})"`;
+});
+---
+
+<div data-diagram class:list={["diagram", className]}>
+	<div class="field dots" aria-hidden="true"></div>
+	<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+		{places.map(({ x, y }) => <line x1="50" y1="50" x2={x} y2={y} vector-effect="non-scaling-stroke" />)}
+	</svg>
+	{places.map(({ x, y }) => <span data-pulse style={`--x: ${x}%; --y: ${y}%`} />)}
+	<Fragment set:html={placed} />
+</div>
+
+<style>
+	.field {
+		mask-image: radial-gradient(closest-side, black 15%, transparent);
+	}
+
+	/* A light that runs from a part to the center when it connects. */
+	[data-pulse].is-current {
+		animation: pulse 650ms ease-in-out;
+	}
+
+	@keyframes pulse {
+		from {
+			top: var(--y);
+			left: var(--x);
+			opacity: 1;
+		}
+		to {
+			top: 50%;
+			left: 50%;
+			opacity: 1;
+		}
+	}
+
+	line {
+		stroke: var(--rule);
+		transition: stroke 400ms;
+	}
+
+	.diagram :global([data-node]) {
+		transition: opacity 400ms;
+	}
+
+	.diagram :global([data-dot]) {
+		transition:
+			color 400ms,
+			border-color 400ms;
+	}
+
+	.is-running :global([data-node]) {
+		opacity: 0.4;
+	}
+
+	.is-running :global([data-node].is-on) {
+		opacity: 1;
+	}
+
+	line.is-on {
+		stroke: var(--ink-muted);
+	}
+
+	.diagram :global(.is-current [data-dot]) {
+		border-color: var(--hue);
+	}
+
+	line.is-current {
+		stroke: var(--accent);
+	}
+</style>
+
+<script>
+	// Connects the nodes one by one, once, when the drawing comes on screen.
+	const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	for (const diagram of document.querySelectorAll("[data-diagram]")) {
+		if (still) break;
+		const lines = diagram.querySelectorAll("line");
+		const nodes = diagram.querySelectorAll("[data-node]");
+		const pulses = diagram.querySelectorAll("[data-pulse]");
+		diagram.classList.add("is-running");
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				let index = 0;
+				const timer = setInterval(() => {
+					for (const element of [...lines, ...nodes, ...pulses]) element.classList.remove("is-current");
+					if (index === nodes.length) {
+						diagram.classList.remove("is-running");
+						clearInterval(timer);
+						return;
+					}
+					lines[index].classList.add("is-on", "is-current");
+					nodes[index].classList.add("is-on", "is-current");
+					pulses[index].classList.add("is-current");
+					index += 1;
+				}, 700);
+			},
+			{ threshold: 0.4 },
+		);
+		observer.observe(diagram);
+	}
+</script>

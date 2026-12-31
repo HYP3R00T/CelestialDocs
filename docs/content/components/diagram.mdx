@@ -1,0 +1,67 @@
+---
+title: Diagram
+description: Parts connected to a center.
+icon: layout
+---
+
+Copy this into your home page and change it. The text is at the left and the drawing at the right. To swap them, move `Diagram` above `SectionColumn`. For the drawing alone, leave out `SectionColumns` and the text.
+
+```astro preview height=820
+---
+import { Diagram, DiagramCenter, DiagramNode, Section, SectionColumn, SectionColumns, SectionEyebrow, SectionTitle } from "celestialdocs/components";
+---
+
+<Section>
+	<SectionEyebrow>How it works</SectionEyebrow>
+	<SectionTitle>Many sources. One answer.</SectionTitle>
+	<SectionColumns>
+		<SectionColumn>
+			<p>A good night for the stars depends on more than clouds.</p>
+			<p>Stargazer reads each source, compares them and tells you when to go outside.</p>
+			<p><strong>You ask one question and get one date.</strong></p>
+		</SectionColumn>
+		<Diagram>
+			<DiagramCenter detail="compares them all">stargazer</DiagramCenter>
+			<DiagramNode detail="hourly">Clouds</DiagramNode>
+			<DiagramNode detail="phase and height">Moon</DiagramNode>
+			<DiagramNode detail="for lenses">Humidity</DiagramNode>
+			<DiagramNode detail="for tripods">Wind</DiagramNode>
+			<DiagramNode detail="by latitude">Twilight</DiagramNode>
+			<DiagramNode detail="by place">City lights</DiagramNode>
+		</Diagram>
+	</SectionColumns>
+</Section>
+```
+
+The parts connect one by one when the drawing comes on screen.
+
+## Parts
+
+The title and text above it are [parts of the section](/docs/components/custom#section), which every block shares.
+
+| Part | What it is |
+| --- | --- |
+| `Diagram` | The drawing. It places what is inside by itself |
+| `DiagramCenter` | The center, with your logo |
+| `DiagramNode` | A part around the center. Six to eight fit best |
+
+### DiagramCenter
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `detail` | A few words | Left out | Below the name, in a softer color |
+| `plain` | Nothing: write `plain` to turn it on | Off | Leaves out the logo |
+
+### DiagramNode
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `detail` | A few words | Left out | Below the name, in a softer color |
+
+## Change how a part looks
+
+Every part takes a `class` with [Tailwind CSS](https://tailwindcss.com/docs) classes, and yours win over the ones that it has. [Your own blocks](/docs/components/custom#colors) lists the colors and fonts of the website.
+
+```astro
+<DiagramCenter class="border-accent">stargazer</DiagramCenter>
+```

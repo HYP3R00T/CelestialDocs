@@ -1,0 +1,22 @@
+---
+import type { Visual as Picture } from "../visual/types.ts";
+import Visual from "../visual/Visual.astro";
+
+type Props = { class?: string } & (
+	| {
+			/** A picture made from text, or an image. To use your own HTML instead, put it between the tags. */
+			visual: Picture;
+	  }
+	| { visual?: undefined; children: unknown }
+);
+
+const { visual, class: className } = Astro.props;
+const hasSlot = Astro.slots.has("default");
+if (!visual && !hasSlot) throw new Error("TourPicture is empty. Give it a `visual`, or put your own HTML inside it.");
+---
+
+<div class:list={["tour-picture", className]}>
+	<div class="frame">
+		<div data-kind={hasSlot ? "html" : visual?.type} class="content">{hasSlot ? <slot /> : visual && <Visual visual={visual} manual />}</div>
+	</div>
+</div>

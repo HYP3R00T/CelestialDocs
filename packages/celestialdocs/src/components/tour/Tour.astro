@@ -1,0 +1,77 @@
+---
+// Chapters that scroll past a picture, which changes with them. On a phone, each
+// picture is below the text of its chapter.
+import { uniqueId } from "../../lib/ids.ts";
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const id = uniqueId(Astro.request, "tour");
+const names: string[] = [];
+const html = (await Astro.slots.render("default")).replace(/data-chapter="([^"]*)"/g, (_, name) => {
+	names.push(name);
+	return `data-chapter id="${id}-${names.length}"`;
+});
+if (names.length === 0) throw new Error("Tour needs at least one TourChapter inside it.");
+---
+
+<div data-tour class:list={["tour", className]}>
+	<div class="tour-stage">
+		<div class="stage">
+			<nav aria-label="Chapters">
+				<ul data-tour-nav>
+					{names.map((name, index) => (
+						<li><a href={`#${id}-${index + 1}`}><span>{index + 1}</span><Fragment set:html={name} /></a></li>
+					))}
+					<li aria-hidden="true" class="slider top-auto! -bottom-px h-0.5 rounded-full bg-accent"></li>
+				</ul>
+			</nav>
+			<div class="picture"><div class="field dots"></div></div>
+		</div>
+	</div>
+	<div class="tour-chapters section-stack"><Fragment set:html={html} /></div>
+</div>
+
+<script>
+	import { slideTo } from "../../lib/motion.ts";
+
+	const isWide = matchMedia("(width >= 64rem)");
+
+	for (const tour of document.querySelectorAll("[data-tour]")) {
+		const chapters = [...tour.querySelectorAll("[data-chapter]")];
+		const links = [...tour.querySelectorAll<HTMLElement>("[data-tour-nav] a")];
+		const nav = tour.querySelector<HTMLElement>("[data-tour-nav]");
+		let current = -1;
+
+		const show = (index: number) => {
+			if (index === current) return;
+			current = index;
+			for (const [at, link] of links.entries()) {
+				if (at === index) link.setAttribute("aria-current", "step");
+				else link.removeAttribute("aria-current");
+			}
+			if (nav) slideTo(nav, links[index]);
+			for (const [at, chapter] of chapters.entries()) {
+				chapter.classList.toggle("is-current", at === index);
+				// Without a stage, every picture stays on the page.
+				for (const rows of chapter.querySelectorAll(".reveal")) {
+					rows.classList.toggle("is-visible", at === index || (!isWide.matches && rows.matches(".is-visible")));
+				}
+			}
+		};
+
+		// The current chapter is the last one whose top has passed the reading line.
+		const update = () => {
+			const line = innerHeight * (isWide.matches ? 0.45 : 0.6);
+			show(Math.max(0, chapters.findLastIndex((chapter) => chapter.getBoundingClientRect().top < line)));
+		};
+		addEventListener("scroll", update, { passive: true });
+		addEventListener("resize", () => {
+			update();
+			if (nav) slideTo(nav, links[current]);
+		});
+		update();
+	}
+</script>

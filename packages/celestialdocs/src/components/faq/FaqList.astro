@@ -1,0 +1,10 @@
+---
+// A line for each question. An answer opens on a click.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["faq-list rise", className]}><slot /></div>

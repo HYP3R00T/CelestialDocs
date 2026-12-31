@@ -1,0 +1,38 @@
+---
+title: Write a page
+description: Add a page, place it in the sidebar and use the components.
+icon: pen
+---
+
+## Add a page
+
+<Steps>
+
+1. Create a file in `content`, such as `content/guides/deploy.mdx`.
+
+2. Give it a title and a description.
+
+    ```mdx title="content/guides/deploy.mdx"
+    ---
+    title: Deploy
+    description: Put the website online.
+    ---
+
+    Your text goes here.
+    ```
+
+3. Add its path to a group in `celestialdocs.config.ts`, without the extension.
+
+    ```ts title="celestialdocs.config.ts"
+    { label: "Guides", pages: ["guides/writing", "guides/deploy"] },
+    ```
+
+</Steps>
+
+## Use components
+
+Callouts, steps and cards work in every page. There is nothing to import.
+
+<Callout type="tip">
+	This is a callout. Use it for something that readers should not miss.
+</Callout>

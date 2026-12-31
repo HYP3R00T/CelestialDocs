@@ -69,7 +69,7 @@ export function planProject({ project, mode, into }) {
 	/** Files and folders to copy, by their path in the website. */
 	/** @type {Record<string, string>} */
 	const copies = {
-		"content/docs": path.join(template, "content/docs"),
+		content: path.join(template, "content"),
 		public: path.join(template, "public"),
 	};
 
@@ -126,6 +126,10 @@ export function planProject({ project, mode, into }) {
 		files["src/pages/index.astro"] = readTemplate("index.astro")
 			.replace("celestialdocs/components", "../components/index.ts")
 			.replace("text in index.astro", "text in src/pages/index.astro");
+		files["content/index.mdx"] = readTemplate("content/index.mdx").replace(
+			"`index.astro`",
+			"`src/pages/index.astro`",
+		);
 		for (const entry of sourceEntries) copies[entry] = path.join(source, entry);
 		copies["LICENSE-celestialdocs"] = path.join(packageRoot, "LICENSE");
 	}

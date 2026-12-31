@@ -1,0 +1,14 @@
+---
+// The questions in two columns, with every answer visible. There is nothing to
+// open, so each question becomes an ordinary heading.
+import { showAnswers } from "../../lib/faq.ts";
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const html = showAnswers(await Astro.slots.render("default"));
+---
+
+<div class:list={["faq-columns rise", className]}><Fragment set:html={html} /></div>

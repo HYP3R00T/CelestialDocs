@@ -1,0 +1,10 @@
+---
+// One feature. It looks like the FeatureCards, FeatureRows or FeatureGrid around it.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<article class:list={["feature", className]}><slot /></article>

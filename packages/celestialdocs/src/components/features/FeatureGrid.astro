@@ -1,0 +1,10 @@
+---
+// Short texts in three columns, without a frame.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["feature-grid rise hues", className]}><slot /></div>

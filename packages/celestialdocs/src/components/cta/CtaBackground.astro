@@ -1,0 +1,11 @@
+---
+// Something behind the text. Without anything between the tags, it's a field of dots.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const hasSlot = Astro.slots.has("default");
+---
+
+<div class:list={["cta-background", className]} aria-hidden="true">{hasSlot ? <slot /> : <div class="dots" />}</div>

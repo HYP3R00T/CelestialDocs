@@ -1,0 +1,10 @@
+---
+// A word or two about a feature.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["feature-tag", className]}><slot /></p>

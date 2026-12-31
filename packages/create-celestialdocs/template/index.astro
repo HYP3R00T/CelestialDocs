@@ -1,7 +1,7 @@
 ---
 // Your home page. Change the text, and move, remove or add blocks.
 // Every block and its options: https://celestialdocs.hyperoot.dev/docs/components
-import { CtaCenter, FaqList, FeatureCards, Hero, HeroBackground, HeroCommands, HeroText, HeroTitle, Page } from "celestialdocs/components";
+import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList, Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureText, FeatureTitle, Hero, HeroBackground, HeroCommands, HeroText, HeroTitle, Page, Section, SectionColumn, SectionColumns, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
 ---
 
 <Page>
@@ -28,70 +28,89 @@ import { CtaCenter, FaqList, FeatureCards, Hero, HeroBackground, HeroCommands, H
 		/>
 	</Hero>
 
-	<FeatureCards
-		eyebrow="What it does"
-		title="Three good reasons."
-		text="Name the things that people will like most."
-		items={[
-			{
-				icon: "terminal",
-				title: "Show it at work",
-				text: "A command and its output say more than a long description.",
-				visual: {
-					type: "terminal",
-					command: "my-project start",
-					lines: [
-						{ text: "Reading settings", detail: "done" },
-						{ text: "Starting", detail: "done" },
-						{ text: "Ready", detail: "in the browser" },
-					],
-				},
-			},
-			{
-				icon: "layers",
-				title: "Explain what happens",
-				text: "List the steps that your project takes care of.",
-				visual: {
-					type: "flow",
-					from: "one-file.txt",
-					steps: [
-						{ name: "First step", detail: "read" },
-						{ name: "Second step", detail: "checked" },
-						{ name: "Third step", detail: "saved" },
-					],
-					result: "Say what people have at the end.",
-				},
-			},
-			{
-				icon: "settings",
-				title: "Give the facts",
-				text: "Put the details that people look for in one place.",
-				visual: {
-					type: "table",
-					rows: [
-						{ key: "Runs on", value: "Linux, macOS" },
-						{ key: "Needs", value: "nothing else" },
-						{ key: "License", value: "yours" },
-					],
-					message: "Replace these with your own.",
-				},
-			},
-		]}
-	/>
+	<Section>
+		<SectionEyebrow>What it does</SectionEyebrow>
+		<SectionTitle>Three good reasons.</SectionTitle>
+		<SectionText>Name the things that people will like most.</SectionText>
+		<FeatureCards>
+			<Feature>
+				<FeaturePicture
+					visual={{
+						type: "terminal",
+						command: "my-project start",
+						lines: [
+							{ text: "Reading settings", detail: "done" },
+							{ text: "Starting", detail: "done" },
+							{ text: "Ready", detail: "in the browser" },
+						],
+					}}
+				/>
+				<FeatureBody>
+					<FeatureIcon name="terminal" />
+					<FeatureTitle>Show it at work</FeatureTitle>
+					<FeatureText>A command and its output say more than a long description.</FeatureText>
+				</FeatureBody>
+			</Feature>
+			<Feature>
+				<FeaturePicture
+					visual={{
+						type: "flow",
+						from: "one-file.txt",
+						steps: [
+							{ name: "First step", detail: "read" },
+							{ name: "Second step", detail: "checked" },
+							{ name: "Third step", detail: "saved" },
+						],
+						result: "Say what people have at the end.",
+					}}
+				/>
+				<FeatureBody>
+					<FeatureIcon name="layers" />
+					<FeatureTitle>Explain what happens</FeatureTitle>
+					<FeatureText>List the steps that your project takes care of.</FeatureText>
+				</FeatureBody>
+			</Feature>
+			<Feature>
+				<FeaturePicture
+					visual={{
+						type: "table",
+						rows: [
+							{ key: "Runs on", value: "Linux, macOS" },
+							{ key: "Needs", value: "nothing else" },
+							{ key: "License", value: "yours" },
+						],
+						message: "Replace these with your own.",
+					}}
+				/>
+				<FeatureBody>
+					<FeatureIcon name="settings" />
+					<FeatureTitle>Give the facts</FeatureTitle>
+					<FeatureText>Put the details that people look for in one place.</FeatureText>
+				</FeatureBody>
+			</Feature>
+		</FeatureCards>
+	</Section>
 
-	<FaqList
-		eyebrow="Questions"
-		title="Good to know."
-		items={[
-			{ question: "What does it do?", answer: "Answer the first thing that people ask you." },
-			{ question: "Who is it for?", answer: "Describe the people who get the most from it." },
-			{ question: "Where can I get help?", answer: "Say where people can reach you." },
-		]}
-	/>
+	<Section>
+		<SectionColumns>
+			<SectionColumn>
+				<SectionEyebrow>Questions</SectionEyebrow>
+				<SectionTitle>Good to know.</SectionTitle>
+			</SectionColumn>
+			<FaqList>
+				<Faq question="What does it do?">Answer the first thing that people ask you.</Faq>
+				<Faq question="Who is it for?">Describe the people who get the most from it.</Faq>
+				<Faq question="Where can I get help?">Say where people can reach you.</Faq>
+			</FaqList>
+		</SectionColumns>
+	</Section>
 
-	<CtaCenter
-		title="Ready to start?"
-		text="Tell people what to do next."
-		actions={[{ label: "Read the docs", href: "/docs" }]}
-	/>
+	<Cta align="center">
+		<CtaBackground />
+		<CtaTitle>Ready to start?</CtaTitle>
+		<CtaText>Tell people what to do next.</CtaText>
+		<CtaActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</CtaActions>
+	</Cta>
 </Page>

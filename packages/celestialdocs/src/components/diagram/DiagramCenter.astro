@@ -1,0 +1,19 @@
+---
+// The center of a diagram, with the logo of the website.
+import Logo from "../Logo.astro";
+
+interface Props {
+	/** A few softer words below the name. */
+	detail?: string;
+	/** Leave out the logo. */
+	plain?: boolean;
+	class?: string;
+}
+
+const { detail, plain = false, class: className } = Astro.props;
+---
+
+<div class:list={["diagram-center", className]}>
+	{!plain && <Logo />}
+	<p><slot />{detail && <span class="detail">{detail}</span>}</p>
+</div>

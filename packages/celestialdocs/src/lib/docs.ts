@@ -22,7 +22,7 @@ export interface DocsSection {
 export const docHref = (id: string) =>
 	id === "index" ? "/docs" : `/docs/${id}`;
 
-/** The version whose pages are in `content/docs`, if there are versions at all. */
+/** The version whose pages are in `content`, if there are versions at all. */
 export const stable = versions.find(({ folder }) => !folder);
 
 /** The version that a page belongs to. */
@@ -52,7 +52,7 @@ async function getDocs() {
 /** The sections of a version, with each page's content entry in place of its path. */
 export async function getSections(version = stable): Promise<DocsSection[]> {
 	const docs = await getDocs();
-	const folder = version?.folder ? `versions/${version.folder}` : "docs";
+	const folder = version?.folder ? `versions/${version.folder}` : "content";
 	// Sections borrowed from the stable version can list pages that this one lacks.
 	const borrowed = Boolean(version?.folder && !version.docs);
 
@@ -66,7 +66,7 @@ export async function getSections(version = stable): Promise<DocsSection[]> {
 						const doc = docs.get(idIn(version, path));
 						if (!doc && !borrowed) {
 							throw new Error(
-								`The "${label}" sidebar group lists "${path}", but there is no such file in content/${folder}.`,
+								`The "${label}" sidebar group lists "${path}", but there is no such file in ${folder}.`,
 							);
 						}
 						return doc ?? [];

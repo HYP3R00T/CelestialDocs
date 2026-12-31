@@ -1,0 +1,10 @@
+---
+// A frame with a cell for each number.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div data-stats class:list={["stats-grid rise", className]}><slot /></div>

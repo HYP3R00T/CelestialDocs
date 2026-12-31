@@ -62,20 +62,21 @@ const suffix = /\.preview(\d+)\.astro$/;
  *
  * @param {object} options
  * @param {string} options.contentDir
+ * @param {string} options.versionsDir
  * @param {string} options.pagesDir
  * @param {string[]} options.homes The files that can be the home page. The
  * relative imports of an example start there.
  * @returns {import("vite").Plugin[]}
  */
-export function previews({ contentDir, pagesDir, homes }) {
+export function previews({ contentDir, versionsDir, pagesDir, homes }) {
 	const list = "\0virtual:celestialdocs/previews";
 	const slashed = (/** @type {string} */ file) => file.replaceAll("\\", "/");
 
 	/** The address of an example, after "/previews/". */
 	const toId = (/** @type {string} */ file, /** @type {number} */ index) => {
 		const folder = [
-			path.join(contentDir, "docs"),
 			contentDir,
+			versionsDir,
 			pagesDir,
 			path.dirname(homes[0]),
 		].find((folder) => path.normalize(file).startsWith(folder + path.sep));
@@ -85,7 +86,7 @@ export function previews({ contentDir, pagesDir, homes }) {
 	};
 
 	const findAll = () => {
-		const files = [contentDir, pagesDir]
+		const files = [contentDir, versionsDir, pagesDir]
 			.filter((folder) => existsSync(folder))
 			.flatMap((folder) =>
 				readdirSync(folder, { recursive: true, encoding: "utf8" })

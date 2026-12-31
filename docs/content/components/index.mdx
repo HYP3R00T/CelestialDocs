@@ -1,0 +1,64 @@
+---
+title: Home page blocks
+description: Ready-made parts for your home page. Copy an example, change the text and put the parts in any order.
+icon: components
+---
+
+A home page is a file of yours, `index.astro`. You build it from blocks, and each block is put together from small parts:
+
+```astro title="index.astro"
+---
+import { Button, Cta, CtaActions, CtaTitle, Feature, FeatureGrid, FeatureIcon, FeatureText, FeatureTitle, Hero, HeroActions, HeroText, HeroTitle, Page, Section, SectionTitle } from "celestialdocs/components";
+---
+
+<Page>
+	<Hero>
+		<HeroTitle>Say what it is.</HeroTitle>
+		<HeroText>Then a little more detail.</HeroText>
+		<HeroActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</HeroActions>
+	</Hero>
+	<Section>
+		<SectionTitle>Why people use it.</SectionTitle>
+		<FeatureGrid>
+			<Feature>
+				<FeatureIcon name="rocket" />
+				<FeatureTitle>Quick</FeatureTitle>
+				<FeatureText>Say what is quick about it.</FeatureText>
+			</Feature>
+		</FeatureGrid>
+	</Section>
+	<Cta>
+		<CtaTitle>Ready to start?</CtaTitle>
+		<CtaActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</CtaActions>
+	</Cta>
+</Page>
+```
+
+To move something, move its tag. To remove it, delete the tag. Your editor lists the options of each part as you write.
+
+## Blocks
+
+| Block | Shows | Ready-made versions |
+| --- | --- | --- |
+| [Hero](/docs/components/hero) | The title at the top of the page | Centered, beside a picture, above a picture |
+| [Features](/docs/components/features) | What your project does | Cards, rows, grid |
+| [Stats](/docs/components/stats) | Large numbers | Grid, row |
+| [Walkthrough](/docs/components/walkthrough) | Steps that highlight lines of code | One |
+| [Tour](/docs/components/tour) | Chapters that scroll past a picture | One |
+| [Diagram](/docs/components/diagram) | Parts connected to a center | One |
+| [Questions](/docs/components/faq) | Questions and their answers | List, columns |
+| [Closing line](/docs/components/cta) | A last sentence with buttons | Side by side, centered |
+
+A version is an example to copy, and a starting point. You can mix the parts of all blocks, and add your own HTML between them.
+
+The code of each example goes inside `<Page>`. Links in the previews lead nowhere, so you can click around safely. [Page components](/docs/writing/components#previews) explains how to add a preview to your own pages.
+
+## Build your own
+
+Blocks and your own HTML can be on the same page. See [Your own blocks](/docs/components/custom) for the parts, colors and fonts that match the rest of the website.
+
+If you need to change how a block itself works, use [source mode](/docs/quickstart#choose-a-mode), where the code of every block is in your project.

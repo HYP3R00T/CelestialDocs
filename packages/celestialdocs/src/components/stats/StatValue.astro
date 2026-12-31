@@ -1,0 +1,39 @@
+---
+// The number. Whole numbers count up when they come on screen.
+interface Props {
+	/** A short word at the right of the number, such as "days". */
+	unit?: string;
+	class?: string;
+}
+
+const { unit, class: className } = Astro.props;
+const value = (await Astro.slots.render("default"))?.trim() ?? "";
+---
+
+<p class:list={["stat-value", className]}>
+	<span class="sr-only" set:html={value} />
+	<span data-count={value} aria-hidden="true" set:html={value} />
+	{unit && <span class="unit">{unit}</span>}
+</p>
+
+<script>
+	import { prefersStillness } from "../../lib/motion.ts";
+
+	// Whole numbers count up when they arrive. Anything else stays as written.
+	for (const list of document.querySelectorAll("[data-stats]")) {
+		list.addEventListener("arrive", () => {
+			if (prefersStillness()) return;
+			for (const [index, figure] of [...list.querySelectorAll<HTMLElement>("[data-count]")].entries()) {
+				const goal = Number(figure.dataset.count);
+				if (!Number.isInteger(goal) || goal < 1) continue;
+				const start = performance.now() + index * 60;
+				const tick = (now: number) => {
+					const part = Math.min(1, Math.max(0, (now - start) / 1000));
+					figure.textContent = String(Math.round(goal * (1 - (1 - part) ** 4)));
+					if (part < 1) requestAnimationFrame(tick);
+				};
+				requestAnimationFrame(tick);
+			}
+		});
+	}
+</script>

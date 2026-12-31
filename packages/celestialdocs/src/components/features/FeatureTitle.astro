@@ -1,0 +1,13 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+interface Props {
+	/** Makes the title a link. */
+	href?: string;
+	class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<h3 class:list={["feature-title", className]}>{href ? <a href={href}><slot /><ArrowRight size={20} /></a> : <slot />}</h3>

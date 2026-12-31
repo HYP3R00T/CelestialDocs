@@ -1,0 +1,21 @@
+---
+// A step of a walkthrough. What is between the tags explains it.
+interface Props {
+	/** The name of the step. */
+	title: string;
+	/** The first and last line of the code to light up. */
+	lines: [number, number];
+	class?: string;
+}
+
+const { title, lines, class: className } = Astro.props;
+---
+
+<li class:list={["walkthrough-step", className]}>
+	<button type="button" data-step data-from={lines[0]} data-to={lines[1]}>
+		<span>
+			<span class="title">{title}</span>
+			<span class="text"><slot /></span>
+		</span>
+	</button>
+</li>

@@ -32,7 +32,7 @@ const branchHref =
 	config.github && version?.branch ? `${config.github}/tree/${version.branch}` : undefined;
 
 const markdownHref = `/docs/${doc.id}.md`;
-const file = doc.filePath && path.relative(config.contentDir, fileURLToPath(new URL(doc.filePath, root)));
+const file = doc.filePath && path.relative(config.root, fileURLToPath(new URL(doc.filePath, root)));
 const editHref =
 	config.editBase && file
 		? `${config.editBase.replace(/\/$/, "")}/${file.split(path.sep).join("/")}`

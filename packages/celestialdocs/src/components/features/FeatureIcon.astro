@@ -1,0 +1,13 @@
+---
+import Icon from "../Icon.astro";
+import type { IconName } from "../visual/types.ts";
+
+interface Props {
+	name: IconName;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<span class:list={["feature-icon tile", className]}><Icon name={name} size={18} /></span>

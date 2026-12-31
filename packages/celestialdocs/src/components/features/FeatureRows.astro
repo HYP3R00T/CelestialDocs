@@ -1,0 +1,10 @@
+---
+// A row for each feature, with a large picture beside its text.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["feature-rows hues", className]}><slot /></div>

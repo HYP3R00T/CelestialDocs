@@ -1,0 +1,10 @@
+---
+// Small print, such as where numbers come from.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["section-note", className]}><slot /></p>

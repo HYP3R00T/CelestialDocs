@@ -37,6 +37,8 @@ export async function loadConfig(root) {
 
 	const contentDir = path.resolve(root, user.contentDir ?? "content");
 
+	const versionsDir = path.join(root, "versions");
+
 	const { css, warnings, ...looks } = resolveTheme(user.theme);
 
 	return {
@@ -46,10 +48,15 @@ export async function loadConfig(root) {
 			...user,
 			...looks,
 			description: user.description ?? "",
+			root,
 			contentDir,
+			versionsDir,
 			nav: user.nav ?? [],
 			docs: user.docs ?? [],
-			versions: resolveVersions(user.versions ?? [], contentDir),
+			versions: resolveVersions(user.versions ?? [], {
+				contentDir,
+				versionsDir,
+			}),
 			footer: user.footer ?? [],
 		},
 		files: file

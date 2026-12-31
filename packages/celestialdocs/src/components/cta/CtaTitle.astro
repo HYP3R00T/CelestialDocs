@@ -1,0 +1,10 @@
+---
+// The sentence, in large text.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<h2 class:list={["cta-title print", className]}><span><slot /></span></h2>

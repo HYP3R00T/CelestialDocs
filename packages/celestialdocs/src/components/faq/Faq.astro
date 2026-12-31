@@ -1,0 +1,16 @@
+---
+// A question and its answer. What is between the tags is the answer.
+import { ChevronDown } from "@lucide/astro";
+
+interface Props {
+	question: string;
+	class?: string;
+}
+
+const { question, class: className } = Astro.props;
+---
+
+<details class:list={["faq", className]}>
+	<summary>{question}<ChevronDown size={16} /></summary>
+	<div class="faq-answer"><slot /></div>
+</details>

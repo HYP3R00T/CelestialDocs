@@ -1,0 +1,13 @@
+---
+interface Props {
+	/** Lets links such as "#features" lead to the section. */
+	id?: string;
+	class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<section id={id} class:list={["section draw", className]}>
+	<div class="section-stack wide"><slot /></div>
+</section>

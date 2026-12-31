@@ -1,0 +1,10 @@
+---
+// A few words above the title.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["section-eyebrow eyebrow rise", className]}><slot /></p>

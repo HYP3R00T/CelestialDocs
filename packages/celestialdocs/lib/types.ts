@@ -212,9 +212,9 @@ export interface CelestialConfig {
 	logo?: string;
 	/** Address of the GitHub repository, linked from the header. */
 	github?: string;
-	/** Address of the `content` folder on GitHub, for the "Edit" link of each page. */
+	/** Address of the folder with this file on GitHub, for the "Edit" link of each page. */
 	editBase?: string;
-	/** Folder that holds `docs/`. Defaults to "content". */
+	/** Folder with the pages. Defaults to "content". */
 	contentDir?: string;
 	/** The colors, and how readers change them: with a button or with a menu. */
 	theme?: ThemeSettings;
@@ -240,7 +240,7 @@ export interface DocsSection {
 	icon: IconName;
 	/** A few words at the right of the label, such as "Learn the basics". */
 	hint?: string;
-	/** Sidebar groups. `pages` are file paths in `content/docs`, without the extension. */
+	/** Sidebar groups. `pages` are file paths in `content`, without the extension. */
 	groups: { label: string; pages: string[] }[];
 }
 
@@ -248,14 +248,14 @@ export interface DocsVersion {
 	/** The version as readers know it, such as "v1.4". */
 	label: string;
 	/**
-	 * One version is "stable": the one in `content/docs`, at `/docs`. "upcoming"
+	 * One version is "stable": the one in `content`, at `/docs`. "upcoming"
 	 * is for a version that isn't released, and "archived" for one that is no
 	 * longer maintained. Leave it out for earlier versions that still are.
 	 */
 	status?: "stable" | "upcoming" | "archived";
 	/** Branch in the `github` repository with this version's code, linked from an archived version. */
 	branch?: string;
-	/** Folder in `content/versions`, and the name in the address. Defaults to `label`. */
+	/** Folder in `versions`, and the name in the address. Defaults to `label`. */
 	folder?: string;
 	/** Release date, such as "2026-12-31". Earlier versions are grouped by month. */
 	released?: string;
@@ -273,6 +273,10 @@ export type ResolvedConfig = Omit<CelestialConfig, "versions" | "theme"> &
 			"description" | "contentDir" | "nav" | "docs" | "footer"
 		>
 	> & {
+		/** Where the config file is. */
+		root: string;
+		/** Folder with the pages of the versions that aren't stable. */
+		versionsDir: string;
 		versions: (DocsVersion & { folder: string })[];
 		theme: {
 			mode: "toggle" | "menu" | "toggle-menu";

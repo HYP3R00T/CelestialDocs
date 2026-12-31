@@ -1,0 +1,10 @@
+---
+// The numbers side by side, without a frame.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div data-stats class:list={["stats-row rise", className]}><slot /></div>

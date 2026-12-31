@@ -1,0 +1,10 @@
+---
+// What a number counts.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["stat-label", className]}><slot /></p>

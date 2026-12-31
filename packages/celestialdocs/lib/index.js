@@ -144,6 +144,7 @@ export default function celestialdocs() {
 						plugins: [
 							...previews({
 								contentDir: project.config.contentDir,
+								versionsDir: project.config.versionsDir,
 								pagesDir: isSource ? own : pagesDir,
 								homes: homeFiles(isSource ? own : root),
 							}),
@@ -163,6 +164,7 @@ export default function celestialdocs() {
 										"pages",
 										"components",
 										project.config.contentDir,
+										project.config.versionsDir,
 									].map(
 										(name) =>
 											`@source ${JSON.stringify(path.resolve(root, name).replaceAll("\\", "/"))};`,

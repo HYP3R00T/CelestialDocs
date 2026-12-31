@@ -1,0 +1,15 @@
+---
+// A part around the center of a diagram.
+interface Props {
+	/** A few softer words below the name. */
+	detail?: string;
+	class?: string;
+}
+
+const { detail, class: className } = Astro.props;
+---
+
+<div data-node class:list={["diagram-node", className]}>
+	<span class="dot" data-dot><span></span></span>
+	<p><slot />{detail && <span class="detail">{detail}</span>}</p>
+</div>

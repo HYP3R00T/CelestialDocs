@@ -1,6 +1,6 @@
 import { defineConfig } from "celestialdocs/config";
-import { sections as v1 } from "./content/versions/v1/sections.ts";
-import { sections as v2 } from "./content/versions/v2/sections.ts";
+import { sections as v1 } from "./versions/v1/sections.ts";
+import { sections as v2 } from "./versions/v2/sections.ts";
 
 const github = "https://github.com/HYP3R00T/CelestialDocs";
 
@@ -22,7 +22,7 @@ export default defineConfig({
 		],
 	},
 	github,
-	editBase: `${github}/edit/main/docs/content`,
+	editBase: `${github}/edit/main/docs`,
 	nav: [
 		{ label: "Docs", href: "/docs" },
 		{ label: "Components", href: "/docs/components" },

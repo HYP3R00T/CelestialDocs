@@ -1,0 +1,76 @@
+---
+title: Home page
+description: Make the home page your own, and add other pages.
+icon: layout
+---
+
+## The home page
+
+Your home page is `index.astro`, next to the config file. A new project starts with a finished page, so you can change its text first and its structure later.
+
+```astro title="index.astro"
+---
+import { Button, Cta, CtaActions, CtaText, CtaTitle, Hero, HeroActions, HeroText, HeroTitle, Page } from "celestialdocs/components";
+---
+
+<Page>
+	<Hero>
+		<HeroTitle>Your product.<br />In two lines.</HeroTitle>
+		<HeroText><strong>The most important sentence.</strong> Then a little more detail.</HeroText>
+		<HeroActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</HeroActions>
+	</Hero>
+	<Cta>
+		<CtaTitle>Ready to start?</CtaTitle>
+		<CtaText>It takes a few minutes.</CtaText>
+		<CtaActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</CtaActions>
+	</Cta>
+</Page>
+```
+
+You don't need to know Astro for this. The part between the lines of dashes says what the page uses, and the rest is the page, from top to bottom. The [blocks](/docs/components) show what you can put there.
+
+The file can hold any HTML, CSS and JavaScript as well, and [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup. [Your own blocks](/docs/components/custom) lists the colors and fonts that match the website.
+
+If you delete the file, the front page sends visitors to the documentation.
+
+## Other pages
+
+To add more pages, make a `pages` folder next to the config file. Each file in it is a page, and its name is its address. `pages/pricing.astro` is at `/pricing`.
+
+For a page that is mostly text, use MDX. It gets the header, the footer and a title, and the [components](/docs/writing/components) for documentation pages work there too.
+
+```mdx title="pages/privacy.mdx"
+---
+title: Privacy
+description: What we collect, and what we don't.
+---
+
+We don't collect anything.
+```
+
+You can also build the home page in MDX, as `index.mdx` in place of `index.astro`. Add `landing: true` at the top to use the full width. The blocks then work without an import.
+
+```mdx title="index.mdx"
+---
+landing: true
+---
+
+<Hero>
+	<HeroTitle>Your product.</HeroTitle>
+	<HeroActions><Button href="/docs" solid>Read the docs</Button></HeroActions>
+</Hero>
+```
+
+Add `hidden: true` to keep a page out of search engines. Names that start with an underscore don't become pages. To replace the page for wrong addresses, add `pages/404.astro` or `pages/404.mdx`.
+
+## In source mode
+
+Your home page is `src/pages/index.astro`, and it imports the blocks from `../components/index.ts`. The code of each block is in a folder of `src/components`, such as `hero` and `features`, so you can change them too.
+
+## Motion
+
+The animations start when a block comes into view. Visitors who ask their system for less motion see the finished state instead.

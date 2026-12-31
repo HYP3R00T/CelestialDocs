@@ -1,0 +1,10 @@
+---
+// One or two sentences.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["tour-text", className]}><slot /></p>

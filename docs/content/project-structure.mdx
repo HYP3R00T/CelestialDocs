@@ -1,0 +1,61 @@
+---
+title: Project structure
+description: What each file in a project is for, and where the code of the website is.
+icon: folder
+---
+
+## Your files
+
+```text title="A project in package mode"
+package.json
+docs/
+  celestialdocs.config.ts
+  index.astro
+  content/
+    index.mdx
+    quickstart.mdx
+  public/
+    logo.svg
+    favicon.svg
+```
+
+The paths below start in the folder of the website, which is `docs` here.
+
+| Path | Purpose |
+| --- | --- |
+| `celestialdocs.config.ts` | Name, navigation, sidebar, colors and other settings |
+| `content` | Documentation pages, as Markdown or MDX |
+| `versions` | Pages of other versions, if you have any. See [Sections and versions](/docs/customize/versions) |
+| `index.astro` | Your [home page](/docs/customize/landing-page) |
+| `pages` | [Other pages](/docs/customize/landing-page#other-pages), if you have any |
+| `components` | Your own components for those pages, if you have any |
+| `public` | Files served as they are, such as images and the logo |
+
+In source mode, your home page, other pages and components are in `src` instead.
+
+## The website
+
+The code of the website is the same in both modes. In package mode, it stays in the `celestialdocs` package. In source mode, it is in your project.
+
+| Path | Purpose |
+| --- | --- |
+| `src` | Pages, layouts, components and styles, as an ordinary Astro website |
+| `lib` | Reads your config file and connects it to Astro |
+| `bin` | The `celestialdocs` command. Package mode only |
+| `astro.config.mjs` | Settings for Astro. Source mode only |
+
+## Add your own pages
+
+In package mode, [add them to `pages`](/docs/customize/landing-page#other-pages). In source mode, each file in `src/pages` is a page. `src/pages/contact.astro` has the address `/contact`:
+
+```astro title="src/pages/contact.astro"
+---
+import { Page, Section } from "../components/index.ts";
+---
+
+<Page title="Contact">
+	<Section title="Write to us.">We read every message.</Section>
+</Page>
+```
+
+The [Astro documentation](https://docs.astro.build/en/basics/astro-pages/) explains pages in full.

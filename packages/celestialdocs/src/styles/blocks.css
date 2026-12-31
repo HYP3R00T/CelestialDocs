@@ -1,0 +1,698 @@
+/*
+ * The parts of every block except the hero. They can be in any order, so they
+ * take their size and distance from what is around them. The styles are here and
+ * not in the parts, because classes that people add to a part must win over them.
+ */
+.section,
+.cta {
+	@apply relative py-20 sm:py-28;
+}
+
+/* A tour ends with the empty space below its last chapter. */
+.section:has(> .section-stack > .tour) {
+	@apply pb-10;
+}
+
+/* What is in a section is far below its heading, and the heading's own parts are close. */
+.section-stack {
+	@apply min-w-0;
+}
+
+.section-stack > * {
+	@apply mt-12 lg:mt-14;
+}
+
+.section-stack
+	> :is(.section-eyebrow, .section-title, .section-text, .section-note) {
+	@apply mt-4;
+}
+
+.section-stack > .section-note {
+	@apply mt-5;
+}
+
+.section-stack > .section-actions {
+	@apply mt-8;
+}
+
+.section-stack > p:not([class]) {
+	@apply mt-5 max-w-md text-[17px] leading-relaxed text-ink-muted;
+}
+
+.section-stack > p:not([class]) strong {
+	@apply font-normal text-ink;
+}
+
+.section-stack > :nth-child(1 of :not(script, style)) {
+	@apply mt-0;
+}
+
+.section-eyebrow.eyebrow {
+	@apply text-accent;
+}
+
+.section-title {
+	@apply max-w-3xl font-pixel text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px];
+}
+
+.section-text {
+	@apply max-w-xl text-[17px] leading-relaxed text-ink-muted;
+}
+
+.section-note {
+	@apply max-w-2xl text-[13px] leading-relaxed text-ink-muted;
+}
+
+.section-actions,
+.cta-actions {
+	@apply flex flex-wrap gap-3;
+}
+
+.section-columns {
+	@apply grid gap-12 lg:auto-cols-fr lg:grid-flow-col;
+}
+
+.section-columns > * {
+	@apply min-w-0;
+}
+
+.section-columns:has(> * + .faq-list) {
+	@apply lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)];
+}
+
+.section-columns:has(> .diagram) {
+	@apply items-center;
+}
+
+.section-columns:has(> * + .diagram) {
+	@apply lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)];
+}
+
+/* Features */
+
+.feature {
+	@apply relative min-w-0;
+}
+
+.feature-body,
+.feature-grid > .feature {
+	@apply flex flex-wrap content-start items-center gap-x-2.5;
+}
+
+.feature-title {
+	@apply text-[17px] font-medium tracking-[-0.012em];
+}
+
+.feature-title svg {
+	@apply hidden;
+}
+
+.feature-tag {
+	@apply rounded-full border px-2.5 py-0.5 text-xs whitespace-nowrap text-ink-muted;
+}
+
+.feature-text {
+	@apply mt-3 w-full text-[15px] leading-relaxed text-pretty text-ink-muted;
+}
+
+.feature-icon {
+	@apply size-7 rounded-lg;
+}
+
+.feature-icon svg {
+	@apply size-3.5;
+}
+
+.feature-picture {
+	@apply min-w-0 overflow-hidden border;
+}
+
+.feature-cards {
+	@apply grid gap-5 lg:grid-cols-3;
+}
+
+.feature-cards > .feature {
+	@apply row-span-2 grid grid-rows-subgrid gap-0 rounded-[18px] border bg-raised p-1.5 shadow-panel;
+}
+
+.feature-cards .feature-body {
+	@apply p-4 pt-5;
+}
+
+.feature-cards .feature-body > .feature-tag {
+	@apply ml-auto;
+}
+
+.feature-cards .feature-title a::after {
+	content: "";
+
+	@apply absolute inset-0 rounded-[18px];
+}
+
+.feature-cards .feature-picture {
+	@apply rounded-xl lg:min-h-72;
+}
+
+.feature-cards .feature-picture:not([data-kind="image"], [data-kind="html"]) {
+	@apply p-4.5 pb-7;
+}
+
+.feature-picture:is([data-kind="image"], [data-kind="html"]) > .content {
+	@apply size-full;
+}
+
+.feature-rows {
+	@apply border-b;
+}
+
+.feature-rows > .feature {
+	@apply grid items-center gap-x-16 gap-y-8 border-t py-10 lg:auto-cols-[minmax(0,5fr)] lg:grid-flow-col lg:py-14 xl:gap-x-24;
+}
+
+.feature-rows > .feature:has(> * + .feature-picture) {
+	@apply lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)];
+}
+
+.feature-rows > .feature:has(> .feature-picture:first-child) {
+	@apply lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)];
+}
+
+.feature-rows .feature-body {
+	@apply max-w-md;
+}
+
+.feature-rows .feature-tag {
+	@apply rounded-none border-0 p-0 text-[13px];
+}
+
+.feature-rows .feature-title {
+	@apply w-full font-pixel text-[26px] leading-[1.15] font-normal tracking-normal text-balance sm:text-[32px];
+}
+
+.feature-rows .feature-body > * + .feature-title {
+	@apply mt-5;
+}
+
+.feature-rows .feature-title a {
+	@apply underline-offset-4 hover:underline;
+}
+
+.feature-rows .feature-title svg {
+	@apply ml-2 inline text-ink-muted transition-transform;
+}
+
+.feature-rows .feature-title a:hover svg {
+	@apply translate-x-0.5;
+}
+
+.feature-rows .feature-text {
+	@apply mt-4 text-base leading-[1.7];
+}
+
+.feature-rows .feature-picture {
+	@apply rounded-2xl;
+}
+
+.feature-rows .feature-picture:not([data-kind="image"], [data-kind="html"]) {
+	@apply p-5 sm:p-8;
+}
+
+.feature-rows
+	.feature-picture:not([data-kind="image"], [data-kind="html"])
+	> .content {
+	@apply mx-auto max-w-xl;
+}
+
+.feature-grid {
+	@apply grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14 xl:gap-x-16;
+}
+
+/* The margin keeps the rest of the line empty. */
+.feature-grid .feature-icon {
+	margin-right: calc(100% - 2.5rem);
+
+	@apply mb-4 size-10 rounded-xl;
+}
+
+.feature-grid .feature-icon svg {
+	@apply size-4.5;
+}
+
+.feature-grid .feature-tag {
+	@apply px-2 py-px;
+}
+
+.feature-grid .feature-text {
+	@apply mt-2 max-w-sm;
+}
+
+.feature-grid .feature-title a {
+	@apply underline-offset-4;
+}
+
+.feature-grid .feature-title a::after {
+	content: "";
+
+	@apply absolute inset-0;
+}
+
+.feature-grid .feature:hover .feature-title a {
+	@apply underline;
+}
+
+.feature-grid .feature-picture {
+	@apply my-4 w-full rounded-xl;
+}
+
+.feature-grid .feature-picture:not([data-kind="image"], [data-kind="html"]) {
+	@apply p-4.5;
+}
+
+/* Stats */
+
+.stat {
+	@apply flex min-w-0 flex-col;
+}
+
+.stat-value {
+	@apply font-pixel leading-none text-accent;
+}
+
+.stat-value .unit {
+	@apply ml-0.5 text-[26px] text-ink-muted;
+}
+
+.stat-label {
+	@apply text-[15px];
+}
+
+.stat-text {
+	@apply text-[13px] text-ink-muted;
+}
+
+.stats-grid {
+	@apply grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-rule lg:grid-cols-3;
+}
+
+.stats-grid > .stat {
+	@apply bg-raised px-5 pt-7 pb-7 sm:px-7 sm:pt-8 sm:pb-9;
+}
+
+.stats-grid .stat-value {
+	@apply text-[40px] sm:text-[52px];
+}
+
+.stat-value:not(:last-child) {
+	@apply mb-5;
+}
+
+.stat-label + .stat-text {
+	@apply mt-1.5;
+}
+
+.stat > :is(.stat-label, .stat-text) + .stat-value {
+	@apply mt-5;
+}
+
+.stats-row {
+	@apply flex flex-wrap gap-x-16 gap-y-10;
+}
+
+.stats-row > .stat {
+	@apply min-w-36 flex-1 border-l pl-5;
+}
+
+.stats-row .stat-value {
+	@apply text-[44px] sm:text-[60px];
+}
+
+.stats-row .stat-value:not(:last-child) {
+	@apply mb-4;
+}
+
+.stats-row .stat-label + .stat-text {
+	@apply mt-1;
+}
+
+/* Questions */
+
+.faq-answer {
+	@apply max-w-xl text-[15px] leading-relaxed text-pretty text-ink-muted;
+}
+
+.faq-answer > * + * {
+	@apply mt-3;
+}
+
+.faq-answer a {
+	@apply text-accent underline underline-offset-4;
+}
+
+.faq-list {
+	@apply border-t;
+}
+
+.faq-list > .faq {
+	@apply border-b;
+}
+
+.faq-list > .faq > summary {
+	@apply flex items-center justify-between gap-6 py-5 font-medium;
+}
+
+.faq-list > .faq > summary > svg {
+	@apply shrink-0 text-ink-muted transition-transform;
+}
+
+.faq-list > .faq[open] > summary > svg {
+	@apply rotate-180;
+}
+
+.faq-list > .faq > .faq-answer {
+	animation: swap 240ms var(--glide);
+
+	@apply pb-6;
+}
+
+.faq-columns {
+	@apply grid gap-x-16 gap-y-10 md:grid-cols-2 lg:gap-y-12 xl:gap-x-24;
+}
+
+.faq-columns > .faq {
+	@apply border-t pt-6;
+}
+
+.faq-columns > .faq > h3 {
+	@apply text-[17px] font-medium tracking-[-0.012em];
+}
+
+.faq-columns > .faq > h3 > svg {
+	@apply hidden;
+}
+
+.faq-columns > .faq > .faq-answer {
+	@apply mt-2.5;
+}
+
+/* Closing line */
+
+.cta-title {
+	@apply font-pixel text-[32px] leading-[1.1] text-balance sm:text-[44px];
+}
+
+.cta-text {
+	@apply mt-3 text-[17px] text-ink-muted;
+}
+
+.cta-background {
+	@apply pointer-events-none absolute inset-0 -z-10 overflow-hidden;
+}
+
+.cta-background > * {
+	@apply size-full object-cover;
+}
+
+.cta-background > .dots {
+	--dot: color-mix(in srgb, var(--accent) 55%, transparent);
+
+	mask-image: radial-gradient(
+		closest-side,
+		transparent 30%,
+		black 60%,
+		transparent
+	);
+
+	@apply mx-auto max-w-7xl;
+}
+
+.cta {
+	@apply isolate;
+}
+
+.cta-stack > :not(.cta-background) + .cta-title {
+	@apply mt-5;
+}
+
+/* The buttons are beside everything else. */
+.cta[data-align="left"] > .cta-stack {
+	@apply sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8;
+}
+
+.cta[data-align="left"] .cta-actions {
+	@apply max-sm:mt-8 max-sm:*:flex-1 max-sm:*:justify-center sm:col-start-2 sm:row-span-4 sm:row-start-1 sm:self-center;
+}
+
+.cta[data-align="center"] > .cta-stack {
+	@apply flex flex-col items-center py-6 text-center sm:py-10;
+}
+
+.cta[data-align="center"] .cta-title {
+	@apply text-[36px] sm:text-[60px];
+}
+
+.cta[data-align="center"] .cta-actions {
+	@apply mt-8 justify-center;
+}
+
+.cta[data-align="center"] .cta-actions > .button:not(.button-solid, :hover) {
+	@apply bg-canvas;
+}
+
+.cta .cta-stack > :nth-child(1 of :not(.cta-background, script, style)) {
+	@apply mt-0;
+}
+
+/* Diagram */
+
+.diagram {
+	@apply relative mx-auto h-[440px] w-full max-w-[720px];
+}
+
+.diagram > .field {
+	@apply absolute -inset-8;
+}
+
+.diagram > svg {
+	@apply absolute inset-0 size-full;
+}
+
+.diagram [data-pulse] {
+	top: var(--y);
+	left: var(--x);
+
+	@apply absolute size-1.5 -translate-1/2 rounded-full bg-accent opacity-0;
+}
+
+.diagram .detail {
+	@apply block font-normal text-ink-muted;
+}
+
+.diagram-center {
+	@apply absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-2 rounded-xl border bg-raised px-3 py-3 text-sm leading-tight font-medium whitespace-nowrap max-sm:flex-col max-sm:text-center sm:gap-3 sm:px-4;
+}
+
+.diagram-center .detail {
+	@apply mt-1 text-xs;
+}
+
+.diagram-node {
+	@apply absolute;
+}
+
+.diagram-node > .dot {
+	@apply absolute -translate-1/2 rounded-full border bg-canvas p-[5px];
+}
+
+.diagram-node > .dot > span {
+	@apply block size-1.5 rounded-full bg-(--hue);
+}
+
+.diagram-node > p {
+	@apply absolute top-3 -translate-x-1/2 text-center text-[12.5px] leading-tight font-medium whitespace-nowrap sm:text-[13px];
+}
+
+.diagram-node[data-side="top"] > p {
+	@apply top-auto bottom-3;
+}
+
+.diagram-node .detail {
+	@apply mt-0.5 text-[11px] sm:text-xs;
+}
+
+/* Walkthrough */
+
+.walkthrough {
+	@apply overflow-hidden rounded-2xl border bg-raised shadow-panel;
+}
+
+.walkthrough-steps {
+	counter-reset: step;
+	scrollbar-width: none;
+
+	@apply relative flex snap-x snap-mandatory scroll-px-3 overflow-x-auto overscroll-x-contain border-b p-3 lg:block lg:border-r lg:border-b-0;
+}
+
+.walkthrough-step {
+	counter-increment: step;
+
+	@apply w-[86%] shrink-0 snap-start sm:w-1/2 lg:w-auto;
+}
+
+.walkthrough-step > button {
+	@apply flex size-full gap-4 rounded-xl border border-transparent p-4 text-left text-ink-muted hover:text-ink;
+}
+
+.walkthrough-step > button::before {
+	content: counter(step);
+
+	@apply font-pixel text-xl leading-6;
+}
+
+.walkthrough-step > button[aria-current] {
+	@apply border-rule bg-canvas text-ink;
+}
+
+.walkthrough-step .title {
+	@apply block text-[15px] leading-6 font-medium;
+}
+
+.walkthrough-step .text {
+	@apply mt-1 block text-sm leading-relaxed text-ink-muted;
+}
+
+/* Tour */
+
+.tour {
+	--frame: min(33rem, calc(100svh - 15rem));
+
+	counter-reset: chapter;
+
+	@apply relative;
+}
+
+.tour-chapter {
+	counter-increment: chapter;
+
+	@apply flex scroll-mt-24 flex-col justify-center py-12 lg:min-h-[max(32rem,72svh)];
+}
+
+.section-stack > .tour-chapter {
+	@apply mt-0;
+}
+
+.tour-chapter > .name {
+	@apply flex items-center gap-3;
+}
+
+.tour-chapter > .name::before {
+	content: counter(chapter);
+
+	@apply font-pixel text-[28px] leading-none text-accent;
+}
+
+.tour-title {
+	@apply mt-5 max-w-md font-pixel text-[28px] leading-[1.15] text-balance sm:text-[34px];
+}
+
+.tour-text {
+	@apply mt-4 max-w-md leading-[1.7] text-pretty text-ink-muted;
+}
+
+.tour-stage {
+	@apply hidden;
+}
+
+@media (width < 64rem) {
+	.tour-picture {
+		background: radial-gradient(
+				120% 80% at 0% 0%,
+				color-mix(in srgb, var(--accent) 18%, transparent),
+				transparent 60%
+			)
+			var(--canvas);
+
+		@apply mt-8 overflow-hidden rounded-2xl border p-4 sm:p-5;
+	}
+}
+
+/*
+ * The text scrolls at the left. At the right, the stage stays in place, and the
+ * pictures of all chapters lie on top of it, with only the current one visible.
+ */
+@media (width >= 64rem) {
+	.tour-chapters {
+		@apply w-[calc((100%-4rem)/2.6)] xl:w-[calc((100%-6rem)/2.6)];
+	}
+
+	.tour-stage,
+	.tour-picture {
+		@apply absolute inset-y-0 right-0 block w-[calc((100%-4rem)/2.6*1.6)] xl:w-[calc((100%-6rem)/2.6*1.6)];
+	}
+
+	.tour-stage > .stage {
+		@apply sticky top-24 pb-16;
+	}
+
+	.tour-stage ul {
+		@apply relative flex h-[41px] justify-between border-b;
+	}
+
+	.tour-stage a {
+		@apply flex h-full items-center gap-2.5 px-2 pb-2.5 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink aria-[current]:text-ink;
+	}
+
+	.tour-stage a > span {
+		@apply font-pixel text-[22px] leading-none;
+	}
+
+	.tour-stage .picture {
+		height: var(--frame);
+
+		@apply mt-6 rounded-2xl border shadow-panel;
+	}
+
+	.tour-stage .field {
+		mask-image: radial-gradient(closest-side, black, transparent);
+
+		@apply absolute inset-0;
+	}
+
+	/* Below the names of the chapters, which take 41px, and the gap of 24px. */
+	.tour-picture {
+		@apply pointer-events-none pt-[65px] pb-16;
+	}
+
+	.tour-picture > .frame {
+		top: calc(6rem + 65px);
+		height: var(--frame);
+		opacity: 0;
+		translate: 0 0.5rem;
+		filter: blur(4px);
+		transition:
+			opacity 200ms var(--glide),
+			translate 200ms var(--glide),
+			filter 200ms var(--glide);
+
+		@apply sticky flex flex-col justify-center p-8 xl:p-12;
+	}
+
+	.tour-chapter.is-current > .tour-picture > .frame {
+		@apply pointer-events-auto;
+	}
+
+	.tour-chapter.is-current > .tour-picture > .frame,
+	html:not(.js) .tour-chapter:first-of-type > .tour-picture > .frame {
+		opacity: 1;
+		translate: 0 0;
+		filter: none;
+		transition-duration: 380ms;
+	}
+
+	.tour-picture .content {
+		@apply relative mx-auto w-full max-w-xl;
+	}
+
+	.tour-picture .content[data-kind="page"] {
+		@apply h-full max-w-none;
+	}
+}

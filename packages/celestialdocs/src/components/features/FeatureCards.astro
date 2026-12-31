@@ -1,0 +1,10 @@
+---
+// A card for each feature, three in a row.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["feature-cards rise hues", className]}><slot /></div>

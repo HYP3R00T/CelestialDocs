@@ -1,0 +1,10 @@
+---
+// Keeps the text of a feature together, beside or below its picture.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["feature-body", className]}><slot /></div>

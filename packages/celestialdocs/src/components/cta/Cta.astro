@@ -1,0 +1,16 @@
+---
+// A last sentence with buttons, at the end of a page.
+interface Props {
+	/** Lets links such as "#start" lead to it. */
+	id?: string;
+	/** "left" puts the buttons at the right of the text. Defaults to "left". */
+	align?: "left" | "center";
+	class?: string;
+}
+
+const { id, align = "left", class: className } = Astro.props;
+---
+
+<section id={id} data-align={align} class:list={["cta draw", className]}>
+	<div class="cta-stack wide"><slot /></div>
+</section>

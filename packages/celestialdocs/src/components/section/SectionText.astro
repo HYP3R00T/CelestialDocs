@@ -1,0 +1,10 @@
+---
+// A sentence or two below the title.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["section-text rise", className]}><slot /></p>
