@@ -83,10 +83,7 @@ export default defineConfig({
 			icon: "puzzle-piece",
 			hint: "Home page",
 			groups: [
-				{
-					label: "Start here",
-					pages: ["components/index"],
-				},
+				"components/index",
 				{
 					label: "Basics",
 					pages: [
@@ -137,11 +134,18 @@ export default defineConfig({
 			label: "Changelog",
 			icon: "clock",
 			hint: "What changed",
-			groups: [{ label: "Versions", pages: ["changelog"] }],
+			groups: ["changelog"],
 		},
 	],
 	versions: [
-		{ label: "Next", status: "upcoming", folder: "next" },
+		{
+			label: "Next",
+			status: "upcoming",
+			folder: "next",
+			docs: [
+				{ label: "Docs", icon: "book", hint: "Guides", groups: ["index"] },
+			],
+		},
 		{ label: "v3", status: "stable" },
 		{
 			label: "v2",

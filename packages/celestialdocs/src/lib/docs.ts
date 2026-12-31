@@ -7,7 +7,8 @@ export type Doc = CollectionEntry<"docs">;
 export type { Version };
 
 export interface DocsGroup {
-	label: string;
+	/** Missing for pages that are in the sidebar without a group. */
+	label?: string;
 	pages: Doc[];
 }
 
@@ -56,24 +57,37 @@ export async function getSections(version = stable): Promise<DocsSection[]> {
 	// Sections borrowed from the stable version can list pages that this one lacks.
 	const borrowed = Boolean(version?.folder && !version.docs);
 
+	const find = (path: string, list: string) => {
+		const doc = docs.get(idIn(version, path));
+		if (!doc && !borrowed) {
+			throw new Error(
+				`The ${list} lists "${path}", but there is no such file in ${folder}.`,
+			);
+		}
+		return doc ?? [];
+	};
+
 	return (version?.docs ?? config.docs)
-		.map((section) => ({
-			...section,
-			groups: section.groups
-				.map(({ label, pages }) => ({
-					label,
-					pages: pages.flatMap((path) => {
-						const doc = docs.get(idIn(version, path));
-						if (!doc && !borrowed) {
-							throw new Error(
-								`The "${label}" sidebar group lists "${path}", but there is no such file in ${folder}.`,
-							);
-						}
-						return doc ?? [];
-					}),
-				}))
-				.filter(({ pages }) => pages.length > 0),
-		}))
+		.map((section) => {
+			const groups: DocsGroup[] = [];
+			for (const item of section.groups) {
+				const isPage = typeof item === "string";
+				const label = isPage ? undefined : item.label;
+				const pages = isPage
+					? [item].flatMap((path) => find(path, `"${section.label}" section`))
+					: item.pages.flatMap((path) =>
+							find(path, `"${label}" sidebar group`),
+						);
+				if (pages.length === 0) continue;
+
+				// Single pages in a row are one list, so that they sit close together.
+				const last = groups.at(-1);
+				if (isPage && last && last.label === undefined)
+					last.pages.push(...pages);
+				else groups.push({ label, pages });
+			}
+			return { ...section, groups };
+		})
 		.filter(({ groups }) => groups.length > 0);
 }
 

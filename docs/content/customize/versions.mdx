@@ -4,13 +4,13 @@ description: Split a large documentation into sections, and keep a copy for each
 icon: layer-diagonal
 ---
 
-Both are optional. With one section and no versions, the sidebar shows only your page groups.
+Both are optional. With one section and no versions, the sidebar shows only your pages and their groups.
 
 This website uses both. Its sections and its version picker are in the sidebar, and they come from [its config file](https://github.com/HYP3R00T/CelestialDocs/blob/main/celestialdocs.config.ts) and [its content folder](https://github.com/HYP3R00T/CelestialDocs/tree/main/content).
 
 ## Add a section
 
-A section is an entry at the top of the sidebar, with its own page groups. Add one to `docs` in the config file.
+A section is an entry at the top of the sidebar, with its own pages and groups. Add one to `docs` in the config file.
 
 ```ts title="celestialdocs.config.ts"
 docs: [
@@ -23,12 +23,14 @@ docs: [
 	{
 		label: "Tutorials",
 		icon: "hat-graduation",
-		groups: [{ label: "First steps", pages: ["tutorials/first-project"] }],
+		groups: ["tutorials/first-project"],
 	},
 ],
 ```
 
 `hint` is optional. It shows at the right of the section that is open.
+
+If a section has only one page and both have the same name, such as a changelog, the sidebar shows the section without repeating the page below it.
 
 ## Add versions
 

@@ -7,7 +7,7 @@ export const sections: DocsSection[] = [
 		icon: "book",
 		hint: "Guides",
 		groups: [
-			{ label: "Start here", pages: ["index"] },
+			"index",
 			{
 				label: "Guides",
 				pages: [
@@ -29,7 +29,7 @@ export const sections: DocsSection[] = [
 					"custom-components/card",
 				],
 			},
-			{ label: "Resources", pages: ["resources/deployment"] },
+			"resources/deployment",
 		],
 	},
 	{

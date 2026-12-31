@@ -15,7 +15,7 @@ export default defineConfig({
 		{
 			label: "Docs",
 			icon: "book",
-			groups: [{ label: "Getting started", pages: ["index"] }],
+			groups: ["index"],
 		},
 	],
 });
@@ -42,7 +42,7 @@ The development server restarts when you save the file.
 | --- | --- | --- |
 | `nav` | `{ label, href, icon, detail }[]` | Links in the header |
 | `menu` | `{ title, links }[]` | Groups of links in the phone menu of the landing page. The default is `nav` and the repository |
-| `docs` | `{ label, icon, hint, groups }[]` | Documentation sections and their sidebars. See [Sections and versions](/docs/customize/versions) |
+| `docs` | `{ label, icon, hint, groups }[]` | Documentation sections and their sidebars. `groups` takes groups and [single pages](/docs/writing/pages#place-it-in-the-sidebar). See [Sections and versions](/docs/customize/versions) |
 | `versions` | `{ label, status, folder, branch, released, docs }[]` | Versions of the documentation, newest first |
 | `changelog` | `string` | Address of the page that lists what changed, linked from the version picker |
 | `footer` | `{ title, links }[]` | Columns of links in the footer |

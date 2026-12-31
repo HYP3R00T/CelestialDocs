@@ -1,0 +1,27 @@
+---
+import { type Doc, docHref } from "../../lib/docs.ts";
+import Icon from "../Icon.astro";
+
+interface Props {
+	pages: Doc[];
+	current: string;
+	/** Classes for each link. */
+	link: string;
+	class?: string;
+}
+
+const { pages, current, link, class: className } = Astro.props;
+---
+
+<ul class:list={["space-y-px", className]}>
+	{
+		pages.map((page) => (
+			<li>
+				<a href={docHref(page.id)} aria-current={page.id === current ? "page" : undefined} class={link}>
+					<Icon name={page.data.icon} size={15} />
+					{page.data.title}
+				</a>
+			</li>
+		))
+	}
+</ul>

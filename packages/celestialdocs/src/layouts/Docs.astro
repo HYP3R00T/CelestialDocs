@@ -79,10 +79,15 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 					</p>
 				)
 			}
-			<p class="flex items-center gap-1 text-[13.5px] text-ink-muted">
-				{section?.label ?? "Docs"}
-				{group && <><ChevronRight size={12} class="opacity-70" /><span class="text-ink">{group.label}</span></>}
-			</p>
+			{/* A section with one page often shares its name, which the title already says. */}
+			{
+				(group?.label || section?.label !== doc.data.title) && (
+					<p class="flex items-center gap-1 text-[13.5px] text-ink-muted">
+						{section?.label ?? "Docs"}
+						{group?.label && <><ChevronRight size={12} class="opacity-70" /><span class="text-ink">{group.label}</span></>}
+					</p>
+				)
+			}
 			<div class="mt-3 grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 sm:grid-cols-[minmax(0,1fr)_auto]">
 				<h1 class="text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-balance sm:text-[38px]">{doc.data.title}</h1>
 				<p class="mt-4 text-[17px] leading-[1.6] text-ink-muted sm:order-last sm:col-span-2 sm:text-[17.5px]">{doc.data.description}</p>

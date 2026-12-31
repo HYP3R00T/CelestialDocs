@@ -8,10 +8,7 @@ export default defineConfig({
 		{
 			label: "Docs",
 			icon: "book",
-			groups: [
-				{ label: "Getting started", pages: ["index"] },
-				{ label: "Guides", pages: ["guides/writing"] },
-			],
+			groups: ["index", { label: "Guides", pages: ["guides/writing"] }],
 		},
 	],
 });

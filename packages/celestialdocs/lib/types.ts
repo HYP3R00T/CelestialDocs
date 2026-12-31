@@ -223,8 +223,11 @@ export interface DocsSection {
 	icon: IconName;
 	/** A few words at the right of the label, such as "Learn the basics". */
 	hint?: string;
-	/** Sidebar groups. `pages` are file paths in `content`, without the extension. */
-	groups: { label: string; pages: string[] }[];
+	/**
+	 * The sidebar, from top to bottom: groups of pages, and single pages that need
+	 * no group. A page is its file path in `content`, without the extension.
+	 */
+	groups: (string | { label: string; pages: string[] })[];
 }
 
 export interface DocsVersion {

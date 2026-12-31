@@ -36,14 +36,17 @@ The lines between the dashes at the top of the file describe the page.
 
 ## Place it in the sidebar
 
-Add the path, without the extension, to a group in the config file. Pages appear in the order that you list them, and the previous and next links follow the same order.
+Add the path, without the extension, to `groups` in the config file. Put it in a group with related pages, or list it on its own if it needs no group. Pages appear in the order that you list them, and the previous and next links follow the same order.
 
 ```ts title="celestialdocs.config.ts"
 docs: [
 	{
 		label: "Docs",
 		icon: "book",
-		groups: [{ label: "Guides", pages: ["guides/deploy"] }],
+		groups: [
+			"index",
+			{ label: "Guides", pages: ["guides/writing", "guides/deploy"] },
+		],
 	},
 ],
 ```
