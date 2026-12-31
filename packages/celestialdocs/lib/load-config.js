@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadConfigFromFile } from "vite";
+import { checkOptions } from "./options.js";
 import { resolveTheme } from "./themes.js";
 import { resolveVersions } from "./versions.js";
 
@@ -43,7 +44,7 @@ export async function loadConfig(root) {
 
 	return {
 		css,
-		warnings,
+		warnings: [...checkOptions(user), ...warnings],
 		config: {
 			...user,
 			...looks,
