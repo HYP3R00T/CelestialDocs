@@ -1,0 +1,288 @@
+---
+import type { IconName } from "../../../lib/types.ts";
+import { uniqueId } from "../../lib/ids.ts";
+import { readTabs } from "../../lib/tabs.ts";
+import Icon from "../Icon.astro";
+
+interface Props {
+	/**
+	 * A name such as "package-manager". Tabs with the same group change together,
+	 * and the website remembers the choice. Without it, they stand alone.
+	 */
+	group?: string;
+}
+
+const { group } = Astro.props;
+const { tabs, panels } = readTabs(await Astro.slots.render("default"), uniqueId(Astro.request, "tabs"));
+if (tabs.length === 0) throw new Error('<Tabs> is empty. Put a <Tab label="…"> in it for each choice.');
+const key = group && `tabs:${import.meta.env.BASE_URL}:${group}`;
+---
+
+<div class="tabs" data-tabs-key={key}>
+	<div class="tab-bar">
+		<div role="tablist" aria-label={group?.replace(/[-_]+/g, " ")}>
+			{
+				tabs.map(({ id, label, icon }, index) => (
+					<button type="button" role="tab" id={id} aria-controls={`${id}-panel`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} data-label={label}>
+						{icon && <Icon name={icon as IconName} size={14} />}
+						{label}
+					</button>
+				))
+			}
+		</div>
+	</div>
+	<Fragment set:html={panels} />
+	{
+		// Runs before the first paint, so the wrong tab never shows. The script below does the rest.
+		key && (
+			<script is:inline>
+				(() => {
+					const tabs = document.currentScript?.parentElement;
+					const list = tabs?.querySelector("[role=tablist]");
+					let saved = "";
+					try {
+						saved = localStorage.getItem(tabs?.dataset.tabsKey ?? "") ?? "";
+					} catch {}
+					const all = [...(list?.children ?? [])];
+					const chosen = all.find((tab) => tab.getAttribute("data-label") === saved);
+					if (!chosen) return;
+					for (const tab of all) {
+						tab.ariaSelected = String(tab === chosen);
+						tab.setAttribute("tabindex", tab === chosen ? "0" : "-1");
+						const panel = document.getElementById(`${tab.id}-panel`);
+						if (tab === chosen) panel?.removeAttribute("hidden");
+						else panel?.setAttribute("hidden", "until-found");
+					}
+				})();
+			</script>
+		)
+	}
+</div>
+
+<script>
+	import { prefersStillness } from "../../lib/motion.ts";
+
+	const groups = [...document.querySelectorAll<HTMLElement>(".tabs")];
+	const tabsOf = (group: HTMLElement) => [...group.querySelectorAll<HTMLButtonElement>(":scope > .tab-bar [role=tab]")];
+
+	function select(group: HTMLElement, label?: string) {
+		const tabs = tabsOf(group);
+		const chosen = tabs.find((tab) => tab.dataset.label === label);
+		// Another group can have tabs that this one lacks.
+		if (!chosen) return;
+		for (const tab of tabs) {
+			tab.ariaSelected = String(tab === chosen);
+			tab.tabIndex = tab === chosen ? 0 : -1;
+			const panel = document.getElementById(`${tab.id}-panel`);
+			panel?.classList.remove("entering");
+			if (tab === chosen) panel?.removeAttribute("hidden");
+			else panel?.setAttribute("hidden", "until-found");
+		}
+		show(chosen);
+	}
+
+	/** Brings a tab into the row, which scrolls on a phone. The page keeps still. */
+	function show(tab: HTMLElement, behavior: ScrollBehavior = prefersStillness() ? "instant" : "smooth") {
+		const list = tab.parentElement;
+		list?.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior });
+	}
+
+	function choose(group: HTMLElement, tab: HTMLButtonElement) {
+		const { tabsKey: key } = group.dataset;
+		const { label = "" } = tab.dataset;
+		const { top } = tab.getBoundingClientRect();
+		for (const other of key ? groups.filter(({ dataset }) => dataset.tabsKey === key) : [group]) select(other, label);
+		document.getElementById(`${tab.id}-panel`)?.classList.add("entering");
+		// Groups above can be higher or lower now, so keep this one where it was.
+		scrollBy({ top: tab.getBoundingClientRect().top - top, behavior: "instant" });
+		if (!key) return;
+		try {
+			localStorage.setItem(key, label);
+		} catch {
+			// The browser stores nothing, so the choice lasts as long as the page.
+		}
+	}
+
+	/** Opens the panel that hides what the address leads to, and those around it. */
+	function reveal() {
+		const target = document.querySelector(":target");
+		if (!target) return;
+		let changed = false;
+		for (const group of groups) {
+			const tab = tabsOf(group).find(({ id }) => document.getElementById(`${id}-panel`)?.contains(target));
+			if (!tab || tab.ariaSelected === "true") continue;
+			select(group, tab.dataset.label);
+			changed = true;
+		}
+		if (changed) target.scrollIntoView();
+	}
+
+	for (const group of groups) {
+		const tabs = tabsOf(group);
+		const selected = tabs.find(({ ariaSelected }) => ariaSelected === "true");
+		if (selected) show(selected, "instant");
+		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("click", () => choose(group, tab));
+			tab.addEventListener("keydown", (event) => {
+				const place = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: index - 1, Home: 0, End: -1 }[event.key];
+				const next = place === undefined || event.altKey || event.ctrlKey || event.metaKey ? undefined : tabs.at(place);
+				if (!next) return;
+				event.preventDefault();
+				choose(group, next);
+				next.focus({ preventScroll: true });
+			});
+			// The browser found something in a hidden panel, and is about to go there.
+			document.getElementById(`${tab.id}-panel`)?.addEventListener("beforematch", (event) => {
+				if (event.target === event.currentTarget) select(group, tab.dataset.label);
+			});
+		}
+	}
+
+	reveal();
+	addEventListener("hashchange", reveal);
+	// The back button can bring back a page from before the last choice.
+	addEventListener("pageshow", ({ persisted }) => {
+		if (!persisted) return;
+		for (const group of groups) {
+			try {
+				select(group, localStorage.getItem(group.dataset.tabsKey ?? "") ?? undefined);
+			} catch {}
+		}
+	});
+</script>
+
+<style is:global>
+	.tabs {
+		position: relative;
+		overflow: clip;
+		border: 1px solid var(--rule);
+		border-radius: 0.75rem;
+	}
+
+	.tab-bar {
+		border-bottom: 1px solid var(--rule);
+		background: var(--tint);
+	}
+
+	.tab-bar > [role="tablist"] {
+		display: flex;
+		position: relative;
+		gap: 0.25rem;
+		overflow-x: auto;
+		padding: 0.375rem;
+		scrollbar-width: none;
+	}
+
+	.tab-bar [role="tab"] {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.5rem;
+		height: 2rem;
+		padding-inline: 0.75rem;
+		border: 1px solid transparent;
+		border-radius: 0.5rem;
+		color: var(--ink-muted);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		transition:
+			color var(--quick),
+			background-color var(--quick),
+			border-color var(--quick);
+	}
+
+	.tab-bar [role="tab"]:is(:hover, [aria-selected="true"]) {
+		color: var(--ink);
+	}
+
+	.tab-bar [role="tab"][aria-selected="true"] {
+		border-color: var(--rule);
+		background: var(--canvas);
+	}
+
+	/* The row cuts off what is around a tab. */
+	.tabs > [role="tabpanel"]:focus-visible,
+	.tab-bar [role="tab"]:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.tab-content {
+		padding: 1rem 1.125rem;
+	}
+
+	.tab-content > * + * {
+		margin-top: 1rem;
+	}
+
+	/* A code block on its own fills the panel, and the frame is around both. */
+	.tab-content:has(> .code-block:only-child) {
+		padding: 0;
+	}
+
+	.tabs .tab-content > .code-block:only-child {
+		border: 0;
+		border-radius: 0;
+	}
+
+	/* Only the content comes in. Animating the panel would take the buttons along, because one that moves is what they are placed in. */
+	.entering > .tab-content:not(:has(> .code-block:only-child)),
+	.entering > .tab-content > .code-block:only-child > pre {
+		animation: swap 240ms var(--glide);
+	}
+
+	/* A command has its buttons in the row of the tabs, where its own bar would be. */
+	.tabs .tab-content > .is-terminal:only-child {
+		position: static;
+	}
+
+	.tabs .tab-content > .is-terminal:only-child > figcaption {
+		position: absolute;
+		top: 0;
+		right: 0;
+		padding: 0 0.5rem;
+		border: 0;
+		background: none;
+	}
+
+	.tab-content > .is-terminal:only-child > figcaption > :not(.code-actions) {
+		display: none;
+	}
+
+	/* Without JavaScript there is nothing to choose, so everything shows with its name. */
+	html:not(.js) .tab-bar {
+		display: none;
+	}
+
+	.tabs:has(> [role="tabpanel"] > .tab-content > .is-terminal:only-child) > .tab-bar {
+		padding-right: 7.5rem;
+	}
+
+	@media (width < 40rem) {
+		.tabs:has(> [role="tabpanel"] > .tab-content > .is-terminal:only-child) > .tab-bar {
+			padding-right: 4.5rem;
+		}
+
+		.tab-content > .is-terminal:only-child > figcaption [data-copy-label] {
+			display: none;
+		}
+	}
+
+	.tab-name {
+		padding: 0.75rem 1.125rem 0;
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.js .tab-name {
+		display: none;
+	}
+
+	html:not(.js) .tabs > [role="tabpanel"] {
+		display: block;
+		content-visibility: visible;
+	}
+
+	html:not(.js) .tabs > [role="tabpanel"] + [role="tabpanel"] {
+		border-top: 1px solid var(--rule);
+	}
+</style>

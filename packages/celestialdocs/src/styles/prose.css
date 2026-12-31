@@ -49,7 +49,7 @@
 	margin-top: 0.625rem;
 }
 
-.prose > :is(aside, figure, .table-frame) {
+.prose > :is(aside, figure, .table-frame, .tabs, .file-tree) {
 	margin-block: 1.5rem;
 }
 
@@ -472,4 +472,9 @@
 
 html:not(.js) .prose .code-actions {
 	display: none;
+}
+
+/* The buttons reach the second line, and would cover a part of its highlight. */
+.prose .code-block:has(.line:nth-child(-n + 2).is-marked) > .code-actions {
+	background: none;
 }

@@ -2,24 +2,34 @@
 import Icon from "../Icon.astro";
 
 interface Props {
-	type?: "note" | "tip" | "warning";
+	/** "warning" prevents a mistake, and "danger" harm that can't be undone. Defaults to "note". */
+	type?: "note" | "tip" | "warning" | "danger";
+	/** Text above the callout. */
 	title?: string;
 }
 
 const { type = "note", title } = Astro.props;
-const { icon, panel, color } = ({
-	note: { icon: "info", panel: "bg-blue/10", color: "text-blue" },
-	tip: { icon: "lightbulb", panel: "bg-green/10", color: "text-green" },
+const { icon, panel, color, name } = ({
+	note: { icon: "info", panel: "bg-blue/10", color: "text-blue", name: "Note" },
+	tip: { icon: "lightbulb", panel: "bg-green/10", color: "text-green", name: "Tip" },
 	warning: {
 		icon: "warning",
 		panel: "bg-yellow/10",
 		color: "text-yellow",
+		name: "Warning",
+	},
+	danger: {
+		icon: "error-circle",
+		panel: "bg-red/10",
+		color: "text-red",
+		name: "Danger",
 	},
 } as const)[type];
 ---
 
 <aside class:list={["flex gap-3 rounded-xl px-4 py-3.5 text-[15px] leading-[1.7]", panel]}>
-	<Icon name={icon} size={17} class={`mt-1 shrink-0 ${color}`} />
+	{/* Screen readers can't see the color, so the icon says what kind it is. */}
+	<Icon name={icon} size={17} role="img" aria-label={name} aria-hidden="false" class={`mt-1 shrink-0 ${color}`} />
 	<div class="min-w-0 space-y-1">
 		{title && <p class="font-medium text-ink">{title}</p>}
 		<slot />

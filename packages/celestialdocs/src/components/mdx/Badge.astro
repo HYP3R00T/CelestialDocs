@@ -1,0 +1,50 @@
+---
+interface Props {
+	/** The same kinds as a callout. Without it, the badge is grey. */
+	type?: "note" | "tip" | "warning" | "danger";
+}
+
+const { type } = Astro.props;
+---
+
+<span class="badge" data-type={type}><slot /></span>
+
+<style>
+	.badge {
+		--hue: var(--ink-muted);
+
+		display: inline-block;
+		padding-inline: 0.4375rem;
+		border-radius: 0.375rem;
+		background: color-mix(in srgb, var(--hue) 13%, transparent);
+		/* Part of the text color keeps small words readable in every theme. */
+		color: color-mix(in srgb, var(--hue) 65%, var(--ink));
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		line-height: 1.375rem;
+		vertical-align: 0.0625rem;
+		white-space: nowrap;
+	}
+
+	.badge[data-type="note"] {
+		--hue: var(--blue);
+	}
+
+	.badge[data-type="tip"] {
+		--hue: var(--green);
+	}
+
+	.badge[data-type="warning"] {
+		--hue: var(--yellow);
+	}
+
+	.badge[data-type="danger"] {
+		--hue: var(--red);
+	}
+
+	/* The middle of larger text is higher. */
+	:is(h2, h3) > .badge {
+		vertical-align: 0.25rem;
+	}
+</style>

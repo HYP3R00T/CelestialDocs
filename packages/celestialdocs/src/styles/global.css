@@ -362,9 +362,60 @@
 
 		display: inline-block;
 		width: 100%;
-		padding-left: var(--hang);
+		min-height: 1lh;
+		padding-left: calc(var(--hang) + var(--gutter, 0px));
 		text-indent: calc(-1 * var(--hang));
 		vertical-align: top;
+	}
+
+	/*
+	 * Lines and words that a code block points at, see "marks" in `lib/code.js`. A
+	 * line reaches both edges of the block, which has this much space at its sides.
+	 */
+	.wrapped .line.is-marked {
+		--bleed: 1.125rem;
+
+		width: calc(100% + 2 * var(--bleed));
+		margin-inline: calc(-1 * var(--bleed));
+		padding-right: var(--bleed);
+		padding-left: calc(var(--hang) + var(--gutter, 0px) + var(--bleed));
+		background: color-mix(in srgb, var(--accent) 12%, transparent);
+		box-shadow: inset 2px 0 var(--accent);
+	}
+
+	/* The numbers stand in a column that is as wide as the last one. See "numbers" in `lib/code.js`. */
+	.wrapped .numbered {
+		--gutter: calc(var(--digits) * 1ch + 1.25rem);
+	}
+
+	.wrapped .numbered .line {
+		position: relative;
+	}
+
+	.wrapped .numbered .line::before {
+		content: attr(data-number);
+		position: absolute;
+		left: var(--bleed, 0px);
+		width: calc(var(--digits) * 1ch);
+		color: var(--ink-muted);
+		text-align: right;
+		text-indent: 0;
+		user-select: none;
+	}
+
+	/* The same, but not read out. */
+	@supports (content: "1" / "") {
+		.wrapped .numbered .line::before {
+			content: attr(data-number) / "";
+		}
+	}
+
+	.wrapped mark {
+		padding-block: 0.125rem;
+		border-radius: 0.25rem;
+		background: color-mix(in srgb, var(--accent) 20%, transparent);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+		color: inherit;
 	}
 
 	.wrapped:not([data-unwrapped]) pre {

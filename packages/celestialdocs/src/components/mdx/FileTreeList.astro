@@ -1,0 +1,164 @@
+---
+// The files in one folder of a `FileTree`.
+import { ChevronRight } from "@lucide/astro";
+import type { FileEntry } from "../../lib/file-tree.ts";
+import Icon from "../Icon.astro";
+
+interface Props {
+	files: FileEntry[];
+}
+
+const { files } = Astro.props;
+---
+
+<ul class="files">
+	{
+		files.map(({ name, comment, icon, isFolder, isMarked, isPlaceholder, files }) => {
+			const Name = isMarked ? "strong" : "span";
+			const line = (
+				<>
+					{icon && <Icon name={icon} size={16} class:list={["icon", isFolder && "folder"]} />}
+					{isFolder && <Icon name="folder-open" size={16} class="icon folder-open" />}
+					<span class="text">
+						<Name class="name" set:html={name} />
+						{comment && <span class="comment" set:html={comment} />}
+					</span>
+				</>
+			);
+			const look = ["file", { "is-marked": isMarked, "is-placeholder": isPlaceholder }];
+			return (
+				<li>
+					{files.length > 0 ? (
+						<details open class="folding">
+							<summary class:list={look}><ChevronRight size={12} class="arrow" />{line}</summary>
+							<Astro.self files={files} />
+						</details>
+					) : (
+						<div class:list={look}>{line}</div>
+					)}
+				</li>
+			);
+		})
+	}
+</ul>
+
+<style is:global>
+	.file-tree {
+		padding: 0.625rem;
+		border: 1px solid var(--rule);
+		border-radius: 0.75rem;
+		background: var(--raised);
+		font-size: 0.8125rem;
+		line-height: 1.375rem;
+		container-type: inline-size;
+	}
+
+	.file-tree .files {
+		padding: 0;
+		list-style: none;
+	}
+
+	.file-tree .files > li + li {
+		margin-top: 0;
+	}
+
+	/* A line leads from an open folder to its files. */
+	.file-tree .files .files {
+		margin-left: 0.84375rem;
+		padding-left: 0.6875rem;
+		border-left: 1px solid var(--rule);
+	}
+
+	.file-tree .file {
+		display: flex;
+		position: relative;
+		gap: 0.5rem;
+		padding: 0.25rem 0.5rem 0.25rem 1.5rem;
+		border-radius: 0.5rem;
+		color: var(--ink);
+	}
+
+	/* A row lights up when it can be closed, or when its comment is far from the name. */
+	.file-tree .file:is(summary, :has(.comment)) {
+		transition: background-color var(--quick);
+	}
+
+	.file-tree .file:is(summary, :has(.comment)):hover {
+		background: var(--hover);
+	}
+
+	.file-tree summary.file:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.file-tree .arrow {
+		position: absolute;
+		top: 0.5625rem;
+		left: 0.5rem;
+		color: var(--ink-muted);
+		transition: rotate var(--quick);
+	}
+
+	.file-tree details[open] > .file > .arrow {
+		rotate: 90deg;
+	}
+
+	.file-tree .icon {
+		flex: none;
+		margin-top: 0.1875rem;
+		color: var(--ink-muted);
+	}
+
+	.file-tree :is(.folder, .folder-open) {
+		color: var(--accent);
+	}
+
+	.file-tree details[open] > .file > .folder,
+	.file-tree :not(details[open]) > .file > .folder-open {
+		display: none;
+	}
+
+	/* The name takes the free space, so that comments end at the right edge. One that doesn't fit goes below the name. */
+	.file-tree .text {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		column-gap: 1.5rem;
+		min-width: 0;
+	}
+
+	.file-tree .name {
+		flex: 1 0 auto;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+		font-family: var(--font-mono);
+		font-weight: 400;
+	}
+
+	.file-tree .comment {
+		color: var(--ink-muted);
+	}
+
+	/* In a narrow box, all of them go below the name, so that they stay in one column. */
+	@container (width < 28rem) {
+		.file-tree .comment {
+			flex-basis: 100%;
+		}
+	}
+
+	.file-tree .is-marked {
+		background: color-mix(in srgb, var(--accent) 12%, transparent);
+	}
+
+	.file-tree .is-marked:is(summary, :has(.comment)):hover {
+		background: color-mix(in srgb, var(--accent) 18%, transparent);
+	}
+
+	.file-tree .is-marked .name {
+		font-weight: 600;
+	}
+
+	.file-tree .is-placeholder {
+		color: var(--ink-muted);
+	}
+</style>

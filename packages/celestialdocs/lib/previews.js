@@ -3,6 +3,7 @@ import path from "node:path";
 
 /**
  * @typedef {object} Preview
+ * @property {string} language "astro", or "mdx" and "md" for a part of a page.
  * @property {string} code What is between the fences, as written.
  * @property {number} line The line of the opening fence, counted from 1.
  * @property {number} length How many lines the block takes, with its fences.
@@ -10,10 +11,12 @@ import path from "node:path";
  * @property {number} [height] The height at full size, in pixels.
  * @property {boolean} small For one component: close to its real size, with
  * space around it, and not at the width of a computer.
+ * @property {string} meta What follows the language, such as "preview {2}".
  */
 
 /**
- * Finds the code blocks marked with "preview", such as ` ```astro preview `.
+ * Finds the code blocks marked with "preview", such as ` ```astro preview ` and
+ * ` ```mdx preview `.
  *
  * @param {string} markdown
  * @returns {Preview[]}
@@ -37,9 +40,10 @@ export function findPreviews(markdown) {
 		while (index < lines.length && !isEnd(lines[index]));
 
 		const [language, ...options] = info.trim().split(/\s+/);
-		if (language !== "astro" || !options.includes("preview")) continue;
+		if (!languages.includes(language) || !options.includes("preview")) continue;
 		const height = info.match(/\bheight=(\d+)/)?.[1];
 		previews.push({
+			language,
 			code: lines
 				.slice(start + 1, index)
 				.map((line) =>
@@ -51,17 +55,32 @@ export function findPreviews(markdown) {
 			title: info.match(/title="([^"]+)"/)?.[1] ?? heading,
 			height: height ? Number(height) : undefined,
 			small: options.includes("small"),
+			meta: options.join(" "),
 		});
 	}
 	return previews;
 }
 
+/** What can be a preview. */
+const languages = ["astro", "mdx", "md"];
+
 /** The end of the name that each example has as a file of its own. */
-const suffix = /\.preview(\d+)\.astro$/;
+const suffix = /\.preview(\d+)\.(?:astro|mdx)$/;
 
 /**
- * Shows the examples in a project's Markdown. Each one is a small Astro file
- * that only exists in memory, with a page of its own for the preview.
+ * The name of an example as a file. Simple Markdown is MDX too.
+ *
+ * @param {string} file
+ * @param {string} language
+ * @param {number} index
+ */
+const toFile = (file, language, index) =>
+	`${file}.preview${index + 1}.${language === "astro" ? "astro" : "mdx"}`;
+
+/**
+ * Shows the examples in a project's Markdown. Each one is a small file that only
+ * exists in memory. Astro examples have a page of their own for the preview, at
+ * the width of a computer. Markdown is a part of the page that it is in.
  *
  * @param {object} options
  * @param {string} options.contentDir
@@ -102,13 +121,16 @@ export function previews({ contentDir, versionsDir, pagesDir, homes }) {
 		return markdown
 			.filter((file) => file.endsWith(".mdx"))
 			.flatMap((file) =>
-				findPreviews(readFileSync(file, "utf8")).map(
-					({ title, small }, index) => ({
-						id: toId(file, index),
-						title,
-						small,
-						module: slashed(`${file}.preview${index + 1}.astro`),
-					}),
+				findPreviews(readFileSync(file, "utf8")).flatMap(
+					({ language, title, small }, index) =>
+						language === "astro"
+							? {
+									id: toId(file, index),
+									title,
+									small,
+									module: slashed(toFile(file, language, index)),
+								}
+							: [],
 				),
 			);
 	};
@@ -152,20 +174,35 @@ export function previews({ contentDir, versionsDir, pagesDir, homes }) {
 				if (!id.endsWith(".mdx")) return;
 				const found = findPreviews(code);
 				if (found.length === 0) return;
+				if (suffix.test(id)) {
+					throw new Error(
+						'A preview can\'t have another one inside. Take away the word "preview" from one of the two code blocks.',
+					);
+				}
 				const lines = code.split("\n");
+				/** @type {string[]} */
+				const imports = [];
 				for (const [index, { line, length, ...preview }] of [
 					...found.entries(),
 				].reverse()) {
 					const props = { id: toId(id, index), ...preview };
 					const space = lines[line - 1].match(/^\s*/)?.[0] ?? "";
+					let example = "";
+					if (preview.language !== "astro") {
+						const name = `CelestialExample${index + 1}`;
+						const file = slashed(toFile(id, preview.language, index));
+						imports.push(`import ${name} from ${JSON.stringify(file)};`);
+						example = `<${name} components={props.components} />`;
+					}
 					// The empty lines keep the line numbers right in other errors.
 					lines.splice(
 						line - 1,
 						length,
-						`${space}<CodePreview {...${JSON.stringify(props)}} />`,
+						`${space}<CodePreview {...${JSON.stringify(props)}}>${example}</CodePreview>`,
 						...Array(length - 1).fill(""),
 					);
 				}
+				if (imports.length > 0) lines.push("", ...imports);
 				return { code: lines.join("\n"), map: null };
 			},
 			hotUpdate({ file, modules }) {

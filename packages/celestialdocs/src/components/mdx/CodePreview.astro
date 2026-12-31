@@ -1,13 +1,18 @@
 ---
-// A code block marked "preview": the result at the width of a computer, scaled
-// to fit the page, beside its code. `lib/previews.js` puts it in place.
+// A code block marked "preview": the result beside its code. That of Astro code
+// is at the width of a computer, and scaled to fit the page. Markdown is a part
+// of the page, and comes between the tags. `lib/previews.js` puts it in place.
 import { Code } from "astro:components";
 import config from "virtual:celestialdocs/config";
+import { indent, marks, numbers } from "../../../lib/code.js";
+import { withOwnIds } from "../../lib/example.ts";
 import Icon from "../Icon.astro";
+import Inert from "../Inert.astro";
 
 interface Props {
-	/** The address of its own page, after `/previews/`. */
+	/** Its name on the page. For Astro code, also the address of its own page after `/previews/`. */
 	id: string;
+	language: "astro" | "mdx" | "md";
 	code: string;
 	/** The heading above it. */
 	title: string;
@@ -15,13 +20,16 @@ interface Props {
 	height?: number;
 	/** Shows one component close to its real size. */
 	small?: boolean;
+	/** What follows the language, such as "preview {2}" to highlight a line. */
+	meta?: string;
 }
 
-const { id: name, code, title, height, small = false } = Astro.props;
-const lines = code.split("\n");
+const { id: name, language, code, title, height, small = false, meta } = Astro.props;
+const example = language === "astro" ? undefined : withOwnIds(await Astro.slots.render("default"), `${name}-`);
+const lines = code.split("\n").length;
 const width = small ? 760 : 1280;
 // Small previews are lower, but always leave room to read some code.
-const room = small ? Math.min(20, lines.length * 1.4 + 2) : 20;
+const room = small ? Math.min(20, lines * 1.4 + 2) : example === undefined ? 20 : Math.min(14, lines * 1.4 + 2);
 const href = `/previews/${name}`;
 const tabs = [
 	{ id: `${name}-preview`, label: "Preview", icon: "play" },
@@ -29,7 +37,7 @@ const tabs = [
 ] as const;
 ---
 
-<figure data-example class="wrapped overflow-hidden rounded-xl border">
+<figure data-example class="overflow-hidden rounded-xl border">
 	<div class="flex h-11 items-center border-b bg-tint pr-1.5 pl-1.5">
 		<div role="tablist" aria-label={title || "Example"} class="flex gap-1">
 			{
@@ -42,9 +50,9 @@ const tabs = [
 			}
 		</div>
 		<div class="ml-auto">
-			<span data-for={tabs[0].id} class="code-actions">
-				<a href={href} target="_blank" aria-label="Open full screen" data-tip class="code-button"><Icon name="full-screen-maximize" size={14} /></a>
-			</span>
+			{example === undefined && <span data-for={tabs[0].id} class="code-actions">
+				<a href={href} target="_blank" aria-label="Open full screen" data-tip class="code-button" rel="noopener"><Icon name="full-screen-maximize" size={14} /></a>
+			</span>}
 			<span data-for={tabs[1].id} class="code-actions" hidden>
 				<button type="button" data-wrap-code aria-label="Don't wrap lines" class="code-button" hidden><span class="glyph" data-glyph="wrap" aria-hidden="true"></span></button>
 				<button type="button" data-copy-code aria-label="Copy code" class="code-button"><span class="glyph" data-glyph="copy" aria-hidden="true"></span></button>
@@ -54,16 +62,13 @@ const tabs = [
 
 	<!-- The code scrolls within the size of the preview, so the page keeps still. -->
 	<div class="relative grid items-center bg-canvas" style={`min-height: ${room}rem`}>
-		<div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} data-frame class="relative overflow-hidden" data-measure={height ? undefined : ""} style={`aspect-ratio: ${width} / ${height ?? width / 2}`}>
+		{example === undefined ? <div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} data-result data-frame class="relative overflow-hidden" data-measure={height ? undefined : ""} style={`aspect-ratio: ${width} / ${height ?? width / 2}`}>
 			<iframe src={href} title={`Preview of ${title || name}`} loading="lazy" tabindex="-1" width={width} height={height ?? width / 2} class="absolute top-0 left-0 max-w-none origin-top-left"></iframe>
-		</div>
-		<div role="tabpanel" id={tabs[1].id} aria-labelledby={`${tabs[1].id}-tab`} hidden class="code absolute inset-0 overflow-auto bg-code px-4.5 py-3.5 text-[13px] leading-[1.7]">
-			<Code code={code} lang="astro" wrap={null} themes={config.codeThemes} defaultColor={false} transformers={[{
-				line(node, line) {
-					const [space] = lines[line - 1].match(/^\t*/) ?? [""];
-					node.properties.style = `--indent: ${space.length * 4}`;
-				},
-			}]} />
+		</div> : (
+			<div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} data-result class="example prose"><Inert><Fragment set:html={example} /></Inert></div>
+		)}
+		<div role="tabpanel" id={tabs[1].id} aria-labelledby={`${tabs[1].id}-tab`} hidden="until-found" data-source class="code wrapped absolute inset-0 overflow-auto bg-code px-4.5 py-3.5 text-[13px] leading-[1.7]">
+			<Code code={code} lang={language} wrap={null} themes={config.codeThemes} defaultColor={false} meta={meta} transformers={[indent, marks, numbers]} />
 		</div>
 	</div>
 </figure>
@@ -73,13 +78,45 @@ const tabs = [
 		margin: 0;
 		font-family: var(--font-mono);
 	}
+
+	.example {
+		min-width: 0;
+		padding: 1.75rem;
+	}
+
+	.example.prose > :global(:first-child) {
+		margin-top: 0;
+	}
+
+	/* A component can end with its script. */
+	.example > :global(:nth-last-child(1 of :not(script))) {
+		margin-bottom: 0;
+	}
+
+	/* Tailwind hides everything else that is hidden, and without JavaScript this has to show. */
+	.code[hidden] {
+		display: none;
+	}
+
+	/* Without JavaScript, the code is below the result. */
+	:global(html:not(.js)) [data-example] [role="tablist"] {
+		display: none;
+	}
+
+	:global(html:not(.js)) .code[hidden] {
+		display: block;
+		content-visibility: visible;
+		position: static;
+		border-top: 1px solid var(--rule);
+	}
 </style>
 
 <script>
 	const examples = [...document.querySelectorAll<HTMLElement>("[data-example]")];
 
 	for (const example of examples) {
-		const tabs = [...example.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+		// The example can have tabs too, below these.
+		const tabs = [...(example.querySelector("[role=tablist]")?.querySelectorAll<HTMLButtonElement>("[role=tab]") ?? [])];
 		const select = (selected: HTMLButtonElement) => {
 			for (const tab of tabs) {
 				const isSelected = tab === selected;
@@ -87,8 +124,8 @@ const tabs = [
 				tab.ariaSelected = String(isSelected);
 				tab.tabIndex = isSelected ? 0 : -1;
 				const panel = document.getElementById(id);
-				// The preview keeps its place below the code, so that nothing moves.
-				if (panel?.matches("[data-frame]")) panel.style.visibility = isSelected ? "" : "hidden";
+				// The result keeps its place below the code, so that nothing moves.
+				if (panel?.matches("[data-result]")) panel.style.visibility = isSelected ? "" : "hidden";
 				else if (panel) panel.hidden = !isSelected;
 				example.querySelector(`[data-for="${id}"]`)?.toggleAttribute("hidden", !isSelected);
 			}

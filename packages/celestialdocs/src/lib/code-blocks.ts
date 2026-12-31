@@ -1,5 +1,11 @@
 import { copy } from "./copy.ts";
 
+/** What a button is for. A preview can show other code blocks beside its own code. */
+function blockOf(button: HTMLElement) {
+	const figure = button.closest("figure");
+	return figure?.querySelector<HTMLElement>("[data-source]") ?? figure;
+}
+
 // The buttons of code blocks, which `lib/code.js` adds.
 for (const button of document.querySelectorAll<HTMLButtonElement>(
 	"[data-copy-code]",
@@ -12,8 +18,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 		if (label) label.textContent = copied ? "Copied" : "Copy";
 	};
 	button.addEventListener("click", async () => {
-		const code =
-			button.closest("figure")?.querySelector("code")?.textContent ?? "";
+		const code = blockOf(button)?.querySelector("code")?.textContent ?? "";
 		await copy(code.trimEnd());
 		show(true);
 		setTimeout(() => show(false), 1600);
@@ -23,15 +28,15 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 for (const button of document.querySelectorAll<HTMLButtonElement>(
 	"[data-wrap-code]",
 )) {
-	const figure = button.closest("figure");
-	const pre = figure?.querySelector("pre");
-	if (!figure || !pre) continue;
+	const block = blockOf(button);
+	const pre = block?.querySelector("pre");
+	if (!block || !pre) continue;
 	button.dataset.tip = "";
 
 	// The button is only there when a line is too long for the block.
 	const update = () => {
 		if (!pre.clientWidth) return;
-		const isLong = figure.hasAttribute("data-unwrapped")
+		const isLong = block.hasAttribute("data-unwrapped")
 			? pre.scrollWidth > pre.clientWidth
 			: [...pre.querySelectorAll<HTMLElement>(".line")].some(
 					(line) =>
@@ -43,7 +48,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 	new ResizeObserver(update).observe(pre);
 
 	button.addEventListener("click", () => {
-		const isUnwrapped = figure.toggleAttribute("data-unwrapped");
+		const isUnwrapped = block.toggleAttribute("data-unwrapped");
 		button.ariaLabel = isUnwrapped ? "Wrap lines" : "Don't wrap lines";
 	});
 }

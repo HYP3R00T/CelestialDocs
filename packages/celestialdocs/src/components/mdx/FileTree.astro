@@ -1,0 +1,9 @@
+---
+import { readFileTree } from "../../lib/file-tree.ts";
+import FileTreeList from "./FileTreeList.astro";
+
+const files = readFileTree((await Astro.slots.render("default")) ?? "");
+if (files.length === 0) throw new Error('<FileTree> is empty. Put a list in it, with a line such as "- src/" for each file and folder.');
+---
+
+<div class="file-tree"><FileTreeList files={files} /></div>

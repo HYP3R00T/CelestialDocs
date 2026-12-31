@@ -50,8 +50,49 @@ docs: [
 
 ## Use components
 
-Callouts, steps and cards work in every page. There is nothing to import.
+Callouts, steps, tabs, cards, file trees and badges work in every page. There is nothing to import.
 
 <Callout type="tip">
-	This is a callout. Use it for something that readers should not miss.
+	This is a callout. Use it for something that readers should not miss. Its `type` can be `note`, `tip`, `warning` or `danger`.
 </Callout>
+
+Tabs show each reader the version for their own tools. Those with the same `group` change together, and remember the choice.
+
+<Tabs group="package-manager">
+	<Tab label="npm">
+
+	```sh
+	npm install my-project
+	```
+
+	</Tab>
+	<Tab label="pnpm">
+
+	```sh
+	pnpm add my-project
+	```
+
+	</Tab>
+</Tabs>
+
+A file tree is a list. Two stars highlight a line, and what follows the name is a comment.
+
+<FileTree>
+
+- content/
+  - index.mdx
+  - guides/
+    - **writing.mdx** This page
+    - ...
+
+</FileTree>
+
+To highlight lines of code, write their numbers after the language, such as `{2}`.
+
+```ts title="celestialdocs.config.ts" {2}
+export default defineConfig({
+	name: "My project",
+});
+```
+
+The [guide to the components](https://celestialdocs.hyperoot.dev/docs/components) explains each one, with all its options.
