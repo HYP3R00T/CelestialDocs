@@ -77,6 +77,16 @@ A web address on its own, such as https://astro.build, becomes a link too.
 
 For steps with more than a line, use [`Steps`](/docs/writing/components#steps).
 
+With `[ ]` and `[x]`, a list has checkboxes. Readers can't change them.
+
+```md
+- [x] Install Stargazer
+- [ ] Find a dark place
+```
+
+- [x] Install Stargazer
+- [ ] Find a dark place
+
 ## Quotations
 
 ```md
@@ -184,6 +194,28 @@ Three dashes with an empty line above and below draw a line across the page.
 ```md
 ---
 ```
+
+## Parts that open
+
+Hide details that few people need. They open on a click.
+
+```md
+<details>
+<summary>Which coordinates can I use?</summary>
+
+Decimal ones, such as `64.15, -21.94`. You can use **Markdown** here.
+
+</details>
+```
+
+<details>
+<summary>Which coordinates can I use?</summary>
+
+Decimal ones, such as `64.15, -21.94`. You can use **Markdown** here.
+
+</details>
+
+Keep the empty lines, so that the text is read as Markdown.
 
 ## Notes to yourself
 
