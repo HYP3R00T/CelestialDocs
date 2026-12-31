@@ -1,0 +1,72 @@
+---
+// The real sidebar, filled from made-up files. It uses the website's own code, so
+// it always shows what the config would do.
+import type { DocsSection } from "celestialdocs/config";
+import Sidebar from "../../packages/celestialdocs/src/components/docs/Sidebar.astro";
+import Inert from "../../packages/celestialdocs/src/components/Inert.astro";
+import type { Doc } from "../../packages/celestialdocs/src/lib/docs.ts";
+import { fillSections } from "../../packages/celestialdocs/src/lib/sidebar.ts";
+
+interface Props {
+	/** What the picture shows, for people who can't see it. */
+	label: string;
+	docs?: DocsSection[];
+	/** The path of the page that is open. */
+	current?: string;
+}
+
+const { label, docs = [{ label: "Docs", icon: "book" }], current = "index" } = Astro.props;
+
+const files = [
+	["index", "Welcome", "home"],
+	["guides/install", "Install", "arrow-download", 1],
+	["guides/first-night", "Your first night", "weather-moon", 2],
+	["guides/alerts", "Alerts", "alert"],
+	["reference/api", "API", "code"],
+	["reference/commands", "Commands", "window-console"],
+] as const;
+const pages = files.map(([id, title, icon, order]) => ({
+	id,
+	filePath: `content/${id}.mdx`,
+	data: { title, icon, order, description: "", sidebar: true },
+})) as unknown as Doc[];
+
+const sections = fillSections(docs, pages, { pathOf: ({ id }) => id, place: "content" });
+const section = sections.find(({ groups }) => groups.some((group) => group.pages.some(({ id }) => id === current)));
+---
+
+<figure aria-label={label} class="example dots flex justify-center rounded-xl border px-4 py-7">
+	<div class="flex w-full max-w-[284px] flex-col rounded-xl border bg-canvas px-3 pt-4">
+		<Inert><Sidebar sections={sections} section={section} versions={[]} current={current} /></Inert>
+	</div>
+</figure>
+
+<style>
+	/* The text styles of the page around it don't belong in here. */
+	.example :global(ul) {
+		padding: 0;
+		list-style: none;
+	}
+
+	.example :global(li a) {
+		color: var(--ink-muted);
+		font-weight: inherit;
+		text-decoration: none;
+	}
+
+	.example :global(li a:is(:hover, [aria-current])) {
+		color: var(--ink);
+	}
+
+	.example :global(li a[aria-current]) {
+		font-weight: 500;
+	}
+
+	.example :global(li + li) {
+		margin-top: 1px;
+	}
+
+	.example :global(hr) {
+		margin-block: 1rem 0;
+	}
+</style>

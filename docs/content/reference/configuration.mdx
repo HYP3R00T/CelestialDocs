@@ -1,49 +1,577 @@
 ---
 title: Configuration
-description: Every option in celestialdocs.config.ts.
+description: Every option in celestialdocs.config.ts, with its default, an example and what it changes on the website.
 icon: settings
 order: 1
 ---
 
-## Example
+import SidebarExample from "../../components/SidebarExample.astro";
+import Shot from "../../components/Shot.astro";
+import Themes from "../../components/Themes.astro";
+import VersionsExample from "../../components/VersionsExample.astro";
+
+`celestialdocs.config.ts` holds the settings of your website: its name, colors, menus and documentation. Only `name` is required, so start small and add an option when you need it.
 
 ```ts title="celestialdocs.config.ts"
 import { defineConfig } from "celestialdocs/config";
 
 export default defineConfig({
-	name: "My project",
-	nav: [{ label: "Docs", href: "/docs" }],
+	name: "Stargazer",
 });
 ```
 
-The development server restarts when you save the file.
+`defineConfig` lets your editor suggest the options and underline mistakes. While the development server runs, the website updates when you save the file.
+
+## Full example
+
+This file uses every option. The examples and pictures on this page belong to the same made-up project.
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+const github = "https://github.com/example/stargazer";
+
+export default defineConfig({
+	// The website
+	name: "Stargazer",
+	description: "Forecasts for clear skies.",
+	site: "https://stargazer.example.com",
+	logo: "/logo.svg",
+	contentDir: "content",
+
+	// The code on GitHub
+	github,
+	editBase: `${github}/edit/main/docs`,
+
+	// The colors
+	theme: { mode: "toggle", light: "celestial", dark: "celestial" },
+
+	// The header, the phone menu and the footer
+	nav: [
+		{ label: "Docs", href: "/docs" },
+		{ label: "Commands", href: "/docs/reference/commands" },
+	],
+	menu: [
+		{
+			title: "Learn",
+			links: [
+				{ label: "Install", href: "/docs/guides/install", detail: "2 min" },
+				{ label: "Commands", href: "/docs/reference/commands" },
+			],
+		},
+		{
+			title: "Project",
+			links: [{ label: "GitHub", href: github, icon: "github" }],
+		},
+	],
+	footer: [
+		{
+			title: "Product",
+			links: [
+				{ label: "Docs", href: "/docs" },
+				{ label: "Changelog", href: "/docs/changelog" },
+			],
+		},
+		{
+			title: "Project",
+			links: [
+				{ label: "GitHub", href: github },
+				{ label: "Issues", href: `${github}/issues` },
+			],
+		},
+	],
+
+	// The documentation
+	docs: [
+		{ label: "Docs", icon: "book", hint: "Guides" },
+		{ label: "Reference", icon: "code-block", folder: "reference" },
+	],
+	versions: [
+		{ label: "v2.1", status: "upcoming", folder: "next" },
+		{ label: "v2.0", status: "stable", released: "2026-12-11" },
+		{ label: "v1.9", released: "2026-11-20" },
+		{ label: "v1.8", status: "archived", released: "2026-08-03" },
+	],
+	changelog: "/docs/changelog",
+});
+```
+
+It is an ordinary TypeScript file. You can keep an address in a constant, as above, or import a part from another file.
+
+## All options
+
+| Option | What it takes | Default | What it changes |
+| --- | --- | --- | --- |
+| [`name`](#name) | Text | **Required** | The name of the website |
+| [`description`](#description) | Text | Empty | The text in search results and in the footer |
+| [`site`](#site) | A web address | None | The sitemap and the addresses for search engines |
+| [`logo`](#logo) | The path of an SVG | The name | The logo in the header and footer |
+| [`contentDir`](#contentdir) | The path of a folder | `"content"` | Where your documentation pages are |
+| [`github`](#github) | A web address | None | The GitHub button |
+| [`editBase`](#editbase) | A web address | None | The "Edit on GitHub" link of each page |
+| [`theme`](#theme) | Theme settings | Our light and dark theme | The colors, and how readers change them |
+| [`nav`](#nav) | A list of links | None | The links in the header |
+| [`menu`](#menu) | A list of groups with links | `nav` and `github` | The phone menu outside the documentation |
+| [`footer`](#footer) | A list of columns with links | None | The links in the footer |
+| [`docs`](#docs) | A list of sections | One section that follows your folders | The sidebar |
+| [`versions`](#versions) | A list of versions | None | The version picker |
+| [`changelog`](#changelog) | The address of a page | None | A link in the version picker |
 
 ## Website
 
-| Option | Type | Purpose |
+### name
+
+**Text. Required.**
+
+The name of the website. It is in the browser tab after the title of each page, in the footer, and in the header when you have no logo.
+
+```ts
+name: "Stargazer",
+```
+
+### description
+
+**Text. Empty by default.**
+
+One sentence about your project. Search engines and link previews show it for the home page, and for other pages that have no description of their own. It is also below the name in the footer.
+
+```ts
+description: "Forecasts for clear skies.",
+```
+
+### site
+
+**A web address. None by default.**
+
+The address where people will find the website, with `https://`. Set it before you put the website online. It adds a sitemap, which is a list of your pages for search engines, and gives them the full address of each page.
+
+```ts
+site: "https://stargazer.example.com",
+```
+
+The website has to be at the top of its address. A folder, such as `https://example.com/stargazer`, doesn't work.
+
+### logo
+
+**The path of an SVG in `public`. The name of the website by default.**
+
+The logo takes the color of the text, so use an SVG with one color. The header shows the logo without the name, and the footer shows both.
+
+```ts
+logo: "/logo.svg",
+```
+
+The file is `public/logo.svg` here. The icon in the browser tab is another file, `public/favicon.svg`, and needs no option.
+
+### contentDir
+
+**The path of a folder. `"content"` by default.**
+
+The folder with your documentation pages, starting from the config file. It has to be inside the folder that the config file is in. The addresses of the pages stay the same and start with `/docs`.
+
+```ts
+contentDir: "pages-for-docs",
+```
+
+## Links to your code
+
+### github
+
+**A web address. None by default.**
+
+The address of your repository, without a slash at the end. It adds the GitHub button to the header and a GitHub link to the phone menus. [Archived versions](#versions) also use it to link to their code.
+
+```ts
+github: "https://github.com/example/stargazer",
+```
+
+### editBase
+
+**A web address. None by default.**
+
+It adds "Edit on GitHub" to each documentation page. The address is the one of the folder with your config file, with `edit` and the name of the branch in it. The website adds the path of the page.
+
+```ts
+editBase: "https://github.com/example/stargazer/edit/main/docs",
+```
+
+With this, the link of `content/guides/install.mdx` leads to `…/edit/main/docs/content/guides/install.mdx`.
+
+## Colors
+
+### theme
+
+**Theme settings. Our own light and dark theme by default.**
+
+`mode` decides how readers change the colors. The other options depend on it.
+
+| `mode` | Readers get | Options |
 | --- | --- | --- |
-| `name` | `string` | Name in the header and page titles. Required |
-| `description` | `string` | Default description for search engines and link previews |
-| `site` | `string` | Public address. Turns on the sitemap |
-| `logo` | `string` | Path of a single-color SVG in `public` |
-| `theme` | `{ mode, … }` | The colors, and how readers change them. See [Theme](/docs/customize/theme#choose-a-mode) |
-| `github` | `string` | Address of the repository, linked from the header |
-| `editBase` | `string` | Address on GitHub of the folder with your config file, for the edit links |
-| `contentDir` | `string` | Folder with the pages. The default is `content` |
+| `"toggle"`, the default | One button for system, light and dark | `light`, `dark` |
+| `"menu"` | A list of themes by name | `themes`, `default` |
+| `"toggle-menu"` | System, light and dark, and a list of themes for each | `themes`, `default` |
 
-## Navigation
+The [theme guide](/docs/customize/theme) helps you choose and shows the menus.
 
-| Option | Type | Purpose |
+`accent` works in every mode. It sets the [accent color](/docs/customize/theme#accent-color) of all themes: `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"` or `"purple"` for that color of each theme, or any CSS color. Without it, each theme keeps its own. An `accent` in [your own colors](#your-own-colors) wins over it.
+
+#### Options for toggle
+
+| Option | What it takes | Default |
 | --- | --- | --- |
-| `nav` | `{ label, href, icon, detail }[]` | Links in the header |
-| `menu` | `{ title, links }[]` | Groups of links in the phone menu of the landing page. The default is `nav` and the repository |
-| `docs` | `{ label, icon, hint, folder, groups }[]` | Documentation sections and their sidebars. The default is one section that follows the folders in `content`. `groups` [changes the sidebar](/docs/writing/pages#change-the-sidebar). See [Sections and versions](/docs/customize/versions) |
-| `versions` | `{ label, status, folder, branch, released, docs }[]` | Versions of the documentation, newest first |
-| `changelog` | `string` | Address of the page that lists what changed, linked from the version picker |
-| `footer` | `{ title, links }[]` | Columns of links in the footer |
+| `light` | The name of a theme with a light side, or [your own colors](#your-own-colors) | `"celestial"` |
+| `dark` | The name of a theme with a dark side, or [your own colors](#your-own-colors) | `"celestial"` |
 
-In `menu` and `nav`, `icon` and `detail` are optional. They show in the phone menu, with `detail` as short text at the right.
+```ts
+theme: { mode: "toggle", light: "catppuccin", dark: "tokyo-night" },
+```
 
-## Home page
+#### Options for menu and toggle-menu
 
-The home page is not in the config file. It is a file of its own, `index.astro`. See [Home page](/docs/customize/landing-page).
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `themes` | A list with names of included themes and [themes of your own](#a-theme-of-your-own-in-a-list) | **Required** |
+| `default` | The name of the theme that people see until they choose | The first in the list |
+
+```ts
+theme: {
+	mode: "toggle-menu",
+	default: "catppuccin",
+	themes: ["celestial", "catppuccin", "dracula"],
+},
+```
+
+What `default` does depends on the mode:
+
+- In `menu`, everyone starts with that theme. If it has two sides, they start with the light one. Name a side, such as `"catppuccin-mocha"`, to start with that.
+- In `toggle-menu`, a theme with two sides follows the system setting of the reader. A theme with only a dark side, such as `"dracula"`, starts everyone in dark. Write the name as it is in `themes`.
+
+#### Included themes
+
+<Themes />
+
+| Name | Light side | Dark side |
+| --- | --- | --- |
+| `"celestial"` | `"celestial-light"` | `"celestial-dark"` |
+| `"catppuccin"` | `"catppuccin-latte"` | `"catppuccin-mocha"` |
+| `"gruvbox"` | `"gruvbox-light"` | `"gruvbox-dark"` |
+| `"dracula"` | None | `"dracula"` |
+| `"nord"` | None | `"nord"` |
+| `"tokyo-night"` | None | `"tokyo-night"` |
+
+The name in the first column includes both sides. Use the name of a side to get only that one.
+
+#### Your own colors
+
+Every color is optional. It can be any CSS color, such as `"#0f7a55"`, `"teal"` or `"oklch(60% 0.1 160)"`.
+
+```ts
+theme: {
+	light: { accent: "#0550ae" },
+	dark: { accent: "#79c0ff", background: "#0b1220", text: "#e6edf3" },
+},
+```
+
+| Color | Used for | Default |
+| --- | --- | --- |
+| `accent` | Links, code in the middle of text, the main button and small details | Green. The main button is black or white |
+| `background` | The page | Nearly white or nearly black |
+| `text` | Titles and text | Black or white |
+| `surface` | Cards, menus and other panels | Follows from `background` and `text` |
+| `muted` | Less important text | Follows from `background` and `text` |
+| `border` | Lines and frames | Follows from `background` and `text` |
+| `red` | What is wrong, and icons | Our red |
+| `orange` | Icons | Our orange |
+| `yellow` | Warnings, and icons | Our yellow |
+| `green` | Tips, what is stable or done, and icons | Our green |
+| `blue` | Notes, what is coming next, and icons | Our blue |
+| `purple` | Icons, and part of the moon on the home page | Our purple |
+| `code` | The colors of code blocks. The name of a [Shiki theme](https://shiki.style/themes), such as `"night-owl"` | `"github-light"` or `"vesper"` |
+
+The colors from `red` to `purple` get darker or lighter by themselves where they would be hard to read. The terminal warns you when `text`, `muted` or `accent` is hard to read.
+
+#### A theme of your own in a list
+
+In `themes`, your theme has a `name`, and colors for `light`, `dark` or both.
+
+```ts
+theme: {
+	mode: "menu",
+	themes: [
+		"celestial",
+		{
+			name: "Harbor",
+			light: { name: "Harbor Morning", accent: "#0550ae" },
+			dark: { background: "#0b1220", text: "#e6edf3" },
+		},
+	],
+},
+```
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `name` | The name in the menu | **Required** |
+| `light` | Colors for the light side | None |
+| `dark` | Colors for the dark side | None |
+| `name` in `light` or `dark` | The name of that side in `menu` mode | The name of the theme with "Light" or "Dark" |
+
+The menu of this example has Celestial Light, Celestial Dark, Harbor Morning and Harbor Dark.
+
+## Header and footer
+
+<Shot name="header" width={800} height={330} alt="The top of a home page: the logo and the links Docs and Commands at the left, and buttons for search, GitHub and the theme at the right, before a Get started button." />
+
+From left to right, the header shows the `logo` or the `name`, the links of `nav`, the search, the `github` button and the theme button.
+
+### nav
+
+**A list of links. None by default.**
+
+The links in the header, from left to right. The one that leads to the current page is highlighted.
+
+```ts
+nav: [
+	{ label: "Docs", href: "/docs" },
+	{ label: "Commands", href: "/docs/reference/commands" },
+	{ label: "Community", href: "https://community.example.com" },
+],
+```
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `label` | The text of the link | **Required** |
+| `href` | An address. `/docs` is on your website, `https://…` can be anywhere | **Required** |
+| `icon` | The name of an [icon](/docs/components/basics/icon). Only in the phone menu | The icon of the documentation page that it leads to, or `"document-text"` |
+| `detail` | A few words at the right, such as `"2 min"`. Only in the phone menu | None |
+
+A link to exactly `/docs` also adds the "Get started" button to the header, outside the documentation.
+
+On phones, the links move into a menu. In the documentation, that menu is the sidebar, with the links that lead elsewhere below it.
+
+### menu
+
+**A list of groups with links. `nav` and `github` by default.**
+
+The phone menu of the home page and your [other pages](/docs/customize/landing-page#other-pages). Set it when phones should get more links than the header has. The documentation doesn't use it, because its phone menu is the sidebar.
+
+```ts
+menu: [
+	{
+		title: "Learn",
+		links: [
+			{ label: "Install", href: "/docs/guides/install", detail: "2 min" },
+			{ label: "Commands", href: "/docs/reference/commands" },
+		],
+	},
+	{
+		title: "Project",
+		links: [{ label: "GitHub", href: "https://github.com/example/stargazer", icon: "github" }],
+	},
+],
+```
+
+<Shot name="phone-menu" width={375} height={343} alt="A phone menu with two groups. Learn has Install, with 2 min at the right, and Commands. Project has GitHub. Below are a Get started button, a search button and a theme button." />
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `title` | The heading of the group | **Required** |
+| `links` | Links with the same options as in [`nav`](#nav) | **Required** |
+
+Your own `menu` replaces the default one, so add the link to GitHub yourself if you want it there. The buttons at the bottom are always there.
+
+### footer
+
+**A list of columns with links. None by default.**
+
+The footer is on the home page and your other pages, and not in the documentation.
+
+```ts
+footer: [
+	{
+		title: "Product",
+		links: [
+			{ label: "Docs", href: "/docs" },
+			{ label: "Changelog", href: "/docs/changelog" },
+		],
+	},
+	{
+		title: "Project",
+		links: [
+			{ label: "GitHub", href: "https://github.com/example/stargazer" },
+			{ label: "Issues", href: "https://github.com/example/stargazer/issues" },
+		],
+	},
+],
+```
+
+<Shot name="footer" width={480} height={389} alt="A footer with the logo, the name Stargazer and its description, the columns Product and Project, and a line with the year and the name." />
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `title` | The heading of the column | **Required** |
+| `links` | A list of links, each with a `label` and an `href` | **Required** |
+
+The logo, the `name`, the `description` and the line with the year are always there.
+
+## Documentation
+
+### docs
+
+**A list of sections. One section that follows your folders by default.**
+
+Without `docs`, the sidebar [follows the folders in `content`](/docs/writing/pages#place-it-in-the-sidebar), and you need nothing here. Use it to split the documentation into sections, or to change what the sidebar shows.
+
+```ts
+docs: [
+	{ label: "Docs", icon: "book", hint: "Guides" },
+	{ label: "Reference", icon: "code-block", folder: "reference" },
+],
+```
+
+<SidebarExample
+	label="A sidebar with the sections Docs and Reference. Docs is open, with the page Welcome and the group Guides."
+	docs={[
+		{ label: "Docs", icon: "book", hint: "Guides" },
+		{ label: "Reference", icon: "code-block", folder: "reference" },
+	]}
+/>
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `label` | The name of the section | **Required** |
+| `icon` | The name of an [icon](/docs/components/basics/icon) | **Required** |
+| `hint` | A few words at the right, on the open section and the one under the pointer | None |
+| `folder` | The folder in `content` with the pages of the section | Every page that is left |
+| `groups` | What the section shows, from top to bottom | What the folders have |
+
+The sections are only at the top of the sidebar when there are two or more. Only one of them can go without both `folder` and `groups`, because it takes every page that is left. A section without any page doesn't show.
+
+#### Groups
+
+`groups` is a list, and the sidebar follows its order. Each item is one of these:
+
+| Item | Write | The sidebar gets |
+| --- | --- | --- |
+| Page | `"index"` | That page, without a group. Write its path in `content` without the extension |
+| Folder | `{ folder: "guides" }` | A group with every page of the folder |
+| List | `{ label: "Look up", pages: ["index"] }` | A group with only the pages that you list |
+| Rest | `"..."` | Every page that you don't mention anywhere else. In a section with a `folder`, the pages of that folder |
+
+```ts
+docs: [
+	{
+		label: "Docs",
+		icon: "book",
+		groups: [
+			"index",
+			{ label: "Look up", pages: ["reference/commands", "reference/api"] },
+			{ label: "Start here", folder: "guides", first: ["first-night"] },
+		],
+	},
+],
+```
+
+<SidebarExample
+	label="A sidebar with the page Welcome, the group Look up with Commands and API, and the group Start here with Your first night, Install and Alerts."
+	docs={[
+		{
+			label: "Docs",
+			icon: "book",
+			groups: [
+				"index",
+				{ label: "Look up", pages: ["reference/commands", "reference/api"] },
+				{ label: "Start here", folder: "guides", first: ["first-night"] },
+			],
+		},
+	]}
+/>
+
+A group with a folder has these options:
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `folder` | The folder in `content`, such as `"guides"` | **Required** |
+| `label` | The name of the group | The name of the folder |
+| `first` | Pages of the folder that come first, by their path in that folder | None |
+
+A group with a list has these:
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `label` | The name of the group | **Required** |
+| `pages` | Pages by their path in `content`, such as `"guides/install"` | **Required** |
+
+- Without `"..."`, a page that you don't mention stays out of the sidebar. It still has an address and appears in search.
+- A page with `sidebar: false` [at the top of its file](/docs/reference/page-options#sidebar) stays out, even if you list it here.
+- For the order within a folder, use [`order`](/docs/reference/page-options#order) in the pages. You don't need the config file for that.
+
+### versions
+
+**A list of versions, newest first. None by default.**
+
+It adds the version picker to the sidebar. The stable version is in `content`, and each other version has a folder in `versions`, next to the config file. The [guide](/docs/customize/versions#add-versions) explains the steps.
+
+```ts
+versions: [
+	{ label: "v2.1", status: "upcoming", folder: "next" },
+	{ label: "v2.0", status: "stable", released: "2026-12-11" },
+	{ label: "v1.9", released: "2026-11-20" },
+	{ label: "v1.8", status: "archived", released: "2026-08-03" },
+],
+changelog: "/docs/changelog",
+```
+
+<VersionsExample />
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `label` | The name in the picker, such as `"v2.0"` | **Required** |
+| `status` | `"stable"`, `"upcoming"` or `"archived"` | An earlier version that you still maintain |
+| `folder` | The folder in `versions`, and the name in the address. Letters, numbers, dots, dashes and underscores | The `label` |
+| `released` | The release date as year, month and day, such as `"2026-12-11"` | None |
+| `branch` | The branch of your `github` repository with the code of an archived version | None |
+| `docs` | The [sections](#docs) of this version | The sections of the stable version |
+
+Each `status` changes what readers see:
+
+| `status` | In the picker | On its pages |
+| --- | --- | --- |
+| `"stable"` | At the top, with its release date | Nothing extra. Its addresses have no version in them |
+| `"upcoming"` | Below the stable version, as "In progress" | A note that it isn't released yet |
+| None | Under "Earlier versions", by month | A note with a link to the stable version |
+| `"archived"` | Under "Earlier versions", with a warning sign | A warning, with a link to the stable version and to `branch` |
+
+Exactly one version has to be `"stable"`. `folder` does nothing for that one, and `released` does nothing for an upcoming one.
+
+### changelog
+
+**The address of a page. None by default.**
+
+It adds "What changed in each version" to the bottom of the version picker, so it needs [`versions`](#versions). The page is an ordinary one that you write, such as `content/changelog.mdx`.
+
+```ts
+changelog: "/docs/changelog",
+```
+
+## Set somewhere else
+
+| To change | Go to |
+| --- | --- |
+| The title, icon and place of one page | The top of that page. See [Page options](/docs/reference/page-options) |
+| The home page | `index.astro`. See [Home page](/docs/customize/landing-page) |
+| Other pages, and the page for wrong addresses | The `pages` folder. See [Other pages](/docs/customize/landing-page#other-pages) |
+| The icon in the browser tab | The file `favicon.svg` in `public` |
+| The port of the development server | The command. See [Commands](/docs/reference/cli#options) |
+| The fonts, the layout or anything else | The code of the website, in [source mode](/docs/quickstart#choose-a-mode) |
+
+## When something is wrong
+
+Many mistakes stop the website, and the message in the terminal says what to change. A wrong icon looks like this:
+
+```text title="Terminal"
+nav[0].icon in the config: Unknown icon "rokcet". Did you mean rocket?
+```
+
+The website ignores an option that it doesn't know, such as `titel`. If an option seems to do nothing, open the file in an editor that checks TypeScript, such as VS Code, and look for a red line.
+
+The file can also be called `celestialdocs.config.mts`, `.js` or `.mjs`.

@@ -1,0 +1,78 @@
+---
+title: Page options
+description: Every option at the top of a page, for the documentation and for your other pages.
+icon: document-settings
+order: 2
+---
+
+The lines between the dashes at the top of a page describe it. This part is often called frontmatter.
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+icon: arrow-download
+order: 1
+---
+
+Your text starts here.
+```
+
+## Documentation pages
+
+These are for the pages in `content` and `versions`.
+
+| Option | What it takes | Default | What it changes |
+| --- | --- | --- | --- |
+| [`title`](#title) | Text | **Required** | The name of the page |
+| [`description`](#description) | Text | **Required** | The introduction below the title |
+| [`icon`](#icon) | The name of an icon | `document-text` | The icon in the sidebar |
+| [`order`](#order) | A number | After the pages with a number, by title | The place in the sidebar |
+| [`sidebar`](#sidebar) | `true` or `false` | `true` | Whether the sidebar shows the page |
+
+### title
+
+The large heading of the page, its name in the sidebar and in search, and the text in the browser tab. Start the headings in your text at level two, with `##`, because the title is already the first one.
+
+If the title has a colon followed by a space, put it in quotation marks: `title: "Install: the basics"`.
+
+### description
+
+One or two sentences below the title. Search engines and link previews show them too.
+
+### icon
+
+The name of any [icon](/docs/components/basics/icon), such as `rocket`, or `rocket-regular` for its outline. The phone menu also uses it for links to the page.
+
+### order
+
+The place among the pages of the same folder, from low to high. Pages without an `order` come after those with one, sorted by title. The `index` page of a folder is always first.
+
+```yaml
+order: 1
+```
+
+Numbers don't have to follow each other. With `10`, `20` and `30`, you can add a page in between later. To change the order of the groups, use [`groups`](/docs/reference/configuration#groups) in the config file.
+
+### sidebar
+
+`false` keeps the page out of the sidebar, and out of the previous and next links. The page still has an address and appears in search.
+
+```yaml
+sidebar: false
+```
+
+To hide a page completely, [start its file name with an underscore](/docs/writing/pages#hide-a-draft).
+
+## Other pages
+
+These are for the `.mdx` and `.md` files in the `pages` folder, and for a home page in `index.mdx`. See [Other pages](/docs/customize/landing-page#other-pages).
+
+| Option | What it takes | Default | What it changes |
+| --- | --- | --- | --- |
+| `title` | Text | **Required**, except on the home page | The large heading and the text in the browser tab |
+| `description` | Text | The [`description`](/docs/reference/configuration#description) of the website | The introduction, and the text in search results |
+| `hidden` | `true` or `false` | `false` | `true` asks search engines to leave the page out |
+| `landing` | `true` or `false` | `false` | `true` uses the full width and shows no title, for a page made of [blocks](/docs/components) |
+
+A page in `.astro` has no such lines. There, [`Page`](/docs/components/basics/layout) takes the title, the description and `hidden`.

@@ -39,4 +39,14 @@ These go inside a `Feature`, in any order. Leave out the ones you don't need.
 | `Text` | One or two sentences |
 | `FeatureTag` | A word or two in softer text |
 | `FeatureIcon` | An [icon](/docs/components/basics/icon) in a colored square. It takes a `name` |
-| `FeaturePicture` | A [picture](/docs/components/basics/picture) in a frame |
+| `FeaturePicture` | A [picture](/docs/components/basics/picture) in a frame. It takes a `visual`, or your own HTML between the tags |
+
+## Options
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `name` of `FeatureIcon` | Any [icon](/docs/components/basics/icon) | **Required** | The icon |
+| `visual` of `FeaturePicture` | A [picture](/docs/components/basics/picture) | **Required**, without your own HTML | The picture |
+| `href` of `Title` | An address | Left out | The title is a link |
+
+The other components have no options. [Features](/docs/components/presets/features) shows a finished example of the cards, the rows and the grid.

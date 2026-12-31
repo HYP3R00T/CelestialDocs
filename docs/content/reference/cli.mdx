@@ -6,6 +6,10 @@ icon: window-console
 
 ## Set up a website
 
+<Callout title="Early version">
+	CelestialDocs is not on npm yet, so `npm create celestialdocs` does not work today. For now, [use it from the repository](/docs/quickstart#use-it-from-the-repository).
+</Callout>
+
 ```sh
 npm create celestialdocs@latest my-project -- --mode package
 ```
@@ -22,17 +26,28 @@ It works the same with other package managers, and the steps it shows use the on
 | Deno | `deno run -A npm:create-celestialdocs@latest my-project --mode package` |
 | Yarn | `yarn create celestialdocs my-project --mode package` |
 
-| Option | Purpose |
-| --- | --- |
-| `--mode package` | Your content and one config file, in `docs` |
-| `--mode source` | The same, with the full code of the website |
-| `--into <folder>` | Folder in the project for the website. The default is `docs`, or the project folder itself for source mode in a new project |
-| `--install` | Installs the dependencies. `--no-install` skips that |
-| `--help` | Lists the options |
+| Option | What it does | Default |
+| --- | --- | --- |
+| `--mode` | `package` gives you your content and one config file. `source` adds the full code of the website | The command asks |
+| `--into <folder>` | The folder in the project for the website. Its name can have letters, numbers, dots, dashes and underscores | `docs`, or the project folder itself for source mode in a new project |
+| `--install` | Installs the dependencies. `--no-install` skips that | The command asks |
+| `--help` | Lists the options | Off |
 
-Your files stay as they are, except that package mode adds the package and its scripts to your `package.json`. If a file is in the way, the command asks for another folder.
+### What it adds
 
-In a script, where there is nobody to ask, give at least the folder and the mode. The command then installs nothing unless you add `--install`, and stops without changing anything if a file is in the way.
+| | Package mode | Source mode |
+| --- | --- | --- |
+| The website | `docs`, with your content, home page and config file | `docs` or the project folder, with the full code too |
+| `package.json` | The package, and the scripts `docs:dev`, `docs:build` and `docs:preview` | One of its own, with `dev`, `build`, `preview` and `typecheck` |
+| `.gitignore` | `node_modules`, `dist`, `.astro` and `.env`, if they are not in it | The same |
+
+Your other files stay as they are. If your `package.json` has a script with one of these names, the command keeps yours and tells you. If a file is in the way, it asks for another folder.
+
+The name of the website comes from the name of the folder. Change it with [`name`](/docs/reference/configuration#name) in the config file.
+
+### In a script
+
+Where there is nobody to ask, give at least the folder and the mode. The command then installs nothing unless you add `--install`, and stops without changing anything if a file is in the way.
 
 If the `celestialdocs` command is installed on your computer, `celestialdocs init` does the same.
 
@@ -46,12 +61,20 @@ If the `celestialdocs` command is installed on your computer, `celestialdocs ini
 
 `docs` is the folder that holds the config file. The default is the current folder.
 
-In source mode, the scripts are `dev`, `build` and `preview`. They run the same commands of Astro, which also take `--port` and `--host`.
+In source mode, the scripts are `dev`, `build` and `preview`. They run the same commands of Astro, which also take `--port` and `--host`. A fourth script, `typecheck`, looks for mistakes in the code and in your config file.
 
 ## Options
 
-| Option | Purpose |
-| --- | --- |
-| `--port <number>` | Port for `dev` and `preview`. The default is `4321` |
-| `--host` | Makes the server available to other devices on your network |
-| `--help` | Lists the commands and options |
+| Option | What it does | Default |
+| --- | --- | --- |
+| `--port <number>` | Sets the port for `dev` and `preview`. If it is busy, the next free one is used | `4321` |
+| `--host` | Makes the server available to other devices on your network | Off |
+| `--help` | Lists the commands and options | Off |
+
+To pass an option to a script, put `--` before it:
+
+```sh
+npm run docs:dev -- --port 3000
+```
+
+With `--host`, you can open the website on your phone. The terminal shows the address to use.

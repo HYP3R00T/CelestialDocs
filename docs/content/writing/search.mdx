@@ -1,0 +1,42 @@
+---
+title: Search and reading tools
+description: What readers can do on every page, without any setup.
+icon: search
+---
+
+Every documentation page has these tools. You don't turn them on, and most need no settings.
+
+## Search
+
+The search opens with its button in the header, or with <kbd>Ctrl</kbd> <kbd>K</kbd>, or <kbd>⌘</kbd> <kbd>K</kbd> on a Mac. The arrow keys move through the results, and <kbd>Enter</kbd> opens the first one.
+
+It looks through the title, the headings and the text of each documentation page. A page has to contain every word. Matches in the title come first, then those in headings, then those in the text.
+
+- It searches only the [version](/docs/customize/versions) that is open.
+- Pages with `sidebar: false` are in the search. Files that start with an underscore are not.
+- Your home page and [other pages](/docs/customize/landing-page#other-pages) are not in the search.
+- It works without an account or another service. The browser downloads the text of the pages when someone opens the search.
+
+To help readers find a page, use the words that they would type in its title and headings.
+
+## Copy the page
+
+"Copy page" copies the page as Markdown, such as for an AI assistant. The menu beside it also has "View as Markdown", which opens the same text at its own address: add `.md` to the address of the page, such as `/docs/quickstart.md`.
+
+## Edit on GitHub
+
+The same menu leads to the file of the page on GitHub, if you set [`editBase`](/docs/reference/configuration#editbase).
+
+## On this page
+
+The headings of levels two and three are at the right of the page, or in a menu above the text on smaller screens. The current one is highlighted.
+
+Point at a heading to get a link that leads to it.
+
+## Previous and next
+
+The links at the bottom follow the order of the sidebar, within one section.
+
+## Themes
+
+Readers can change the colors with the button in the header, and the website remembers it. [You choose what they can pick](/docs/customize/theme#choose-a-mode).

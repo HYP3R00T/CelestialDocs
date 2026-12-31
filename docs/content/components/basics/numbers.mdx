@@ -29,6 +29,12 @@ And these go inside each `Stat`:
 
 | Component | What it is |
 | --- | --- |
-| `StatValue` | The number. `unit` is a short word at its right, such as `days` |
+| `StatValue` | The number, or a word such as `Free` |
 | `StatLabel` | What it counts |
 | `Text` | A few more words, in a softer color |
+
+`StatValue` has one option:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `unit` | A short word, such as `days` | Left out | At the right of the number |

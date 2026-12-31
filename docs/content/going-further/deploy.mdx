@@ -1,0 +1,101 @@
+---
+title: Go online
+description: Build the website, check it and put it on a host.
+icon: globe
+order: 1
+---
+
+The finished website is a folder of ordinary files. Any host for static websites can serve it, and it needs no database and no server of its own.
+
+<Callout title="Early version">
+	CelestialDocs is not on npm yet. In package mode, a host can't install it, so build the website on your computer and [upload the folder](#upload-the-folder). Source mode works with both ways.
+</Callout>
+
+## Before you build
+
+- Set [`site`](/docs/reference/configuration#site) to the address that the website will have. It adds the sitemap and tells search engines the full address of each page.
+- Set the [`description`](/docs/reference/configuration#description), so that search results and link previews have a text.
+- Replace `public/favicon.svg` with your own icon.
+
+## Build and check
+
+<Steps>
+
+1. Build the website.
+
+    ```sh title="Package mode"
+    npm run docs:build
+    ```
+
+    ```sh title="Source mode"
+    npm run build
+    ```
+
+2. Open the result on your computer, at `http://localhost:4321`.
+
+    ```sh title="Package mode"
+    npm run docs:preview
+    ```
+
+    ```sh title="Source mode"
+    npm run preview
+    ```
+
+</Steps>
+
+The build stops when something is wrong, such as a page without a title or an unknown icon. The message names the file or the option.
+
+The result is in `docs/dist` in package mode, and in the `dist` folder next to the config file in source mode:
+
+| File | What it is |
+| --- | --- |
+| `index.html` and folders with one | Your pages |
+| `404.html` | The page for wrong addresses. Many hosts use it by themselves |
+| `sitemap-index.xml` | The list of pages for search engines, if you set `site` |
+| `docs/….md` | Each documentation page as Markdown, for the copy button |
+| Everything from `public` | Your images and other files, unchanged |
+
+You don't need to keep `dist` in Git. The setup command adds it to `.gitignore`.
+
+## Upload the folder
+
+This is the quickest way, and it works in both modes. Repeat it after each change.
+
+- [Netlify Drop](https://docs.netlify.com/start/get-started-with-drop/): drag the `dist` folder onto the page.
+- [Cloudflare Pages](https://developers.cloudflare.com/pages/get-started/direct-upload/): upload the `dist` folder as a new project.
+- Your own server: copy what is in `dist` to the folder that the server shows.
+
+## Let the host build it
+
+Most hosts can watch your repository and publish each change. They ask for these settings:
+
+| Setting | Package mode | Source mode |
+| --- | --- | --- |
+| Build command | `npm run docs:build` | `npm run build` |
+| Output folder | `docs/dist` | `dist` |
+| Node.js version | 22.23.4 or newer | 22.23.4 or newer |
+
+If the source code is in a folder of a larger project, such as `docs`, set that folder as the root folder of the website at the host.
+
+## GitHub Pages
+
+The website has to be at the top of its address, and most websites on GitHub Pages are in a folder. These work:
+
+- A repository named `your-name.github.io`, which gets that address.
+- [Your own domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages).
+
+An address such as `your-name.github.io/project` doesn't work, because the links and styles would lead to the wrong place.
+
+If you publish from a branch, add an empty file named `.nojekyll` to `public`. Without it, GitHub leaves out the styles, because their folder starts with an underscore.
+
+## Tell search engines more
+
+Files in `public` are copied as they are, so you can add a `robots.txt` that leads to the sitemap:
+
+```text title="public/robots.txt"
+User-agent: *
+Allow: /
+Sitemap: https://stargazer.example.com/sitemap-index.xml
+```
+
+The sitemap has the stable version of the documentation, and leaves out pages with [`hidden`](/docs/reference/page-options#other-pages).

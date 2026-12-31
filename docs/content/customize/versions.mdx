@@ -4,9 +4,12 @@ description: Split a large documentation into sections, and keep a copy for each
 icon: layer-diagonal
 ---
 
+import SidebarExample from "../../components/SidebarExample.astro";
+import VersionsExample from "../../components/VersionsExample.astro";
+
 Both are optional. With one section and no versions, the sidebar shows only your pages and their groups. You need no `docs` in the config file for that.
 
-This website uses both. Its sections and its version picker are in the sidebar, and they come from [its config file](https://github.com/HYP3R00T/CelestialDocs/blob/main/celestialdocs.config.ts) and [its content folder](https://github.com/HYP3R00T/CelestialDocs/tree/main/content).
+This website uses both. Its sections and its version picker are in the sidebar, and they come from [its config file](https://github.com/HYP3R00T/CelestialDocs/blob/main/docs/celestialdocs.config.ts) and [its content folder](https://github.com/HYP3R00T/CelestialDocs/tree/main/docs/content).
 
 ## Add a section
 
@@ -20,12 +23,20 @@ docs: [
 		hint: "Learn the basics",
 	},
 	{
-		label: "Tutorials",
-		icon: "hat-graduation",
-		folder: "tutorials",
+		label: "Reference",
+		icon: "code-block",
+		folder: "reference",
 	},
 ],
 ```
+
+<SidebarExample
+	label="A sidebar with the sections Docs and Reference. Docs is open, with the page Welcome and the group Guides."
+	docs={[
+		{ label: "Docs", icon: "book", hint: "Learn the basics" },
+		{ label: "Reference", icon: "code-block", folder: "reference" },
+	]}
+/>
 
 `folder` is the folder in `content` with the pages of the section, and each folder in it is a group. The section without a `folder` takes every page that is left. To change what a section shows, [give it `groups`](/docs/writing/pages#change-the-sidebar).
 
@@ -48,6 +59,8 @@ versions/
   v1.9/
     index.mdx
     install.mdx
+  v1.8/
+    index.mdx
 ```
 
 List the versions in the config file, newest first.
@@ -57,18 +70,14 @@ versions: [
 	{ label: "v2.1", status: "upcoming", folder: "next" },
 	{ label: "v2.0", status: "stable", released: "2026-12-11" },
 	{ label: "v1.9", released: "2026-11-20" },
+	{ label: "v1.8", status: "archived", released: "2026-08-03" },
 ],
 changelog: "/docs/changelog",
 ```
 
-| Option | Purpose |
-| --- | --- |
-| `label` | Name in the picker. Required |
-| `status` | `stable` for the version in `content`, `upcoming` for one that isn't released, `archived` for one that is no longer maintained. Leave it out for earlier versions that still are |
-| `branch` | Branch in your `github` repository that has the code of an archived version |
-| `folder` | Folder in `versions`, and the name in the address. The default is `label` |
-| `released` | Release date. Earlier versions are grouped by month |
-| `docs` | Sections of this version, if they differ from the stable ones |
+<VersionsExample />
+
+Only `label` is required. A version without a `status` is an earlier one that you still maintain. The reference explains [every option and status](/docs/reference/configuration#versions).
 
 A version without its own `docs` uses the sections of the stable version, filled with its own pages. What the config names and this version doesn't have is left out.
 

@@ -18,7 +18,23 @@ Use a callout for something the reader should not miss.
 <Callout type="tip" title="Save time">A tip suggests a better way.</Callout>
 ```
 
-`type` is `note`, `tip` or `warning`. `title` is optional.
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `type` | `note`, `tip` or `warning` | `note` |
+| `title` | Text above the callout | Left out |
+
+What is between the tags can be Markdown too. Leave an empty line after the opening tag and before the closing one:
+
+```mdx
+<Callout type="warning" title="Before you update">
+
+Make a copy of these:
+
+- `content`
+- `celestialdocs.config.ts`
+
+</Callout>
+```
 
 ## Steps
 
@@ -42,7 +58,7 @@ Wrap a numbered list to show it as a sequence.
 </Steps>
 ```
 
-Keep the empty lines, so that the list is read as Markdown.
+Keep the empty lines, so that the list is read as Markdown. To put code or a second paragraph in a step, indent it by four spaces.
 
 ## Cards
 
@@ -64,6 +80,16 @@ Use cards to send the reader to other pages.
 	</Card>
 </CardGrid>
 ```
+
+Two cards fit beside each other, and they are below each other on a phone. Each `Card` takes:
+
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `title` | Text | **Required** |
+| `href` | The address that the card leads to | **Required** |
+| `icon` | Any [icon](/docs/components/basics/icon) | Left out |
+
+What is between the tags is the text below the title.
 
 ## Previews
 
@@ -102,5 +128,28 @@ import { Actions, Button, Hero, Title } from "celestialdocs/components";
 - Write the block as if it were your home page. In package mode, a component of yours is at `./components/Name.astro`. In source mode, it is at `../components/Name.astro`.
 - [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup.
 - The preview has the width of a computer screen, scaled down to fit. Links lead nowhere.
-- For a single component, such as a button, write `preview small`. It shows the component close to its real size, with space around it.
-- The height is measured in the browser, so the page can move a little while it loads. To prevent that, add the height in pixels, such as `preview height=600`.
+
+These go after `preview`, in any order:
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `small` | Shows a single component, such as a button, close to its real size, with space around it | The width of a computer screen |
+| `height=600` | Sets the height in pixels, so the page doesn't move while it loads | Measured in the browser |
+| `title="A button"` | Names the preview for screen readers | The heading above it |
+
+## Your own components
+
+Import a component at the top of the page, below the lines with the title. The path starts at the page, so from `content/guides` it is `../../components`.
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+---
+
+import Price from "../../components/Price.astro";
+
+<Price />
+```
+
+The home page [blocks](/docs/components) work the same way, with `import { Button } from "celestialdocs/components";`. In your [other pages](/docs/customize/landing-page#other-pages), the ones in MDX need no import for the blocks.

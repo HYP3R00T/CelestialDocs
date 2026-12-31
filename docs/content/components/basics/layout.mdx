@@ -97,3 +97,23 @@ import { Section, SectionColumn, SectionColumns, Text, Title } from "celestialdo
 	</SectionColumns>
 </Section>
 ```
+
+In a hero, the columns are often the text and a picture:
+
+```astro preview height=340
+---
+import { Hero, HeroColumn, HeroColumns, HeroPicture, Text, Title } from "celestialdocs/components";
+---
+
+<Hero align="left">
+	<HeroColumns>
+		<HeroColumn>
+			<Title>Look up tonight.</Title>
+			<Text>Give it a place, and it finds the next good night.</Text>
+		</HeroColumn>
+		<HeroPicture visual={{ type: "terminal", command: "stargazer Reykjavik", lines: [{ text: "January 8", detail: "clear" }] }} />
+	</HeroColumns>
+</Hero>
+```
+
+The columns have no options.

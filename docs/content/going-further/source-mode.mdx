@@ -1,0 +1,68 @@
+---
+title: Source mode
+description: Where the code of the website is, and how to change it.
+icon: code
+order: 2
+---
+
+In source mode, the full code of the website is in your project. You can change anything, and you look after it yourself. [Choose a mode](/docs/quickstart#choose-a-mode) compares it with package mode.
+
+## Start with source mode
+
+<Callout title="Early version">
+	CelestialDocs is not on npm yet, so `npm create celestialdocs` does not work today. For now, [use it from the repository](/docs/quickstart#use-it-from-the-repository) and choose source mode.
+</Callout>
+
+```sh
+npm create celestialdocs@latest my-project -- --mode source
+```
+
+The project has its own `package.json`, with these scripts:
+
+| Script | Result |
+| --- | --- |
+| `npm run dev` | Starts a server that updates as you edit |
+| `npm run build` | Writes the finished website to `dist` |
+| `npm run preview` | Shows the finished website on your computer |
+| `npm run typecheck` | Looks for mistakes in the code and in your config file |
+
+## What stays the same
+
+The config file, `content`, `versions` and `public` work as in package mode, and so does everything in these docs about them. These are in another place:
+
+| | Package mode | Source mode |
+| --- | --- | --- |
+| Home page | `index.astro` | `src/pages/index.astro` |
+| Other pages | `pages` | `src/pages` |
+| Your own components | `components` | `src/components` |
+| Blocks are imported from | `celestialdocs/components` | `../components/index.ts` |
+| `defineConfig` is imported from | `celestialdocs/config` | `./lib/define-config.js` |
+
+When you copy an example from these docs, change the import as in the last two lines.
+
+## Find what you want to change
+
+| To change | Folder | Open |
+| --- | --- | --- |
+| The header | `src/components` | `Header.astro` |
+| The footer | `src/components` | `Footer.astro` |
+| The phone menu of the home page | `src/components` | `HomeMenu.astro` |
+| The search | `src/components` | `Search.astro` |
+| A home page block | `src/components` | The folder with its name, such as `hero` |
+| Callouts, cards and steps | `src/components/mdx` | The file with its name |
+| The sidebar and the version picker | `src/components/docs` | `Sidebar.astro` and `VersionPicker.astro` |
+| The layout of a documentation page | `src/layouts` | `Docs.astro` |
+| The page for wrong addresses | `src/pages` | A new file, `404.astro` |
+| Text, tables and code blocks in a page | `src/styles` | `prose.css` |
+| The styles of the blocks | `src/styles` | `blocks.css` and `hero.css` |
+| The fonts | `src/styles` | `global.css` |
+| The included themes | `lib` | `palettes.js` |
+| The options in the config file | `lib` | `types.ts` and `load-config.js` |
+
+For colors, use [the config file](/docs/customize/theme#your-own-colors) first. It also keeps the text readable.
+
+The website is an ordinary [Astro](https://docs.astro.build) project with [Tailwind CSS](https://tailwindcss.com/docs), so their guides apply. You can add other Astro integrations in `astro.config.mjs`.
+
+## Updates
+
+New versions of CelestialDocs don't reach your code by themselves. To take over a change, compare your files with [those in the repository](https://github.com/HYP3R00T/CelestialDocs/tree/main/packages/celestialdocs) and copy what you want. The packages that the website uses, such as Astro, update like in any other project.

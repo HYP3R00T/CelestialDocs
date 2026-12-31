@@ -19,7 +19,20 @@ import { Hero, HeroBackground, Title } from "celestialdocs/components";
 
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
-| `type` | `moon` or `dots` | **Required**, without your own | Behind the hero |
+| `type` | `moon` or `dots` | **Required**, without your own | The lit edge of a moon, or a field of dots |
+
+This is `dots`:
+
+```astro preview height=327
+---
+import { Hero, HeroBackground, Title } from "celestialdocs/components";
+---
+
+<Hero>
+	<HeroBackground type="dots" />
+	<Title>Forecasts for clear skies.</Title>
+</Hero>
+```
 
 For your own background, put an image between the tags. It fills the hero and is faded, so the text stays readable.
 
@@ -40,4 +53,4 @@ import { Cta, CtaBackground, Title } from "celestialdocs/components";
 </Cta>
 ```
 
-`CtaBackground` is a field of dots, or what you put between the tags.
+`CtaBackground` is a field of dots, or what you put between the tags. It has no options.

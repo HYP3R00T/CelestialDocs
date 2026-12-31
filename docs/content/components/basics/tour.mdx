@@ -30,7 +30,13 @@ Open the preview at full size and scroll to see the picture change. On a phone, 
 | Component | What it is |
 | --- | --- |
 | `Tour` | Goes around everything that scrolls past the picture. A heading inside it is beside the picture too |
-| `TourChapter` | One chapter. They are numbered in order. `name` is one word above the title and the picture, and is required |
+| `TourChapter` | One chapter. They are numbered in order |
 | `Title` | The heading of the chapter |
 | `Text` | One or two sentences |
-| `TourPicture` | The [picture](/docs/components/basics/picture) while the chapter is on screen |
+| `TourPicture` | The [picture](/docs/components/basics/picture) while the chapter is on screen. It takes a `visual`, or your own HTML between the tags |
+
+`TourChapter` has one option:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `name` | One word | **Required** | Above the title and the picture |

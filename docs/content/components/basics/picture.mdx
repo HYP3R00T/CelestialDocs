@@ -4,9 +4,13 @@ description: Pictures made from text, which follow the theme and stay sharp.
 icon: color
 ---
 
-A picture is drawn from a few words that you write, so there is no image to make or update.
+A picture is drawn from a few words that you write, so there is no image to make or update. You choose one of seven kinds with `type`.
 
-```astro preview small height=167
+## Terminal
+
+A command and its output.
+
+```astro preview small height=192
 ---
 import { Visual } from "celestialdocs/components";
 ---
@@ -17,33 +21,182 @@ import { Visual } from "celestialdocs/components";
 			type: "terminal",
 			command: "stargazer Reykjavik",
 			lines: [
-				{ text: "Jan 8", detail: "clear" },
-				{ text: "Jan 9", detail: "clear after 00:00" },
+				{ text: "January 8", detail: "clear" },
+				{ text: "21:40 to 04:15", detail: "no moon", depth: 1 },
+				{ text: "January 9", detail: "clear after 00:00" },
 			],
 		}}
 	/>
 </div>
 ```
 
-## Kinds of pictures
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `command` | Text, without the `$` | **Required** | The first line |
+| `lines` | A list of `{ text, detail, depth }` | **Required** | The output. `detail` is softer text after it, and `depth` moves the line to the right, such as `1` or `2`. Both can be left out |
 
-| `type` | Shows | Fields |
-| --- | --- | --- |
-| `terminal` | A command and its output | `command`, `lines` as a list of `{ text, detail, depth }` |
-| `code` | Highlighted code | `language`, `code`, `file` |
-| `flow` | A list that gets ticked off | `from`, `steps` as a list of `{ name, detail }`, `result` |
-| `table` | Names and values | `rows` as a list of `{ key, value }`, `message` |
-| `search` | A search box with results | `query`, `results` as a list of `{ title, detail }` |
-| `page` | A small page with a sidebar | `sidebar`, `current`, `text`, `command`, `bothThemes` |
-| `image` | An image file | `src`, `alt` |
+## Code
 
-For `image`, `src` is a path in `public`, such as `/screenshot.png`, or an image that you import.
+```astro preview small height=231
+---
+import { Visual } from "celestialdocs/components";
+
+const code = `const night = await nextClearNight({
+	place: "Reykjavik",
+});`;
+---
+
+<div class="mx-auto max-w-xl">
+	<Visual visual={{ type: "code", file: "tonight.ts", language: "ts", code }} />
+</div>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `code` | The code, as one text | **Required** | The code in color |
+| `language` | A [language](https://shiki.style/languages), such as `ts` or `python` | **Required** | How the code is colored |
+| `file` | A file name | Left out | Above the code |
+
+## Flow
+
+A list that gets ticked off.
+
+```astro preview small height=277
+---
+import { Visual } from "celestialdocs/components";
+---
+
+<div class="mx-auto max-w-xl">
+	<Visual
+		visual={{
+			type: "flow",
+			from: "Reykjavik",
+			steps: [
+				{ name: "clouds", detail: "none after 21:00" },
+				{ name: "moon", detail: "below the horizon" },
+				{ name: "humidity", detail: "62%" },
+			],
+			result: "Tonight is a good night.",
+		}}
+	/>
+</div>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `from` | Text | **Required** | What it starts with, above the list |
+| `steps` | A list of `{ name, detail }` | **Required** | The lines with a check mark. `detail` is at the right |
+| `result` | A sentence | **Required** | Below the list |
+
+## Table
+
+Names and values.
+
+```astro preview small height=222
+---
+import { Visual } from "celestialdocs/components";
+---
+
+<div class="mx-auto max-w-xl">
+	<Visual
+		visual={{
+			type: "table",
+			rows: [
+				{ key: "Date", value: "January 8" },
+				{ key: "Clear", value: "21:40 to 04:15" },
+			],
+			message: "The best night of the week.",
+		}}
+	/>
+</div>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `rows` | A list of `{ key, value }` | **Required** | One line for each. Keep `key` to a word or two |
+| `message` | A sentence | Left out | In a bubble below the table |
+
+## Search
+
+A search box with results.
+
+```astro preview small height=265
+---
+import { Visual } from "celestialdocs/components";
+---
+
+<Visual
+	visual={{
+		type: "search",
+		query: "clear sky",
+		results: [
+			{ title: "Find a dark night", detail: "Clouds, moonlight and humidity in one answer." },
+			{ title: "Alerts", detail: "A message one hour before the sky clears." },
+		],
+	}}
+/>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `query` | Text | **Required** | The words in the search box |
+| `results` | A list of `{ title, detail }` | **Required** | The results. The first one is highlighted |
+
+## Page
+
+A small page with a sidebar.
+
+```astro preview small height=384
+---
+import { Visual } from "celestialdocs/components";
+---
+
+<div class="mx-auto max-w-xl">
+	<Visual
+		visual={{
+			type: "page",
+			sidebar: ["Tonight", "This week", "Places", "Alerts"],
+			current: 0,
+			text: "Clear from 21:40 until 04:15.",
+			command: "stargazer Reykjavik",
+			bothThemes: true,
+		}}
+	/>
+</div>
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `sidebar` | A list of names | **Required** | The sidebar |
+| `current` | A number, starting at `0` | **Required** | The name in `sidebar` that is open. It's also the title of the page |
+| `text` | A sentence | **Required** | Below the title |
+| `command` | Text, without the `$` | Left out | In a box below the text |
+| `bothThemes` | `true` or `false` | `false` | One half in your light theme and the other in your dark one |
+
+## Image
+
+An image file, such as a screenshot.
+
+```astro
+<Visual visual={{ type: "image", src: "/screenshot.png", alt: "The app with a list of clear nights" }} />
+```
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `src` | A path in `public`, or an image that you import | **Required** | The image. It fills its frame, and what doesn't fit is cut off at the right and the bottom |
+| `alt` | Text | **Required** | Nothing to see. It describes the image for people who can't see it |
 
 ## In a frame
 
-These put a frame around the picture. They take the same `visual`, or your own HTML between the tags.
+`Visual` has no frame, so it fits anywhere. These put a frame around the same `visual`:
 
-```astro preview small height=336
+| Component | Where it goes |
+| --- | --- |
+| `HeroPicture` | In a [hero](/docs/components/presets/hero) |
+| `FeaturePicture` | In a [feature](/docs/components/basics/features) |
+| `TourPicture` | In a [chapter of a tour](/docs/components/basics/tour) |
+
+```astro preview small height=275
 ---
 import { HeroPicture } from "celestialdocs/components";
 ---
@@ -55,20 +208,18 @@ import { HeroPicture } from "celestialdocs/components";
 			{ key: "Date", value: "January 8" },
 			{ key: "Clear", value: "21:40 to 04:15" },
 		],
-		message: "The best night of the week.",
 	}}
 />
 ```
 
-| Component | What it is |
-| --- | --- |
-| `Visual` | A picture without a frame, for any place |
-| `HeroPicture` | In a hero. With `moon`, there is a moon behind a picture beside text |
-| `FeaturePicture` | In a [feature](/docs/components/basics/features) |
-| `TourPicture` | In a [tour](/docs/components/basics/tour) |
-
-For an image of your own, put it between the tags:
+In place of `visual`, you can put your own HTML between the tags:
 
 ```astro
-<HeroPicture><img src="/screenshot.png" alt="The app with a project open" /></HeroPicture>
+<HeroPicture><video src="/tour.mp4" autoplay muted loop playsinline /></HeroPicture>
 ```
+
+`HeroPicture` has one more option:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `moon` | Nothing: write `moon` to turn it on | Off | A moon behind the picture. It suits a picture [beside text](/docs/components/presets/hero#beside-a-picture) |
