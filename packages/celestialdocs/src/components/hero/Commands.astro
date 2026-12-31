@@ -27,7 +27,7 @@ const id = uniqueId(Astro.request, "commands");
 
 	{
 		commands.map(({ variants, note, link }, index) => (
-			<div role="tabpanel" id={`${id}-command-panel-${index}`} aria-labelledby={`${id}-command-${index}`} hidden={index !== 0} class="swap text-left">
+			<div role="tabpanel" id={`${id}-command-panel-${index}`} aria-labelledby={`${id}-command-${index}`} hidden={index !== 0} class="text-left">
 				<div data-tabs class="overflow-hidden rounded-2xl border bg-raised shadow-panel">
 					<div class="flex items-center border-b bg-hover px-2.5 py-2">
 						<div role="tablist" aria-label="Package manager" class="flex gap-1">
