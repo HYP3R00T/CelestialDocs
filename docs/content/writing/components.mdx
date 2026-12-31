@@ -2,7 +2,12 @@
 title: Page components
 description: Callouts, steps, cards and previews that work in every MDX page without an import.
 icon: puzzle-piece
+order: 4
 ---
+
+Page components do what plain text can't: they make a warning stand out, turn a list into steps, or lead people to another page. There are four of them, and code blocks can also have a preview.
+
+They work in every `.mdx` page, in the documentation and in your [other pages](/docs/customize/other-pages). You don't import them. In `.md` files and in `index.astro` they don't work, and [this overview](/docs/writing/markdown-and-mdx#which-components-go-where) explains why.
 
 ## Callout
 
@@ -139,7 +144,19 @@ These go after `preview`, in any order:
 
 ## Your own components
 
-Import a component at the top of the page, below the lines with the title. The path starts at the page, so from `content/guides` it is `../../components`.
+When none of these fit, make your own. A component is an `.astro` file with some HTML, and it can take values from the page. Put it in a `components` folder next to the config file:
+
+```astro title="components/Price.astro"
+---
+const { amount } = Astro.props;
+---
+
+<p class="rounded-xl border bg-raised p-4">
+	It costs <strong class="text-accent">{amount}</strong> a month.
+</p>
+```
+
+Import it at the top of the page, below the lines with the title. The path starts at the page, so from `content/guides` it is `../../components`. In source mode, components are in `src/components`, so it is `../../src/components`.
 
 ```mdx title="content/guides/install.mdx"
 ---
@@ -149,7 +166,7 @@ description: Get Stargazer on your computer.
 
 import Price from "../../components/Price.astro";
 
-<Price />
+<Price amount="$5" />
 ```
 
-The home page [blocks](/docs/components) work the same way, with `import { Button } from "celestialdocs/components";`. In your [other pages](/docs/customize/landing-page#other-pages), the ones in MDX need no import for the blocks.
+The home page [blocks](/docs/components) work the same way, with `import { Button } from "celestialdocs/components";`. In your [other pages](/docs/customize/other-pages), the ones in MDX need no import for the blocks.

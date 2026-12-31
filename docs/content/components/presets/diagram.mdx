@@ -5,7 +5,7 @@ icon: board
 order: 6
 ---
 
-Copy this into your home page and change it. To swap the sides, move `Diagram` above `SectionColumn`.
+Some projects are hard to show because they work in between other things. This section draws what yours connects, and explains it beside the drawing. It suits an integration, a tool that combines sources, or anything that works with many others.
 
 ```astro preview height=820
 ---
@@ -33,6 +33,21 @@ import { Diagram, DiagramCenter, DiagramNode, Section, SectionColumn, SectionCol
 	</SectionColumns>
 </Section>
 ```
+
+## Change it
+
+- **Swap the sides** by moving `Diagram` above `SectionColumn`.
+- **Change the parts** by editing the `DiagramNode` lines. Six to eight fit best.
+- **Put your name in the center.** The logo above it comes from your config file.
+- **Make the text short.** Two or three paragraphs are as tall as the drawing.
+
+Plain `<p>` tags are enough for the text. In a section, they get the right size and color by themselves, and `<strong>` makes one of them stand out.
+
+If you have a list and not a text, put a `Text` and some [buttons](/docs/components/basics/button) in the column, and let the drawing speak.
+
+## Where it goes
+
+Use it after the [features](/docs/components/presets/features), to explain how they are possible.
 
 ## Made from
 

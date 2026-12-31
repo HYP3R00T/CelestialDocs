@@ -5,11 +5,16 @@ icon: text-bullet-list-square
 order: 3
 ---
 
-Copy one of these into your home page and change it.
+Numbers give people a quick reason to trust what the rest of the page says. They work well after the [hero](/docs/components/presets/hero) or after the [features](/docs/components/presets/features). Whole numbers count up when they come on screen.
+
+| Version | Choose it when |
+| --- | --- |
+| [Grid](#grid) | You have three or six, or the page needs something solid between texts |
+| [Row](#row) | You have two to four, and want them larger and lighter |
 
 ## Grid
 
-A frame with a cell for each number. Three or six fill it.
+A frame with a cell for each number.
 
 ```astro preview height=600
 ---
@@ -39,9 +44,11 @@ import { Section, SectionEyebrow, Stat, StatLabel, StatsGrid, StatValue, Text, T
 </Section>
 ```
 
+To add a number, copy a `Stat` with everything inside.
+
 ## Row
 
-The numbers side by side, without a frame. It suits two to four.
+The numbers side by side, without a frame.
 
 ```astro preview height=560
 ---
@@ -70,6 +77,21 @@ import { Section, SectionEyebrow, Stat, StatLabel, StatsRow, StatValue, Text, Ti
 	</StatsRow>
 </Section>
 ```
+
+## Change it
+
+The number can also be a word, and the small text below it is optional:
+
+```astro
+<Stat>
+	<StatValue>Free</StatValue>
+	<StatLabel>For everyone</StatLabel>
+</Stat>
+```
+
+To show the numbers right below the hero without a heading, delete `SectionEyebrow` and `Title`.
+
+Only use numbers that you can keep true. Old ones are worse than none, and a number that changes every week is work.
 
 ## Made from
 

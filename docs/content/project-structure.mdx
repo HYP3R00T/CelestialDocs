@@ -4,6 +4,8 @@ description: What each file in a project is for, and where the code of the websi
 icon: folder
 ---
 
+A project has two parts: your files, and the code of the website. In package mode you only see the first. In source mode you have both. This page explains what each file is for, so that you know where to look and what you can leave alone.
+
 ## Your files
 
 ```text title="A project in package mode"
@@ -16,6 +18,7 @@ docs/
     index.mdx
     quickstart.mdx
   public/
+    images/
     logo.svg
     favicon.svg
 ```
@@ -26,11 +29,11 @@ The paths below start in the folder of the website, which is `docs` here.
 | --- | --- |
 | `celestialdocs.config.ts` | Name, navigation, sidebar, colors and other settings |
 | `content` | Documentation pages, as Markdown or MDX. The sidebar follows its folders |
-| `versions` | Pages of other versions, if you have any. See [Sections and versions](/docs/customize/versions) |
+| `versions` | Pages of other versions, if you have any. See [Sections and versions](/docs/organize/versions) |
 | `index.astro` | Your [home page](/docs/customize/landing-page) |
-| `pages` | [Other pages](/docs/customize/landing-page#other-pages), if you have any |
+| `pages` | [Other pages](/docs/customize/other-pages), if you have any |
 | `components` | Your own components for those pages, if you have any |
-| `public` | Files served as they are, such as images and the logo. `public/logo.svg` has the address `/logo.svg` |
+| `public` | Files served as they are, such as the logo. Keep pictures in `public/images`: `public/images/settings.png` has the address `/images/settings.png` |
 | `tsconfig.json` | Helps your editor check and complete your files |
 
 These appear when you use the website. You don't edit them, and the setup command keeps them out of Git:
@@ -41,11 +44,11 @@ These appear when you use the website. You don't edit them, and the setup comman
 | `.astro` | Saved work that makes the next start faster |
 | `dist` | The finished website, after a [build](/docs/going-further/deploy) |
 
-In source mode, your home page, other pages and components are in `src` instead.
+In source mode, your home page and your components are in `src`, and there is no `docs` folder unless you chose one. [Between the two modes](/docs/start/both-modes#paths-and-imports) has both paths beside each other.
 
 ## The website
 
-The code of the website is the same in both modes. In package mode, it stays in the `celestialdocs` package. In source mode, it is in your project, and [Source mode](/docs/going-further/source-mode) shows where to change what.
+The code of the website is the same in both modes. In package mode, it stays in the `celestialdocs` package. In source mode, it is in your project, and [Change the code](/docs/going-further/source-mode) shows where to change what.
 
 | Path | Purpose |
 | --- | --- |
@@ -53,22 +56,3 @@ The code of the website is the same in both modes. In package mode, it stays in 
 | `lib` | Reads your config file and connects it to Astro |
 | `bin` | The `celestialdocs` command. Package mode only |
 | `astro.config.mjs` | Settings for Astro. Source mode only |
-
-## Add your own pages
-
-In package mode, [add them to `pages`](/docs/customize/landing-page#other-pages). In source mode, each file in `src/pages` is a page. `src/pages/contact.astro` has the address `/contact`:
-
-```astro title="src/pages/contact.astro"
----
-import { Page, Section, Text, Title } from "../components/index.ts";
----
-
-<Page title="Contact">
-	<Section>
-		<Title>Write to us.</Title>
-		<Text>We read every message.</Text>
-	</Section>
-</Page>
-```
-
-The [Astro documentation](https://docs.astro.build/en/basics/astro-pages/) explains pages in full.

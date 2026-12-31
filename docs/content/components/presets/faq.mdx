@@ -5,11 +5,16 @@ icon: book
 order: 7
 ---
 
-Copy one of these into your home page and change it.
+Near the end of the page, visitors think about what could speak against your project. Answer that here, before the [closing line](/docs/components/presets/cta) asks them to start.
+
+| Version | Choose it when |
+| --- | --- |
+| [List](#list) | The answers are longer, or there are more than six |
+| [Columns](#columns) | The answers are short, and everyone should see them |
 
 ## List
 
-The questions at the right of the heading. It suits longer answers, because each one opens on a click.
+The questions at the right of the heading. Each one opens on a click.
 
 ```astro preview height=560
 ---
@@ -33,9 +38,11 @@ import { Faq, FaqList, Section, SectionColumn, SectionColumns, SectionEyebrow, T
 </Section>
 ```
 
+For questions over the full width, delete `SectionColumns` and `SectionColumn`, and keep what is inside.
+
 ## Columns
 
-All answers are visible, which suits short ones.
+All answers are visible.
 
 ```astro preview height=660
 ---
@@ -54,6 +61,13 @@ import { Faq, FaqColumns, Section, SectionEyebrow, Text, Title } from "celestial
 	</FaqColumns>
 </Section>
 ```
+
+## Choose the questions
+
+- Use the ones that people really ask, in their words.
+- Begin with those that stop people from starting, such as the price, the license or what it runs on.
+- Answer in the first word if you can: "Yes", "No", "Fourteen days".
+- Link to the documentation for the details.
 
 ## Made from
 

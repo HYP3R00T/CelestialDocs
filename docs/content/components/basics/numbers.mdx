@@ -2,7 +2,10 @@
 title: Number
 description: A large number and what it counts.
 icon: text-bullet-list-square
+order: 10
 ---
+
+A number says in a second what takes a paragraph to explain: how fast, how small, how many. Use the ones that a visitor can compare with something, and leave out those that only sound large.
 
 ```astro preview small height=202
 ---
@@ -18,14 +21,20 @@ import { Stat, StatLabel, StatsRow, StatValue, Text } from "celestialdocs/compon
 </StatsRow>
 ```
 
-Whole numbers count up when they come on screen. The numbers go inside one of these:
+## Side by side or in a frame
+
+The numbers go inside one of these:
 
 | Component | What it is |
 | --- | --- |
 | `StatsRow` | The numbers side by side |
 | `StatsGrid` | A frame with three cells in a row |
 
-And these go inside each `Stat`:
+Use the row for two to four numbers, and the grid for three or six. On a phone, the grid has two cells in a row.
+
+## The parts of a number
+
+These go inside each `Stat`:
 
 | Component | What it is |
 | --- | --- |
@@ -38,3 +47,24 @@ And these go inside each `Stat`:
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
 | `unit` | A short word, such as `days` | Left out | At the right of the number |
+
+## Numbers that count up
+
+A whole number, such as `14`, counts up from zero when it comes on screen. Anything else stays as you write it, such as `99.9`, `1,200` or `Free`. For visitors who ask their system for less motion, nothing counts.
+
+## Say where they come from
+
+Below the numbers, a `SectionNote` is a good place for the source or the date:
+
+```astro
+<Section>
+	<Title>Small and quick.</Title>
+	<StatsRow>
+		<Stat><StatValue unit="ms">40</StatValue><StatLabel>For one answer</StatLabel></Stat>
+		<Stat><StatValue>Free</StatValue><StatLabel>For everyone</StatLabel></Stat>
+	</StatsRow>
+	<SectionNote>Measured on a laptop in January 2027.</SectionNote>
+</Section>
+```
+
+The [numbers presets](/docs/components/presets/stats) show both looks in a finished section.

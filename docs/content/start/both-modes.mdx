@@ -1,0 +1,130 @@
+---
+title: Between the two modes
+description: Do the same task in package mode and in source mode, use any example from these docs, and move from one mode to the other.
+icon: arrow-swap
+order: 3
+---
+
+Most of these docs apply to both modes without a change. Your text, your config file, your images and your versions work exactly the same. What differs is where a few files are, how the commands are called, and how far you can go.
+
+The examples are written for package mode. If you use source mode, this page shows how to translate them.
+
+## Run, build and check
+
+**In package mode**, the website is in the `docs` folder and the scripts are in the `package.json` of your project. They start with `docs:`, so that they don't get in the way of your own. Run them in the folder of your project.
+
+```sh
+npm run docs:dev
+npm run docs:build
+npm run docs:preview
+```
+
+The finished website is in `docs/dist`.
+
+**In source mode**, the website has its own `package.json`, so the names are shorter. Run them in the folder of the website.
+
+```sh
+npm run dev
+npm run build
+npm run preview
+npm run typecheck
+```
+
+The finished website is in `dist`. `typecheck` only exists here, because only here you have code to check.
+
+## Write a page
+
+This is the same in both modes. Create an `.mdx` file in `content`. In package mode, that folder is `docs/content`. In source mode, it is `content` at the top of the website.
+
+## Change the home page
+
+**In package mode**, open `docs/index.astro`. The blocks come from the package:
+
+```astro title="docs/index.astro"
+---
+import { Hero, Page, Text, Title } from "celestialdocs/components";
+---
+```
+
+**In source mode**, open `src/pages/index.astro`. The blocks are files in your project, so they come from there:
+
+```astro title="src/pages/index.astro"
+---
+import { Hero, Page, Text, Title } from "../components/index.ts";
+---
+```
+
+Everything below these lines is the same. To use an example from these docs in source mode, replace `celestialdocs/components` with `../components/index.ts` and leave the rest.
+
+## Make a component of your own
+
+**In package mode**, create a `components` folder next to the config file. A home page imports from `./components/Price.astro`.
+
+**In source mode**, put it in `src/components`, beside the ones that are there. A home page imports from `../components/Price.astro`.
+
+The component itself is the same file.
+
+## Change how something looks
+
+**In package mode**, you have three tools. The [theme](/docs/customize/theme) changes the colors everywhere. A `class` on a block [changes that one block](/docs/components/basics/colors#change-how-a-component-looks). And your own HTML and components can look any way that you like.
+
+**In source mode**, you have the same three, and should try them first. When they aren't enough, open the file of the component and change it. The change then applies wherever the component is used.
+
+For example, to make every callout square: in package mode this isn't possible, because callouts have no option for it. In source mode, remove `rounded-xl` in `src/components/mdx/Callout.astro`.
+
+## Get improvements
+
+**In package mode**, you update the package. **In source mode**, you copy the changes that you want. [Update](/docs/going-further/update) has the steps for both.
+
+## Paths and imports
+
+This is everything above in short, for looking up later.
+
+| | Package mode | Source mode |
+| --- | --- | --- |
+| Config file | `docs/celestialdocs.config.ts` | `celestialdocs.config.ts` |
+| Pages of the documentation | `docs/content` | `content` |
+| Images | `docs/public/images` | `public/images` |
+| Home page | `docs/index.astro` | `src/pages/index.astro` |
+| Other pages in Astro | `docs/pages` | `src/pages` |
+| Other pages in MDX | `docs/pages` | `pages` |
+| Your components | `docs/components` | `src/components` |
+| Import `defineConfig` from | `celestialdocs/config` | `./lib/define-config.js` |
+| Import types, such as `Theme`, from | `celestialdocs/config` | `./lib/types.ts` |
+| Import blocks from | `celestialdocs/components` | `../components/index.ts` |
+
+If you chose another folder than `docs` when you set it up, use that name.
+
+## Move to the other mode
+
+### From package to source
+
+Do this when you want to change something that the config file can't.
+
+<Steps>
+
+1. In the folder of your project, create the source code beside what you have:
+
+    ```sh
+    npm create celestialdocs@latest . -- --mode source --into website
+    ```
+
+2. Replace `website/content` and `website/public` with the ones from `docs`. If you have `docs/versions`, copy that folder too.
+
+3. Copy `docs/celestialdocs.config.ts` over the new one, and change its first line to import from `./lib/define-config.js`.
+
+4. Copy `docs/index.astro` to `website/src/pages/index.astro`, and change its import to `../components/index.ts`. Do the same for other pages, and put your own components in `website/src/components`.
+
+5. Install and start it from its own folder, and compare it with the old website:
+
+    ```sh
+    cd website && npm install && npm run dev
+    ```
+
+6. When everything is there, delete the `docs` folder. In your `package.json`, remove `celestialdocs` and the three scripts that start with `docs:`.
+
+</Steps>
+
+### From source to package
+
+This works the other way around, with `--mode package`. Your pages, images and config file move over. Changes that you made to the code of the website don't, because there is no place for them in package mode. If you changed a lot, stay with source mode.

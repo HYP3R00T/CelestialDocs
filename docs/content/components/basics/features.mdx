@@ -2,7 +2,10 @@
 title: Feature
 description: One thing that your project does, in a card, a row or a grid.
 icon: layer-diagonal
+order: 9
 ---
+
+A feature is one thing that your project does for people, with a title, a sentence or two, and often an icon or a picture. You write each one the same way and choose how they look together with the component around them.
 
 ```astro preview small height=283
 ---
@@ -22,13 +25,21 @@ import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Featur
 </FeatureCards>
 ```
 
-A `Feature` takes the look of what is around it:
+## Choose the look
 
 | Component | What it is |
 | --- | --- |
 | `FeatureCards` | A card for each feature, three in a row |
 | `FeatureRows` | A row for each feature, with a large picture |
 | `FeatureGrid` | Three columns without a frame |
+
+- **Cards** suit three things of equal weight that you can show in a picture.
+- **Rows** suit things that need more explanation. They take the most space.
+- **A grid** suits many small things that a sentence can explain.
+
+To see them with full content, open the [features presets](/docs/components/presets/features). Changing your mind is easy: rename the component around the features, and the parts inside follow. Only the grid works without a `FeatureBody`, so keep it if you may switch.
+
+## The parts of a feature
 
 These go inside a `Feature`, in any order. Leave out the ones you don't need.
 
@@ -41,6 +52,26 @@ These go inside a `Feature`, in any order. Leave out the ones you don't need.
 | `FeatureIcon` | An [icon](/docs/components/basics/icon) in a colored square. It takes a `name` |
 | `FeaturePicture` | A [picture](/docs/components/basics/picture) in a frame. It takes a `visual`, or your own HTML between the tags |
 
+In rows, put `FeaturePicture` before `FeatureBody` to have the picture at the left. Swap them in every other row for a zigzag.
+
+[Buttons](/docs/components/basics/button) fit too, inside `Actions` below the text.
+
+## Make a feature a link
+
+Give the title an `href`. In cards and in a grid, visitors can click anywhere on the feature. In rows, an arrow appears after the title.
+
+```astro
+<FeatureGrid>
+	<Feature>
+		<FeatureIcon name="clock" />
+		<Title href="/docs">A day ahead</Title>
+		<Text>Get a message the evening before.</Text>
+	</Feature>
+</FeatureGrid>
+```
+
+If one feature is a link, make its neighbors links too. Otherwise nobody can tell which ones lead somewhere.
+
 ## Options
 
 | Option | What it takes | Default | On the page |
@@ -49,4 +80,25 @@ These go inside a `Feature`, in any order. Leave out the ones you don't need.
 | `visual` of `FeaturePicture` | A [picture](/docs/components/basics/picture) | **Required**, without your own HTML | The picture |
 | `href` of `Title` | An address | Left out | The title is a link |
 
-The other components have no options. [Features](/docs/components/presets/features) shows a finished example of the cards, the rows and the grid.
+The other components have no options.
+
+## Change how it looks
+
+All of them take a [class](/docs/components/basics/colors#change-how-a-component-looks). This shows two cards in a row in place of three:
+
+```astro
+<FeatureCards class="lg:grid-cols-2">
+	<Feature>
+		<FeatureBody><Title>Forecasts</Title><Text>For any place on Earth.</Text></FeatureBody>
+	</Feature>
+	<Feature>
+		<FeatureBody><Title>Alerts</Title><Text>One hour before the sky clears.</Text></FeatureBody>
+	</Feature>
+</FeatureCards>
+```
+
+And this gives an icon a color of its own:
+
+```astro
+<FeatureIcon name="heart" class="text-red" />
+```

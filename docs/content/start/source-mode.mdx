@@ -1,0 +1,217 @@
+---
+title: Start with source mode
+description: From an empty folder to a website that is online, with its complete code in your project.
+icon: code
+order: 2
+---
+
+In this guide you create a website, write a page, change its colors, edit its code and put it online. It takes about twenty minutes.
+
+In source mode, your project holds everything: your text and settings, and also the code of every layout, component and style. You can write a whole website without touching that code. It is there for the day when you want something that the config file can't do. If you never want to see it, follow [package mode](/docs/start/package-mode) instead.
+
+It helps to know some HTML and CSS for step 7. The rest needs only a text editor and a terminal.
+
+<Callout title="Early version">
+	CelestialDocs is not on npm yet. For now, [set it up from the repository](/docs/quickstart#until-celestialdocs-is-on-npm) in step 2, and come back here for the rest.
+</Callout>
+
+## 1. Check Node.js
+
+CelestialDocs runs on [Node.js](https://nodejs.org), version 22.23.4 or newer. This shows the version that you have:
+
+```sh
+node --version
+```
+
+If the command isn't found, or the number is lower, install the current version from [nodejs.org](https://nodejs.org) first.
+
+## 2. Create the website
+
+Open a terminal in the folder where you keep your projects, and run:
+
+```sh
+npm create celestialdocs@latest
+```
+
+It asks three questions:
+
+- **Which folder is your project in?** Type a name such as `stargazer` for a new project.
+- **How do you want to use CelestialDocs?** Choose **Source**.
+- **Install the dependencies now?** Choose yes. It downloads Astro and the other packages that the code needs, which can take a minute.
+
+If you run it in a project that already has a `package.json`, it also asks for a folder for the website, and suggests `docs`. The website then has its own `package.json` in there, so run the commands of this guide in that folder. If your project uses TypeScript, exclude the folder in the `tsconfig.json` of the project, because the website has its own.
+
+## 3. See what you got
+
+```text title="stargazer"
+celestialdocs.config.ts
+content/
+  index.mdx
+  guides/
+    writing.mdx
+public/
+  favicon.svg
+src/
+  pages/
+    index.astro
+  components/
+  layouts/
+  styles/
+lib/
+astro.config.mjs
+package.json
+tsconfig.json
+```
+
+It helps to think of it as two halves. The first half is yours to fill, and it's the same as in package mode:
+
+- **`content`** has the documentation. Each file is a page, and the sidebar follows the folders.
+- **`src/pages/index.astro`** is the home page.
+- **`celestialdocs.config.ts`** has the settings, such as the name, the links and the colors.
+- **`public`** is for images and other files.
+
+The second half is the website itself. You can leave it alone until you need it:
+
+- **`src`** has the pages, layouts, components and styles, as in any Astro project.
+- **`lib`** reads your config file and hands it to Astro.
+- **`astro.config.mjs`** has the settings of Astro. Add its integrations here.
+
+## 4. Start it
+
+Go to the folder of the website and start the development server:
+
+```sh
+cd stargazer
+```
+
+```sh
+npm run dev
+```
+
+The terminal shows an address, usually `http://localhost:4321`. Open it in your browser. You see a home page with placeholder text, and the documentation is one click away. The browser updates when you save a file, both for your text and for the code.
+
+## 5. Write your first page
+
+Create the file `content/guides/install.mdx` and put this in it:
+
+````mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+icon: arrow-download
+order: 1
+---
+
+Stargazer runs on Linux, macOS and Windows.
+
+## Download it
+
+Open a terminal and run this command:
+
+```sh
+npm install --global stargazer
+```
+
+<Callout type="tip">
+	Run `stargazer --version` to check that it worked.
+</Callout>
+````
+
+Save it, and the page is in the sidebar, in the group "Guides". The path of the file decides the address and the group, the lines between the dashes describe the page, and everything below is the text. `<Callout>` is one of the [components](/docs/writing/components) that work in every page.
+
+To see everything that a page can hold, open the [demonstration page](/docs/writing/demo).
+
+## 6. Set the name and the colors
+
+Do this in `celestialdocs.config.ts`, even though you have the code. The config file takes care of many details, such as code blocks that match and text that stays readable.
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "./lib/define-config.js";
+
+export default defineConfig({
+	name: "Stargazer",
+	description: "Forecasts for clear skies.",
+	github: "https://github.com/example/stargazer",
+	editBase: "https://github.com/example/stargazer/edit/main",
+	nav: [
+		{ label: "Docs", href: "/docs" },
+		{ label: "Install", href: "/docs/guides/install" },
+	],
+	theme: {
+		mode: "toggle",
+		light: "catppuccin",
+		dark: "tokyo-night",
+	},
+});
+```
+
+The first line is the only difference from package mode. The examples in these docs import from `celestialdocs/config`. In your project, that is `./lib/define-config.js`.
+
+[Themes](/docs/customize/theme) shows the included themes, and [Configuration](/docs/reference/configuration) has every option.
+
+## 7. Change the code
+
+This is what source mode is for. As a small example, add a line to the footer.
+
+Open `src/components/Footer.astro`. An `.astro` file has two parts: JavaScript between the lines of dashes at the top, and HTML below. Near the end is a paragraph with the year. Add this below it:
+
+```astro title="src/components/Footer.astro"
+<p class="pb-6 text-xs text-ink-muted">
+	Made under a dark sky in Reykjavik.
+</p>
+```
+
+Save it, and look at the bottom of the home page. The classes are from [Tailwind CSS](https://tailwindcss.com/docs), which is set up already. `text-ink-muted` is a color of the theme, so your line changes with it. [Colors and fonts](/docs/components/basics/colors) lists the others.
+
+Every other part works the same way: find the file, change it, look at the result. [Change the code](/docs/going-further/source-mode) lists which file is responsible for what.
+
+Before you go on, check that nothing is broken. This looks for mistakes in the code and in your config file:
+
+```sh
+npm run typecheck
+```
+
+## 8. Build it
+
+```sh
+npm run build
+```
+
+The finished website is now in `dist`. The build stops with a message if something is wrong, such as a page without a title. Look at the result before you publish it:
+
+```sh
+npm run preview
+```
+
+## 9. Put it online
+
+First, add the address that the website will have to the config file:
+
+```ts title="celestialdocs.config.ts"
+site: "https://stargazer.example.com",
+```
+
+Then upload the `dist` folder to a host, or connect your repository and let the host build it. It asks for a build command, which is `npm run build`, and for an output folder, which is `dist`. If the website is in a folder of a larger project, set that folder as the root at the host.
+
+[Go online](/docs/going-further/deploy) has the details, including GitHub Pages and what to check first.
+
+## 10. Look after it
+
+New versions of CelestialDocs don't reach your project, because the code is yours. [Update](/docs/going-further/update#in-source-mode) shows how to take over a change that you want, and how to keep Astro up to date.
+
+## Where to go next
+
+<CardGrid>
+	<Card title="Change the code" href="/docs/going-further/source-mode" icon="code">
+		Which file is responsible for what.
+	</Card>
+	<Card title="Between the two modes" href="/docs/start/both-modes" icon="arrow-swap">
+		How to read the examples in these docs.
+	</Card>
+	<Card title="Write pages" href="/docs/writing/pages" icon="edit">
+		Titles, addresses, links and drafts.
+	</Card>
+	<Card title="Design the home page" href="/docs/customize/landing-page" icon="board">
+		Build it from blocks and your own HTML.
+	</Card>
+</CardGrid>

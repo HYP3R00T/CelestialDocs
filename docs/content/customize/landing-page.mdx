@@ -1,13 +1,17 @@
 ---
 title: Home page
-description: Make the home page your own, and add other pages.
+description: Change the first page that visitors see, from its text to its structure.
 icon: board
 order: 1
 ---
 
-## The home page
+The home page tells visitors what your project does and why they should care. It is one file, `index.astro`, next to the config file. In source mode, it is `src/pages/index.astro`.
 
-Your home page is `index.astro`, next to the config file. A new project starts with a finished page, so you can change its text first and its structure later.
+A new project starts with a finished page. The easiest way to a page of your own is to change its text first, then its blocks, and then the details. This guide follows that order.
+
+## Read the file
+
+Here is a short home page:
 
 ```astro title="index.astro"
 ---
@@ -32,45 +36,90 @@ import { Actions, Button, Cta, Hero, Page, Text, Title } from "celestialdocs/com
 </Page>
 ```
 
-You don't need to know Astro for this. The part between the lines of dashes says what the page uses, and the rest is the page, from top to bottom. The [presets](/docs/components#presets) are finished pieces that you can paste there.
+You don't need to know Astro for this. The part between the lines of dashes lists the blocks that the page uses. The rest is the page, from top to bottom.
 
-The file can hold any HTML, CSS and JavaScript as well, and [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup. [Colors and fonts](/docs/components/basics/colors) lists the colors and fonts that match the website.
+Blocks are written like HTML tags, with a capital letter. They sit inside each other: `Page` holds everything, `Hero` is the large opening, and `Title`, `Text` and `Actions` are its content.
+
+## 1. Change the text
+
+Look for text between tags and replace it. `<br />` starts a new line in a title, and `<strong>` makes words stand out. Save the file, and the browser shows the result.
+
+Some tips for the words:
+
+- Say what your project does in the title, not how good it is.
+- Let the first button lead to the thing that most visitors want.
+- Use one sentence where you have three.
+
+## 2. Change the blocks
+
+- **Move** a block by moving its tag, with everything up to its closing tag.
+- **Remove** a block by deleting it. Your editor marks the names in the import that you no longer need.
+- **Add** a block by copying one from the [presets](/docs/components#which-one-do-i-need): heroes, lists of features, numbers, a tour, questions and more. Each has a live preview and its code. Add the names that it uses to the import at the top.
+
+This adds a question below the hero, for example:
+
+```astro title="index.astro"
+---
+import { Actions, Button, Faq, FaqList, Hero, Page, Section, Text, Title } from "celestialdocs/components";
+---
+
+<Page>
+	<Hero>
+		<Title>Your product.<br />In two lines.</Title>
+		<Actions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</Actions>
+	</Hero>
+	<Section>
+		<Title>Good to know.</Title>
+		<FaqList>
+			<Faq question="What does it cost?">Nothing. It's open source.</Faq>
+		</FaqList>
+	</Section>
+</Page>
+```
+
+## 3. Change the details
+
+Every block takes a `class` with [Tailwind CSS](https://tailwindcss.com/docs) classes, which work without any setup. This makes one title larger and gives it the accent color:
+
+```astro
+<Title class="text-7xl text-accent">Forecasts for clear skies.</Title>
+```
+
+Between the blocks, you can write any HTML, CSS and JavaScript. Use the [colors and fonts](/docs/components/basics/colors) of the theme, and your part changes with it.
+
+When a piece gets long, or you need it twice, put it in a component of its own:
+
+```astro title="components/Sponsors.astro"
+<div class="flex justify-center gap-8 text-ink-muted">
+	<span>Reykjavik Observatory</span>
+	<span>Tenerife Sky Club</span>
+</div>
+```
+
+```astro title="index.astro"
+---
+import { Page } from "celestialdocs/components";
+import Sponsors from "./components/Sponsors.astro";
+---
+
+<Page>
+	<Sponsors />
+</Page>
+```
+
+## What doesn't work here
+
+Callouts, steps and cards are for MDX pages, and so is Markdown. If you want them on your home page, [build it in MDX](/docs/customize/other-pages#a-home-page-in-mdx).
+
+## Without a home page
 
 If you delete the file, the front page sends visitors to the documentation.
 
-## Other pages
-
-To add more pages, make a `pages` folder next to the config file. Each file in it is a page, and its name is its address. `pages/pricing.astro` is at `/pricing`.
-
-For a page that is mostly text, use MDX. It gets the header, the footer and a title, and the [components](/docs/writing/components) for documentation pages work there too.
-
-```mdx title="pages/privacy.mdx"
----
-title: Privacy
-description: What we collect, and what we don't.
----
-
-We don't collect anything.
-```
-
-You can also build the home page in MDX, as `index.mdx` in place of `index.astro`. Add `landing: true` at the top to use the full width. The blocks then work without an import.
-
-```mdx title="index.mdx"
----
-landing: true
----
-
-<Hero>
-	<Title>Your product.</Title>
-	<Actions><Button href="/docs" solid>Read the docs</Button></Actions>
-</Hero>
-```
-
-Add `hidden: true` to keep a page out of search engines. Names that start with an underscore don't become pages. To replace the page for wrong addresses, add `pages/404.astro` or `pages/404.mdx`.
-
 ## In source mode
 
-Your home page is `src/pages/index.astro`, and it imports the blocks from `../components/index.ts`. The code of each block is in a folder of `src/components`, such as `hero` and `features`, so you can change them too.
+The home page imports the blocks from `../components/index.ts`. The code of each block is in a folder of `src/components`, such as `hero` and `features`, so you can change the blocks themselves too.
 
 ## Motion
 

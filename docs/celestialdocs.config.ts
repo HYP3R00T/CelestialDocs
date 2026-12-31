@@ -2,8 +2,6 @@ import { defineConfig } from "celestialdocs/config";
 import { sections as v1 } from "./versions/v1/sections.ts";
 import { sections as v2 } from "./versions/v2/sections.ts";
 
-const github = "https://github.com/HYP3R00T/CelestialDocs";
-
 export default defineConfig({
 	name: "CelestialDocs",
 	description:
@@ -21,9 +19,9 @@ export default defineConfig({
 			"tokyo-night",
 		],
 	},
-	github,
+	github: "https://github.com/HYP3R00T/CelestialDocs",
 	stars: true,
-	editBase: `${github}/edit/main/docs`,
+	editBase: "https://github.com/HYP3R00T/CelestialDocs/edit/main/docs",
 	nav: [
 		{ label: "Docs", href: "/docs" },
 		{ label: "Components", href: "/docs/components" },
@@ -41,15 +39,19 @@ export default defineConfig({
 		{
 			title: "Project",
 			links: [
-				{ label: "GitHub", href: github, icon: "github" },
+				{
+					label: "GitHub",
+					href: "https://github.com/HYP3R00T/CelestialDocs",
+					icon: "github",
+				},
 				{
 					label: "Issues",
-					href: `${github}/issues`,
+					href: "https://github.com/HYP3R00T/CelestialDocs/issues",
 					icon: "text-bullet-list-square",
 				},
 				{
 					label: "License",
-					href: `${github}/blob/main/LICENSE`,
+					href: "https://github.com/HYP3R00T/CelestialDocs/blob/main/LICENSE",
 					icon: "document-text",
 				},
 			],
@@ -61,12 +63,21 @@ export default defineConfig({
 			icon: "book",
 			hint: "Guides",
 			groups: [
+				"index",
 				{
-					label: "Getting started",
-					pages: ["index", "quickstart", "project-structure"],
+					label: "Start here",
+					pages: [
+						"quickstart",
+						"start/package-mode",
+						"start/source-mode",
+						"start/both-modes",
+						"project-structure",
+					],
 				},
-				{ folder: "writing" },
-				{ label: "Customizing", folder: "customize" },
+				{ label: "Write", folder: "writing" },
+				{ label: "Organize", folder: "organize" },
+				{ label: "Design", folder: "customize" },
+				{ label: "Publish and maintain", folder: "going-further" },
 				"...",
 			],
 		},
@@ -74,7 +85,11 @@ export default defineConfig({
 			label: "Components",
 			icon: "puzzle-piece",
 			hint: "Home page",
-			folder: "components",
+			groups: [
+				"components/index",
+				{ label: "Presets", folder: "components/presets" },
+				{ label: "Basics", folder: "components/basics" },
+			],
 		},
 		{
 			label: "Reference",
@@ -127,9 +142,15 @@ export default defineConfig({
 		{
 			title: "Project",
 			links: [
-				{ label: "GitHub", href: github },
-				{ label: "Issues", href: `${github}/issues` },
-				{ label: "License", href: `${github}/blob/main/LICENSE` },
+				{ label: "GitHub", href: "https://github.com/HYP3R00T/CelestialDocs" },
+				{
+					label: "Issues",
+					href: "https://github.com/HYP3R00T/CelestialDocs/issues",
+				},
+				{
+					label: "License",
+					href: "https://github.com/HYP3R00T/CelestialDocs/blob/main/LICENSE",
+				},
 			],
 		},
 		{

@@ -5,9 +5,11 @@ icon: edit
 order: 2
 ---
 
-`Title` and `Text` are the same two components everywhere. In a hero they are large, and in a feature they are small, so you don't set a size.
+`Title` and `Text` are the same two components everywhere. In a hero they are large, and in a feature they are small. You never set a size, so you can move a text from one place to another and it still looks right.
 
 ## In a section
+
+A section often starts with these four, from top to bottom. Only the title is really needed.
 
 ```astro preview small height=311
 ---
@@ -32,6 +34,8 @@ import { Section, SectionEyebrow, SectionNote, Text, Title } from "celestialdocs
 | `SectionEyebrow` | A few words above the title. Only for sections |
 | `SectionNote` | Small print. Only for sections |
 
+Use the eyebrow to name the topic, such as "Pricing", so that the title is free to say something about it. Use the note for what must be there but shouldn't stand out, such as a source or a condition.
+
 ## In a hero
 
 ```astro preview small height=265
@@ -45,9 +49,11 @@ import { Hero, Text, Title } from "celestialdocs/components";
 </Hero>
 ```
 
-Use `<br />` for a new line.
+`<br />` starts a new line. Without it, the title breaks where it looks balanced, which is a good choice for longer titles.
 
 ## In a feature
+
+With `href`, the title is a link. In [cards and grids](/docs/components/basics/features), visitors can then click anywhere on the feature.
 
 ```astro preview small height=138
 ---
@@ -71,4 +77,27 @@ They also fit in a [closing line](/docs/components/presets/cta), a [chapter of a
 | `href` | A link | Left out | The title is a link |
 | `as` | `"h1"`, `"h2"`, `"h3"` or `"h4"` | Set by the place | Nothing to see. The level of the heading, for search engines and screen readers |
 
-The title of a hero is an `h1`, the title of a feature or a chapter is an `h3`, and every other title is an `h2`.
+The title of a hero is an `h1`, the title of a feature or a chapter is an `h3`, and every other title is an `h2`. This is right for almost every page. Set `as` when a section continues the one above it, for example.
+
+`Text` has no options.
+
+## Links and more in a text
+
+You can write any HTML inside, such as a link or a piece of code. A link has no color of its own here, so give it the accent color:
+
+```astro
+<Text>
+	Works with <code>cron</code>.
+	<a href="/docs" class="text-accent">Read how</a>
+</Text>
+```
+
+## Change how they look
+
+Titles are drawn in dots. This gives one the font of the text instead:
+
+```astro
+<Title class="font-sans font-semibold tracking-tight">Look up at the right time.</Title>
+```
+
+[Colors and fonts](/docs/components/basics/colors) lists everything that you can use.

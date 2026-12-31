@@ -5,8 +5,10 @@ icon: settings
 order: 1
 ---
 
+import FooterExample from "../../components/FooterExample.astro";
+import HeaderExample from "../../components/HeaderExample.astro";
+import PhoneMenuExample from "../../components/PhoneMenuExample.astro";
 import SidebarExample from "../../components/SidebarExample.astro";
-import Shot from "../../components/Shot.astro";
 import Themes from "../../components/Themes.astro";
 import VersionsExample from "../../components/VersionsExample.astro";
 
@@ -29,8 +31,6 @@ This file uses every option. The examples and pictures on this page belong to th
 ```ts title="celestialdocs.config.ts"
 import { defineConfig } from "celestialdocs/config";
 
-const github = "https://github.com/example/stargazer";
-
 export default defineConfig({
 	// The website
 	name: "Stargazer",
@@ -40,11 +40,15 @@ export default defineConfig({
 	contentDir: "content",
 
 	// The code on GitHub
-	github,
-	editBase: `${github}/edit/main/docs`,
+	github: "https://github.com/example/stargazer",
+	editBase: "https://github.com/example/stargazer/edit/main/docs",
 
 	// The colors
-	theme: { mode: "toggle", light: "celestial", dark: "celestial" },
+	theme: {
+		mode: "toggle",
+		light: "celestial",
+		dark: "celestial",
+	},
 
 	// The header, the phone menu and the footer
 	nav: [
@@ -61,7 +65,7 @@ export default defineConfig({
 		},
 		{
 			title: "Project",
-			links: [{ label: "GitHub", href: github, icon: "github" }],
+			links: [{ label: "GitHub", href: "https://github.com/example/stargazer", icon: "github" }],
 		},
 	],
 	footer: [
@@ -75,8 +79,8 @@ export default defineConfig({
 		{
 			title: "Project",
 			links: [
-				{ label: "GitHub", href: github },
-				{ label: "Issues", href: `${github}/issues` },
+				{ label: "GitHub", href: "https://github.com/example/stargazer" },
+				{ label: "Issues", href: "https://github.com/example/stargazer/issues" },
 			],
 		},
 	],
@@ -96,7 +100,7 @@ export default defineConfig({
 });
 ```
 
-It is an ordinary TypeScript file. You can keep an address in a constant, as above, or import a part from another file.
+You will rarely need all of this. For explanations with the reasons behind them, use the guides: [Header, menus and footer](/docs/customize/header-and-footer), [Themes](/docs/customize/theme), [Create a theme](/docs/customize/create-a-theme), [Sidebar](/docs/organize/sidebar) and [Versions](/docs/organize/versions). This page is for looking things up.
 
 ## All options
 
@@ -108,6 +112,7 @@ It is an ordinary TypeScript file. You can keep an address in a constant, as abo
 | [`logo`](#logo) | The path of an SVG | The name | The logo in the header and footer |
 | [`contentDir`](#contentdir) | The path of a folder | `"content"` | Where your documentation pages are |
 | [`github`](#github) | A web address | None | The GitHub button |
+| [`stars`](#stars) | `true` or `false` | `false` | The number of stars beside the GitHub button |
 | [`editBase`](#editbase) | A web address | None | The "Edit on GitHub" link of each page |
 | [`theme`](#theme) | Theme settings | Our light and dark theme | The colors, and how readers change them |
 | [`nav`](#nav) | A list of links | None | The links in the header |
@@ -191,6 +196,18 @@ The address of your repository, without a slash at the end. It adds the GitHub b
 github: "https://github.com/example/stargazer",
 ```
 
+### stars
+
+**`true` or `false`. `false` by default.**
+
+It shows how many stars the `github` repository has, beside the GitHub button and in the phone menus. The repository has to be public and on github.com.
+
+```ts
+stars: true,
+```
+
+Each build asks GitHub for the number once. When that number is more than six hours old, the reader's browser asks for a new one and remembers it, so it asks at most every six hours. This means that readers' browsers contact GitHub. If GitHub doesn't answer, the last known number stays, and without one there is only the icon.
+
 ### editBase
 
 **A web address. None by default.**
@@ -209,48 +226,75 @@ With this, the link of `content/guides/install.mdx` leads to `…/edit/main/docs
 
 **Theme settings. Our own light and dark theme by default.**
 
-`mode` decides how readers change the colors. The other options depend on it.
+`mode` decides how readers change the colors, and the other options depend on it. These are the three, each with everything that it takes. [Themes](/docs/customize/theme) shows what they look like.
 
-| `mode` | Readers get | Options |
-| --- | --- | --- |
-| `"toggle"`, the default | One button for system, light and dark | `light`, `dark` |
-| `"menu"` | A list of themes by name | `themes`, `default` |
-| `"toggle-menu"` | System, light and dark, and a list of themes for each | `themes`, `default` |
+#### toggle
 
-The [theme guide](/docs/customize/theme) helps you choose and shows the menus.
+One button for system, light and dark. This is the default.
 
-`accent` works in every mode. It sets the [accent color](/docs/customize/theme#accent-color) of all themes: `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"` or `"purple"` for that color of each theme, or any CSS color. Without it, each theme keeps its own. An `accent` in [your own colors](#your-own-colors) wins over it.
-
-#### Options for toggle
+```ts
+theme: {
+	mode: "toggle",
+	light: "catppuccin",
+	dark: "tokyo-night",
+	accent: "purple",
+},
+```
 
 | Option | What it takes | Default |
 | --- | --- | --- |
 | `light` | The name of a theme with a light side, or [your own colors](#your-own-colors) | `"celestial"` |
 | `dark` | The name of a theme with a dark side, or [your own colors](#your-own-colors) | `"celestial"` |
+| `accent` | One of the [accent colors](#accent) | The one of each theme |
+
+#### menu
+
+A list of themes by name, light and dark together.
 
 ```ts
-theme: { mode: "toggle", light: "catppuccin", dark: "tokyo-night" },
+theme: {
+	mode: "menu",
+	themes: ["dracula", "nord", "catppuccin"],
+	default: "dracula",
+	accent: "purple",
+},
 ```
-
-#### Options for menu and toggle-menu
 
 | Option | What it takes | Default |
 | --- | --- | --- |
 | `themes` | A list with names of included themes and [themes of your own](#a-theme-of-your-own-in-a-list) | **Required** |
-| `default` | The name of the theme that people see until they choose | The first in the list |
+| `default` | The theme that everyone starts with. If it has two sides, that is the light one. Name a side, such as `"catppuccin-mocha"`, to start with that | The first in the list |
+| `accent` | One of the [accent colors](#accent) | The one of each theme |
+
+#### toggle-menu
+
+System, light and dark, and a list of themes for each side.
 
 ```ts
 theme: {
 	mode: "toggle-menu",
-	default: "catppuccin",
 	themes: ["celestial", "catppuccin", "dracula"],
+	default: "celestial",
+	accent: "purple",
 },
 ```
 
-What `default` does depends on the mode:
+| Option | What it takes | Default |
+| --- | --- | --- |
+| `themes` | A list with names of included themes and [themes of your own](#a-theme-of-your-own-in-a-list) | **Required** |
+| `default` | The theme that everyone starts with. With two sides, it follows the system of the reader. With only a dark side, everyone starts in dark | The first in the list |
+| `accent` | One of the [accent colors](#accent) | The one of each theme |
 
-- In `menu`, everyone starts with that theme. If it has two sides, they start with the light one. Name a side, such as `"catppuccin-mocha"`, to start with that.
-- In `toggle-menu`, a theme with two sides follows the system setting of the reader. A theme with only a dark side, such as `"dracula"`, starts everyone in dark. Write the name as it is in `themes`.
+#### accent
+
+The color of links, of code in the middle of text, of the main button and of small details, in every theme.
+
+| Value | What you get |
+| --- | --- |
+| `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"` or `"purple"` | That color of each theme. [See them all](/docs/customize/theme#change-the-accent-color) |
+| Any CSS color, such as `"#0f7a55"` | The same color in every theme |
+
+An `accent` in [your own colors](#your-own-colors) wins over this one.
 
 #### Included themes
 
@@ -269,7 +313,7 @@ The name in the first column includes both sides. Use the name of a side to get 
 
 #### Your own colors
 
-Every color is optional. It can be any CSS color, such as `"#0f7a55"`, `"teal"` or `"oklch(60% 0.1 160)"`.
+Every color is optional. [Create a theme](/docs/customize/create-a-theme#a-complete-sample) has a complete sample to copy. A color can be anything that CSS understands, such as `"#0f7a55"`, `"teal"` or `"oklch(60% 0.1 160)"`.
 
 ```ts
 theme: {
@@ -325,7 +369,7 @@ The menu of this example has Celestial Light, Celestial Dark, Harbor Morning and
 
 ## Header and footer
 
-<Shot name="header" width={800} height={330} alt="The top of a home page: the logo and the links Docs and Commands at the left, and buttons for search, GitHub and the theme at the right, before a Get started button." />
+<HeaderExample />
 
 From left to right, the header shows the `logo` or the `name`, the links of `nav`, the search, the `github` button and the theme button.
 
@@ -358,7 +402,7 @@ On phones, the links move into a menu. In the documentation, that menu is the si
 
 **A list of groups with links. `nav` and `github` by default.**
 
-The phone menu of the home page and your [other pages](/docs/customize/landing-page#other-pages). Set it when phones should get more links than the header has. The documentation doesn't use it, because its phone menu is the sidebar.
+The phone menu of the home page and your [other pages](/docs/customize/other-pages). Set it when phones should get more links than the header has. The documentation doesn't use it, because its phone menu is the sidebar.
 
 ```ts
 menu: [
@@ -376,7 +420,7 @@ menu: [
 ],
 ```
 
-<Shot name="phone-menu" width={375} height={343} alt="A phone menu with two groups. Learn has Install, with 2 min at the right, and Commands. Project has GitHub. Below are a Get started button, a search button and a theme button." />
+<PhoneMenuExample />
 
 | Option | What it takes | Default |
 | --- | --- | --- |
@@ -410,7 +454,7 @@ footer: [
 ],
 ```
 
-<Shot name="footer" width={480} height={389} alt="A footer with the logo, the name Stargazer and its description, the columns Product and Project, and a line with the year and the name." />
+<FooterExample />
 
 | Option | What it takes | Default |
 | --- | --- | --- |
@@ -425,7 +469,7 @@ The logo, the `name`, the `description` and the line with the year are always th
 
 **A list of sections. One section that follows your folders by default.**
 
-Without `docs`, the sidebar [follows the folders in `content`](/docs/writing/pages#place-it-in-the-sidebar), and you need nothing here. Use it to split the documentation into sections, or to change what the sidebar shows.
+Without `docs`, the sidebar [follows the folders in `content`](/docs/organize/sidebar#it-follows-your-folders), and you need nothing here. Use it to split the documentation into sections, or to change what the sidebar shows.
 
 ```ts
 docs: [
@@ -515,7 +559,7 @@ A group with a list has these:
 
 **A list of versions, newest first. None by default.**
 
-It adds the version picker to the sidebar. The stable version is in `content`, and each other version has a folder in `versions`, next to the config file. The [guide](/docs/customize/versions#add-versions) explains the steps.
+It adds the version picker to the sidebar. The stable version is in `content`, and each other version has a folder in `versions`, next to the config file. The [guide](/docs/organize/versions#add-versions) explains the steps.
 
 ```ts
 versions: [
@@ -565,10 +609,10 @@ changelog: "/docs/changelog",
 | --- | --- |
 | The title, icon and place of one page | The top of that page. See [Page options](/docs/reference/page-options) |
 | The home page | `index.astro`. See [Home page](/docs/customize/landing-page) |
-| Other pages, and the page for wrong addresses | The `pages` folder. See [Other pages](/docs/customize/landing-page#other-pages) |
+| Other pages, and the page for wrong addresses | The `pages` folder. See [Other pages](/docs/customize/other-pages) |
 | The icon in the browser tab | The file `favicon.svg` in `public` |
 | The port of the development server | The command. See [Commands](/docs/reference/cli#options) |
-| The fonts, the layout or anything else | The code of the website, in [source mode](/docs/quickstart#choose-a-mode) |
+| The fonts, the layout or anything else | The code of the website, in [source mode](/docs/start/source-mode) |
 
 ## When something is wrong
 

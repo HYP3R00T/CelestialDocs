@@ -2,9 +2,14 @@
 title: Background
 description: A moon, dots or your own image behind a hero or a closing line.
 icon: layer-diagonal
+order: 6
 ---
 
+A background gives the start or the end of a page some atmosphere. It takes no space, so you can add or remove it without moving anything else. Screen readers skip it.
+
 ## Behind a hero
+
+Put `HeroBackground` inside the hero. There are two kinds, and this is the `moon`:
 
 ```astro preview height=327
 ---
@@ -34,11 +39,19 @@ import { Hero, HeroBackground, Title } from "celestialdocs/components";
 </Hero>
 ```
 
-For your own background, put an image between the tags. It fills the hero and is faded, so the text stays readable.
+Both take their colors from the theme. They suit a centered hero without a picture. When there is a [picture](/docs/components/basics/picture), it is what people should look at, so leave the background out.
+
+### Your own image
+
+Put an image between the tags, and leave out `type`. It fills the hero and is faded, so the text stays readable in light and dark.
 
 ```astro
-<HeroBackground><img src="/sky.jpg" alt="" /></HeroBackground>
+<HeroBackground><img src="/images/sky.jpg" alt="" /></HeroBackground>
 ```
+
+Put the file in your `public` folder: `public/images/sky.jpg` has the address `/images/sky.jpg`. Leave `alt` empty, because the image is decoration.
+
+The image can be any HTML, such as a video or a drawing of your own.
 
 ## Behind a closing line
 
@@ -53,4 +66,4 @@ import { Cta, CtaBackground, Title } from "celestialdocs/components";
 </Cta>
 ```
 
-`CtaBackground` is a field of dots, or what you put between the tags. It has no options.
+`CtaBackground` is a field of dots in the accent color, or what you put between the tags. It has no options. It suits a [closing line](/docs/components/presets/cta#centered) in the center.

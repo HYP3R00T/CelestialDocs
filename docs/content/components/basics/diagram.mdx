@@ -2,7 +2,10 @@
 title: Diagram
 description: Parts connected to a center.
 icon: board
+order: 14
 ---
+
+A diagram shows what your project brings together: the services it connects, the formats it reads, the tools it works with. You write a list of names, and it does the drawing.
 
 ```astro preview small height=540
 ---
@@ -18,9 +21,13 @@ import { Diagram, DiagramCenter, DiagramNode } from "celestialdocs/components";
 </Diagram>
 ```
 
-`Diagram` places what is inside by itself. The parts connect one by one when the drawing comes on screen. Six to eight fit best.
+`Diagram` places what is inside by itself. The first part is at the top, and the others follow clockwise, each with a color of the theme. They connect one by one when the drawing comes on screen.
+
+Six to eight parts fit best. Keep the names short, because there is little room beside each other on a phone.
 
 ## DiagramCenter
+
+The center is your project. It shows the logo from your config file above the name.
 
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
@@ -32,3 +39,23 @@ import { Diagram, DiagramCenter, DiagramNode } from "celestialdocs/components";
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
 | `detail` | A few words | Left out | Below the name, in a softer color |
+
+`Diagram` itself has no options. To change the order, change the order of the lines.
+
+## Where it goes
+
+It works alone in a [section](/docs/components/basics/layout#section), or beside a text in `SectionColumns`, as the [diagram preset](/docs/components/presets/diagram) shows. In a wide section, center it and limit its width:
+
+```astro
+<Section>
+	<Title>Many sources. One answer.</Title>
+	<Diagram class="mx-auto max-w-2xl">
+		<DiagramCenter>stargazer</DiagramCenter>
+		<DiagramNode>Clouds</DiagramNode>
+		<DiagramNode>Moon</DiagramNode>
+		<DiagramNode>Wind</DiagramNode>
+	</Diagram>
+</Section>
+```
+
+It always has one center. For anything else, such as a process with branches, draw your own `<svg>` with the [colors of the theme](/docs/components/basics/colors#colors).

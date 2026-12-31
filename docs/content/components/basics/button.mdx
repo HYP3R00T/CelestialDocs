@@ -2,7 +2,10 @@
 title: Button
 description: A link that looks like a button, alone or in a row.
 icon: play
+order: 3
 ---
+
+A button leads to the next step: your documentation, a download, a sign-up. It is a link, so it can lead to a page of your website, a section such as `#features`, or any other address.
 
 ```astro preview small height=122
 ---
@@ -21,6 +24,39 @@ import { Actions, Button } from "celestialdocs/components";
 | `solid` | Nothing: write `solid` to turn it on | Off | Fills the button, for the most important action |
 | `arrow` | Nothing: write `arrow` to turn it on | Off | An arrow after the text |
 
+## Choose the most important one
+
+Fill one button with `solid`, and leave the ones beside it plain. Visitors then see at once what you suggest. Two buttons are enough in most places. With more, each one gets less attention.
+
+Say what happens after the click. "Read the docs" and "Download for macOS" tell more than "Learn more".
+
 ## A row of buttons
 
-`Actions` keeps the space between buttons and wraps them on a phone. It follows the place it is in: centered in a centered hero, and at the right of the text in a [closing line](/docs/components/presets/cta).
+Put buttons inside `Actions`, even a single one. It keeps the space around them and wraps them on a phone. It also follows the place it is in:
+
+- In a [hero](/docs/components/presets/hero), the row is centered or at the left, like the text.
+- In a [closing line](/docs/components/presets/cta), it is at the right of the text, or centered below it.
+- In a [feature](/docs/components/basics/features), it is below the text.
+
+## Open a new tab
+
+A button takes everything that an HTML link takes, such as `target` or `download`:
+
+```astro
+<Actions>
+	<Button href="https://example.com" target="_blank">Try it online</Button>
+	<Button href="/stargazer.zip" download>Download</Button>
+</Actions>
+```
+
+## Add an icon
+
+Put an [icon](/docs/components/basics/icon) before the text:
+
+```astro
+<Button href="https://github.com/example/stargazer"><Icon name="github" /> View the code</Button>
+```
+
+## In your documentation
+
+A button also works in an MDX page of your documentation. Import it at the top of the page, as [Markdown, MDX and Astro](/docs/writing/markdown-and-mdx#blocks-that-fit-in-a-documentation-page) shows.

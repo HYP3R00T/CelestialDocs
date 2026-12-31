@@ -2,19 +2,34 @@
 title: Colors and fonts
 description: What to use in your own HTML, so it matches the rest of the website.
 icon: color
+order: 15
 ---
+
+You can change how any component looks, and add HTML of your own beside them. This page lists the colors and fonts that make it look like part of the website, in every theme and in light and dark.
+
+To change the colors of the whole website, [create a theme](/docs/customize/create-a-theme) instead.
 
 ## Change how a component looks
 
-Every basic component, except `Page`, takes a `class` with [Tailwind CSS](https://tailwindcss.com/docs) classes. Yours win over the ones that it has.
+Every component except `Page` takes a `class` with [Tailwind CSS](https://tailwindcss.com/docs) classes. They work without any setup, and yours win over the ones that the component has.
 
 ```astro
 <Title class="font-sans text-6xl font-semibold text-accent">Forecasts for clear skies.</Title>
 ```
 
+Each class changes one thing. Here, `font-sans` is the font, `text-6xl` and `font-semibold` are the size and the weight, and `text-accent` is the color. A few more that are often useful:
+
+| Class | What it does |
+| --- | --- |
+| `max-w-xl` | Makes something less wide |
+| `mt-10` | More space above |
+| `py-10` | Space above and below, inside |
+| `text-center` | Centers the text |
+| `lg:mt-20` | The same as `mt-20`, only on wide screens. `sm:` is for everything wider than a phone |
+
 ## Colors
 
-These follow the [theme](/docs/customize/theme#your-own-colors) by themselves, in light and dark. Use the class in your HTML, or the variable in a `<style>`. [Tailwind CSS](https://tailwindcss.com/docs) classes work on every page, and a color goes after `bg-`, `text-` or `border-`.
+Use the class in your HTML, or the variable in a `<style>`. A color goes after `bg-`, `text-` or `border-`, so `bg-accent` and `text-accent` both work.
 
 | Class | Variable | In the config | For |
 | --- | --- | --- | --- |
@@ -27,6 +42,18 @@ These follow the [theme](/docs/customize/theme#your-own-colors) by themselves, i
 | `text-accent` | `--accent` | `accent` | Links and small details |
 | `text-blue` | `--blue` | `blue` | Telling things apart. There is also `red`, `orange`, `yellow`, `green` and `purple` |
 
+Here is a panel made with them. It changes with the theme, because it names no color of its own:
+
+```astro preview small height=210
+<div class="rounded-2xl border bg-raised p-6">
+	<p class="text-sm text-accent">Tonight</p>
+	<p class="mt-2 text-xl text-ink">Clear from 21:40</p>
+	<p class="mt-1 text-ink-muted">The moon is below the horizon until morning.</p>
+</div>
+```
+
+Avoid fixed colors such as `bg-white` or `#fff`. They look right in one mode and wrong in the other.
+
 ## Fonts
 
 | Class | Variable | For |
@@ -35,12 +62,33 @@ These follow the [theme](/docs/customize/theme#your-own-colors) by themselves, i
 | `font-sans` | `--font-sans` | Text. This is the default |
 | `font-mono` | `--font-mono` | Code |
 
+`font-pixel` is made for a few large words. It is hard to read in small sizes.
+
 ## Your own components
 
-Keep components in a `components` folder next to `index.astro`, and import them with their path. Classes work there too.
+When a piece of HTML gets long, or you need it twice, give it a file of its own. Keep it in a `components` folder next to `index.astro`:
+
+```astro title="components/Sponsors.astro"
+<div class="flex flex-wrap gap-8 text-ink-muted">
+	<span>Reykjavik Observatory</span>
+	<span>Tenerife Sky Club</span>
+</div>
+```
+
+Then import it with its path, and use its name as a tag:
 
 ```astro title="index.astro"
 ---
+import { Page, Section, Title } from "celestialdocs/components";
 import Sponsors from "./components/Sponsors.astro";
 ---
+
+<Page>
+	<Section>
+		<Title>Made possible by</Title>
+		<Sponsors />
+	</Section>
+</Page>
 ```
+
+In source mode, the folder is `src/components`, and the path is `../components/Sponsors.astro`.

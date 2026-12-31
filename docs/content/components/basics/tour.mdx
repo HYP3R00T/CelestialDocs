@@ -2,7 +2,10 @@
 title: Tour
 description: Chapters that scroll past a picture, which changes with them.
 icon: hat-graduation
+order: 12
 ---
+
+A tour tells a story from start to finish. The text scrolls at one side while a picture stays in view at the other, and the picture changes with each chapter. It suits a product that people use in several steps.
 
 ```astro preview height=850
 ---
@@ -25,7 +28,9 @@ import { Section, Text, Title, Tour, TourChapter, TourPicture } from "celestiald
 </Section>
 ```
 
-Open the preview at full size and scroll to see the picture change. On a phone, each picture is below its text.
+Open the preview at full size and scroll to see the picture change. On phones and tablets, each picture is below its text.
+
+## The parts of a tour
 
 | Component | What it is |
 | --- | --- |
@@ -40,3 +45,21 @@ Open the preview at full size and scroll to see the picture change. On a phone, 
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
 | `name` | One word | **Required** | Above the title and the picture |
+
+The pictures can be of different [kinds](/docs/components/basics/picture). A tour can start with a search, go on with a table and end with a terminal.
+
+## Your own HTML as a picture
+
+Put it between the tags, in place of `visual`. A screenshot works like this:
+
+```astro
+<TourPicture><img src="/images/places.png" alt="A list of places with the next clear night" /></TourPicture>
+```
+
+## What works well
+
+- Three to five chapters. Each one takes about a screen of scrolling.
+- Chapters in the order in which people do things.
+- A title that says what the reader does or gets, such as "Pick a night".
+
+Put a tour alone in a [section](/docs/components/basics/layout#section), and use one on a page. The [tour preset](/docs/components/presets/tour) shows it with a heading. To explain a single piece of code, use a [walkthrough](/docs/components/basics/walkthrough).

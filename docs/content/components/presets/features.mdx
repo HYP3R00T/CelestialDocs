@@ -5,7 +5,15 @@ icon: layer-diagonal
 order: 2
 ---
 
-Copy one of these into your home page and change it.
+This is where visitors find out what your project does for them. Choose a version by how many things you have, and how much each one needs to be explained:
+
+| Version | Choose it when |
+| --- | --- |
+| [Cards](#cards) | You have three things that a small picture can show |
+| [Rows](#rows) | Each thing needs a larger picture and more attention |
+| [Grid](#grid) | You have six or more, and a sentence is enough for each |
+
+You can use two of them on one page, such as cards for the main features and a grid further down for the rest.
 
 ## Cards
 
@@ -83,9 +91,11 @@ import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Featur
 </Section>
 ```
 
+Each picture is a [`visual`](/docs/components/basics/picture) that you can change. Without pictures, delete each `FeaturePicture`, and the cards get shorter.
+
 ## Rows
 
-One feature for each row, with more room for its picture. To swap the sides of a row, move `FeaturePicture` above `FeatureBody`.
+One feature for each row, with more room for its picture.
 
 ```astro preview height=1500
 ---
@@ -159,6 +169,8 @@ import { Feature, FeatureBody, FeatureIcon, FeaturePicture, FeatureRows, Feature
 </Section>
 ```
 
+To swap the sides of a row, move `FeaturePicture` above `FeatureBody`. Do it in the second row, and the pictures alternate.
+
 ## Grid
 
 Short texts without pictures, for when there are many.
@@ -206,6 +218,18 @@ import { Feature, FeatureGrid, FeatureIcon, FeatureTag, Section, SectionEyebrow,
 	</FeatureGrid>
 </Section>
 ```
+
+Three or six fill the rows on a wide screen. A title with an `href` is a link.
+
+## Write your own text
+
+- Name what people get, not what you built. "Find a dark night" says more than "Weather engine".
+- Give all features about the same length, so that no card has a hole.
+- Put the most important one first.
+
+## Link to it
+
+Give the section an `id`, such as `<Section id="features">`, and lead a button of the [hero](/docs/components/presets/hero) to `#features`.
 
 ## Made from
 

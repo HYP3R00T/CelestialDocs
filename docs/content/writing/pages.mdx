@@ -1,15 +1,15 @@
 ---
 title: Pages
-description: Add a page, describe it and set its place in the sidebar.
+description: Add a page, understand its address, describe it, and keep drafts out of sight.
 icon: edit
 order: 1
 ---
 
-import SidebarExample from "../../components/SidebarExample.astro";
+Each page of your documentation is a file in the `content` folder. There is no list to keep and nothing to register: create a file, and the page exists. This guide shows how to add one, how it gets its address, and how to describe it.
 
 ## Add a page
 
-Create a `.mdx` file in `content`. The file path becomes the address: `content/guides/deploy.mdx` is served at `/docs/guides/deploy`.
+Create a file that ends in `.mdx` in `content`, or in a folder inside it:
 
 ```mdx title="content/guides/deploy.mdx"
 ---
@@ -23,9 +23,15 @@ icon: server
 Any host that serves static files works.
 ```
 
-Start the headings in your text at level two. The title is already the level one heading. [Markdown](/docs/writing/markdown) shows everything that you can write.
+The file has two parts. The lines between the two rows of dashes [describe the page](#describe-the-page), and everything after them is what people read.
 
-## Addresses
+Start the headings in your text at level two, with `##`. The title is already the large heading at the top.
+
+Save the file, and the page is in the sidebar. While the development server runs, the browser shows each change when you save.
+
+Not sure what to write in it? The [demonstration page](/docs/writing/demo) has everything that a page can hold, ready to copy. [Markdown, MDX and Astro](/docs/writing/markdown-and-mdx) explains why the file ends in `.mdx`.
+
+## How a page gets its address
 
 The address follows the path of the file, in small letters and with dashes in place of spaces.
 
@@ -36,74 +42,48 @@ The address follows the path of the file, in small letters and with dashes in pl
 | `guides/index.mdx` | `/docs/guides` |
 | `guides/First Night.mdx` | `/docs/guides/first-night` |
 
-If you rename or move a file, its address changes too, so update the links to it.
+Every address starts with `/docs`, so that your home page and other pages have room beside it. A file named `index.mdx` is the page of its folder.
+
+If you rename or move a file, its address changes too. Links from your other pages then lead nowhere, and so do links from other websites, so choose names that can stay.
+
+## Link to other pages
+
+Write the address, starting with `/docs` and without the file ending:
+
+```mdx
+Before you start, [install Stargazer](/docs/guides/install).
+```
+
+This works from every page, so you don't have to count folders.
 
 ## Describe the page
 
-The lines between the dashes at the top of the file describe the page.
+The lines between the dashes tell the website about the page. Other tools call this part "frontmatter".
 
-- `title` and `description` are required.
-- `icon` is the icon in the sidebar. It takes the name of any [icon](/docs/components/basics/icon), such as `rocket` or `heart`.
-- `order` and `sidebar` change [its place in the sidebar](#place-it-in-the-sidebar).
-
-[Page options](/docs/reference/page-options) explains each one.
-
-## Place it in the sidebar
-
-The sidebar follows your folders, so a new page appears by itself. The previous and next links follow the same order.
-
-```text title="content"
-index.mdx           a single page
-guides/             the group "Guides"
-  install.mdx       order: 1
-  first-night.mdx   order: 2
-  alerts.mdx
-reference/          the group "Reference"
-  api.mdx
-  commands.mdx
+```mdx
+---
+title: Deploy
+description: Put your website online.
+icon: server
+order: 3
+---
 ```
 
-<SidebarExample label="A sidebar with the page Welcome, the group Guides with Install, Your first night and Alerts, and the group Reference with API and Commands." />
+- **`title`** is the large heading. It is also the name in the sidebar, in the search and in the browser tab, so keep it short.
+- **`description`** is the sentence below the title. Search engines show it, so say what people will be able to do after reading.
+- **`icon`** is the small picture in the sidebar. It takes the name of any [icon](/docs/components/basics/icon), such as `rocket` or `heart`.
+- **`order`** puts the page before others in its folder. `1` comes first.
 
-- A page directly in `content` needs no group. Each folder is a group, named after the folder: `getting-started` becomes "Getting started".
-- The `index` page of a folder comes first, then pages with an `order`, from low to high, then the others by title.
-- Groups come after the single pages, by name. A folder inside another one is a group of its own, below it.
-- A folder with only an `index` page is a single page.
-- A page with `sidebar: false` stays out. It still has an address and appears in search.
+`title` and `description` are required. If one is missing, the website stops and names the file. [Page options](/docs/reference/page-options) has every option in detail.
 
-## Change the sidebar
+## Put it in the right place
 
-To name a group yourself, or to choose the order of groups, add `groups` to a section in the config file. Write only what should differ from the folders.
+The sidebar follows your folders. A page in `content/guides` is in the group "Guides", and to move it to another group, you move the file. When you want to name groups yourself, or set their order, continue with [Sidebar](/docs/organize/sidebar).
 
-```ts title="celestialdocs.config.ts"
-docs: [
-	{
-		label: "Docs",
-		icon: "book",
-		groups: [
-			"index",
-			{ label: "Start building", folder: "guides", first: ["first-night"] },
-			"...",
-		],
-	},
-],
-```
+## Hide a page
 
-<SidebarExample
-	label="A sidebar with the page Welcome, the group Start building with Your first night, Install and Alerts, and the group Reference with API and Commands."
-	docs={[
-		{
-			label: "Docs",
-			icon: "book",
-			groups: ["index", { label: "Start building", folder: "guides", first: ["first-night"] }, "..."],
-		},
-	]}
-/>
+There are two ways, for two reasons.
 
-`"index"` is one page, and `"..."` stands for every page that you don't mention anywhere else. The reference lists [everything that `groups` takes](/docs/reference/configuration#groups).
+**It isn't finished.** Start the name of the file with an underscore, such as `_deploy.mdx`. The website ignores the file until you rename it, so nobody can find it. This works for files only: the pages in a folder such as `_drafts` still show.
 
-The sidebar follows the order of `groups`. Without `"..."`, pages that you don't mention stay out of the sidebar, so you can also list every page by hand.
-
-## Hide a draft
-
-Start the file name with an underscore, such as `_deploy.mdx`. The website ignores the file until you rename it. This works for files only: the pages in a folder such as `_drafts` still show.
+**It is finished, but shouldn't be in the sidebar.** Add `sidebar: false` to the lines at the top. The page has an address and appears in the search, so you can still link to it.

@@ -1,34 +1,51 @@
 ---
 title: Welcome to CelestialDocs
-description: A landing page and documentation website that you set up from one config file and a folder of Markdown.
+description: Give your project a home page and a documentation website, from one config file and a folder of text.
 icon: home
 ---
 
-## What it does
+You have a project, and people need to know what it does and how to use it. CelestialDocs gives you the website for that. You write the text, and it takes care of the rest.
 
-CelestialDocs is a package that holds a complete website: the landing page, the documentation layout, search, light and dark themes, and components for your pages. Your project holds your content and one config file.
+This website is made with it. Everything that you see here, from the home page to this sidebar, is what you get too.
 
-This website works the same way. Its text lives in the `content` folder of the repository, and its settings are in `celestialdocs.config.ts`.
+## What you get
+
+- **A home page** that you put together from ready-made blocks: large titles, lists of features, a tour that scrolls, questions and more.
+- **Documentation** with a sidebar that builds itself from your folders, a search that works without another service, and links to the next page.
+- **Six themes** in light and dark, a menu for readers to choose, and an easy way to create your own.
+- **Components for writing**: callouts, steps, cards, code with a copy button and live previews.
+- **Versions**, so that people with an older release still find the documentation that fits.
+- **Pages for people and machines**: they are fast, work on phones, and can be copied as Markdown.
+
+## Two ways to use it
+
+You can keep the website in a package and never see its code, or have all of the code in your project and change whatever you like. Both start with the same command, and both are free under the MIT license. [Get started](/docs/quickstart) helps you choose.
+
+## Find your way
+
+<CardGrid>
+	<Card title="Get started" href="/docs/quickstart" icon="rocket">
+		Choose a mode, and go from an empty folder to a website that is online.
+	</Card>
+	<Card title="See what a page can hold" href="/docs/writing/demo" icon="slide-text">
+		Text, tables, code and every component, ready to copy.
+	</Card>
+	<Card title="Build a home page" href="/docs/components" icon="puzzle-piece">
+		Every block with a live preview and its code.
+	</Card>
+	<Card title="Change the colors" href="/docs/customize/theme" icon="color">
+		Pick a theme, or create your own.
+	</Card>
+	<Card title="Look up an option" href="/docs/reference/configuration" icon="settings">
+		Everything that the config file takes.
+	</Card>
+	<Card title="Go online" href="/docs/going-further/deploy" icon="globe">
+		Build the website and put it on a host.
+	</Card>
+</CardGrid>
 
 ## Built on Astro
 
-CelestialDocs is built on [Astro](https://astro.build), a web framework for content-driven websites. Astro renders each page to HTML, reads the content folder and runs the development server. CelestialDocs adds the design, the documentation features and the configuration.
+CelestialDocs is built on [Astro](https://astro.build), a web framework for websites with a lot of content. You don't need to know it. If you do, you will feel at home in source mode.
 
 CelestialDocs is an independent project. It is not made or endorsed by the Astro team.
-
-## Where to go next
-
-<CardGrid>
-	<Card title="Quickstart" href="/docs/quickstart" icon="rocket">
-		Run the website and change your first page.
-	</Card>
-	<Card title="Write pages" href="/docs/writing/pages" icon="edit">
-		Add a page and set its place in the sidebar.
-	</Card>
-	<Card title="Design the home page" href="/docs/customize/landing-page" icon="board">
-		Choose the sections and write their text.
-	</Card>
-	<Card title="Configuration" href="/docs/reference/configuration" icon="settings">
-		Look up every option in the config file.
-	</Card>
-</CardGrid>

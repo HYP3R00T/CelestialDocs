@@ -1,0 +1,213 @@
+---
+title: Start with package mode
+description: From an empty folder to a website that is online, with your pages in your project and everything else in a package.
+icon: box
+order: 1
+---
+
+In this guide you create a website, write your first page, give it your own name and colors, and put it online. It takes about fifteen minutes. You don't need to know Astro, and a text editor and a terminal are enough.
+
+In package mode, your project only holds what is yours: your text, your home page and your settings. The website itself is in the `celestialdocs` package. If you would rather have its code too, follow [source mode](/docs/start/source-mode) instead.
+
+<Callout title="Early version">
+	CelestialDocs is not on npm yet. For now, [set it up from the repository](/docs/quickstart#until-celestialdocs-is-on-npm) in step 2, and come back here for the rest.
+</Callout>
+
+## 1. Check Node.js
+
+CelestialDocs runs on [Node.js](https://nodejs.org), version 22.23.4 or newer. This shows the version that you have:
+
+```sh
+node --version
+```
+
+If the command isn't found, or the number is lower, install the current version from [nodejs.org](https://nodejs.org) first.
+
+## 2. Create the website
+
+Open a terminal in the folder where you keep your projects, or in a project that you already have, and run:
+
+```sh
+npm create celestialdocs@latest
+```
+
+It asks three questions:
+
+- **Which folder is your project in?** Type a name such as `stargazer` for a new project. Press Enter to use the folder that you are in.
+- **How do you want to use CelestialDocs?** Choose **Package**.
+- **Install the dependencies now?** Choose yes. It downloads the package, which can take a minute.
+
+If you already have a project, nothing in it gets overwritten. The website goes into its own `docs` folder, beside your code. The command only adds the package and three scripts to your `package.json`, and a few lines to `.gitignore`.
+
+## 3. See what you got
+
+```text title="stargazer"
+package.json
+docs/
+  celestialdocs.config.ts
+  index.astro
+  tsconfig.json
+  content/
+    index.mdx
+    guides/
+      writing.mdx
+  public/
+    favicon.svg
+```
+
+Three of these are where you will spend your time:
+
+- **`content`** has the documentation. Each file is a page, and the sidebar follows the folders.
+- **`index.astro`** is the home page, the first thing that visitors see.
+- **`celestialdocs.config.ts`** has the settings, such as the name, the links and the colors.
+
+`public` is for images and other files, and `tsconfig.json` helps your editor. [Project structure](/docs/project-structure) explains every file.
+
+## 4. Start it
+
+Go to the folder of your project, the one with `package.json`, and start the development server:
+
+```sh
+cd stargazer
+```
+
+```sh
+npm run docs:dev
+```
+
+The terminal shows an address, usually `http://localhost:4321`. Open it in your browser. You see a home page with placeholder text, and the documentation is one click away.
+
+This server runs on your computer only. It watches your files and updates the browser when you save one, so keep it running while you work. To stop it, press Ctrl and C in the terminal.
+
+## 5. Write your first page
+
+Create the file `docs/content/guides/install.mdx` and put this in it:
+
+````mdx title="docs/content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+icon: arrow-download
+order: 1
+---
+
+Stargazer runs on Linux, macOS and Windows.
+
+## Download it
+
+Open a terminal and run this command:
+
+```sh
+npm install --global stargazer
+```
+
+<Callout type="tip">
+	Run `stargazer --version` to check that it worked.
+</Callout>
+````
+
+Save it, and look at your documentation. The page is in the sidebar already, in a group called "Guides". Here is why:
+
+- The **path of the file** decides the address and the group. `guides/install.mdx` is at `/docs/guides/install`, and the `guides` folder becomes the group "Guides".
+- The **lines between the dashes** describe the page. `title` and `description` are required, `icon` is for the sidebar, and `order: 1` puts it before the other pages in its folder.
+- **Everything below** is the page. It is Markdown, and `<Callout>` is one of the [components](/docs/writing/components) that you can use without setting anything up.
+
+To see everything that a page can hold, open the [demonstration page](/docs/writing/demo).
+
+## 6. Make it yours
+
+Open `docs/celestialdocs.config.ts`. It is short, because every option except `name` is optional. Replace what is there with this, and change the values to yours:
+
+```ts title="docs/celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "Stargazer",
+	description: "Forecasts for clear skies.",
+	github: "https://github.com/example/stargazer",
+	editBase: "https://github.com/example/stargazer/edit/main/docs",
+	nav: [
+		{ label: "Docs", href: "/docs" },
+		{ label: "Install", href: "/docs/guides/install" },
+	],
+	theme: {
+		mode: "toggle",
+		light: "catppuccin",
+		dark: "tokyo-night",
+	},
+});
+```
+
+Save it and look at the browser. The new name is in the browser tab and in the header. `github` adds a button to the header, `editBase` adds an "Edit on GitHub" link to each page, `nav` sets the links at the top, and `theme` changes every color of the website.
+
+Now open `docs/index.astro` and change the text of the home page. The first part of the file lists the blocks that the page uses, and the rest is the page, from top to bottom:
+
+```astro title="docs/index.astro"
+<Title>Know when the<br />sky is clear.</Title>
+<Text>
+	<strong>Stargazer tells you which nights are worth staying up for.</strong>
+	It checks clouds, the moon and city lights.
+</Text>
+```
+
+You can go much further from here:
+
+- [Themes](/docs/customize/theme) shows the included ones, and how to offer several of them. [Create a theme](/docs/customize/create-a-theme) is for your own colors.
+- [Home page](/docs/customize/landing-page) explains the file above, and [Components](/docs/components) has blocks to paste into it.
+- [Configuration](/docs/reference/configuration) has every option.
+
+## 7. Build it
+
+So far, the website only exists while the development server runs. To get files that you can put online, build it:
+
+```sh
+npm run docs:build
+```
+
+The finished website is now in `docs/dist`. The build also checks your work: it stops with a message if a page has no title or an icon doesn't exist. Look at the result before you publish it:
+
+```sh
+npm run docs:preview
+```
+
+## 8. Put it online
+
+First, add the address that the website will have to the config file. It is used for the list of pages that search engines read:
+
+```ts title="docs/celestialdocs.config.ts"
+site: "https://stargazer.example.com",
+```
+
+Then choose one of two ways:
+
+- **Upload the folder.** Build the website and drop `docs/dist` on a host such as [Netlify Drop](https://docs.netlify.com/start/get-started-with-drop/). It's the fastest way to see it online, and you repeat it for each change.
+- **Connect your repository.** The host builds the website each time you push a change. It asks for a build command, which is `npm run docs:build`, and for an output folder, which is `docs/dist`.
+
+[Go online](/docs/going-further/deploy) has the details, including GitHub Pages and what to check first.
+
+## 9. Keep it up to date
+
+Improvements come with new versions of the package. Update it from the folder of your project:
+
+```sh
+npm install --save-dev celestialdocs@latest
+```
+
+Your pages, your home page and your config file stay as they are. Start the development server afterwards and look at a few pages.
+
+## Where to go next
+
+<CardGrid>
+	<Card title="Write pages" href="/docs/writing/pages" icon="edit">
+		Titles, addresses, links and drafts.
+	</Card>
+	<Card title="See everything a page can hold" href="/docs/writing/demo" icon="document-text">
+		Text, tables, code and every component on one page.
+	</Card>
+	<Card title="Arrange the sidebar" href="/docs/organize/sidebar" icon="panel-left">
+		Order pages, name groups and add sections.
+	</Card>
+	<Card title="Design the home page" href="/docs/customize/landing-page" icon="board">
+		Build it from blocks and your own HTML.
+	</Card>
+</CardGrid>

@@ -2,7 +2,10 @@
 title: Commands
 description: A box to copy commands from, with a tab for each package manager.
 icon: window-console
+order: 5
 ---
+
+If people start using your project with a command, show it in the hero. Visitors copy it with one click and have something running before they have read anything else.
 
 ```astro preview small height=237
 ---
@@ -24,6 +27,8 @@ import { HeroCommands } from "celestialdocs/components";
 />
 ```
 
+## Options
+
 `commands` is a list, and is required. Each command takes:
 
 | Option | What it takes | Default | On the page |
@@ -33,3 +38,48 @@ import { HeroCommands } from "celestialdocs/components";
 | `icon` | Any [icon](/docs/components/basics/icon) | Left out | Beside the label |
 | `note` | Text | Left out | Small print below the box |
 | `link` | A link: `{ label, href }` | Left out | At the right of the note |
+
+## One command
+
+The shortest version has one command and nothing to choose:
+
+```astro
+<HeroCommands commands={[{ label: "Install", variants: [{ label: "npm", command: "npm install stargazer" }] }]} />
+```
+
+## Several ways to start
+
+Add a command to the list for each way to start. Each one gets a tab above the box, and its icon helps to tell them apart. Use `variants` for the same step in different tools, and a new command for a different step:
+
+```astro preview small height=300
+---
+import { HeroCommands } from "celestialdocs/components";
+---
+
+<HeroCommands
+	commands={[
+		{
+			label: "On your computer",
+			icon: "window-console",
+			variants: [
+				{ label: "npm", command: "npm install stargazer" },
+				{ label: "pnpm", command: "pnpm add stargazer" },
+			],
+			note: "Works with Node.js 22 and newer.",
+		},
+		{
+			label: "On a server",
+			icon: "server",
+			variants: [{ label: "Docker", command: "docker run example/stargazer" }],
+			note: "Checks the sky every hour.",
+			link: { label: "Set up alerts", href: "/docs" },
+		},
+	]}
+/>
+```
+
+## Where it goes
+
+Its place is in a [hero](/docs/components/presets/hero), below the text. You can use it together with buttons, but with a command, one button or none is often enough: `link` already leads to the documentation.
+
+For commands in your documentation, use a [code block](/docs/writing/markdown#code) instead.

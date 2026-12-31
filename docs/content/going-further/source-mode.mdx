@@ -1,44 +1,17 @@
 ---
-title: Source mode
-description: Where the code of the website is, and how to change it.
+title: Change the code
+description: In source mode, find the file behind each part of the website, and change it.
 icon: code
-order: 2
+order: 3
 ---
 
-In source mode, the full code of the website is in your project. You can change anything, and you look after it yourself. [Choose a mode](/docs/quickstart#choose-a-mode) compares it with package mode.
+This guide is for [source mode](/docs/start/source-mode), where the code of the website is in your project. In package mode, use [the config file](/docs/reference/configuration), [themes](/docs/customize/theme) and [your own components](/docs/customize/landing-page#3-change-the-details), or [move to source mode](/docs/start/both-modes#move-to-the-other-mode).
 
-## Start with source mode
+## Before you change a file
 
-<Callout title="Early version">
-	CelestialDocs is not on npm yet, so `npm create celestialdocs` does not work today. For now, [use it from the repository](/docs/quickstart#use-it-from-the-repository) and choose source mode.
-</Callout>
+First check whether an option can do it. The config file also takes care of details that are easy to forget, such as text that stays readable in dark mode. Your home page and your own components are often the better place for something new, because they stay out of the way when you [update](/docs/going-further/update).
 
-```sh
-npm create celestialdocs@latest my-project -- --mode source
-```
-
-The project has its own `package.json`, with these scripts:
-
-| Script | Result |
-| --- | --- |
-| `npm run dev` | Starts a server that updates as you edit |
-| `npm run build` | Writes the finished website to `dist` |
-| `npm run preview` | Shows the finished website on your computer |
-| `npm run typecheck` | Looks for mistakes in the code and in your config file |
-
-## What stays the same
-
-The config file, `content`, `versions` and `public` work as in package mode, and so does everything in these docs about them. These are in another place:
-
-| | Package mode | Source mode |
-| --- | --- | --- |
-| Home page | `index.astro` | `src/pages/index.astro` |
-| Other pages | `pages` | `src/pages` |
-| Your own components | `components` | `src/components` |
-| Blocks are imported from | `celestialdocs/components` | `../components/index.ts` |
-| `defineConfig` is imported from | `celestialdocs/config` | `./lib/define-config.js` |
-
-When you copy an example from these docs, change the import as in the last two lines.
+If neither fits, change the code. That is what this mode is for.
 
 ## Find what you want to change
 
@@ -59,10 +32,30 @@ When you copy an example from these docs, change the import as in the last two l
 | The included themes | `lib` | `palettes.js` |
 | The options in the config file | `lib` | `types.ts` and `load-config.js` |
 
-For colors, use [the config file](/docs/customize/theme#your-own-colors) first. It also keeps the text readable.
+For colors, use [the config file](/docs/customize/create-a-theme) first. It also keeps the text readable.
 
 The website is an ordinary [Astro](https://docs.astro.build) project with [Tailwind CSS](https://tailwindcss.com/docs), so their guides apply. You can add other Astro integrations in `astro.config.mjs`.
 
-## Updates
+## Change one part, step by step
 
-New versions of CelestialDocs don't reach your code by themselves. To take over a change, compare your files with [those in the repository](https://github.com/HYP3R00T/CelestialDocs/tree/main/packages/celestialdocs) and copy what you want. The packages that the website uses, such as Astro, update like in any other project.
+As an example, this makes the callouts square and gives them a line at the left.
+
+<Steps>
+
+1. Find the file in the table above: `src/components/mdx/Callout.astro`.
+
+2. Look for the HTML below the second line of dashes. The box is the `<aside>`, and its look comes from the classes.
+
+3. Remove `rounded-xl`, and add `border-l-2 border-accent`.
+
+4. Open a page with a callout. Every callout on the website has changed, because they all use this file.
+
+5. Look at it in light and in dark, and on a narrow window.
+
+6. Run `npm run typecheck`, which finds mistakes that you can't see.
+
+</Steps>
+
+## Add to Astro
+
+Integrations go in `astro.config.mjs`, beside the one of CelestialDocs. Follow the guide of the integration, and leave `celestialdocs()` in the list.

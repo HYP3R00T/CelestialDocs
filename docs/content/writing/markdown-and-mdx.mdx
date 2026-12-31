@@ -1,0 +1,159 @@
+---
+title: Markdown, MDX and Astro
+description: Three kinds of files make a website. Learn what each one is for, and which components go where.
+icon: document-copy
+order: 2
+---
+
+You will meet three file endings: `.md`, `.mdx` and `.astro`. They are not three ways to do the same thing. Two are for writing, and one is for designing.
+
+- **Markdown**, `.md`, is text with a few signs for headings, links and lists.
+- **MDX**, `.mdx`, is Markdown that can also contain components, such as a callout or a row of cards.
+- **Astro**, `.astro`, is HTML with components. It is for pages that are designed and not written, such as the home page.
+
+In short: write documentation in `.mdx`, build the home page in `.astro`, and use `.md` when a file comes from somewhere else or has to work elsewhere too.
+
+## Markdown: only text
+
+A Markdown file is easy to read even before it becomes a page, and it works in many other places, such as on GitHub.
+
+```md title="content/guides/install.md"
+---
+title: Install
+description: Get Stargazer on your computer.
+---
+
+## Download it
+
+You need **Node.js** first. Then follow these steps:
+
+1. Open a terminal.
+2. Run the command below.
+```
+
+The website turns `##` into a heading, `**` into bold text and the numbers into a list. [Text and formatting](/docs/writing/markdown) shows all the signs with their results.
+
+You can write HTML in a Markdown file, but no components. If you try, the website doesn't complain. It shows the text without the box around it, so `<Callout>` in a `.md` file looks like an ordinary paragraph.
+
+## MDX: text with components
+
+An MDX file can do everything that Markdown can. On top of that, you can use components, which are written like HTML tags with a capital letter:
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+---
+
+## Download it
+
+You need **Node.js** first.
+
+<Callout type="tip" title="Not sure?">
+	Run `node --version` to see if you have it.
+</Callout>
+```
+
+This is the result of the last part:
+
+<Callout type="tip" title="Not sure?">
+	Run `node --version` to see if you have it.
+</Callout>
+
+`Callout` needs no import, and neither do `Steps`, `Card` and `CardGrid`. They are there in every MDX page. You can also import more: blocks of the home page, or components that you made yourself.
+
+## What changes when you rename .md to .mdx
+
+You can switch at any time: rename the file, and its address stays the same. Most text needs no change. These things behave differently:
+
+**You gain components.** Callouts, steps and cards work, code blocks can [show a preview](/docs/writing/components#previews), and `import` works.
+
+**Pages also get a little nicer.** Headings get a link that readers can copy, and tables with three or more columns turn into a list on phones.
+
+**`{` and `<` get a meaning.** In MDX, `{` starts JavaScript and `<` starts a component. To show one in a sentence, put it in backticks, or write a backslash before it: `\{`. In a code block, they are always safe.
+
+**HTML has to be complete.** Every tag needs its end. Write `<br />` and not `<br>`.
+
+**Comments look different.** Markdown uses `<!-- a note -->`, and MDX uses `{/* a note */}`.
+
+If one of these is wrong, the page shows an error with the line number, so nothing breaks in silence.
+
+## Astro: a page that you design
+
+The home page has no long text. It has a large title, buttons, pictures and columns, and you decide where each one goes. That is what `.astro` is for.
+
+```astro title="index.astro"
+---
+import { Actions, Button, Hero, Page, Text, Title } from "celestialdocs/components";
+---
+
+<Page>
+	<Hero>
+		<Title>Know when the sky is clear.</Title>
+		<Text>Stargazer checks clouds, the moon and city lights.</Text>
+		<Actions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</Actions>
+	</Hero>
+</Page>
+```
+
+There are two differences to notice:
+
+- The part between the dashes is **code, not a description**. In MDX, that is where the title goes. In Astro, that is where you import what the page uses.
+- The part below is **HTML, not Markdown**. `**bold**` would show the two stars. Write `<strong>bold</strong>`.
+
+## Which components go where
+
+CelestialDocs has two sets of components, and this is the reason why there are two:
+
+- **Page components** help people read. They fit into a column of text: `Callout`, `Steps`, `Card` and `CardGrid`, and code previews.
+- **Blocks** make an impression. They use the full width of the home page: `Hero`, `Feature`, `Tour` and [many more](/docs/components).
+
+| | Documentation pages, `.mdx` | Home page, `index.astro` | Other pages, `.mdx` |
+| --- | --- | --- | --- |
+| Markdown | Yes | No, use HTML | Yes |
+| Page components | Yes, without an import | No | Yes, without an import |
+| Blocks | A few, with an import | Yes, with an import | Yes, without an import |
+| Your own components | Yes, with an import | Yes, with an import | Yes, with an import |
+| HTML and Tailwind CSS classes | Yes | Yes | Yes |
+
+### Blocks that fit in a documentation page
+
+Most blocks are made for the full width, so they look out of place between paragraphs. These work well there:
+
+- [`Icon`](/docs/components/basics/icon), to show an icon in a sentence
+- [`Button`](/docs/components/basics/button), for the one thing that the reader should do next
+- [`Visual`](/docs/components/basics/picture), for a terminal, a table or a small drawing
+
+Import them at the top of the page, below the lines with the title:
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+---
+
+import { Button } from "celestialdocs/components";
+
+You are ready to start.
+
+<Button href="/docs/guides/first-night" solid arrow>Plan your first night</Button>
+```
+
+`Page`, `Hero`, `Section` and `Cta` are the frame of a home page. Leave them out of the documentation, which has its own frame.
+
+### If you want page components on the home page
+
+They only work in MDX, and the home page can be MDX too. Use `index.mdx` in place of `index.astro`, and you have Markdown, page components and all blocks in one file. [Other pages](/docs/customize/other-pages#a-home-page-in-mdx) shows how.
+
+## See it all in one place
+
+<CardGrid>
+	<Card title="Demonstration page" href="/docs/writing/demo" icon="slide-text">
+		Everything that a page can hold, with its code.
+	</Card>
+	<Card title="Home page blocks" href="/docs/components" icon="puzzle-piece">
+		Every block, with a live preview.
+	</Card>
+</CardGrid>

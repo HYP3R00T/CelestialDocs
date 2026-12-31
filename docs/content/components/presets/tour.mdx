@@ -5,7 +5,7 @@ icon: hat-graduation
 order: 5
 ---
 
-Copy this into your home page and change it.
+A tour takes visitors through your product as if they were using it. They scroll, the text moves on, and the picture beside it changes. Choose it when the order matters, such as first this, then that. If your features have no order, use [rows](/docs/components/presets/features#rows).
 
 ```astro preview height=850
 ---
@@ -60,7 +60,17 @@ import { Section, SectionEyebrow, Text, Title, Tour, TourChapter, TourPicture } 
 </Section>
 ```
 
-Open the preview at full size and scroll to see the picture change.
+Open the preview at full size and scroll to see the picture change. On phones and tablets, each picture is below its text.
+
+## Change it
+
+- **Add a chapter** by copying a `TourChapter` with everything inside. They are numbered by themselves.
+- **Change a picture** with its [`visual`](/docs/components/basics/picture). Each chapter can have another kind.
+- **Keep the heading in view** or let it scroll away. Inside `Tour`, the title is beside the picture. Move `SectionEyebrow` and `Title` above `<Tour>`, and it is above both, over the full width.
+
+## Where it goes
+
+A tour is long, so give it a place in the middle of the page and use one only. Something short after it works well, such as [numbers](/docs/components/presets/stats) or [questions](/docs/components/presets/faq).
 
 ## Made from
 

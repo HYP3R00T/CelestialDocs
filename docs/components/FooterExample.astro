@@ -1,0 +1,35 @@
+---
+// The footer of a home page. It has the look of `Footer.astro` in the package, so
+// change them together.
+import StargazerLogo from "./StargazerLogo.astro";
+
+const columns = [
+	{ title: "Product", links: ["Docs", "Changelog"] },
+	{ title: "Project", links: ["GitHub", "Issues"] },
+];
+const label = "A footer. At the left are the logo, the name Stargazer and its description. At the right are the columns Product, with Docs and Changelog, and Project, with GitHub and Issues. Below is a line with the year and the name.";
+---
+
+<figure role="img" aria-label={label} class="dots @container rounded-xl border px-3 pb-7 sm:px-5">
+	<!-- The end of the page above the footer. -->
+	<div class="rounded-b-xl border border-t-0 bg-canvas text-ink shadow-panel">
+		<div class="h-10"></div>
+		<div class="grid gap-9 border-t px-6 pt-9 pb-9 @lg:grid-cols-[1fr_auto]">
+			<div>
+				<span class="flex items-center gap-2"><StargazerLogo /><span class="text-[15px] font-semibold tracking-tight">Stargazer</span></span>
+				<span class="mt-3 block text-sm text-ink-muted">Forecasts for clear skies.</span>
+			</div>
+			<div class="grid grid-cols-2 gap-x-14">
+				{
+					columns.map(({ title, links }) => (
+						<div>
+							<span class="eyebrow block">{title}</span>
+							{links.map((link) => <span class="mt-3 block text-sm text-ink-soft">{link}</span>)}
+						</div>
+					))
+				}
+			</div>
+		</div>
+		<div class="px-6"><span class="block border-t py-5 text-xs text-ink-muted">© {new Date().getFullYear()} Stargazer</span></div>
+	</div>
+</figure>

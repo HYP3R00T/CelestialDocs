@@ -5,9 +5,28 @@ icon: board
 order: 1
 ---
 
+These components give a page its structure. They set the width, the space between parts and the lines that separate them, so everything you put inside lines up without any CSS.
+
+Every page is built in the same order: one `Page` around everything, a `Hero` at the top, as many `Section`s as you need, and a `Cta` at the end.
+
+```astro title="index.astro"
+---
+import { Cta, Hero, Page, Section, Title } from "celestialdocs/components";
+---
+
+<Page>
+	<Hero><Title>What it is</Title></Hero>
+	<Section><Title>Why people use it</Title></Section>
+	<Section><Title>How it works</Title></Section>
+	<Cta><Title>Where to start</Title></Cta>
+</Page>
+```
+
+Only `Page` is needed. Leave out any of the others, or put your own HTML in their place.
+
 ## Page
 
-`Page` goes around everything else. It brings the header, the footer, the theme and the fonts.
+`Page` goes around everything else. It brings the header, the footer, the theme and the fonts. Use it once in each `.astro` page. In an MDX page, it is already there.
 
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
@@ -16,9 +35,19 @@ order: 1
 | `hidden` | Nothing: write `hidden` to turn it on | Off | Keeps the page out of search engines and the sitemap |
 | `bare` | Nothing: write `bare` to turn it on | Off | Leaves out the header and the footer |
 
+Use `title` on every page except your home page, whose tab shows the name of the website. Use `hidden` for a page that only people with the link should find, and `bare` for a page that should have a single purpose, such as a form:
+
+```astro
+<Page title="Join the beta" hidden bare>
+	<Section>
+		<Title>Join the beta.</Title>
+	</Section>
+</Page>
+```
+
 ## Section
 
-A part of the page with a line above it, enough space, and the same width as the rest. Put anything inside.
+A section holds one idea: the features, the numbers or the questions. It has a line above it, enough space, and the same width as the rest of the page. Most of the time it starts with a [title](/docs/components/basics/text), followed by one block. Anything else fits too, such as your own HTML:
 
 ```astro preview height=462
 ---
@@ -36,9 +65,23 @@ import { Section, Text, Title } from "celestialdocs/components";
 | --- | --- | --- | --- |
 | `id` | Text | Left out | Nothing to see. Links such as `#features` lead to it |
 
+### Link to a section
+
+Give the section an `id`, and lead to it from a button or from the menu in your config file:
+
+```astro
+<Button href="#features">See what it does</Button>
+
+<Section id="features">
+	<Title>What it does.</Title>
+</Section>
+```
+
+From another page, the address is `/#features`.
+
 ## Hero
 
-The first part of a page. It has more space than a section, and no line above it.
+The hero is the first thing that visitors see. It has more space than a section, larger text and no line above it. Use one on each page, at the top. The [hero presets](/docs/components/presets/hero) show what people usually put inside.
 
 ```astro preview height=334
 ---
@@ -56,9 +99,11 @@ import { Hero, Text, Title } from "celestialdocs/components";
 | `align` | `center` or `left` | `center` | Where everything lines up |
 | `id` | Text | Left out | Nothing to see. Links such as `#features` lead to it |
 
+Center a short hero. Use `left` when there is a picture or a longer text.
+
 ## Cta
 
-The last part of a page, with one sentence and a button. `Cta` is short for "call to action".
+The closing part of a page asks visitors to do one thing. `Cta` is short for "call to action". Use it once, at the end, with one sentence and a button or two.
 
 ```astro preview height=272
 ---
@@ -80,7 +125,9 @@ import { Actions, Button, Cta, Title } from "celestialdocs/components";
 
 ## Columns
 
-Puts what is inside side by side, and below each other on a phone. Use `SectionColumns` in a section and `HeroColumns` in a hero. To keep several things together in one column, put them in a `SectionColumn` or `HeroColumn`.
+Columns put things side by side, such as a text and a picture. On phones and tablets they are below each other. Use `SectionColumns` in a section and `HeroColumns` in a hero.
+
+Everything directly inside is a column of its own. To keep several things together in one column, put them in a `SectionColumn` or `HeroColumn`:
 
 ```astro preview height=316
 ---
@@ -116,4 +163,16 @@ import { Hero, HeroColumn, HeroColumns, HeroPicture, Text, Title } from "celesti
 </Hero>
 ```
 
-The columns have no options.
+To swap the sides, swap the order of the two columns in the code. The columns have no options.
+
+## Change the space
+
+All of these take a `class`. This makes a section less tall, for when two of them belong together:
+
+```astro
+<Section class="py-10 sm:py-12">
+	<Title>A shorter section.</Title>
+</Section>
+```
+
+`sm:` is for screens wider than a phone. [Change how a component looks](/docs/components/basics/colors#change-how-a-component-looks) explains how these classes work.

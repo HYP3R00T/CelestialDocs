@@ -1,0 +1,53 @@
+---
+// The colors that `accent` can name, as each included theme has them.
+const themes = [
+	["celestial-light", "Celestial Light", "light"],
+	["celestial-dark", "Celestial Dark", "dark"],
+	["catppuccin-latte", "Catppuccin Latte", "light"],
+	["catppuccin-mocha", "Catppuccin Mocha", "dark"],
+	["gruvbox-light", "Gruvbox Light", "light"],
+	["gruvbox-dark", "Gruvbox Dark", "dark"],
+	["dracula", "Dracula", "dark"],
+	["nord", "Nord", "dark"],
+	["tokyo-night", "Tokyo Night", "dark"],
+] as const;
+const hues = [
+	["red", "bg-red"],
+	["orange", "bg-orange"],
+	["yellow", "bg-yellow"],
+	["green", "bg-green"],
+	["blue", "bg-blue"],
+	["purple", "bg-purple"],
+] as const;
+---
+
+<figure>
+	<div class="rows overflow-hidden rounded-xl border">
+		<div class="row text-ink-muted">
+			<span></span>
+			{hues.map(([hue]) => <span class="text-center text-[10px] sm:font-mono sm:text-[11px]">{hue}</span>)}
+		</div>
+		{
+			themes.map(([id, name, scheme]) => (
+				<div class="row border-t" data-palette={id} data-theme={scheme}>
+					<span class="text-[13px] font-medium">{name}</span>
+					{hues.map(([, color]) => <span class:list={["mx-auto size-5 rounded-full", color]} />)}
+				</div>
+			))
+		}
+	</div>
+</figure>
+
+<style>
+	.row {
+		display: grid;
+		grid-template-columns: minmax(6.5rem, 1.6fr) repeat(6, minmax(0, 1fr));
+		align-items: center;
+		padding: 0.625rem 0.875rem;
+	}
+
+	.row[data-palette] {
+		background: var(--canvas);
+		color: var(--ink);
+	}
+</style>

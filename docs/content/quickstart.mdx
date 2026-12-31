@@ -1,88 +1,65 @@
 ---
-title: Quickstart
-description: Create a website, run it on your computer and change your first page.
+title: Get started
+description: Choose between package mode and source mode, and follow the guide for the one you pick.
 icon: rocket
 ---
 
-<Callout title="Early version">
-	CelestialDocs is not on npm yet, so the first command below does not work today. For now, [use it from the repository](#use-it-from-the-repository).
-</Callout>
+CelestialDocs gives your project a home page and a documentation website. You bring the text and one config file. The design, the sidebar, the search, the themes and the components are already there.
 
-## Before you start
+There is one decision to make before you start: where the code of the website should live. You can leave it in a package, or have all of it in your project. Both give you the same website on the first day, both are free under the MIT license, and you can [move from one to the other](/docs/start/both-modes#move-to-the-other-mode) later.
 
-You need [Node.js](https://nodejs.org) 22.23.4 or newer.
+## Package mode
 
-## Choose a mode
+**Choose this if you want to write and not look after a website.**
 
-You get the same website in both modes. The difference is who looks after its code.
+Your project holds a folder with your pages, your home page and the config file. Everything else stays inside the `celestialdocs` package, like any other package that you install. You never see its code, and you get improvements by updating it.
 
-| Mode | Your project holds | Choose it to |
-| --- | --- | --- |
-| Package | Your content, your home page and one config file | Write, and get improvements by updating the `celestialdocs` package |
-| Source | The same, and the full code of the website | Change any part of the design. You maintain the code yourself |
+That doesn't mean that you are stuck with one look. In package mode you can:
 
-## Create the website
+- Change the name, the logo, the links, the footer and the sidebar in the config file
+- Pick from six included themes, or create your own with your own colors
+- Build the home page from ready-made blocks, with your own HTML and Tailwind CSS classes between them
+- Add more pages, and write your own components for them
 
-You can add the website to a project that you have, or start with an empty folder.
+What you can't change is the code behind the documentation layout, the header and the blocks themselves.
 
-<Steps>
+## Source mode
 
-1. Run this command in the folder of your project. It asks for the folder and the mode, and offers to install the dependencies.
+**Choose this if you want to change how the website itself works or looks.**
 
-    ```sh
-    npm create celestialdocs@latest
-    ```
+You get everything from package mode, and the complete code of the website is in your project too. Every layout, component and style is a file that you can open and edit. It's an ordinary [Astro](https://astro.build) project, so anything that you can do with Astro, you can do here.
 
-2. If you didn't install the dependencies yet, do it now.
+The code is yours from then on. That is the advantage and also the price: updates don't reach it by themselves, so you decide what to take over.
 
-    ```sh
-    npm install
-    ```
+## Still not sure?
 
-3. Start the development server.
+Start with package mode. It has fewer files to understand, and everything you make there comes with you if you switch to source mode one day.
 
-    ```sh
-    npm run docs:dev
-    ```
+<CardGrid>
+	<Card title="Start with package mode" href="/docs/start/package-mode" icon="box">
+		Your pages and one config file. The website stays in the package.
+	</Card>
+	<Card title="Start with source mode" href="/docs/start/source-mode" icon="code">
+		The full code of the website in your project, yours to change.
+	</Card>
+</CardGrid>
 
-4. Open `http://localhost:4321` in your browser.
+Both guides go from an empty folder to a website that is online, and explain each step on the way.
 
-</Steps>
+## Until CelestialDocs is on npm
 
-In package mode, the website is in the `docs` folder. The command adds the `celestialdocs` package and three scripts to your `package.json`, and creates that file if you have none.
-
-In source mode, the website has its own `package.json`. In a project that you have, it goes in `docs` or another folder that you choose, so install and start it from there. In an empty folder, it goes in the folder itself. The script is `npm run dev` in both cases.
-
-## Change a page
-
-Open `docs/content/index.mdx`, change a sentence and save the file. The browser shows the new text.
-
-The [home page](/docs/customize/landing-page) is `docs/index.astro`.
-
-## Build it
-
-This command writes the finished website to `docs/dist`. [Go online](/docs/going-further/deploy) explains how to check it and put it on a host.
-
-```sh
-npm run docs:build
-```
-
-## What to do next
-
-- [Write pages](/docs/writing/pages), and see what [Markdown](/docs/writing/markdown) can do.
-- Change the name, the colors and the links in the [config file](/docs/reference/configuration).
-- Build your home page from [finished pieces](/docs/components).
-
-## Use it from the repository
-
-Until CelestialDocs is on npm, you can use the command from a copy of the repository. You need [pnpm](https://pnpm.io) for this.
+CelestialDocs is not on npm yet, so the command `npm create celestialdocs` in the guides does not work today. Until then, you can run the same setup from a copy of the repository. You need [pnpm](https://pnpm.io) for this.
 
 <Steps>
 
-1. Install the dependencies from the top folder of the repository.
+1. Get the repository, and install what it needs.
 
     ```sh
-    pnpm install
+    git clone https://github.com/HYP3R00T/CelestialDocs.git
+    ```
+
+    ```sh
+    cd CelestialDocs && pnpm install
     ```
 
 2. Link the command from a folder that your terminal searches. On Linux and macOS, that can be `~/.local/bin`.
@@ -91,10 +68,12 @@ Until CelestialDocs is on npm, you can use the command from a copy of the reposi
     ln -s "$PWD/packages/celestialdocs/bin/celestialdocs.js" ~/.local/bin/celestialdocs
     ```
 
-3. Run it in the folder of your project, and follow the steps that it shows.
+3. Go to the folder of your own project, and run this wherever a guide says `npm create celestialdocs@latest`. It asks the same questions.
 
     ```sh
     celestialdocs init
     ```
 
 </Steps>
+
+Use `pnpm` in place of `npm` for the other commands in the guides, because your project then uses the copy on your computer.

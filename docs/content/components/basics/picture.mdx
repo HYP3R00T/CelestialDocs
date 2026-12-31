@@ -2,13 +2,28 @@
 title: Picture
 description: Pictures made from text, which follow the theme and stay sharp.
 icon: color
+order: 7
 ---
 
-A picture is drawn from a few words that you write, so there is no image to make or update. You choose one of seven kinds with `type`.
+A picture shows your project at work. You don't need a screenshot for that: write a few words, and `Visual` draws a terminal, a piece of code or a small page from them. It is sharp on every screen, follows the theme in light and dark, and changes when you change the words.
+
+There are seven kinds, and you choose one with `type`:
+
+| Use | To show |
+| --- | --- |
+| [Terminal](#terminal) | A command and what it answers |
+| [Code](#code) | How your library is used |
+| [Flow](#flow) | Something that happens in steps |
+| [Table](#table) | A result, or settings |
+| [Search](#search) | How people find something |
+| [Page](#page) | A website or an app |
+| [Image](#image) | A real screenshot or a photo |
+
+The examples below use `Visual` alone. In a hero, a feature or a tour, [put it in a frame](#in-a-frame).
 
 ## Terminal
 
-A command and its output.
+A command and its output. The lines appear one after the other when the picture comes on screen.
 
 ```astro preview small height=192
 ---
@@ -35,6 +50,8 @@ import { Visual } from "celestialdocs/components";
 | `command` | Text, without the `$` | **Required** | The first line |
 | `lines` | A list of `{ text, detail, depth }` | **Required** | The output. `detail` is softer text after it, and `depth` moves the line to the right, such as `1` or `2`. Both can be left out |
 
+Three to five lines are enough. Leave out what the real command prints but nobody needs to see.
+
 ## Code
 
 ```astro preview small height=231
@@ -57,9 +74,11 @@ const code = `const night = await nextClearNight({
 | `language` | A [language](https://shiki.style/languages), such as `ts` or `python` | **Required** | How the code is colored |
 | `file` | A file name | Left out | Above the code |
 
+Write the code between backticks, as `const code` in the example, so that it can have several lines. The colors are the same as in your code blocks.
+
 ## Flow
 
-A list that gets ticked off.
+A list that gets ticked off. It suits a check, a build or an automation.
 
 ```astro preview small height=277
 ---
@@ -173,12 +192,14 @@ import { Visual } from "celestialdocs/components";
 | `command` | Text, without the `$` | Left out | In a box below the text |
 | `bothThemes` | `true` or `false` | `false` | One half in your light theme and the other in your dark one |
 
+With `bothThemes`, the picture shows that your project has a light and a dark mode.
+
 ## Image
 
-An image file, such as a screenshot.
+An image file, for when you want to show the real thing.
 
 ```astro
-<Visual visual={{ type: "image", src: "/screenshot.png", alt: "The app with a list of clear nights" }} />
+<Visual visual={{ type: "image", src: "/images/screenshot.png", alt: "The app with a list of clear nights" }} />
 ```
 
 | Option | What it takes | Default | On the page |
@@ -186,9 +207,11 @@ An image file, such as a screenshot.
 | `src` | A path in `public`, or an image that you import | **Required** | The image. It fills its frame, and what doesn't fit is cut off at the right and the bottom |
 | `alt` | Text | **Required** | Nothing to see. It describes the image for people who can't see it |
 
+Put the file in your `public` folder. An image keeps its colors when a visitor switches to dark, so choose one that looks good in both.
+
 ## In a frame
 
-`Visual` has no frame, so it fits anywhere. These put a frame around the same `visual`:
+`Visual` has no frame, so it fits anywhere, even in [a page of your documentation](/docs/writing/markdown-and-mdx#blocks-that-fit-in-a-documentation-page). These three put a frame around the same `visual`, in the size that suits the place:
 
 | Component | Where it goes |
 | --- | --- |
@@ -212,14 +235,37 @@ import { HeroPicture } from "celestialdocs/components";
 />
 ```
 
-In place of `visual`, you can put your own HTML between the tags:
+### Your own HTML in the frame
+
+In place of `visual`, you can put your own HTML between the tags, such as a video:
 
 ```astro
 <HeroPicture><video src="/tour.mp4" autoplay muted loop playsinline /></HeroPicture>
 ```
+
+### A moon behind it
 
 `HeroPicture` has one more option:
 
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
 | `moon` | Nothing: write `moon` to turn it on | Off | A moon behind the picture. It suits a picture [beside text](/docs/components/presets/hero#beside-a-picture) |
+
+## In several places
+
+If you use the same picture twice, write it once at the top of the file:
+
+```astro title="index.astro"
+---
+import { HeroPicture } from "celestialdocs/components";
+
+const tonight = {
+	type: "table",
+	rows: [{ key: "Clear", value: "21:40 to 04:15" }],
+} as const;
+---
+
+<HeroPicture visual={tonight} />
+```
+
+`as const` tells your editor that `type` is exactly `"table"`.

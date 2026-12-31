@@ -5,7 +5,7 @@ icon: play
 order: 4
 ---
 
-Copy this into your home page and change it.
+Developers want to see the code before they read about it. This section shows a small example and explains it step by step, while the lines light up. It suits a library, a command line tool with a config file, or an API.
 
 ```astro preview height=780
 ---
@@ -31,6 +31,21 @@ console.log(night.date);`;
 	</Walkthrough>
 </Section>
 ```
+
+## Put your own code in
+
+1. Replace the text between the backticks of `const code`.
+2. Change `file` and `language` to match, such as `config.yaml` and `yaml`.
+3. Write a `WalkthroughStep` for each part, and set `lines` to its first and last line. Empty lines count too.
+4. Change `caption` to what the reader has at the end.
+
+[Walkthrough](/docs/components/basics/walkthrough) has every option and tips for the length.
+
+## Where it goes
+
+Put it after the [features](/docs/components/presets/features), when people know what your project does and wonder how it feels to use. If your hero already shows code, show something further along here, not the same lines again.
+
+A `Text` below the title can say what the example is about. A `SectionNote` below the walkthrough can say where to find the complete code.
 
 ## Made from
 

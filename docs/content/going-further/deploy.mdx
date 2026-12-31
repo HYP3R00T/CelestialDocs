@@ -5,6 +5,8 @@ icon: globe
 order: 1
 ---
 
+Until now, the website is only on your computer. To put it online, you build it and give the result to a host, which is a company or a server that shows it to the world.
+
 The finished website is a folder of ordinary files. Any host for static websites can serve it, and it needs no database and no server of its own.
 
 <Callout title="Early version">
@@ -19,29 +21,25 @@ The finished website is a folder of ordinary files. Any host for static websites
 
 ## Build and check
 
-<Steps>
+**In package mode**, run these in the folder of your project. The first builds the website, and the second shows the result at `http://localhost:4321`.
 
-1. Build the website.
+```sh
+npm run docs:build
+```
 
-    ```sh title="Package mode"
-    npm run docs:build
-    ```
+```sh
+npm run docs:preview
+```
 
-    ```sh title="Source mode"
-    npm run build
-    ```
+**In source mode**, run these in the folder of the website:
 
-2. Open the result on your computer, at `http://localhost:4321`.
+```sh
+npm run build
+```
 
-    ```sh title="Package mode"
-    npm run docs:preview
-    ```
-
-    ```sh title="Source mode"
-    npm run preview
-    ```
-
-</Steps>
+```sh
+npm run preview
+```
 
 The build stops when something is wrong, such as a page without a title or an unknown icon. The message names the file or the option.
 

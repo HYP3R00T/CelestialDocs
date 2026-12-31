@@ -1,0 +1,199 @@
+---
+// A small website to try a theme mode on. It changes only itself, and forgets the
+// choice with the page. The controls look and work like `ThemeToggle.astro` and
+// `ThemeMenu.astro` in the package, so change them together. A theme only has its
+// colors here while `theme.themes` in the config file lists it.
+import Icon from "../../packages/celestialdocs/src/components/Icon.astro";
+import StargazerLogo from "./StargazerLogo.astro";
+
+interface Props {
+	mode: "toggle" | "menu" | "toggle-menu";
+}
+
+interface Theme {
+	id: string;
+	name: string;
+	light?: string;
+	dark?: string;
+}
+
+const { mode } = Astro.props;
+const lists: Record<Props["mode"], Theme[]> = {
+	toggle: [
+		{ id: "catppuccin", name: "Catppuccin", light: "catppuccin-latte" },
+		{ id: "tokyo-night", name: "Tokyo Night", dark: "tokyo-night" },
+	],
+	menu: [
+		{ id: "dracula", name: "Dracula", dark: "dracula" },
+		{ id: "nord", name: "Nord", dark: "nord" },
+		{ id: "latte", name: "Catppuccin Latte", light: "catppuccin-latte" },
+		{ id: "mocha", name: "Catppuccin Mocha", dark: "catppuccin-mocha" },
+	],
+	"toggle-menu": [
+		{ id: "celestial", name: "Celestial", light: "celestial-light", dark: "celestial-dark" },
+		{ id: "catppuccin", name: "Catppuccin", light: "catppuccin-latte", dark: "catppuccin-mocha" },
+		{ id: "dracula", name: "Dracula", dark: "dracula" },
+	],
+};
+const themes = lists[mode];
+const [first] = themes;
+const swatch = "grid size-5 shrink-0 place-items-center rounded-full border border-rule-strong bg-canvas";
+---
+
+<figure>
+	<div data-theme-example={mode} data-themes={JSON.stringify(themes)} data-palette={first.light ?? first.dark} data-theme={first.light ? "light" : "dark"} class="site @container overflow-hidden rounded-xl border bg-canvas text-ink">
+		<div class="flex h-14 items-center justify-between border-b pr-3 pl-5">
+			<span class="flex items-center gap-2 text-[15px] font-semibold tracking-tight"><StargazerLogo />Stargazer</span>
+			{
+				mode === "toggle" ? (
+					<button type="button" data-toggle aria-label="Theme: system" class="grid size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover">
+						<Icon name="screen" size={16} data-choice="system" />
+						<Icon name="weather-sunny" size={16} data-choice="light" hidden />
+						<Icon name="weather-moon" size={16} data-choice="dark" hidden />
+					</button>
+				) : (
+					<span class="grid size-8 place-items-center rounded-lg bg-hover text-ink-soft" aria-hidden="true"><Icon name="color" size={16} /></span>
+				)
+			}
+		</div>
+		<div class:list={["flex flex-col gap-7 p-5 @lg:flex-row @lg:justify-between", mode !== "toggle" && "@lg:pt-1.5 @lg:pr-3"]}>
+			<div class:list={["min-w-0", mode !== "toggle" && "@lg:pt-5"]}>
+				<span class="block text-xl font-semibold tracking-tight">Clear skies tonight</span>
+				<span class="mt-2 block max-w-[17rem] text-sm leading-relaxed text-ink-muted">
+					The moon sets at 22:40. <span class="text-accent underline underline-offset-2">Plan your night</span>
+				</span>
+				<span class="mt-4 inline-block rounded-xl bg-primary px-4 py-2 text-[13px] font-medium text-canvas">Get started</span>
+				<span class="mt-5 block text-xs text-ink-muted" role="status">You see <span data-now class="text-ink">{first.name}</span></span>
+			</div>
+			{
+				mode !== "toggle" && (
+					<div class:list={["shrink-0 @lg:w-56", mode === "toggle-menu" ? "min-h-[10.75rem]" : ""]}>
+						<div class="overflow-hidden rounded-xl border bg-raised shadow-panel">
+							{mode === "toggle-menu" && (
+								<fieldset class="border-b p-1.5">
+									<legend class="sr-only">Light or dark, in the example</legend>
+									<div class="flex rounded-lg bg-hover p-0.5">
+										{["System", "Light", "Dark"].map((name) => (
+											<label class="relative flex-1 cursor-pointer rounded-md py-1 text-center text-xs text-ink-muted transition-colors has-checked:bg-raised has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-accent">
+												<input type="radio" name={`example-${mode}-choice`} value={name.toLowerCase()} checked={name === "System"} class="sr-only" />
+												{name}
+											</label>
+										))}
+									</div>
+								</fieldset>
+							)}
+							{mode === "toggle-menu" && (
+								<div data-picks class="p-1 text-[13px]">
+									{["light", "dark"].map((side) => (
+										<div data-pick={side} class="flex items-center gap-2.5 p-2">
+											<span data-swatch data-palette={`celestial-${side}`} class={swatch} aria-hidden="true"><span class="size-2 rounded-full bg-accent" /></span>
+											<span data-name class="flex-1">Celestial</span>
+											<span class="text-ink-muted capitalize">{side}</span>
+										</div>
+									))}
+								</div>
+							)}
+							<fieldset data-list class="p-1" hidden={mode === "toggle-menu"}>
+								<legend class="sr-only">Theme of the example</legend>
+								{themes.map(({ id, name, light, dark }, index) => (
+									<label data-option={id} class="group/theme relative flex cursor-pointer items-center gap-2.5 rounded-lg p-2 text-[13px] transition-colors hover:bg-hover has-checked:font-medium has-focus-visible:bg-hover">
+										<input type="radio" name={`example-${mode}-theme`} value={id} checked={index === 0} class="sr-only" />
+										<span data-swatch data-palette={light ?? dark} class={swatch} aria-hidden="true"><span class="size-2 rounded-full bg-accent" /></span>
+										<span class="flex-1">{name}</span>
+										<Icon name="checkmark" size={14} class="shrink-0 opacity-0 group-has-checked/theme:opacity-100" />
+									</label>
+								))}
+							</fieldset>
+						</div>
+					</div>
+				)
+			}
+		</div>
+	</div>
+	<figcaption class="mt-2.5 text-center text-[13px] text-ink-muted">
+		{mode === "toggle" ? "Click the button at the top right to try it." : "Click in the menu to try it."} Only this example changes.
+	</figcaption>
+</figure>
+
+<style>
+	.site {
+		transition:
+			background-color 200ms ease,
+			border-color 200ms ease;
+	}
+
+	/* An icon that is not the current choice. */
+	.site :global(svg[hidden]) {
+		display: none;
+	}
+</style>
+
+<script>
+	type Side = "light" | "dark";
+	type Theme = { id: string; name: string } & Partial<Record<Side, string>>;
+
+	const system = matchMedia("(prefers-color-scheme: dark)");
+
+	for (const site of document.querySelectorAll<HTMLElement>("[data-theme-example]")) {
+		const mode = site.dataset.themeExample;
+		const themes: Theme[] = JSON.parse(site.dataset.themes ?? "[]");
+		const find = (id: string) => themes.find((theme) => theme.id === id);
+		const pickFor = (side: Side) => themes.find((theme) => theme[side]) ?? themes[0];
+		const picked = { light: pickFor("light"), dark: pickFor("dark") };
+		let choice: "system" | Side = "system";
+		let named = themes[0];
+
+		const show = () => {
+			let side: Side = choice === "system" ? (system.matches ? "dark" : "light") : choice;
+			if (mode === "menu") side = named.light ? "light" : "dark";
+			const theme = mode === "menu" ? named : picked[side];
+			site.dataset.theme = side;
+			site.dataset.palette = theme[side];
+			const now = site.querySelector("[data-now]");
+			const why = mode !== "menu" && choice === "system" ? `, because your system is set to ${side}` : "";
+			if (now) now.textContent = theme.name + why;
+
+			const toggle = site.querySelector("[data-toggle]");
+			if (toggle) toggle.ariaLabel = `Theme of the example: ${choice}`;
+			for (const icon of toggle?.querySelectorAll<SVGElement>("[data-choice]") ?? []) {
+				icon.toggleAttribute("hidden", icon.dataset.choice !== choice);
+			}
+
+			if (mode !== "toggle-menu") return;
+			site.querySelector("[data-picks]")?.toggleAttribute("hidden", choice !== "system");
+			site.querySelector("[data-list]")?.toggleAttribute("hidden", choice === "system");
+			for (const pick of site.querySelectorAll<HTMLElement>("[data-pick]")) {
+				const of = pick.dataset.pick as Side;
+				const name = pick.querySelector("[data-name]");
+				const swatch = pick.querySelector<HTMLElement>("[data-swatch]");
+				if (name) name.textContent = picked[of].name;
+				if (swatch) swatch.dataset.palette = picked[of][of];
+			}
+			for (const option of site.querySelectorAll<HTMLElement>("[data-option]")) {
+				const id = find(option.dataset.option ?? "")?.[side];
+				option.hidden = !id;
+				const swatch = option.querySelector<HTMLElement>("[data-swatch]");
+				const input = option.querySelector("input");
+				if (swatch && id) swatch.dataset.palette = id;
+				if (input) input.checked = input.value === theme.id;
+			}
+		};
+
+		site.querySelector("[data-toggle]")?.addEventListener("click", () => {
+			choice = ({ system: "light", light: "dark", dark: "system" } as const)[choice];
+			show();
+		});
+		site.addEventListener("change", ({ target }) => {
+			const { name, value } = target as HTMLInputElement;
+			const theme = find(value);
+			if (name.endsWith("-choice")) choice = value as typeof choice;
+			else if (theme && mode === "menu") named = theme;
+			else if (theme) picked[site.dataset.theme as Side] = theme;
+			show();
+		});
+		// Browsers can keep the form of an earlier visit, so start from the beginning.
+		for (const input of site.querySelectorAll("input")) input.checked = input.defaultChecked;
+		system.addEventListener("change", show);
+		show();
+	}
+</script>

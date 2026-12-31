@@ -1,0 +1,81 @@
+---
+title: Other pages
+description: Add pages beside the home page and the documentation, such as prices, a privacy notice or a page for wrong addresses.
+icon: document-multiple
+order: 2
+---
+
+A website often needs a few pages that are not documentation: prices, a privacy notice, a page about the team. They have your header and footer, and no sidebar.
+
+Make a folder named `pages` next to the config file. Each file in it is a page, and its name is its address: `pages/pricing.astro` is at `/pricing`, and `pages/about/team.mdx` is at `/about/team`.
+
+There are two kinds, and the content decides which one you need.
+
+## A page to read
+
+Use MDX for text. The page gets a title, and you can use Markdown and the [page components](/docs/writing/components):
+
+```mdx title="pages/privacy.mdx"
+---
+title: Privacy
+description: What we collect, and what we don't.
+---
+
+We don't collect anything.
+
+<Callout>Questions? Write to us at any time.</Callout>
+```
+
+`title` is required. Without a `description`, search engines see the one of your website.
+
+## A page to look at
+
+Use Astro when you want to place things yourself. It works like the [home page](/docs/customize/landing-page), with the same blocks. Give `Page` a title, for the browser tab:
+
+```astro title="pages/pricing.astro"
+---
+import { Page, Section, Text, Title } from "celestialdocs/components";
+---
+
+<Page title="Prices" description="What Stargazer costs.">
+	<Section>
+		<Title>It's free.</Title>
+		<Text>And it stays free.</Text>
+	</Section>
+</Page>
+```
+
+[Page and sections](/docs/components/basics/layout) lists the options of `Page`.
+
+## A home page in MDX
+
+You can write the home page in MDX as well. Name it `index.mdx` in place of `index.astro`, and add `landing: true`, which uses the full width and shows no title. In this kind of file, all blocks work without an import:
+
+```mdx title="index.mdx"
+---
+landing: true
+---
+
+<Hero>
+	<Title>Your product.</Title>
+	<Actions><Button href="/docs" solid>Read the docs</Button></Actions>
+</Hero>
+```
+
+There can only be one home page, so delete `index.astro`. `landing: true` works for any other MDX page too.
+
+## The page for wrong addresses
+
+When someone opens an address that doesn't exist, they see a short message with a link to the home page. To write your own, add `pages/404.mdx` or `pages/404.astro`.
+
+## Keep a page out of search engines
+
+Add `hidden: true` at the top of an MDX page, or `hidden` to `Page` in an Astro page. People with the link can still open it.
+
+A file that starts with an underscore, such as `_ideas.mdx`, doesn't become a page at all.
+
+## In source mode
+
+Pages in Astro go in `src/pages`, beside `index.astro`, and import the blocks from `../components/index.ts`. Pages in MDX go in a `pages` folder next to the config file, as above. There, they get the header, the footer and the components.
+
+All options are in [Page options](/docs/reference/page-options#other-pages).

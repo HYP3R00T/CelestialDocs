@@ -1,0 +1,60 @@
+---
+// The header of a home page, with the names of the options that fill it. It has
+// the look of `Header.astro` in the package, so change them together.
+import Icon from "../../packages/celestialdocs/src/components/Icon.astro";
+import MenuLines from "../../packages/celestialdocs/src/components/MenuLines.astro";
+import StargazerLogo from "./StargazerLogo.astro";
+
+const label = "The header of a home page. At the left are the logo and the links Docs and Commands. At the right are the search, the link to GitHub, the theme button and a Get started button. On a phone, only the logo and a menu button are left.";
+---
+
+<figure role="img" aria-label={label} class="dots @container rounded-xl border px-3 pt-7 pb-6 sm:px-5">
+	<div class="flex h-14 items-center gap-2 rounded-xl border bg-canvas pr-3 pl-4 text-ink shadow-panel">
+		<span class="part mr-3"><StargazerLogo /><span class="name">logo</span></span>
+		<span class="part hidden! @xl:flex!">
+			<span class="rounded-lg bg-hover px-2.5 py-1.5 text-[13px] font-medium">Docs</span>
+			<span class="px-2.5 py-1.5 text-[13px] text-ink-soft">Commands</span>
+			<span class="name">nav</span>
+		</span>
+		<span class="ml-auto hidden items-center gap-1.5 text-ink-soft @xl:flex">
+			<span class="grid size-8 place-items-center"><Icon name="search" size={16} /></span>
+			<span class="part size-8 justify-center"><Icon name="github" size={16} /><span class="name">github</span></span>
+			<span class="grid size-8 place-items-center"><Icon name="screen" size={16} /></span>
+			<span class="ml-1.5 flex h-8 items-center rounded-[10px] bg-primary px-3.5 text-[13px] font-medium text-canvas">Get started</span>
+		</span>
+		<span class="part ml-auto size-8 justify-center @xl:hidden!"><MenuLines /><span class="name">menu</span></span>
+	</div>
+	<!-- Room for the names below. -->
+	<div class="h-11"></div>
+</figure>
+
+<style>
+	.part {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	/* The name of the option, at the end of a short line. */
+	.name {
+		position: absolute;
+		top: calc(50% + 1.75rem);
+		left: 50%;
+		padding-top: 1.125rem;
+		translate: -50% 0;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.25rem;
+		color: var(--accent);
+	}
+
+	.name::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: 1px;
+		height: 0.875rem;
+		background: var(--accent);
+	}
+</style>

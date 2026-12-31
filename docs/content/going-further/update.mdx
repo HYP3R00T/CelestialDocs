@@ -1,0 +1,56 @@
+---
+title: Update
+description: Get new versions of CelestialDocs in package mode, and take over changes in source mode.
+icon: arrow-sync
+order: 2
+---
+
+New versions bring improvements and fixes. How you get them depends on the mode, because in one the code is in a package and in the other it is yours. In both, commit your work first, so that you can go back.
+
+## In package mode
+
+The whole website is in one package, so an update is one command. Run it in the folder with your `package.json`:
+
+```sh
+npm install --save-dev celestialdocs@latest
+```
+
+Your pages, your home page and your config file are not touched. Afterwards:
+
+<Steps>
+
+1. Read the [changelog](/docs/changelog), to know what is different.
+2. Start the development server and watch the terminal. If an option is gone or has a new name, it says so.
+3. Look at the home page and a few pages of the documentation, in light and in dark.
+4. Run `npm run docs:build`. It checks every page.
+
+</Steps>
+
+If something is wrong, install the version that you had before, with its number: `celestialdocs@0.1.0`.
+
+## In source mode
+
+The code is in your project, so nothing changes it but you. This is also true for fixes, so look at the [changelog](/docs/changelog) from time to time.
+
+### Take over a change
+
+<Steps>
+
+1. Find the file in [the repository of CelestialDocs](https://github.com/HYP3R00T/CelestialDocs/tree/main/packages/celestialdocs). Your `src` and `lib` folders have the same structure as the ones there.
+2. Compare it with yours. Most editors can show two files side by side.
+3. If you never changed your file, copy the new one over it. If you did, take over only the lines that you want.
+4. Run `npm run typecheck` and look at the result in the browser.
+
+</Steps>
+
+To make this easier, keep your own changes small, and put new things in files of your own where you can.
+
+### Update Astro and the other packages
+
+The packages that the website uses are in your `package.json`. Update them like in any other project:
+
+```sh
+npm update
+```
+
+This stays within the versions that fit together. Before you move to a new major version of Astro, read its [upgrade guide](https://docs.astro.build/en/upgrade-astro/).

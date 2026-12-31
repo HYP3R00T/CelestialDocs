@@ -2,7 +2,10 @@
 title: Walkthrough
 description: Steps that highlight lines of code, one after the other.
 icon: play
+order: 11
 ---
+
+A walkthrough explains a piece of code without comments in it. The steps are beside the code, and each one lights up the lines that it talks about. It suits a library or a config file, where the code is what you want to show.
 
 ```astro preview height=573
 ---
@@ -27,7 +30,7 @@ console.log(night.date);`;
 </Section>
 ```
 
-It moves on by itself while it is on screen, and has a button to pause it.
+It moves on by itself every few seconds while it is on screen, and has a button to pause it. A click on a step shows that step and stops there. For visitors who ask their system for less motion, it starts paused.
 
 ## Walkthrough
 
@@ -38,6 +41,8 @@ It moves on by itself while it is on screen, and has a button to pause it.
 | `language` | A language, such as `ts` or `python` | **Required** | The colors of the code |
 | `code` | The code, as one text | **Required** | The panel with the code |
 
+Write the code between backticks at the top of the file, as `const code` in the example.
+
 ## WalkthroughStep
 
 What is between the tags explains the step.
@@ -46,3 +51,13 @@ What is between the tags explains the step.
 | --- | --- | --- | --- |
 | `title` | Text | **Required** | The name of the step |
 | `lines` | The first and last line, such as `{[3, 6]}` | **Required** | The lines that light up |
+
+Lines are counted from `1`, and empty lines count too. For a single line, write it twice, such as `{[8, 8]}`. When you change the code, check the numbers of the steps again.
+
+## What works well
+
+- Three to five steps. With more, few people stay until the end.
+- Short code. Around ten lines fit next to the steps without scrolling.
+- Code that really runs. People copy it.
+
+It needs the full width, so put it alone in a [section](/docs/components/basics/layout#section). The [walkthrough preset](/docs/components/presets/walkthrough) adds a heading. If you want to show several pictures in place of one piece of code, use a [tour](/docs/components/basics/tour).

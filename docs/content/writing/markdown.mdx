@@ -1,18 +1,13 @@
 ---
-title: Markdown
-description: Everything you can write in a page, with the result.
+title: Text and formatting
+description: Headings, links, lists, tables, images, code and more, each with its result.
 icon: document-text
-order: 2
+order: 3
 ---
 
-## Choose a file type
+Everything on this page is Markdown. It works in `.mdx` and in `.md` files, and [Markdown, MDX and Astro](/docs/writing/markdown-and-mdx) explains the difference. Each part shows what you write, and then what readers see.
 
-| Extension | What it is for |
-| --- | --- |
-| `.mdx` | Markdown with [components](/docs/writing/components), such as callouts and cards. Use it if you're not sure |
-| `.md` | Markdown only. Components don't work there |
-
-In `.mdx`, `{` and `<` have a special meaning. To show one of them in your text, put it in backticks, or a backslash before it: `\{`.
+To see it all together with the components, open the [demonstration page](/docs/writing/demo).
 
 ## Text
 
@@ -46,14 +41,14 @@ Start at level two, because the title of the page is level one. Levels two and t
 
 ```md
 [Another page](/docs/quickstart)
-[A heading on another page](/docs/quickstart#build-it)
+[A heading on another page](/docs/start/package-mode#7-build-it)
 [A heading on this page](#links)
 [Another website](https://astro.build)
 ```
 
 Start the address of your own pages with `/docs`, and leave out the file extension. The link of a heading is its text in small letters, with dashes in place of the spaces: "Build it" is `#build-it`.
 
-In [another version](/docs/customize/versions), a link to `/docs/…` stays in that version if it has the page.
+In [another version](/docs/organize/versions), a link to `/docs/…` stays in that version if it has the page.
 
 A web address on its own, such as https://astro.build, becomes a link too.
 
@@ -141,7 +136,7 @@ export function greet(name: string) {
 }
 ```
 
-Every block has a copy button. Long lines wrap, and such a block also has a button to turn that off. [Shiki](https://shiki.style/languages) lists the languages. The colors come from [your theme](/docs/customize/theme#code-blocks).
+Every block has a copy button. Long lines wrap, and such a block also has a button to turn that off. [Shiki](https://shiki.style/languages) lists the languages. The colors come from [your theme](/docs/customize/create-a-theme#code).
 
 ### Commands
 

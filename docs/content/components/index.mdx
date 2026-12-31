@@ -4,7 +4,9 @@ description: What a home page is made of, and where to start.
 icon: puzzle-piece
 ---
 
-There are two kinds of components for your home page:
+The components in this section are blocks for your home page and your [other pages](/docs/customize/other-pages). They need the width of the whole page. For callouts, steps and cards in your documentation, see [Page components](/docs/writing/components). [Which components go where](/docs/writing/markdown-and-mdx#which-components-go-where) explains the difference.
+
+There are two kinds of blocks:
 
 - **Presets** are finished pieces of a page, such as a hero or a list of features. Copy one and change the text.
 - **Basics** are the small components that every preset is made of, such as a title, a button or a picture. Use them to change a preset or to build your own.
@@ -49,20 +51,30 @@ import { Actions, Button, Cta, Feature, FeatureGrid, FeatureIcon, Hero, Page, Se
 
 To move something, move its tag. To remove it, delete the tag. Your editor lists the options of each component as you write.
 
-## Presets
+## Which one do I need?
 
-| Preset | Shows | Versions |
-| --- | --- | --- |
-| [Hero](/docs/components/presets/hero) | The title at the top of the page | Centered, beside a picture, above a picture |
-| [Features](/docs/components/presets/features) | What your project does | Cards, rows, grid |
-| [Numbers](/docs/components/presets/stats) | Large numbers | Grid, row |
-| [Walkthrough](/docs/components/presets/walkthrough) | Steps that highlight lines of code | One |
-| [Tour](/docs/components/presets/tour) | Chapters that scroll past a picture | One |
-| [Diagram](/docs/components/presets/diagram) | Parts connected to a center | One |
-| [Questions](/docs/components/presets/faq) | Questions and their answers | List, columns |
-| [Closing line](/docs/components/presets/cta) | A last sentence with buttons | Side by side, centered |
+| You want to | Use |
+| --- | --- |
+| Say what your project is, at the top | [Hero](/docs/components/presets/hero), in three versions |
+| Show what it does | [Features](/docs/components/presets/features), as cards, rows or a grid |
+| Prove it with facts | [Numbers](/docs/components/presets/stats), in a grid or a row |
+| Explain a piece of code | [Walkthrough](/docs/components/presets/walkthrough) |
+| Take people through your product | [Tour](/docs/components/presets/tour) |
+| Show what it connects | [Diagram](/docs/components/presets/diagram) |
+| Answer what people still wonder about | [Questions](/docs/components/presets/faq), as a list or in columns |
+| Ask people to start | [Closing line](/docs/components/presets/cta), in two versions |
 
-Links in the previews lead nowhere, so you can click around safely. [Page components](/docs/writing/components#previews) explains how to add a preview to your own pages.
+Four or five of these make a complete page. More is rarely better.
+
+### Pages that work
+
+These orders are a good start:
+
+- **A library or a command line tool:** hero beside a picture, features as a grid, walkthrough, questions, closing line.
+- **An app or a service:** hero above a picture, features as cards, tour, numbers, closing line.
+- **A small project:** centered hero, features as a grid, closing line.
+
+Links in the previews lead nowhere, so you can click around safely. The button at the top right of a preview opens it at full size.
 
 ## Every component
 
@@ -89,6 +101,6 @@ Every one except `Page` also takes a `class`, to [change how it looks](/docs/com
 
 ## Build your own
 
-Basics and your own HTML can be mixed freely. [Colors and fonts](/docs/components/basics/colors) lists what matches the rest of the website.
+When no preset fits, put a [section](/docs/components/basics/layout#section) on the page and fill it with basics and your own HTML. They can be mixed freely. [Colors and fonts](/docs/components/basics/colors) lists what matches the rest of the website.
 
-If you need to change how a component itself works, use [source mode](/docs/quickstart#choose-a-mode), where all the code is in your project.
+If you need to change how a component itself works, use [source mode](/docs/start/source-mode), where all the code is in your project.

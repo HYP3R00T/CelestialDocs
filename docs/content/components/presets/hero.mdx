@@ -5,11 +5,19 @@ icon: rocket
 order: 1
 ---
 
-Copy one of these into your home page and change it.
+The hero decides whether people stay. In a few seconds, it has to say what your project is, who it is for and how to start. Choose the version that fits what you have to show:
+
+| Version | Choose it when |
+| --- | --- |
+| [Centered](#centered) | One command or one button is all people need |
+| [Beside a picture](#beside-a-picture) | A few lines of code or output explain your project |
+| [Above a picture](#above-a-picture) | You have an app or a website to show |
+
+Copy it to the top of your page, inside `<Page>`, and add the names in its import to yours.
 
 ## Centered
 
-A short title with a moon behind it. It suits a project that people start with one command.
+A short title with a moon behind it, and a box to copy a command from.
 
 ```astro preview height=760
 ---
@@ -40,9 +48,20 @@ import { Hero, HeroBackground, HeroBadge, HeroCommands, Text, Title } from "cele
 </Hero>
 ```
 
+If your project has nothing to install, use buttons in place of the box:
+
+```astro
+<Actions>
+	<Button href="/docs" solid arrow>Get started</Button>
+	<Button href="/docs">See examples</Button>
+</Actions>
+```
+
+For a calmer background, write `<HeroBackground type="dots" />`, or [use an image of your own](/docs/components/basics/background#your-own-image).
+
 ## Beside a picture
 
-The text at the left and a picture at the right. It suits a library, where the picture is a few lines of code. To swap the sides, move `HeroPicture` above `HeroColumn`.
+The text at the left and a picture at the right.
 
 ```astro preview height=560
 ---
@@ -77,9 +96,17 @@ console.log(night.date);
 </Hero>
 ```
 
+To swap the sides, move `HeroPicture` above `HeroColumn`. To show something else, change the `visual`. This one is a terminal:
+
+```astro
+<HeroPicture moon visual={{ type: "terminal", command: "stargazer Reykjavik", lines: [{ text: "January 8", detail: "clear" }] }} />
+```
+
+[Picture](/docs/components/basics/picture) has all seven kinds.
+
 ## Above a picture
 
-A wide picture below the text. It suits a product with something to look at, such as an app.
+A wide picture below the text.
 
 ```astro preview height=1005
 ---
@@ -115,6 +142,22 @@ import { Actions, Button, Hero, HeroBadge, HeroColumn, HeroColumns, HeroPicture,
 	/>
 </Hero>
 ```
+
+The picture here is made from text. For a real screenshot, use an image:
+
+```astro
+<HeroPicture visual={{ type: "image", src: "/images/screenshot.png", alt: "The app with a list of clear nights" }} />
+```
+
+## Write your own text
+
+- Say what it is in the title. "Forecasts for clear skies" works for someone who has never heard of the project.
+- Put the most important sentence in `<strong>`, and stop after one more.
+- Remove what you don't need. The badge is only useful when there is news.
+
+## What comes next
+
+After the hero, visitors want to know more or see proof. [Features](/docs/components/presets/features) and [numbers](/docs/components/presets/stats) are good next sections.
 
 ## Made from
 

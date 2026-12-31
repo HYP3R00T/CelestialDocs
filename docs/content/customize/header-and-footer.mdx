@@ -1,0 +1,121 @@
+---
+title: Header, menus and footer
+description: Set your logo and name, and choose the links at the top, in the phone menu and at the bottom.
+icon: window-header-horizontal
+order: 3
+---
+
+import FooterExample from "../../components/FooterExample.astro";
+import HeaderExample from "../../components/HeaderExample.astro";
+import PhoneMenuExample from "../../components/PhoneMenuExample.astro";
+
+The header and the footer are the same on every page around your content, so you set them once, in the config file. This guide goes through them from top to bottom.
+
+## The header
+
+<HeaderExample />
+
+The names below it are the options that fill it. This is the config for this header:
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "Stargazer",
+	logo: "/logo.svg",
+	github: "https://github.com/example/stargazer",
+	nav: [
+		{ label: "Docs", href: "/docs" },
+		{ label: "Commands", href: "/docs/reference/commands" },
+	],
+});
+```
+
+The search and the theme button are always there. You choose the rest.
+
+### Logo
+
+Put an SVG with one color in the `public` folder, and set its path. `/logo.svg` is the file `public/logo.svg`. The logo takes the color of the text, so one file works on light and on dark.
+
+Without a logo, the header shows the `name`.
+
+The small icon in the browser tab is another file, `public/favicon.svg`. Replace it with your own. It needs no option.
+
+### Links
+
+`nav` has the links next to the logo. An address that starts with `/` is on your website, and one that starts with `https://` can be anywhere. The link to the current page is highlighted. Three or four links are enough, because everything else is one click away in the documentation.
+
+A link to exactly `/docs` also adds the "Get started" button outside the documentation.
+
+### GitHub
+
+`github` is the address of your repository, and adds the button with the GitHub logo.
+
+To show how many stars it has beside the button, turn that on:
+
+```ts title="celestialdocs.config.ts"
+github: "https://github.com/example/stargazer",
+stars: true,
+```
+
+The repository has to be public. [The reference](/docs/reference/configuration#stars) explains how often the number updates.
+
+## The phone menu
+
+On phones, there is no room for the links, so they move into a menu. In the documentation, that menu is the sidebar. On the home page and your other pages, it has the links of `nav` and GitHub.
+
+If you want more in it, write the menu yourself. Links are in groups, and each can have an icon and a few words at the right:
+
+```ts title="celestialdocs.config.ts"
+menu: [
+	{
+		title: "Learn",
+		links: [
+			{ label: "Install", href: "/docs/guides/install", detail: "2 min" },
+			{ label: "Commands", href: "/docs/reference/commands" },
+		],
+	},
+	{
+		title: "Project",
+		links: [
+			{ label: "GitHub", href: "https://github.com/example/stargazer", icon: "github" },
+		],
+	},
+],
+```
+
+<PhoneMenuExample />
+
+Your own `menu` replaces the usual one, so repeat the links that you want to keep.
+
+## The footer
+
+<FooterExample />
+
+The footer is on the home page and your other pages. The logo, the name, the `description` and the line with the year are there by themselves. Add columns of links with `footer`:
+
+```ts title="celestialdocs.config.ts"
+description: "Forecasts for clear skies.",
+footer: [
+	{
+		title: "Product",
+		links: [
+			{ label: "Docs", href: "/docs" },
+			{ label: "Changelog", href: "/docs/changelog" },
+		],
+	},
+	{
+		title: "Project",
+		links: [
+			{ label: "GitHub", href: "https://github.com/example/stargazer" },
+			{ label: "Issues", href: "https://github.com/example/stargazer/issues" },
+		],
+	},
+],
+```
+
+## If you need something else
+
+In package mode, these options are what you can change. In source mode, the header is `src/components/Header.astro`, and the footer is `src/components/Footer.astro`. [Change the code](/docs/going-further/source-mode) has the other files.
+
+For every option and its default, see [the reference](/docs/reference/configuration#header-and-footer).

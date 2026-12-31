@@ -1,0 +1,71 @@
+---
+// The sample theme from "Create a theme". Keep its colors the same as on that page.
+import Icon from "../../packages/celestialdocs/src/components/Icon.astro";
+
+const harbor = {
+	light: {
+		accent: "#0b5fb0",
+		background: "#f4f7fa",
+		surface: "#ffffff",
+		text: "#14202e",
+		muted: "#52606f",
+		border: "#d3dce6",
+		red: "#c2334d",
+		orange: "#b4540a",
+		yellow: "#8a6100",
+		green: "#1d7a4f",
+		blue: "#1f63c4",
+		purple: "#6d4bc1",
+	},
+	dark: {
+		accent: "#7cc4ff",
+		background: "#0c1622",
+		surface: "#132131",
+		text: "#e3ebf4",
+		muted: "#93a4b7",
+		border: "#24384d",
+		red: "#f28b9a",
+		orange: "#f3a978",
+		yellow: "#e8cb72",
+		green: "#6fd6a8",
+		blue: "#82b6fa",
+		purple: "#b9a2f5",
+	},
+};
+const sides = [
+	{ name: "Harbor Light", scheme: "light", colors: harbor.light },
+	{ name: "Harbor Dark", scheme: "dark", colors: harbor.dark },
+];
+const toStyle = ({ background, surface, text, muted, border, ...others }: typeof harbor.light) => {
+	const variables = { canvas: background, raised: surface, ink: text, "ink-muted": muted, rule: border, primary: others.accent, ...others };
+	return Object.entries(variables)
+		.map(([name, color]) => `--${name}: ${color}`)
+		.join("; ");
+};
+const icons = [
+	["alert", "text-red"],
+	["fire", "text-orange"],
+	["warning", "text-yellow"],
+	["lightbulb", "text-green"],
+	["info", "text-blue"],
+	["weather-moon", "text-purple"],
+] as const;
+---
+
+<figure class="grid gap-3 sm:grid-cols-2">
+	{
+		sides.map(({ name, scheme, colors }) => (
+			<div data-theme={scheme} style={toStyle(colors)} class="rounded-xl border bg-canvas p-4 text-ink">
+				<span class="block text-[15px] font-semibold">{name}</span>
+				<span class="mt-1 block text-[13px] leading-relaxed text-ink-muted">
+					Less important text, with a <span class="text-accent underline underline-offset-2">link</span> in it.
+				</span>
+				<span class="mt-3 flex items-center justify-between rounded-lg border bg-raised p-3 text-[13px]">
+					A card
+					<span class="flex gap-2">{icons.map(([icon, color]) => <Icon name={icon} size={16} class={color} />)}</span>
+				</span>
+				<span class="mt-3 inline-block rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-medium text-canvas">Main button</span>
+			</div>
+		))
+	}
+</figure>

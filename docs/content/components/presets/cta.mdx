@@ -5,7 +5,12 @@ icon: edit
 order: 8
 ---
 
-Copy one of these into your home page and change it.
+Whoever reads until the end is interested. The closing line gives them the next step, so that they don't have to scroll back up for it.
+
+| Version | Choose it when |
+| --- | --- |
+| [Side by side](#side-by-side) | The page is short, or a calm end suits it |
+| [Centered](#centered) | You want a strong end, or the hero is centered too |
 
 ## Side by side
 
@@ -43,6 +48,21 @@ import { Actions, Button, Cta, CtaBackground, Text, Title } from "celestialdocs/
 		<Button href="/docs" solid arrow>Get started</Button>
 		<Button href="/docs">See examples</Button>
 	</Actions>
+</Cta>
+```
+
+For a plain background, delete `CtaBackground`. For your own, [put an image between its tags](/docs/components/basics/background#behind-a-closing-line).
+
+## Change it
+
+Lead the filled button to the same place as the one in your [hero](/docs/components/presets/hero). It is still the most important step, and by now people know why.
+
+If people start with a command, use the box from the hero in a centered closing line:
+
+```astro
+<Cta align="center">
+	<Title>Find tonight's sky.</Title>
+	<HeroCommands class="mt-8 text-left" commands={[{ label: "Install", variants: [{ label: "npm", command: "npm install stargazer" }] }]} />
 </Cta>
 ```
 

@@ -1,0 +1,57 @@
+---
+// The open phone menu of a home page. It has the look of `HomeMenu.astro` in the
+// package, so change them together.
+import Icon from "../../packages/celestialdocs/src/components/Icon.astro";
+import MenuLines from "../../packages/celestialdocs/src/components/MenuLines.astro";
+import StargazerLogo from "./StargazerLogo.astro";
+
+const groups = [
+	{
+		title: "Learn",
+		links: [
+			{ label: "Install", icon: "arrow-download", detail: "2 min" },
+			{ label: "Commands", icon: "window-console" },
+		],
+	},
+	{ title: "Project", links: [{ label: "GitHub", icon: "github", isExternal: true }] },
+] as const;
+const button = "grid size-10 shrink-0 place-items-center rounded-xl border text-ink-soft";
+const label = "A phone with the menu open. The group Learn has Install, with 2 min at the right, and Commands. The group Project has GitHub. Below are a Get started button, a search button and a theme button.";
+---
+
+<figure role="img" aria-label={label} class="dots flex justify-center overflow-hidden rounded-xl border px-3 pt-8">
+	<!-- The upper part of a phone, cut off by the edge of the example. -->
+	<div class="w-full max-w-[340px] rounded-t-[2.25rem] border border-b-0 border-rule-strong bg-raised px-1.5 pt-1.5 text-ink shadow-panel">
+		<div class="rounded-t-[1.8rem] border border-b-0 bg-canvas px-3 pb-8">
+			<span class="mx-auto mt-2.5 mb-4 block h-1.5 w-16 rounded-full bg-rule-strong"></span>
+			<div class="overflow-hidden rounded-2xl border bg-raised shadow-panel">
+				<div class="flex h-12 items-center justify-between pr-1 pl-3.5">
+					<StargazerLogo />
+					<span class="grid size-9 place-items-center"><MenuLines crossed /></span>
+				</div>
+				<div class="border-t px-1.5 pt-2 pb-3">
+					{
+						groups.map(({ title, links }) => (
+							<div class="py-2">
+								<span class="block px-2 pb-1 text-[11px] tracking-[0.08em] text-ink-muted uppercase">{title}</span>
+								{links.map((link) => (
+									<span class="flex items-center gap-3 px-2 py-2.5 text-[15px] leading-normal">
+										<Icon name={link.icon} size={18} class="opacity-80" />
+										<span class="flex-1">{link.label}</span>
+										{"detail" in link && <span class="text-xs text-ink-muted">{link.detail}</span>}
+										{"isExternal" in link && <Icon name="arrow-up-right" size={13} class="text-ink-muted" />}
+									</span>
+								))}
+							</div>
+						))
+					}
+					<div class="flex gap-2 px-1.5 pt-2">
+						<span class="flex h-10 flex-1 items-center justify-center rounded-xl bg-primary text-sm font-medium text-canvas">Get started</span>
+						<span class={button}><Icon name="search" size={16} /></span>
+						<span class={button}><Icon name="screen" size={16} /></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</figure>

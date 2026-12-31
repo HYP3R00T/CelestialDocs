@@ -1,0 +1,225 @@
+---
+title: Create a theme
+description: Start from a complete sample theme, change its colors, and offer it alone or beside the included ones.
+icon: paint-brush
+order: 5
+---
+
+import ThemeSample from "../../components/ThemeSample.astro";
+
+A theme is a list of colors in the config file. There is nothing to install and no CSS to write. You choose up to twelve colors and a style for code, and the website works out all the shades between them.
+
+This page starts with a complete theme that you can copy. After that, it explains each color, and shows how to use the theme alone, in a menu, or with others.
+
+## A complete sample
+
+This theme is called Harbor. It has a light side and a dark side, and it sets every color that exists. This is what it looks like:
+
+<ThemeSample />
+
+And this is the whole config file for it:
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "Stargazer",
+	theme: {
+		mode: "toggle",
+		light: {
+			accent: "#0b5fb0",
+			background: "#f4f7fa",
+			surface: "#ffffff",
+			text: "#14202e",
+			muted: "#52606f",
+			border: "#d3dce6",
+			red: "#c2334d",
+			orange: "#b4540a",
+			yellow: "#8a6100",
+			green: "#1d7a4f",
+			blue: "#1f63c4",
+			purple: "#6d4bc1",
+			code: "github-light",
+		},
+		dark: {
+			accent: "#7cc4ff",
+			background: "#0c1622",
+			surface: "#132131",
+			text: "#e3ebf4",
+			muted: "#93a4b7",
+			border: "#24384d",
+			red: "#f28b9a",
+			orange: "#f3a978",
+			yellow: "#e8cb72",
+			green: "#6fd6a8",
+			blue: "#82b6fa",
+			purple: "#b9a2f5",
+			code: "night-owl",
+		},
+	},
+});
+```
+
+## Make it your own
+
+<Steps>
+
+1. **Copy the sample** into your `celestialdocs.config.ts`, and start the development server. Your website now looks like Harbor.
+
+2. **Change `background` and `text` first.** They cover most of the page, so they decide the mood. Keep them far apart: a very light background with dark text, or the other way around.
+
+3. **Delete `surface`, `muted` and `border`.** They then follow from the background and the text. Look at the result, and set one of them again only if you want it different.
+
+4. **Set `accent`** to the main color of your project. Look at a page with links to judge it.
+
+5. **Adjust the six colors** from `red` to `purple`, or delete them to use ours. They are for icons and callouts, so they should look different from each other.
+
+6. **Pick a style for `code`** that fits the background, from the [themes of Shiki](https://shiki.style/themes).
+
+7. **Do the same for the other side.** Use the button in the header to switch between them.
+
+</Steps>
+
+The website updates each time you save. If a color is hard to read on its background, the terminal says which one, so watch it while you try things.
+
+## Every color you can set
+
+These are all of them. There is no thirteenth color: everything else on the website is mixed from these.
+
+### The page
+
+| Color | Where | Default |
+| --- | --- | --- |
+| `background` | Behind everything | Nearly white, or nearly black |
+| `surface` | Cards, menus, the search and other panels on top of the page | Follows from `background` and `text` |
+| `text` | Titles and text | Black, or white |
+| `muted` | Less important text, such as descriptions and labels | Follows from `background` and `text` |
+| `border` | Lines, and the frames of cards and tables | Follows from `background` and `text` |
+| `accent` | Links, code in the middle of a sentence, small details and the main button | Our green for the details. The main button is black or white |
+
+### The six colors with a name
+
+They give icons their color, and four of them also have a meaning.
+
+| Color | Meaning | Where |
+| --- | --- | --- |
+| `red` | Something is wrong | Problems, removed lines, icons |
+| `orange` | Nothing in particular | Icons |
+| `yellow` | Be careful | Warnings, icons |
+| `green` | Good | Tips, what is stable or done, added lines, icons |
+| `blue` | Good to know | Notes, what is coming next, icons |
+| `purple` | Nothing in particular | Icons, and part of the moon on the home page |
+
+Keep the meaning when you change them. A red `green` would confuse people. If one of these is hard to read on your background, it gets darker or lighter by itself.
+
+`accent` can also name one of the six. With `accent: "blue"`, the accent is whatever `blue` is in that theme.
+
+### Code
+
+`code` is not a color but the name of a [Shiki theme](https://shiki.style/themes), such as `"night-owl"` or `"github-light"`. It colors the words in code blocks. The box around the code keeps the colors of your theme, so take a light Shiki theme for the light side and a dark one for the dark side. Without it, you get `"github-light"` or `"vesper"`.
+
+### What you can write as a color
+
+Anything that CSS understands works: `"#0b5fb0"`, `"rgb(11 95 176)"`, `"teal"` or `"oklch(60% 0.1 160)"`.
+
+## Change only a little
+
+You don't have to set everything. Every color is optional, and what you leave out keeps our usual look. This only changes the accent:
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	light: { accent: "#0b5fb0" },
+	dark: { accent: "#7cc4ff" },
+},
+```
+
+You can also combine your own colors with an included theme, such as your own light side with Nord for the dark one:
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	light: { accent: "#0b5fb0", background: "#f4f7fa", text: "#14202e" },
+	dark: "nord",
+},
+```
+
+## Offer it in a menu
+
+In the modes `menu` and `toggle-menu`, readers choose from a list, so your theme needs a name. Put it in `themes` as an object with the `name` and the two sides. The colors are the same as before.
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "Stargazer",
+	theme: {
+		mode: "toggle-menu",
+		default: "Harbor",
+		themes: [
+			{
+				name: "Harbor",
+				light: { accent: "#0b5fb0", background: "#f4f7fa", text: "#14202e" },
+				dark: { accent: "#7cc4ff", background: "#0c1622", text: "#e3ebf4" },
+			},
+			"celestial",
+			"dracula",
+		],
+	},
+});
+```
+
+Names in quotation marks are the [included themes](/docs/customize/theme#included-themes), and objects are yours. You can mix them in any order.
+
+## Add another theme
+
+To add one more, put another object in the list. This one only has a dark side, so readers find it under Dark:
+
+```ts title="celestialdocs.config.ts"
+themes: [
+	{
+		name: "Harbor",
+		light: { accent: "#0b5fb0", background: "#f4f7fa", text: "#14202e" },
+		dark: { accent: "#7cc4ff", background: "#0c1622", text: "#e3ebf4" },
+	},
+	{
+		name: "Ember",
+		dark: { accent: "#ffb26b", background: "#1a1210", text: "#f5e9e2" },
+	},
+	"celestial",
+],
+```
+
+In `menu` mode, a theme with two sides has two entries, "Harbor Light" and "Harbor Dark". You can give a side its own name:
+
+```ts
+{
+	name: "Harbor",
+	light: { name: "Harbor Morning", background: "#f4f7fa", text: "#14202e" },
+	dark: { name: "Harbor Night", background: "#0c1622", text: "#e3ebf4" },
+},
+```
+
+## When the list gets long
+
+The config file is ordinary TypeScript, so a theme can have a file of its own. This also makes it easy to share one between projects.
+
+```ts title="themes/harbor.ts"
+import type { Theme } from "celestialdocs/config";
+
+export const harbor: Theme = {
+	name: "Harbor",
+	light: { accent: "#0b5fb0", background: "#f4f7fa", text: "#14202e" },
+	dark: { accent: "#7cc4ff", background: "#0c1622", text: "#e3ebf4" },
+};
+```
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+import { harbor } from "./themes/harbor.ts";
+
+export default defineConfig({
+	name: "Stargazer",
+	theme: { mode: "toggle-menu", themes: [harbor, "celestial"] },
+});
+```
+
+In source mode, import both `defineConfig` and `Theme` from the project itself, as [the table of paths](/docs/start/both-modes#paths-and-imports) shows.

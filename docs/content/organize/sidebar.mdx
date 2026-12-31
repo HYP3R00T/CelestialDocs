@@ -1,0 +1,120 @@
+---
+title: Sidebar
+description: Let the folders build your sidebar, set the order of pages, name groups yourself, and split large documentation into sections.
+icon: panel-left
+order: 1
+---
+
+import SidebarExample from "../../components/SidebarExample.astro";
+
+The sidebar builds itself from the folders in `content`. For many websites, that is all you need. This guide starts there, and adds one step at a time: the order of the pages, the names of the groups, and sections at the top.
+
+The pictures on this page come from the real sidebar, so they show what you will get.
+
+## It follows your folders
+
+Files directly in `content` are single pages at the top. Each folder becomes a group with the pages in it.
+
+```text title="content"
+index.mdx           a single page
+guides/             the group "Guides"
+  install.mdx       order: 1
+  first-night.mdx   order: 2
+  alerts.mdx
+reference/          the group "Reference"
+  api.mdx
+  commands.mdx
+```
+
+<SidebarExample label="A sidebar with the page Welcome, the group Guides with Install, Your first night and Alerts, and the group Reference with API and Commands." />
+
+The name of a group comes from the name of the folder: `getting-started` becomes "Getting started". The previous and next links at the bottom of each page follow the same order.
+
+These are all the rules:
+
+- The `index` page of a folder comes first, then pages with an `order`, from low to high, then the others by title.
+- Groups come after the single pages, by name. A folder inside another one is a group of its own, below it.
+- A folder with only an `index` page is a single page.
+- A page with `sidebar: false` stays out. It still has an address and appears in search.
+
+## Set the order of pages
+
+Pages are sorted by title until you give them an `order`. Write it at the top of the page:
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+order: 1
+---
+```
+
+Low numbers come first, and pages without a number follow. You only need numbers for the pages where the place matters. If you count in tens, such as `10`, `20` and `30`, you can put a page between two others later.
+
+## Name and order the groups
+
+When a group needs another name than its folder, or should come before another group, use the config file. Add `docs` with one entry, and `groups` in it:
+
+```ts title="celestialdocs.config.ts"
+docs: [
+	{
+		label: "Docs",
+		icon: "book",
+		groups: [
+			"index",
+			{ label: "Start building", folder: "guides", first: ["first-night"] },
+			"...",
+		],
+	},
+],
+```
+
+<SidebarExample
+	label="A sidebar with the page Welcome, the group Start building with Your first night, Install and Alerts, and the group Reference with API and Commands."
+	docs={[
+		{
+			label: "Docs",
+			icon: "book",
+			groups: ["index", { label: "Start building", folder: "guides", first: ["first-night"] }, "..."],
+		},
+	]}
+/>
+
+Read `groups` from top to bottom, because the sidebar has the same order:
+
+- `"index"` is one page, by its path in `content` and without the ending.
+- `{ folder: "guides" }` is a group with every page of that folder. `label` gives it another name, and `first` names pages that come before the others.
+- `"..."` stands for everything that you didn't mention.
+
+Always keep `"..."` at the end, unless you want to list every page yourself. With it, new pages still appear by themselves. The reference lists [everything that `groups` takes](/docs/reference/configuration#groups).
+
+## Split it into sections
+
+When there are many pages, one sidebar gets long. Sections split it. They are the entries at the very top, such as Docs, Components and Reference on this website, and each has its own groups.
+
+Give each section a folder:
+
+```ts title="celestialdocs.config.ts"
+docs: [
+	{ label: "Docs", icon: "book", hint: "Learn the basics" },
+	{ label: "Reference", icon: "code-block", folder: "reference" },
+],
+```
+
+<SidebarExample
+	label="A sidebar with the sections Docs and Reference. Docs is open, with the page Welcome and the group Guides."
+	docs={[
+		{ label: "Docs", icon: "book", hint: "Learn the basics" },
+		{ label: "Reference", icon: "code-block", folder: "reference" },
+	]}
+/>
+
+The section with `folder: "reference"` has the pages of `content/reference`. The one without a folder gets every page that is left, so only one section can go without. `hint` is a few words at the right, and optional.
+
+A section can have `groups` too, and they work as above.
+
+If a section has only one page, and both have the same name, the sidebar shows it once. That is handy for a changelog.
+
+## Leave a page out
+
+Add `sidebar: false` at the top of the page. It keeps its address and appears in the search, but isn't in the sidebar.

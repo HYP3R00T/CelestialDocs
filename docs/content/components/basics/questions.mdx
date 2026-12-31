@@ -2,7 +2,10 @@
 title: Question
 description: A question and its answer.
 icon: book
+order: 13
 ---
+
+People who are nearly convinced still have a question or two: what it costs, whether it works with their tools, who is behind it. Answer them on the page, and nobody has to leave to find out.
 
 ```astro preview small height=211
 ---
@@ -19,9 +22,36 @@ import { Faq, FaqList } from "celestialdocs/components";
 | --- | --- | --- | --- |
 | `question` | Text | **Required** | The question |
 
-What is between the tags is the answer, and it can hold any HTML. The questions go inside one of these:
+What is between the tags is the answer, and it can hold any HTML, such as links and several paragraphs.
+
+## A list or columns
+
+The questions go inside one of these:
 
 | Component | What it is |
 | --- | --- |
 | `FaqList` | A line for each question. Its answer opens on a click |
 | `FaqColumns` | Two columns with every answer visible |
+
+Use the list for more than a few questions or longer answers, because it stays short. Use the columns when the answers are short, so that people can read them without a click. You can switch by renaming the component around them. The [questions presets](/docs/components/presets/faq) show both in a finished section.
+
+## A longer answer
+
+With more than one paragraph, put each in a `<p>`:
+
+```astro
+<FaqList>
+	<Faq question="Can I use it at work?">
+		<p>Yes. The license allows personal and commercial use.</p>
+		<p>If you need an invoice, <a href="/docs">write to us</a>.</p>
+	</Faq>
+</FaqList>
+```
+
+## Open from the start
+
+`Faq` has no option for this. If every answer should be visible, use `FaqColumns`.
+
+## In your documentation
+
+This component is for your home page. In a documentation page, write the question as a heading instead. It then appears in the search and in the list of sections.

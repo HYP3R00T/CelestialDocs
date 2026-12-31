@@ -2,7 +2,10 @@
 title: Badge
 description: A small link in a hero, such as for a new release.
 icon: box
+order: 4
 ---
+
+A badge points out something new without taking space from the title. It leads to the news itself, such as a new version, an article or an event.
 
 ```astro preview small height=111
 ---
@@ -16,3 +19,16 @@ import { HeroBadge } from "celestialdocs/components";
 | --- | --- | --- | --- |
 | `href` | An address | **Required** | Where the badge leads |
 | `tag` | A word, such as `New` | Left out | In a dark pill before the text |
+
+## Where it goes
+
+Put it above the title of a [hero](/docs/components/presets/hero). It works below the buttons too, where it is less prominent.
+
+```astro
+<Hero>
+	<HeroBadge href="/docs" tag="New">Read about version 2</HeroBadge>
+	<Title>Forecasts for clear skies.</Title>
+</Hero>
+```
+
+Keep the text to a few words, so that it stays on one line on a phone. Remove the badge when the news is old: a "New" from last year makes a project look abandoned.
