@@ -1,0 +1,47 @@
+---
+// The real sidebar and version picker, beside the lines of the config that add them.
+import { Visual } from "celestialdocs/components";
+import type { DocsSection } from "celestialdocs/config";
+import Sidebar from "../../../packages/celestialdocs/src/components/docs/Sidebar.astro";
+import type { Doc } from "../../../packages/celestialdocs/src/lib/docs.ts";
+import { fillSections } from "../../../packages/celestialdocs/src/lib/sidebar.ts";
+
+const code = `docs: [
+	{ label: "Guides", icon: "book" },
+	{ label: "API", icon: "code",
+		folder: "api" },
+],
+versions: [
+	{ label: "v2", status: "stable" },
+	{ label: "v1", status: "archived" },
+],`;
+const docs: DocsSection[] = [
+	{ label: "Guides", icon: "book" },
+	{ label: "API", icon: "code", folder: "api" },
+];
+const files = [
+	["index", "Welcome", "home"],
+	["start/install", "Install", "arrow-download"],
+	["start/first-night", "First night", "weather-moon"],
+	["start/alerts", "Alerts", "alert"],
+	["api/client", "Client", "code"],
+	["api/events", "Events", "flash"],
+];
+const pages = files.map(([id, title, icon]) => ({
+	id,
+	filePath: `content/${id}.mdx`,
+	data: { title, icon, description: "", sidebar: true },
+})) as unknown as Doc[];
+const sections = fillSections(docs, pages, { pathOf: ({ id }) => id, place: "content" });
+const versions = [
+	{ label: "v2", status: "stable", folder: "", href: "/docs", isCurrent: true },
+	{ label: "v1", status: "archived", folder: "v1", href: "/docs", isCurrent: false },
+] as const;
+---
+
+<div class="grid items-center gap-4 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:gap-0">
+	<div class="max-sm:[&_.code]:text-[11px]"><Visual visual={{ type: "code", file: "celestialdocs.config.ts", language: "ts", code }} /></div>
+	<div role="img" aria-label="A sidebar with the sections Guides and API, a version picker, and the pages of Guides" class="relative rounded-xl border bg-canvas px-3 pt-3.5 shadow-panel sm:-ml-5">
+		<div inert><Sidebar sections={sections} section={sections[0]} versions={[...versions]} current="start/first-night" /></div>
+	</div>
+</div>

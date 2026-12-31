@@ -1,0 +1,43 @@
+---
+// An edit to the real code of the callout, and what it does to one.
+
+import Callout from "../../../packages/celestialdocs/src/components/mdx/Callout.astro";
+import source from "../../../packages/celestialdocs/src/components/mdx/Callout.astro?raw";
+
+const line = source.split("\n").find((line) => line.includes("<aside")) ?? "";
+const [start, end] = line.split("rounded-xl");
+---
+
+<div class="overflow-hidden rounded-xl border bg-raised shadow-panel">
+	<p class="border-b px-4 py-2.5 font-mono text-[12.5px] text-ink-muted">src/components/mdx/Callout.astro</p>
+	<div class="py-3 font-mono text-[12px] leading-6 break-words">
+		<p class="diff bg-red/10"><span class="text-red">-</span><code>{start}<mark class="bg-red/20">rounded-xl</mark>{end}</code></p>
+		<p class="diff bg-green/10"><span class="text-green">+</span><code>{start}<mark class="bg-green/20">border-l-2 border-green</mark>{end}</code></p>
+	</div>
+</div>
+<div class="mt-4 rounded-xl border bg-canvas p-4 shadow-panel sm:p-5">
+	<p class="mb-2 text-xs text-ink-muted">Before</p>
+	<Callout type="tip">Set your alert before sunset.</Callout>
+	<p class="mt-5 mb-2 text-xs text-ink-muted">After</p>
+	<div class="after"><Callout type="tip">Set your alert before sunset.</Callout></div>
+</div>
+
+<style>
+	.diff {
+		display: grid;
+		grid-template-columns: 1rem minmax(0, 1fr);
+		gap: 0.5rem;
+		padding: 0.25rem 1rem;
+	}
+
+	mark {
+		border-radius: 4px;
+		padding: 0.125rem 0.1875rem;
+		color: inherit;
+	}
+
+	.after :global(aside) {
+		border-left: 2px solid var(--green);
+		border-radius: 0;
+	}
+</style>

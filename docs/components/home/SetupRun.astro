@@ -1,0 +1,41 @@
+---
+// What the setup command prints, in package mode.
+import { version } from "../../../packages/create-celestialdocs/package.json";
+
+const answers = [
+	["Project", "my-docs"],
+	["Mode", "Package"],
+	["Install", "With npm"],
+];
+const next = [
+	["Start", "cd my-docs"],
+	["", "npm run docs:dev"],
+	["Write", "my-docs/docs/content"],
+	["Home page", "my-docs/docs/index.astro"],
+	["Settings", "my-docs/docs/celestialdocs.config.ts"],
+];
+let index = 0;
+---
+
+<div class="overflow-hidden rounded-xl border bg-raised font-mono text-[11.5px] leading-6 shadow-panel sm:text-[12.5px]">
+	<p class="border-b px-4 py-3 sm:px-5"><span class="mr-2.5 text-accent" aria-hidden="true">$</span>npm create celestialdocs@next</p>
+	<div class="px-4 py-4 sm:px-5 sm:py-5">
+		<ul data-manual class="reveal">
+			<li style={`--i: ${index++}`} class="mb-3"><strong class="font-medium">CelestialDocs</strong> <span class="text-ink-muted">{version}</span></li>
+			{answers.map(([label, value]) => (
+				<li style={`--i: ${index++}`} class="flex items-center">
+					<span class="mr-3 size-2 rounded-full bg-accent" />
+					<span class="w-20 text-ink-muted sm:w-24">{label}</span>
+					{value}
+				</li>
+			))}
+			<li style={`--i: ${index++}`} class="mt-3 mb-2 font-medium">Your docs are ready</li>
+			{next.map(([label, value]) => (
+				<li style={`--i: ${index++}`} class="flex pl-5">
+					<span class="w-20 shrink-0 text-ink-muted sm:w-24">{label}</span>
+					<span class:list={["min-w-0", value.startsWith("cd") || value.startsWith("npm") ? "text-accent" : ""]} set:html={value.replaceAll("/", "/<wbr>")} />
+				</li>
+			))}
+		</ul>
+	</div>
+</div>

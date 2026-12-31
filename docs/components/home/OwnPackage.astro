@@ -1,0 +1,18 @@
+---
+// The packages that a website in source mode uses, from the real list.
+import website from "../../../packages/celestialdocs/package.json";
+
+const names = Object.keys(website.dependencies).filter((name) => name !== "create-celestialdocs");
+---
+
+<div class="overflow-hidden rounded-xl border bg-raised font-mono text-[12.5px] shadow-panel">
+	<p class="border-b px-4 py-2.5 text-ink-muted">package.json</p>
+	<ul data-manual class="reveal grid gap-x-6 px-4 py-3 leading-7 sm:grid-cols-2">
+		{names.map((name, index) => <li style={`--i: ${index / 2}`} class="truncate">{name}</li>)}
+	</ul>
+	<p class="border-t bg-hover px-4 py-3 font-sans">There is no <span class="font-mono text-accent">celestialdocs</span> in the list. The website doesn't need us to run.</p>
+</div>
+<div class="mt-4 flex items-center justify-between gap-4 rounded-xl border bg-raised px-4 py-3 text-[12.5px] shadow-panel">
+	<span class="font-mono">LICENSE-celestialdocs</span>
+	<span class="text-ink-muted">MIT, included</span>
+</div>

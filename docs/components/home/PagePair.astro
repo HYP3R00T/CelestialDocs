@@ -1,0 +1,24 @@
+---
+// A file, and the page that it becomes. The callout is the real component.
+import { Visual } from "celestialdocs/components";
+import Callout from "../../../packages/celestialdocs/src/components/mdx/Callout.astro";
+
+const code = `---
+title: Alerts
+---
+
+Get a message when the sky clears.
+
+<Callout type="tip">
+	Set your alert before sunset.
+</Callout>`;
+---
+
+<div class="lg:pr-10">
+	<Visual visual={{ type: "code", file: "content/alerts.mdx", language: "mdx", code }} />
+</div>
+<div class="relative -mt-4 ml-6 rounded-xl border bg-canvas p-4 shadow-panel sm:ml-16 sm:p-5">
+	<p class="text-[20px] leading-tight font-semibold tracking-tight">Alerts</p>
+	<p class="mt-1.5 mb-3.5 text-[14px] text-ink-muted">Get a message when the sky clears.</p>
+	<Callout type="tip">Set your alert before sunset.</Callout>
+</div>

@@ -1,0 +1,17 @@
+---
+import Icon from "../../../packages/celestialdocs/src/components/Icon.astro";
+
+const rights = ["Use it at work and in products that you sell", "Change it as much as you like", "Share it, or keep your version to yourself"];
+---
+
+<ul class="border-t text-[17px]">
+	{
+		rights.map((right) => (
+			<li class="flex items-center gap-4 border-b py-5">
+				<span class="tile size-7 rounded-lg"><Icon name="checkmark" size={14} /></span>
+				{right}
+			</li>
+		))
+	}
+	<li class="py-5 text-[15px] leading-relaxed text-ink-muted">The one condition: copies of the code keep the license text. Source mode puts that file in place for you.</li>
+</ul>

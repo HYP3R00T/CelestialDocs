@@ -1,0 +1,144 @@
+---
+// Buttons that change the theme and the accent of this whole page, and the line
+// of the config that does the same.
+import config from "virtual:celestialdocs/config";
+
+const { themes } = config.theme;
+const hues = ["red", "orange", "yellow", "green", "blue", "purple"];
+---
+
+<div data-theme-picker>
+	<div class="overflow-hidden rounded-xl border bg-raised shadow-panel">
+		<p class="border-b px-4 py-2.5 font-mono text-[12.5px] text-ink-muted">celestialdocs.config.ts</p>
+		<pre class="overflow-x-auto p-4 font-mono text-[12.5px] leading-6"><code>theme: &#123;
+	<span data-side>dark</span>: <span class="text-accent">"<span data-name>celestial</span>"</span>,<span data-accent-line hidden>
+	accent: <span class="text-accent">"<span data-accent-name></span>"</span>,</span>
+&#125;,</code></pre>
+	</div>
+	<fieldset class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+		<legend class="sr-only">Theme of this page</legend>
+		{
+			themes.map(({ id, name, light, dark }) => (
+				<button type="button" data-pick={id} data-light={light} data-dark={dark} data-palette={dark ?? light} aria-pressed="false" class="swatch rounded-xl border bg-canvas p-3 text-left text-ink">
+					<span class="block text-[13px] font-medium">{name}</span>
+					<span class="mt-2.5 flex gap-1.5" aria-hidden="true">
+						{["bg-accent", "bg-red", "bg-yellow", "bg-blue", "bg-purple"].map((hue) => <span class:list={["size-2.5 rounded-full", hue]} />)}
+					</span>
+				</button>
+			))
+		}
+	</fieldset>
+	<fieldset class="mt-4 flex items-center gap-1">
+		<legend class="sr-only">Accent color of this page</legend>
+		<span class="mr-2 text-[13px] text-ink-muted">Accent</span>
+		{
+			hues.map((hue) => (
+				<button type="button" data-hue={hue} aria-pressed="false" aria-label={hue[0].toUpperCase() + hue.slice(1)} data-tip class="hue grid size-9 place-items-center rounded-full">
+					<span class="size-5 rounded-full" style={`background: var(--${hue})`} />
+				</button>
+			))
+		}
+	</fieldset>
+</div>
+
+<style>
+	pre {
+		tab-size: 2;
+	}
+
+	.swatch {
+		transition: scale var(--quick) var(--glide);
+	}
+
+	.swatch:active {
+		scale: 0.97;
+	}
+
+	.swatch[aria-pressed="true"] {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.hue > span {
+		transition: box-shadow var(--quick) var(--glide);
+	}
+
+	.hue:hover > span {
+		box-shadow: 0 0 0 3px var(--hover);
+	}
+
+	.hue[aria-pressed="true"] > span {
+		box-shadow:
+			0 0 0 3px var(--canvas),
+			0 0 0 5px var(--ink);
+	}
+</style>
+
+<script>
+	import { prefersStillness } from "../../../packages/celestialdocs/src/lib/motion.ts";
+
+	const root = document.documentElement;
+
+	for (const picker of document.querySelectorAll<HTMLElement>("[data-theme-picker]")) {
+		const buttons = [...picker.querySelectorAll<HTMLElement>("[data-pick]")];
+		const hues = [...picker.querySelectorAll<HTMLElement>("[data-hue]")];
+		const write = (selector: string, text: string) => {
+			const element = picker.querySelector(selector);
+			if (element) element.textContent = text;
+		};
+
+		/** Shows what is on the page now, also after a change in the header. */
+		const sync = () => {
+			const { selected = "", theme: side = "dark" } = root.dataset;
+			const accent = root.dataset.accent ?? "";
+			for (const button of buttons) {
+				const { pick, light, dark } = button.dataset;
+				button.setAttribute("aria-pressed", String(pick === selected));
+				button.dataset.palette = (side === "light" ? light : dark) ?? light ?? dark;
+			}
+			for (const button of hues) button.setAttribute("aria-pressed", String(button.dataset.hue === accent));
+			write("[data-side]", side);
+			write("[data-name]", selected);
+			write("[data-accent-name]", accent);
+			picker.querySelector("[data-accent-line]")?.toggleAttribute("hidden", !accent);
+		};
+
+		const change = (update: () => void) => {
+			if (prefersStillness() || !document.startViewTransition) update();
+			else document.startViewTransition(update);
+		};
+
+		for (const button of buttons) {
+			button.addEventListener("click", () => {
+				const { pick, light, dark } = button.dataset;
+				const side = root.dataset.theme === "light" ? "light" : "dark";
+				const has = side === "light" ? light : dark;
+				change(() => {
+					// A theme with one side brings the page to that side.
+					if (!has) window.setTheme({ choice: light ? "light" : "dark" });
+					window.setTheme({ theme: pick });
+					sync();
+				});
+			});
+		}
+
+		// The accent is only for this visit. The second click on it takes it away.
+		for (const button of hues) {
+			button.addEventListener("click", () => {
+				const hue = root.dataset.accent === button.dataset.hue ? undefined : button.dataset.hue;
+				change(() => {
+					if (hue) root.dataset.accent = hue;
+					else delete root.dataset.accent;
+					for (const name of ["--accent", "--primary"]) {
+						if (hue) root.style.setProperty(name, `var(--${hue})`);
+						else root.style.removeProperty(name);
+					}
+					sync();
+				});
+			});
+		}
+
+		new MutationObserver(sync).observe(root, { attributeFilter: ["data-selected", "data-theme"] });
+		sync();
+	}
+</script>

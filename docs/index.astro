@@ -1,310 +1,191 @@
 ---
-import { Actions, Button, Cta, Diagram, DiagramCenter, DiagramNode, Faq, FaqList, Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureTag, Hero, HeroBackground, HeroBadge, HeroCommands, Page, Section, SectionColumn, SectionColumns, SectionEyebrow, Stat, StatLabel, StatsGrid, StatValue, Text, Title, Tour, TourChapter, TourPicture, Walkthrough, WalkthroughStep } from "celestialdocs/components";
+import { Actions, Button, Cta, CtaBackground, Faq, FaqList, Feature, FeatureGrid, FeatureIcon, Hero, HeroBackground, HeroBadge, HeroCommands, Page, Section, SectionColumn, SectionColumns, SectionEyebrow, Text, Title, Tour, TourChapter, TourPicture } from "celestialdocs/components";
+import BlockStack from "./components/home/BlockStack.astro";
+import GrowingSidebar from "./components/home/GrowingSidebar.astro";
+import LicenseList from "./components/home/LicenseList.astro";
+import ModeCards from "./components/home/ModeCards.astro";
+import OwnPackage from "./components/home/OwnPackage.astro";
+import PagePair from "./components/home/PagePair.astro";
+import SetupRun from "./components/home/SetupRun.astro";
+import SourceEdit from "./components/home/SourceEdit.astro";
+import SourceTree from "./components/home/SourceTree.astro";
+import ThemePicker from "./components/home/ThemePicker.astro";
 
-const example = `---
-title: Quickstart
-description: Publish your first page.
-icon: rocket
----
-
-## Install
-
-Run one command to get a website.
-
-\`\`\`sh title="Terminal"
-pnpm install
-\`\`\`
-
-<Callout type="tip">
-	Every page is also available as Markdown.
-</Callout>`;
+/** The setup command with the mode filled in, for each package manager. */
+const create = (mode: string) => [
+	{ label: "npm", command: `npm create celestialdocs@next my-docs -- --mode ${mode}` },
+	{ label: "pnpm", command: `pnpm create celestialdocs@next my-docs --mode ${mode}` },
+	{ label: "bun", command: `bun create celestialdocs@next my-docs --mode ${mode}` },
+];
 ---
 
 <Page>
 	<Hero>
 		<HeroBackground type="moon" />
-		<HeroBadge href="/docs/project-structure" tag="Built on Astro">See how it fits together</HeroBadge>
+		<HeroBadge href="#license" tag="Built on Astro">Open source, under MIT</HeroBadge>
 		<Title>Write the docs.<br />Skip the setup.</Title>
 		<Text>
 			<strong>A landing page and documentation, ready from the start.</strong>
-			Bring your Markdown and one config file. CelestialDocs turns them into a fast website that is easy to read.
+			Leave the website's code to a package, or take all of it and make it yours.
 		</Text>
 		<HeroCommands
 			commands={[
 				{
-					label: "Develop",
-					icon: "window-console",
-					variants: [
-						{ label: "pnpm", command: "pnpm dev" },
-						{ label: "npm", command: "npm run dev" },
-						{ label: "yarn", command: "yarn dev" },
-					],
-					note: "Opens on localhost:4321 and updates as you type.",
-					link: { label: "Quickstart", href: "/docs/quickstart" },
-				},
-				{
-					label: "Build",
+					label: "Package",
 					icon: "box",
-					variants: [
-						{ label: "pnpm", command: "pnpm build" },
-						{ label: "npm", command: "npm run build" },
-						{ label: "yarn", command: "yarn build" },
-					],
-					note: "Writes plain files to dist, ready for any static host.",
-					link: { label: "Commands", href: "/docs/reference/cli" },
+					variants: create("package"),
+					note: "Your pages and one config file. We keep the code.",
+					link: { label: "Package mode", href: "#package" },
 				},
 				{
-					label: "Preview",
-					icon: "play",
-					variants: [
-						{ label: "pnpm", command: "pnpm preview" },
-						{ label: "npm", command: "npm run preview" },
-						{ label: "yarn", command: "yarn preview" },
-					],
-					note: "Serves the built website, so you can check it before you publish.",
-					link: { label: "Commands", href: "/docs/reference/cli" },
+					label: "Source",
+					icon: "code",
+					variants: create("source"),
+					note: "The same website, with all of its code.",
+					link: { label: "Source mode", href: "#source" },
 				},
 			]}
 		/>
 	</Hero>
 
-	<Section id="features">
-		<SectionEyebrow>What you get</SectionEyebrow>
-		<Title>The whole website.</Title>
-		<Text>The pages people land on and the pages they come back to, in one design.</Text>
-		<FeatureCards>
-			<Feature>
-				<FeaturePicture
-					visual={{
-						type: "terminal",
-						command: "tree my-docs",
-						lines: [
-							{ text: "celestialdocs.config.ts", detail: "settings" },
-							{ text: "index.astro", detail: "home page" },
-							{ text: "content/", detail: "documentation" },
-							{ text: "index.mdx", depth: 1 },
-							{ text: "quickstart.mdx", depth: 1 },
-							{ text: "writing/", depth: 1 },
-							{ text: "public/", detail: "images and icons" },
-						],
-					}}
-				/>
-				<FeatureBody>
-					<FeatureIcon name="folder" />
-					<Title>Your content</Title>
-					<FeatureTag>Markdown</FeatureTag>
-					<Text>Keep your writing in a plain folder. It stays separate from the website code, so you can move it, review it or edit it anywhere.</Text>
-				</FeatureBody>
-			</Feature>
-			<Feature>
-				<FeaturePicture
-					visual={{
-						type: "flow",
-						from: "quickstart.mdx",
-						steps: [
-							{ name: "/docs/quickstart", detail: "page" },
-							{ name: "search.json", detail: "search" },
-							{ name: "On this page", detail: "headings" },
-							{ name: "quickstart.md", detail: "Markdown copy" },
-							{ name: "sitemap", detail: "search engines" },
-						],
-						result: "One file in. A complete page out.",
-					}}
-				/>
-				<FeatureBody>
-					<FeatureIcon name="layer-diagonal" />
-					<Title>Everything around it</Title>
-					<FeatureTag>Automatic</FeatureTag>
-					<Text>Write one page and the rest follows: its address, its place in search, a table of contents and links to the pages before and after.</Text>
-				</FeatureBody>
-			</Feature>
-			<Feature>
-				<FeaturePicture
-					visual={{
-						type: "table",
-						rows: [
-							{ key: "Name", value: "CelestialDocs" },
-							{ key: "Logo", value: "/logo.svg" },
-							{ key: "Accent", value: "#0f7a55" },
-							{ key: "Themes", value: "nord, dracula" },
-						],
-						message: "This website is set up from the same file.",
-					}}
-				/>
-				<FeatureBody>
-					<FeatureIcon name="color" />
-					<Title>Your brand</Title>
-					<FeatureTag>One file</FeatureTag>
-					<Text>Set the name, logo, colors, navigation and sidebar in one typed config file. Your editor suggests each option as you write.</Text>
-				</FeatureBody>
-			</Feature>
-		</FeatureCards>
+	<Section id="modes">
+		<SectionEyebrow>Two modes</SectionEyebrow>
+		<Title>One website. Your choice of how much to hold.</Title>
+		<Text>Both start with the same command and give your readers the same pages. They differ in who keeps the code.</Text>
+		<ModeCards />
 	</Section>
 
-	<Section id="numbers">
-		<SectionEyebrow>Numbers</SectionEyebrow>
-		<Title>Small on purpose.</Title>
-		<StatsGrid>
-			<Stat>
-				<StatValue>0</StatValue>
-				<StatLabel>UI frameworks in the browser</StatLabel>
-				<Text>Pages are HTML with a few small scripts</Text>
-			</Stat>
-			<Stat>
-				<StatValue>1</StatValue>
-				<StatLabel>Config file</StatLabel>
-				<Text>Checked by TypeScript as you write</Text>
-			</Stat>
-			<Stat>
-				<StatValue>6</StatValue>
-				<StatLabel>Themes</StatLabel>
-				<Text>Or your own colors, from the config file</Text>
-			</Stat>
-			<Stat>
-				<StatValue>8</StatValue>
-				<StatLabel>Blocks for your home page</StatLabel>
-				<Text>Several come in more than one version</Text>
-			</Stat>
-			<Stat>
-				<StatValue>4</StatValue>
-				<StatLabel>Components for pages</StatLabel>
-				<Text>Callout, Steps, Card and CardGrid</Text>
-			</Stat>
-			<Stat>
-				<StatValue>3000+</StatValue>
-				<StatLabel>Icons</StatLabel>
-				<Text>Any of them by name, solid or outline</Text>
-			</Stat>
-		</StatsGrid>
-	</Section>
-
-	<Section id="how-it-works">
-		<SectionEyebrow>How it works</SectionEyebrow>
-		<Title>Your words here. The website there.</Title>
-		<Text>One package. Any content.</Text>
-		<SectionColumns>
-			<SectionColumn>
-				<p>A documentation website needs a layout, navigation, search and dark mode before it needs a single word from you.</p>
-				<p>CelestialDocs keeps all of that in one package. Your project holds only what is yours.</p>
-				<p>Underneath is Astro, the web framework that turns each page into plain HTML.</p>
-				<p><strong>Update the package and the website improves. Your content stays exactly where it was.</strong></p>
-			</SectionColumn>
-			<Diagram>
-				<DiagramCenter detail="built on Astro">celestialdocs</DiagramCenter>
-				<DiagramNode detail="index.astro">Landing page</DiagramNode>
-				<DiagramNode detail="MDX files">Pages</DiagramNode>
-				<DiagramNode detail="config">Sidebar</DiagramNode>
-				<DiagramNode detail="built in">Search</DiagramNode>
-				<DiagramNode detail="light, dark, yours">Themes</DiagramNode>
-				<DiagramNode detail="for MDX">Components</DiagramNode>
-				<DiagramNode detail="highlighted">Code blocks</DiagramNode>
-				<DiagramNode detail="for AI tools">Markdown copies</DiagramNode>
-			</Diagram>
-		</SectionColumns>
-	</Section>
-
-	<Section id="walkthrough">
-		<SectionEyebrow>Walkthrough</SectionEyebrow>
-		<Title>Watch a page take shape.</Title>
-		<Text>Follow one file from its first line to a finished page.</Text>
-		<Walkthrough caption="Write a quickstart" file="content/quickstart.mdx" language="mdx" code={example}>
-			<WalkthroughStep title="Name the page" lines={[1, 5]}>The title and description appear on the page, in search and in link previews.</WalkthroughStep>
-			<WalkthroughStep title="Add a heading" lines={[7, 9]}>It joins the table of contents and gets its own link.</WalkthroughStep>
-			<WalkthroughStep title="Show some code" lines={[11, 13]}>It gets highlighting for both themes, a title and a copy button.</WalkthroughStep>
-			<WalkthroughStep title="Use a component" lines={[15, 17]}>Callouts, steps and cards work in any page. There is nothing to import.</WalkthroughStep>
-		</Walkthrough>
-	</Section>
-
-	<Section id="tour">
+	<Section id="package">
 		<Tour>
-			<SectionEyebrow>The tour</SectionEyebrow>
-			<Title>One page at a time.</Title>
-			<Text>Four things you do with a documentation website, and what each one takes.</Text>
+			<SectionEyebrow>Package mode</SectionEyebrow>
+			<Title>Never open the website's code.</Title>
+			<Text>You still decide how it looks and what is on it. Here is how far a few files take you.</Text>
+			<TourChapter name="Start">
+				<Title>Answer three questions.</Title>
+				<Text>One command adds a docs folder to a project you have, or starts a new one. The website is then ready to run, with a home page and a first page to change.</Text>
+				<TourPicture><SetupRun /></TourPicture>
+			</TourChapter>
 			<TourChapter name="Write">
-				<Title>Start with a file.</Title>
-				<Text>Create an MDX file and give it a title. It has an address as soon as you save it, and the browser shows it without a restart.</Text>
-				<TourPicture
-					visual={{
-						type: "page",
-						sidebar: ["Welcome", "Quickstart", "Pages", "Components"],
-						current: 1,
-						text: "Run the website on your computer and change your first page.",
-						command: "pnpm dev",
-					}}
-				/>
+				<Title>Add a file, get a page.</Title>
+				<Text>Write Markdown, and use callouts, steps and cards without importing them. The page joins the sidebar and search by itself.</Text>
+				<TourPicture><PagePair /></TourPicture>
 			</TourChapter>
-			<TourChapter name="Organize">
-				<Title>Put it in its place.</Title>
-				<Text>The sidebar follows your folders, so a new page appears by itself. The previous and next links follow the same order.</Text>
-				<TourPicture
-					visual={{
-						type: "terminal",
-						command: "tree content",
-						lines: [
-							{ text: "index.mdx", detail: "Welcome" },
-							{ text: "quickstart.mdx", detail: "Quickstart" },
-							{ text: "writing/", detail: "a group in the sidebar" },
-							{ text: "pages.mdx", detail: "Pages", depth: 1 },
-							{ text: "components.mdx", detail: "Components", depth: 1 },
-						],
-					}}
-				/>
+			<TourChapter name="Color">
+				<Title>Try it on this page.</Title>
+				<Text>Pick a theme or an accent, and everything here follows. In your website, that is one line in the config file. You can also bring your own colors.</Text>
+				<TourPicture><ThemePicker /></TourPicture>
 			</TourChapter>
-			<TourChapter name="Find">
-				<Title>Let people search.</Title>
-				<Text>Titles, headings and text are all searchable from the keyboard. There is no account to create and no service to connect.</Text>
-				<TourPicture
-					visual={{
-						type: "search",
-						query: "sidebar",
-						results: [
-							{ title: "Pages", detail: "Add a page, describe it and set its place in the sidebar" },
-							{ title: "Configuration", detail: "Documentation sections and their sidebars" },
-							{ title: "Project structure", detail: "Name, navigation, sidebar, colors and other settings" },
-						],
-					}}
-				/>
+			<TourChapter name="Arrange">
+				<Title>Build the front page from blocks.</Title>
+				<Text>Heroes, features, numbers, questions, tours like this one. Put them in any order and change what is inside. This page is made of the same blocks.</Text>
+				<Actions><Button href="/docs/components" arrow>See the blocks</Button></Actions>
+				<TourPicture><BlockStack /></TourPicture>
 			</TourChapter>
-			<TourChapter name="Style">
-				<Title>Day and night.</Title>
-				<Text>Both themes are ready, including the code. Add your logo and an accent color, and the whole website follows.</Text>
-				<TourPicture
-					visual={{
-						type: "page",
-						sidebar: ["Logo", "Accent color", "Light and dark"],
-						current: 2,
-						text: "The website follows the visitor's system setting.",
-						command: "pnpm dev",
-						bothThemes: true,
-					}}
-				/>
+			<TourChapter name="Grow">
+				<Title>Add sections and versions.</Title>
+				<Text>Start with a handful of pages. When there are more, split them into sections and keep the documentation of earlier releases, with a few more lines of config.</Text>
+				<TourPicture><GrowingSidebar /></TourPicture>
 			</TourChapter>
 		</Tour>
+	</Section>
+
+	<Section id="source">
+		<Tour>
+			<SectionEyebrow>Source mode</SectionEyebrow>
+			<Title>Now open the box.</Title>
+			<Text>Everything above still works the same way. You also get the code that makes it work.</Text>
+			<TourChapter name="Open">
+				<Title>Every file, in your project.</Title>
+				<Text>It is an ordinary Astro project with components, layouts and styles. Nothing is hidden in a package, and nothing is minified.</Text>
+				<TourPicture><SourceTree /></TourPicture>
+			</TourChapter>
+			<TourChapter name="Change">
+				<Title>Edit what a setting can't.</Title>
+				<Text>Restyle a callout, move the search or replace the header. Open the file, change it and see it in the browser as you save.</Text>
+				<TourPicture><SourceEdit /></TourPicture>
+			</TourChapter>
+			<TourChapter name="Keep">
+				<Title>It doesn't depend on us.</Title>
+				<Text>The website keeps working whatever happens to this project. In return, our later improvements don't arrive by themselves. You bring over the ones you want.</Text>
+				<TourPicture><OwnPackage /></TourPicture>
+			</TourChapter>
+		</Tour>
+	</Section>
+
+	<Section id="both">
+		<SectionEyebrow>In both modes</SectionEyebrow>
+		<Title>What your readers get.</Title>
+		<Text>These work from the first page you write. There is nothing to connect or sign up for.</Text>
+		<FeatureGrid>
+			<Feature>
+				<FeatureIcon name="search" />
+				<Title>Search</Title>
+				<Text>Titles, headings and text, from the keyboard, without another service.</Text>
+			</Feature>
+			<Feature>
+				<FeatureIcon name="weather-moon" />
+				<Title>Light and dark</Title>
+				<Text>The website follows the reader's system and remembers what they choose.</Text>
+			</Feature>
+			<Feature>
+				<FeatureIcon name="code-block" />
+				<Title>Readable code</Title>
+				<Text>Colors for both themes, a title, a copy button and long lines that wrap.</Text>
+			</Feature>
+			<Feature>
+				<FeatureIcon name="phone" />
+				<Title>Made for phones too</Title>
+				<Text>Menus, tables and code fit a small screen without zooming.</Text>
+			</Feature>
+			<Feature>
+				<FeatureIcon name="document-text" />
+				<Title>A Markdown copy</Title>
+				<Text>Every page is also available as plain Markdown, for people and AI tools.</Text>
+			</Feature>
+			<Feature>
+				<FeatureIcon name="flash" />
+				<Title>Plain, fast pages</Title>
+				<Text>Astro turns each page into HTML. A few small scripts do the rest.</Text>
+			</Feature>
+		</FeatureGrid>
+	</Section>
+
+	<Section id="license">
+		<SectionColumns>
+			<SectionColumn>
+				<SectionEyebrow>License</SectionEyebrow>
+				<Title>MIT, both of them.</Title>
+				<Text>Package or source, for a weekend project or for a company.</Text>
+				<Actions><Button href="https://github.com/HYP3R00T/CelestialDocs/blob/main/LICENSE">Read the license</Button></Actions>
+			</SectionColumn>
+			<SectionColumn><LicenseList /></SectionColumn>
+		</SectionColumns>
 	</Section>
 
 	<Section id="questions">
 		<SectionColumns>
 			<SectionColumn>
 				<SectionEyebrow>Questions</SectionEyebrow>
-				<Title>Questions.</Title>
+				<Title>Before you pick.</Title>
 				<Text>The short answers. The docs have the long ones.</Text>
 			</SectionColumn>
 			<FaqList>
-				<Faq question="What is CelestialDocs?">A package that gives you a landing page and a documentation website. You supply the content and one config file.</Faq>
+				<Faq question="Which mode should I start with?">Package mode, unless you already know what you want to change in the code. It is less to look after.</Faq>
+				<Faq question="Can I move from package to source later?">Yes. Create a website in source mode and move your content, images and config file into it. In the home page and the config file, only the import line changes.</Faq>
+				<Faq question="Do I need to know Astro?">Not in package mode. Pages are Markdown, the settings are in one file, and the home page is made of blocks whose text you change. For source mode, it helps.</Faq>
 				<Faq question="How does it relate to Astro?">CelestialDocs is built on Astro, which renders the pages and runs the development server. It is an independent project and is not made or endorsed by the Astro team.</Faq>
-				<Faq question="Do I need to know Astro?">No. Pages are Markdown, the settings are in one file, and the home page is made of ready blocks whose text you change.</Faq>
-				<Faq question="Where can I host it?">Anywhere that serves static files, at the root of a domain. The build creates plain HTML, CSS and JavaScript.</Faq>
-				<Faq question="What is the license?">MIT. You can use it in personal and commercial projects.</Faq>
+				<Faq question="Where can I host it?">Anywhere that serves static files. The build creates plain HTML, CSS and JavaScript.</Faq>
 			</FaqList>
 		</SectionColumns>
 	</Section>
 
-	<Cta id="start">
+	<Cta id="start" align="center">
+		<CtaBackground />
 		<Title>Start with one page.</Title>
 		<Text>The rest of the website is already here.</Text>
 		<Actions>
 			<Button href="/docs" solid arrow>Read the docs</Button>
-			<Button href="https://github.com/HYP3R00T/CelestialDocs">View GitHub</Button>
+			<Button href="https://github.com/HYP3R00T/CelestialDocs">View on GitHub</Button>
 		</Actions>
 	</Cta>
 </Page>

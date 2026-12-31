@@ -1,0 +1,90 @@
+---
+// The blocks of a home page as lines of code, each beside a sketch of it. The
+// button puts them in another order.
+import Icon from "../../../packages/celestialdocs/src/components/Icon.astro";
+
+const blocks = ["Hero", "FeatureCards", "StatsRow", "Faq", "Cta"] as const;
+---
+
+<div data-blocks class="overflow-hidden rounded-xl border bg-raised shadow-panel">
+	<div class="flex h-11 items-center justify-between border-b pr-1.5 pl-4 text-[12.5px]">
+		<span class="font-mono text-ink-muted">index.astro</span>
+		<button type="button" data-shuffle class="flex h-8 items-center gap-2 rounded-lg px-2.5 text-[13px] text-ink-muted transition-colors hover:bg-hover hover:text-ink">
+			<Icon name="arrow-shuffle" size={14} /> Shuffle
+		</button>
+	</div>
+	<div class="p-2 font-mono text-[12.5px]">
+		<p class="px-2 py-1.5 text-ink-muted" aria-hidden="true">&lt;Page&gt;</p>
+		<ul data-list>
+			{
+				blocks.map((name) => (
+					<li class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] items-center gap-3 rounded-lg bg-raised py-1 pl-6">
+						<span class="truncate">&lt;<span class="text-accent">{name}</span>&gt;</span>
+						<span class="sketch flex h-14 items-center rounded-lg border bg-canvas px-3" aria-hidden="true">
+							{name === "Hero" && (
+								<span class="flex w-full flex-col items-center gap-1.5">
+									<i class="h-1.5 w-1/2 bg-ink" />
+									<i class="h-1 w-2/5 bg-rule-strong" />
+									<i class="mt-0.5 h-2 w-7 bg-accent" />
+								</span>
+							)}
+							{name === "FeatureCards" && (
+								<span class="grid w-full grid-cols-3 gap-1.5">
+									{["bg-blue", "bg-purple", "bg-orange"].map((hue) => (
+										<b class="flex h-9 flex-col justify-end gap-1 rounded-[5px] border p-1.5">
+											<i class:list={["mb-auto size-1.5", hue]} />
+											<i class="h-1 w-3/4 bg-rule-strong" />
+										</b>
+									))}
+								</span>
+							)}
+							{name === "StatsRow" && (
+								<span class="flex w-full justify-around font-pixel text-[15px] text-accent"><span>12</span><span>4x</span><span>99</span></span>
+							)}
+							{name === "Faq" && (
+								<span class="w-full divide-y">
+									{["w-1/2", "w-3/5", "w-2/5"].map((width) => (
+										<b class="flex items-center justify-between py-[5px]"><i class:list={["h-1 bg-rule-strong", width]} /><i class="size-1 bg-ink-muted" /></b>
+									))}
+								</span>
+							)}
+							{name === "Cta" && (
+								<span class="flex w-full items-center justify-between"><i class="h-1.5 w-2/5 bg-ink" /><i class="h-2.5 w-9 bg-accent" /></span>
+							)}
+						</span>
+					</li>
+				))
+			}
+		</ul>
+		<p class="px-2 py-1.5 text-ink-muted" aria-hidden="true">&lt;/Page&gt;</p>
+	</div>
+</div>
+
+<style>
+	.sketch i {
+		display: block;
+		border-radius: 99px;
+	}
+</style>
+
+<script>
+	import { prefersStillness } from "../../../packages/celestialdocs/src/lib/motion.ts";
+
+	for (const demo of document.querySelectorAll("[data-blocks]")) {
+		const list = demo.querySelector("[data-list]");
+		demo.querySelector("[data-shuffle]")?.addEventListener("click", () => {
+			if (!list) return;
+			const items = [...list.children] as HTMLElement[];
+			const before = new Map(items.map((item) => [item, item.offsetTop]));
+			// Every block goes somewhere else, so that each click shows a change.
+			const step = 1 + Math.floor(Math.random() * (items.length - 1));
+			const moved = items.map((_, index) => items[(index * 2 + step) % items.length]);
+			list.append(...moved);
+			if (prefersStillness()) return;
+			for (const item of items) {
+				const distance = (before.get(item) ?? 0) - item.offsetTop;
+				if (distance) item.animate([{ translate: `0 ${distance}px` }, { translate: "0 0" }], { duration: 420, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" });
+			}
+		});
+	}
+</script>
