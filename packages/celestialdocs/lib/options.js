@@ -51,6 +51,7 @@ export const options = {
 	site: true,
 	logo: true,
 	github: true,
+	stars: true,
 	editBase: true,
 	contentDir: true,
 	theme: (theme) =>

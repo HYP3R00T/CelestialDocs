@@ -2,6 +2,7 @@
 import config from "virtual:celestialdocs/config";
 import type { Version } from "../lib/docs.ts";
 import DocsMenu from "./docs/DocsMenu.astro";
+import GitHubStars from "./GitHubStars.astro";
 import HomeMenu from "./HomeMenu.astro";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
@@ -49,8 +50,9 @@ const current = config.nav
 			<Search version={version} class={variant === "floating" && "max-md:hidden"} />
 			{
 				config.github && (
-					<a href={config.github} aria-label="GitHub repository" data-tip data-side="bottom" class="moves hidden size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover sm:grid" style="--moves: header-github">
+					<a href={config.github} aria-label="GitHub repository" data-tip data-side="bottom" class="moves hidden h-8 items-center gap-1.5 rounded-lg px-2 text-ink-soft transition-colors hover:bg-hover sm:flex" style="--moves: header-github">
 						<Icon name="github" size={16} />
+						{config.stars && <GitHubStars />}
 					</a>
 				)
 			}

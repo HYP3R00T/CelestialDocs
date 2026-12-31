@@ -1,0 +1,107 @@
+---
+// The stars of the repository, inside a link to it. The page comes with the number
+// from the build. The reader's browser asks GitHub for a new one when it is old.
+import { shorten } from "../../lib/github.js";
+import { repository, starsNow } from "../lib/stars.ts";
+import Icon from "./Icon.astro";
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const stars = await starsNow();
+---
+
+{
+	repository && (
+		<span data-stars={repository} data-count={stars?.count} data-at={stars?.at} hidden={!stars} class:list={["stars items-center gap-1 text-xs tabular-nums", className]}>
+			<Icon name="star" size={12} class="opacity-70" />
+			<span data-short>{stars && shorten(stars.count)}</span>
+			<span class="sr-only">stars</span>
+		</span>
+	)
+}
+
+<script is:inline>
+	// Runs before the first paint, so the number doesn't change in front of the reader.
+	{
+		/** @type {NodeListOf<HTMLElement>} */
+		const elements = document.querySelectorAll("[data-stars]:not([data-ready])");
+		for (const element of elements) {
+			element.dataset.ready = "";
+			try {
+				const saved = JSON.parse(localStorage.getItem(`stars:${element.dataset.stars}`) ?? "{}");
+				if (!(saved.at > Number(element.dataset.at ?? 0))) continue;
+				Object.assign(element.dataset, { count: saved.count, at: saved.at });
+				element.querySelector("[data-short]")?.replaceChildren(saved.short);
+				element.hidden = false;
+			} catch {
+				// Without storage, the number from the build stays.
+			}
+		}
+	}
+</script>
+
+<style>
+	.stars:not([hidden]) {
+		display: flex;
+	}
+</style>
+
+<script>
+	import { shorten } from "../../lib/github.js";
+
+	const hour = 60 * 60 * 1000;
+	const all = [...document.querySelectorAll<HTMLElement>("[data-stars]")];
+
+	/** Puts the exact number in the name and the tooltip of an icon that is a link. */
+	const describe = () => {
+		for (const element of all) {
+			const link = element.closest<HTMLElement>("a[data-tip]");
+			if (!link || !element.dataset.count) continue;
+			const count = Number(element.dataset.count);
+			const text = `${count.toLocaleString("en")} ${count === 1 ? "star" : "stars"}`;
+			link.dataset.tip = `${text} on GitHub`;
+			link.ariaLabel = `GitHub repository, ${text}`;
+		}
+	};
+
+	async function update() {
+		const [first] = all;
+		if (!first?.dataset.stars) return;
+		const key = `stars:${first.dataset.stars}`;
+		const now = Date.now();
+		let saved: { count?: number; short?: string; at?: number; tried?: number } = {};
+		try {
+			saved = JSON.parse(localStorage.getItem(key) ?? "{}");
+			// Without storage, every page would ask again, so none does.
+			localStorage.setItem(key, JSON.stringify(saved));
+		} catch {
+			return;
+		}
+		// GitHub answers 60 times an hour. After a failure, wait before the next try.
+		if (now - Number(first.dataset.at ?? 0) < 6 * hour || now - (saved.tried ?? 0) < hour) return;
+		localStorage.setItem(key, JSON.stringify({ ...saved, tried: now }));
+		try {
+			const response = await fetch(`https://api.github.com/repos/${first.dataset.stars}`);
+			if (!response.ok) return;
+			const { stargazers_count: count } = await response.json();
+			if (typeof count !== "number") return;
+			const short = shorten(count);
+			localStorage.setItem(key, JSON.stringify({ count, short, at: now, tried: now }));
+			for (const element of all) {
+				Object.assign(element.dataset, { count, at: now });
+				const text = element.querySelector("[data-short]");
+				if (text) text.textContent = short;
+				element.hidden = false;
+			}
+			describe();
+		} catch {
+			// Offline or blocked. What is on the page stays.
+		}
+	}
+
+	describe();
+	update();
+</script>

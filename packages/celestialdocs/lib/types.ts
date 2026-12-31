@@ -205,6 +205,11 @@ export interface CelestialConfig {
 	logo?: string;
 	/** Address of the GitHub repository, linked from the header. */
 	github?: string;
+	/**
+	 * Show the stars of the `github` repository beside its link. The browsers of
+	 * readers then ask GitHub for the number, at most every few hours. Defaults to false.
+	 */
+	stars?: boolean;
 	/** Address of the folder with this file on GitHub, for the "Edit" link of each page. */
 	editBase?: string;
 	/** Folder with the pages. Defaults to "content". */

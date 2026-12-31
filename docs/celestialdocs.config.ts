@@ -22,6 +22,7 @@ export default defineConfig({
 		],
 	},
 	github,
+	stars: true,
 	editBase: `${github}/edit/main/docs`,
 	nav: [
 		{ label: "Docs", href: "/docs" },

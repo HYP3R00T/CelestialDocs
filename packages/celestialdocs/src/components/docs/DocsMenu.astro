@@ -1,5 +1,6 @@
 ---
 import config from "virtual:celestialdocs/config";
+import GitHubStars from "../GitHubStars.astro";
 import Icon from "../Icon.astro";
 
 // The page groups fill the menu, so only links that lead elsewhere go below them.
@@ -22,6 +23,7 @@ const links = [
 						<li>
 							<a href={href} class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-ink-muted transition-colors hover:text-ink">
 								<Icon name={icon} size={15} /> {label}
+								{config.stars && href === config.github && <GitHubStars />}
 							</a>
 						</li>
 					))}

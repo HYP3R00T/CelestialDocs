@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadConfigFromFile } from "vite";
+import { repositoryOf } from "./github.js";
 import { checkOptions } from "./options.js";
 import { resolveTheme } from "./themes.js";
 import { resolveVersions } from "./versions.js";
@@ -44,7 +45,7 @@ export async function loadConfig(root) {
 
 	return {
 		css,
-		warnings: [...checkOptions(user), ...warnings],
+		warnings: [...checkOptions(user), ...checkStars(user), ...warnings],
 		config: {
 			...user,
 			...looks,
@@ -72,3 +73,11 @@ export async function loadConfig(root) {
 			: [],
 	};
 }
+
+/** @param {import("./types.ts").CelestialConfig} config */
+const checkStars = ({ stars, github }) =>
+	stars && !repositoryOf(github)
+		? [
+				'"stars" in the config does nothing, because it needs "github" to be the address of a repository, such as "https://github.com/withastro/astro".',
+			]
+		: [];
