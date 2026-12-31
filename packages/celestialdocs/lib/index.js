@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -22,6 +22,20 @@ const iconFiles = {
 	),
 	own: path.join(source, "assets/icons"),
 };
+
+/**
+ * The tool that makes images smaller. It comes with Astro, but a build looks for
+ * it in the project, where pnpm doesn't put it.
+ */
+function findSharp() {
+	try {
+		const from = createRequire(import.meta.resolve("astro"));
+		return pathToFileURL(from.resolve("sharp")).href;
+	} catch {
+		// Astro then explains what is missing, if there are images at all.
+		return;
+	}
+}
 
 /** What a project's own pages import, by the name they use for it. */
 const components = "celestialdocs/components";
@@ -210,6 +224,14 @@ export default function celestialdocs() {
 										...options,
 										skipSelf: true,
 									});
+								},
+							},
+							{
+								name: "celestialdocs:resolve-sharp",
+								enforce: "pre",
+								resolveId(id) {
+									const file = id === "sharp" && findSharp();
+									if (file) return { id: file, external: true };
 								},
 							},
 							{
