@@ -6,6 +6,8 @@ icon: layers
 
 Both are optional. With one section and no versions, the sidebar shows only your page groups.
 
+This website uses both. Its sections and its version picker are in the sidebar, and they come from [its config file](https://github.com/HYP3R00T/CelestialDocs/blob/main/celestialdocs.config.ts) and [its content folder](https://github.com/HYP3R00T/CelestialDocs/tree/main/content).
+
 ## Add a section
 
 A section is an entry at the top of the sidebar, with its own page groups. Add one to `docs` in the config file.
@@ -60,12 +62,32 @@ changelog: "/docs/changelog",
 | Option | Purpose |
 | --- | --- |
 | `label` | Name in the picker. Required |
-| `status` | `stable` for the version in `content/docs`, `upcoming` for one that isn't released. Leave it out for earlier versions |
+| `status` | `stable` for the version in `content/docs`, `upcoming` for one that isn't released, `archived` for one that is no longer maintained. Leave it out for earlier versions that still are |
+| `branch` | Branch in your `github` repository that has the code of an archived version |
 | `folder` | Folder in `content/versions`, and the name in the address. The default is `label` |
 | `released` | Release date. Earlier versions are grouped by month |
 | `docs` | Sections of this version, if they differ from the stable ones |
 
 A version without its own `docs` uses the sections of the stable version and leaves out the pages that it doesn't have. If it has pages that the stable version lacks, give it its own `docs` to list them.
+
+An earlier version often had another sidebar. Keep its sections in a file next to its pages, and import them into the config file.
+
+```ts title="celestialdocs.config.ts"
+import { sections as v1 } from "./content/versions/v1/sections.ts";
+
+// In versions:
+{ label: "v1", docs: v1 },
+```
+
+## Archive a version
+
+When you stop maintaining a version, set its `status` to `archived`. Its pages stay online with a notice that leads to the stable version, and the picker marks it with a warning.
+
+```ts title="celestialdocs.config.ts"
+{ label: "v1.9", status: "archived", branch: "v1.9-legacy" },
+```
+
+`branch` is optional. The notice links to it, so that people who still need the version can find its code.
 
 ## Release a version
 

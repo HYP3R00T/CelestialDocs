@@ -1,5 +1,7 @@
 import { defineConfig } from "celestialdocs/config";
 import { home } from "./content/home.ts";
+import { sections as v1 } from "./content/versions/v1/sections.ts";
+import { sections as v2 } from "./content/versions/v2/sections.ts";
 
 const github = "https://github.com/HYP3R00T/CelestialDocs";
 
@@ -69,7 +71,34 @@ export default defineConfig({
 				},
 			],
 		},
+		{
+			label: "Changelog",
+			icon: "clock",
+			hint: "What changed",
+			groups: [{ label: "Versions", pages: ["changelog"] }],
+		},
 	],
+	versions: [
+		{ label: "Next", status: "upcoming", folder: "next" },
+		{ label: "v3", status: "stable" },
+		{
+			label: "v2",
+			status: "archived",
+			folder: "v2",
+			branch: "v2-legacy",
+			released: "2026-01-28",
+			docs: v2,
+		},
+		{
+			label: "v1",
+			status: "archived",
+			folder: "v1",
+			branch: "v1-legacy",
+			released: "2024-07-31",
+			docs: v1,
+		},
+	],
+	changelog: "/docs/changelog",
 	footer: [
 		{
 			title: "Product",
