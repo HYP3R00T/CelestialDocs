@@ -33,6 +33,10 @@
 	font-size: 1.1875rem;
 }
 
+.prose h4 {
+	margin-top: 2rem;
+}
+
 .prose > :first-child {
 	margin-top: 0;
 }
@@ -41,7 +45,7 @@
 	margin-top: 1rem;
 }
 
-.prose h3 + * {
+.prose :is(h3, h4) + * {
 	margin-top: 0.625rem;
 }
 

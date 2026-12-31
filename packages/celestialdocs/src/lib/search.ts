@@ -13,6 +13,8 @@ export interface SearchPage {
 function toText(markdown: string) {
 	return (
 		markdown
+			// What a page imports, before its text starts.
+			.replace(/^(?:\s*import .*\n)+/, "")
 			// The words in an example are not about the page.
 			.replace(/^(`{3,})astro .*\bpreview\b[\s\S]*?^\1$/gm, "")
 			.replace(/^```.*$/gm, "")
