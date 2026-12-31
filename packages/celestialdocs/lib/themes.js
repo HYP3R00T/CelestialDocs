@@ -131,6 +131,11 @@ export function resolveTheme(settings = {}) {
 			/** @type {import("./types.ts").ResolvedConfig["codeThemes"]} */ (
 				Object.fromEntries(looks.map(({ code }) => [code, code]))
 			),
+		/** The colors of the theme that people see first, for pictures. */
+		pictureColors: pictureOf(
+			themes.find(({ id }) => id === start) ?? themes[0],
+			looks,
+		),
 		css: looks
 			.map(({ id, code, variables }) =>
 				[
@@ -141,6 +146,19 @@ export function resolveTheme(settings = {}) {
 			.join("\n"),
 		warnings,
 	};
+}
+
+/**
+ * The colors for pictures. Dark stands out between other messages, so it is
+ * used where a theme has both sides.
+ *
+ * @template Colors
+ * @param {{ sides: { id: string, scheme: Scheme }[] }} theme
+ * @param {{ id: string, picture: Colors }[]} looks
+ */
+function pictureOf({ sides }, looks) {
+	const side = sides.find(({ scheme }) => scheme === "dark") ?? sides[0];
+	return (looks.find(({ id }) => id === side.id) ?? looks[0]).picture;
 }
 
 /** @param {import("./types.ts").ThemeToggle} settings */
@@ -337,6 +355,12 @@ function describe(name, scheme, own) {
 	return {
 		code,
 		problems,
+		picture: {
+			background: toHex(parsed.background),
+			text: toHex(parsed.text),
+			muted: toHex(parsed.muted),
+			accent: toHex(parsed.accent),
+		},
 		variables: Object.entries(variables)
 			.map(([key, value]) => `${key}: ${value};`)
 			.join(" "),
@@ -384,6 +408,10 @@ const mix = (from, to, share) => [
 /** @param {Rgb} color @param {number} [alpha] */
 const toCss = (color, alpha) =>
 	`rgb(${color.join(" ")}${alpha === undefined ? "" : ` / ${alpha}`})`;
+
+/** @param {Rgb} color */
+const toHex = (color) =>
+	`#${color.map((part) => part.toString(16).padStart(2, "0")).join("")}`;
 
 /** How different two colors are, from 1 to 21, as WCAG defines it. @param {Rgb} a @param {Rgb} b */
 function contrast(a, b) {

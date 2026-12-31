@@ -1,6 +1,7 @@
 ---
 title: Go online
-description: Build the website, check it and put it on a host.
+searchTitle: Publish your documentation website
+description: Build your documentation website, check it, and publish it on Netlify, Cloudflare Pages, GitHub Pages or your own server.
 icon: globe
 order: 1
 ---
@@ -15,7 +16,7 @@ The finished website is a folder of ordinary files. Any host for static websites
 
 ## Before you build
 
-- Set [`site`](/docs/reference/configuration#site) to the address that the website will have. It adds the sitemap and tells search engines the full address of each page.
+- Set [`site`](/docs/reference/configuration#site) to the address that the website will have. Search engines and link previews need it.
 - Set the [`description`](/docs/reference/configuration#description), so that search results and link previews have a text.
 - Replace `public/favicon.svg` with your own icon.
 
@@ -60,8 +61,10 @@ The result is in `docs/dist` in package mode, and in the `dist` folder next to t
 | --- | --- |
 | `index.html` and folders with one | Your pages |
 | `404.html` | The page for wrong addresses. Many hosts use it by themselves |
-| `sitemap-index.xml` | The list of pages for search engines, if you set `site` |
-| `docs/….md` | Each documentation page as Markdown, for the copy button |
+| `sitemap-index.xml` and `robots.txt` | The list of pages for search engines, if you set `site`, and the file that leads to it |
+| `social` | The pictures for link previews, if you set `site` |
+| `docs/….md` | Each documentation page as Markdown |
+| `llms.txt` and `llms-full.txt` | The documentation [for AI tools](/docs/going-further/get-found) |
 | Everything from `public` | Your images and other files, unchanged |
 
 You don't need to keep `dist` in Git. The setup command adds it to `.gitignore`.
@@ -100,16 +103,6 @@ With [your own domain](https://docs.github.com/en/pages/configuring-a-custom-dom
 
 If you publish from a branch, add an empty file named `.nojekyll` to `public`. Without it, GitHub leaves out the styles, because their folder starts with an underscore.
 
-## Tell search engines more
+## After the first time
 
-Files in `public` are copied as they are, so you can add a `robots.txt` that leads to the sitemap:
-
-```text title="public/robots.txt"
-User-agent: *
-Allow: /
-Sitemap: https://stargazer.example.com/sitemap-index.xml
-```
-
-Search engines only read this file at the top of an address, so it has no effect for a website in a folder.
-
-The sitemap has the stable version of the documentation, and leaves out pages with [`hidden`](/docs/reference/page-options#other-pages).
+Your website can now be found. [Search engines and AI](/docs/going-further/get-found) explains what it does for that by itself, and which steps are yours.

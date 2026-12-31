@@ -51,15 +51,23 @@ export function withBase(address, base) {
  * @param {string} html
  * @param {string} base
  */
-export function addBase(html, base) {
-	const add = (/** @type {string} */ address) => withBase(address, base);
+export const addBase = (html, base) =>
+	changeAddresses(html, (address) => withBase(address, base));
+
+/**
+ * Changes every address in the tags of a page.
+ *
+ * @param {string} html
+ * @param {(address: string) => string} change
+ */
+export function changeAddresses(html, change) {
 	// Tags with their attributes. Comments, and what is in scripts and styles,
 	// match as a whole, so that nothing in them changes.
 	const parts =
 		/<!--[\s\S]*?-->|(<(script|style)\b(?:"[^"]*"|'[^']*'|[^"'>])*>)([\s\S]*?<\/\2\s*>)|<[a-z](?:"[^"]*"|'[^']*'|[^"'>])*>/gi;
 	return html.replace(parts, (part, opening, _name, rest) => {
 		if (part.startsWith("<!--")) return part;
-		return opening ? inTag(opening, add) + rest : inTag(part, add);
+		return opening ? inTag(opening, change) + rest : inTag(part, change);
 	});
 }
 

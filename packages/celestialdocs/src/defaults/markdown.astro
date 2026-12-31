@@ -13,13 +13,13 @@ export const getStaticPaths = (() =>
 	}))) satisfies GetStaticPaths;
 
 const { address, Content, frontmatter } = Astro.props;
-const { title, description, hidden, landing = false } = frontmatter;
+const { title, description, hidden, image, landing = false } = frontmatter;
 if (!title && address) {
 	throw new Error(`The page "/${address}" needs a "title" at the top of its file.`);
 }
 ---
 
-<Page title={title} description={description} hidden={hidden}>
+<Page title={title} description={description} hidden={hidden} image={image}>
 	{
 		landing ? (
 			<Content components={{ ...components, ...blocks }} />

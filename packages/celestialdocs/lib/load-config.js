@@ -14,7 +14,7 @@ const configNames = ["ts", "mts", "js", "mjs"].map(
  * Finds, loads and fills in the config of the project in `root`.
  *
  * @param {string} root
- * @returns {Promise<{ config: import("./types.ts").ResolvedConfig, files: string[], css: string, warnings: string[] }>}
+ * @returns {Promise<{ config: import("./types.ts").ResolvedConfig, files: string[], css: string, pictureColors: import("./social-image.js").Look["colors"], warnings: string[] }>}
  */
 export async function loadConfig(root) {
 	const file = configNames
@@ -41,15 +41,20 @@ export async function loadConfig(root) {
 
 	const versionsDir = path.join(root, "versions");
 
-	const { css, warnings, ...looks } = resolveTheme(user.theme);
+	const { css, pictureColors, warnings, ...looks } = resolveTheme(user.theme);
 
 	return {
 		css,
+		pictureColors,
 		warnings: [...checkOptions(user), ...checkStars(user), ...warnings],
 		config: {
 			...user,
 			...looks,
 			description: user.description ?? "",
+			language: checkLanguage(user.language ?? "en"),
+			ai: user.ai ?? {},
+			redirects: user.redirects ?? {},
+			drawsImages: user.image === undefined,
 			root,
 			contentDir,
 			versionsDir,
@@ -81,3 +86,14 @@ const checkStars = ({ stars, github }) =>
 				'"stars" in the config does nothing, because it needs "github" to be the address of a repository, such as "https://github.com/withastro/astro".',
 			]
 		: [];
+
+/** @param {string} language */
+function checkLanguage(language) {
+	try {
+		return Intl.getCanonicalLocales(language)[0];
+	} catch {
+		throw new Error(
+			`"language" in the config is "${language}". Write a language code, such as "en", "de" or "pt-BR".`,
+		);
+	}
+}

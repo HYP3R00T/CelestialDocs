@@ -1,0 +1,183 @@
+---
+title: Search engines and AI
+searchTitle: SEO and AI search for your docs
+description: What the website does so that search engines and AI assistants find your pages, what only you can do, and how to say no to AI companies.
+icon: search-sparkle
+order: 2
+---
+
+People find documentation in more ways than one. They ask a search engine, they follow a link in a chat, or they ask an AI assistant that looks up the answer and names its source. All of these read your pages first, and the website prepares them for it.
+
+Nobody can promise you a place in the results, or that an AI assistant names you. What the website can do is remove everything that gets in the way. The rest is what you write.
+
+## Turn it on
+
+Set `site` to the address that your website has, and write one sentence about your project:
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "Stargazer",
+	description: "Forecasts for clear skies, for people with a telescope.",
+	site: "https://stargazer.example.com",
+});
+```
+
+That is all. Without `site`, the website doesn't know its own address, so the terminal tells you what is missing when you build it.
+
+## What happens by itself
+
+**Each page introduces itself.** Its title and description are where search engines look for them, together with its main address and its language. The path to the page, such as "Docs › Guides › Install", is there too, and a search engine can show it in place of the address.
+
+**Each page has a picture for link previews.** When someone shares a link in a chat or on a social network, they see your logo, the title and the description, in the colors of your theme. The build draws these pictures, which takes a few seconds for a hundred pages.
+
+**Search engines get a list.** `sitemap-index.xml` has every page that should be found, with the date of its last change if your project uses Git. `robots.txt` leads to that list.
+
+**Old versions stay out of the way.** Search engines leave out [versions](/docs/organize/versions) that are archived or not released yet, so people land on the stable one. Versions that you still maintain can be found, and point to the stable version of the same page.
+
+**The text is there from the start.** The pages are finished files, so a program that doesn't run JavaScript can read all of the text, including the tabs that aren't open.
+
+**AI tools get plain text.** Every page is also there as Markdown: add `.md` to its address, such as `/docs/guides/install.md`. Callouts, tabs and file trees become ordinary Markdown. `/llms.txt` lists all of these pages with their descriptions, and `/llms-full.txt` has the whole documentation in one file.
+
+<Callout title="Does llms.txt help?">
+	It helps tools that write code, such as when someone gives your address to an assistant in their editor. We know of no evidence that it brings you more visitors, and [Google says](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) that its search ignores the file. It is included because it costs you nothing.
+</Callout>
+
+## What only you can do
+
+### Say what each page is for
+
+A title such as "Overview" means something in your sidebar, but nothing in a list of results. Give the page a second title for that place, with the words that people would type:
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+searchTitle: Install Stargazer on Linux and macOS
+description: Install Stargazer with a package manager, and check that it can see your telescope.
+---
+```
+
+The sidebar and the page keep the short title. The name of your website follows by itself, unless it is already in the title.
+
+The `description` often appears below the title in the results. Say what people will be able to do, and write a different one for every page.
+
+Your home page has no title of its own at first, so the results show only the name of your project. Add a few words about what it is:
+
+```astro title="index.astro"
+<Page title="Stargazer: forecasts for clear skies">
+```
+
+### Write answers that can stand alone
+
+A search engine or an assistant often picks one part of a page, not all of it. So start each section with the answer, and explain it after. Name the thing you write about, because "it" has no meaning once the sentence is somewhere else. Put commands, limits and version numbers in text, not only in pictures.
+
+[Google's own advice](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) for its AI answers is the same as for its search: write something useful that isn't already everywhere. Nothing special in the code is needed.
+
+### Tell search engines that you exist
+
+Add your website to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), and give them the address of the sitemap, such as `https://stargazer.example.com/sitemap-index.xml`. Both show which pages they know, what people searched for, and what went wrong.
+
+Links from other places help them find you too, so put the address in your README and on your package's page.
+
+## Change the pictures
+
+To use one picture of your own for the whole website, put it in `public` and name it in the config file. 1200 by 630 pixels fits most places.
+
+```ts title="celestialdocs.config.ts"
+image: "/images/card.png",
+```
+
+One page can have its own:
+
+```mdx title="content/guides/install.mdx"
+---
+title: Install
+description: Get Stargazer on your computer.
+image: /images/install-card.png
+---
+```
+
+Write `false` in place of the path for no picture at all.
+
+The drawn pictures have Latin, Vietnamese and Cyrillic letters. For a title in another script, the picture shows the name of your website, and the build tells you about it.
+
+## When a page moves
+
+If you rename a file, its address changes, and every link to the old one breaks. List the old address with the new one:
+
+```ts title="celestialdocs.config.ts"
+redirects: {
+	"/docs/setup": "/docs/guides/install",
+	"/docs/tutorials/*": "/docs/guides/*",
+},
+```
+
+People who open the old address are taken to the new page, and search engines learn about the move. The star stands for every page in a folder. It covers pages that have the same name in the new folder, and a more exact line wins over it.
+
+The build also warns you about links within your website that lead nowhere.
+
+<Callout title="If your host can do it">
+	The website does this with a small page at the old address, because that works everywhere, also on GitHub Pages. A redirect from the host itself is a little better, because it needs no page in between. [Netlify](https://docs.netlify.com/manage/routing/redirects/overview/) and [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/redirects/) read them from a file named `_redirects`, which you can put in `public`. Use one way or the other for an address, not both.
+</Callout>
+
+## Keep something out of search engines
+
+- **A page:** add `hidden: true` at its top. People with the link can still open it, and your own search still finds it.
+- **A version:** set `hidden` to `true` or `false` in [`versions`](/docs/reference/configuration#versions), if the default isn't what you want.
+
+This is a request that search engines follow. It is not a lock: anyone with the address can read the page, so don't publish secrets this way.
+
+## Decide about AI
+
+AI companies read websites for two different reasons, and you can answer each one:
+
+- **Training:** they collect text to build a model. Your words become part of what it knows, usually without a link to you.
+- **Answers:** an assistant looks something up while it answers a question, and can link to your page as its source.
+
+By default, everyone may read the website, and it says nothing about training. To be found in answers but not used for training, write this:
+
+```ts title="celestialdocs.config.ts"
+ai: {
+	training: false,
+},
+```
+
+To stay out of both:
+
+```ts title="celestialdocs.config.ts"
+ai: {
+	training: false,
+	answers: false,
+},
+```
+
+These settings add the names of the companies' programs to `robots.txt`, and Bing's own notes to each page. `answers: false` also leaves out `llms.txt`.
+
+### What this can't do
+
+- **It is a request.** Large companies say that they follow `robots.txt`, but nothing forces them, and unknown programs may ignore it. Some also say that they may not follow it when a person asks their assistant to open your page. To shut programs out, use the protection of your host.
+- **It doesn't work backwards.** What was already collected stays collected.
+- **It doesn't change Google Search.** The AI answers on Google's results page belong to its search. You control them in [Search Console](https://search.google.com/search-console), not here. `training: false` also asks Google not to use your pages for answers in its Gemini apps, because Google has one setting for both.
+- **It needs the top of an address.** Programs read only `https://example.com/robots.txt`. If your website is in a folder, such as `https://your-name.github.io/stargazer`, it can't have that file, and the terminal tells you so.
+
+The list of names changes over time. It comes with CelestialDocs, so [update](/docs/going-further/update) now and then.
+
+### Use your own robots.txt
+
+Put a `robots.txt` in `public`, and the website uses it as it is. The `ai` settings then don't change it. Your own `llms.txt` works the same way.
+
+## Check the result
+
+Build the website and open these in the preview:
+
+- `/robots.txt` and `/sitemap-index.xml`
+- `/llms.txt`
+- `/docs/guides/install.md`, or another page of yours with `.md`
+- `/social/docs/guides/install.png`, which is the picture of that page
+
+Once it is online, [Google's test](https://search.google.com/test/rich-results) shows what Google reads in a page.
+
+It can take days or weeks until a new website appears in the results, and longer until it is easy to find. That is normal.
+
+Every option is in the reference: [Configuration](/docs/reference/configuration#search-engines-and-ai) and [Page options](/docs/reference/page-options).

@@ -1,0 +1,30 @@
+---
+// An address from `redirects` in the config. Static hosts can't answer with a
+// redirect of their own here, so the page sends people on. Search engines treat
+// it as a move for good when it doesn't wait.
+import config from "virtual:celestialdocs/config";
+import { withBase } from "../../lib/base.js";
+import { outside, outsidePage } from "../lib/address.ts";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const from = decodeURI(Astro.url.pathname).slice(base.length).replace(/\/$/, "") || "/";
+const to = config.redirects[from];
+const [page] = to.split("#");
+const isPage = to.startsWith("/") && !/\.[a-z]\w*$/i.test(page);
+const canonical = isPage ? outsidePage(page, Astro.site) : outside(page, Astro.site);
+const target = to.startsWith("/") ? withBase(isPage ? to.replace(/\/?(?=#|$)/, "/") : to, import.meta.env.BASE_URL) : to;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>This page has moved</title>
+		<meta http-equiv="refresh" content={`0; url=${target}`} />
+		<link rel="canonical" href={canonical} />
+	</head>
+	<body>
+		<p>This page has moved to <a href={target}>{target}</a>.</p>
+	</body>
+</html>

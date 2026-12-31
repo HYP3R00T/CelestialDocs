@@ -1,5 +1,6 @@
 ---
 title: Configuration
+searchTitle: Configuration reference
 description: Every option in celestialdocs.config.ts, with its default, an example and what it changes on the website.
 icon: settings
 order: 1
@@ -36,6 +37,7 @@ export default defineConfig({
 	name: "Stargazer",
 	description: "Forecasts for clear skies.",
 	site: "https://stargazer.example.com",
+	language: "en",
 	logo: "/logo.svg",
 	contentDir: "content",
 
@@ -97,10 +99,21 @@ export default defineConfig({
 		{ label: "v1.8", status: "archived", released: "2026-08-03" },
 	],
 	changelog: "/docs/changelog",
+
+	// Search engines and AI
+	image: "/images/card.png",
+	redirects: {
+		"/docs/setup": "/docs/guides/install",
+		"/docs/tutorials/*": "/docs/guides/*",
+	},
+	ai: {
+		training: false,
+		answers: true,
+	},
 });
 ```
 
-You will rarely need all of this. For explanations with the reasons behind them, use the guides: [Header, menus and footer](/docs/customize/header-and-footer), [Themes](/docs/customize/theme), [Create a theme](/docs/customize/create-a-theme), [Sidebar](/docs/organize/sidebar) and [Versions](/docs/organize/versions). This page is for looking things up.
+You will rarely need all of this. For explanations with the reasons behind them, use the guides: [Header, menus and footer](/docs/customize/header-and-footer), [Themes](/docs/customize/theme), [Create a theme](/docs/customize/create-a-theme), [Sidebar](/docs/organize/sidebar), [Versions](/docs/organize/versions) and [Search engines and AI](/docs/going-further/get-found). This page is for looking things up.
 
 ## All options
 
@@ -108,7 +121,8 @@ You will rarely need all of this. For explanations with the reasons behind them,
 | --- | --- | --- | --- |
 | [`name`](#name) | Text | **Required** | The name of the website |
 | [`description`](#description) | Text | Empty | The text in search results and in the footer |
-| [`site`](#site) | A web address | None | The sitemap and the addresses for search engines |
+| [`site`](#site) | A web address | None | Everything that needs the full address, such as the sitemap and link previews |
+| [`language`](#language) | The code of a language | `"en"` | The language that browsers and search engines expect |
 | [`logo`](#logo) | The path of an SVG | The name | The logo in the header and footer |
 | [`contentDir`](#contentdir) | The path of a folder | `"content"` | Where your documentation pages are |
 | [`github`](#github) | A web address | None | The GitHub button |
@@ -121,6 +135,9 @@ You will rarely need all of this. For explanations with the reasons behind them,
 | [`docs`](#docs) | A list of sections | One section that follows your folders | The sidebar |
 | [`versions`](#versions) | A list of versions | None | The version picker |
 | [`changelog`](#changelog) | The address of a page | None | A link in the version picker |
+| [`image`](#image) | The path of a file in `public`, or `false` | A picture for each page | The picture in link previews |
+| [`redirects`](#redirects) | New addresses by the old ones | None | Where people go from an address that no longer exists |
+| [`ai`](#ai) | `training` and `answers` | Everyone may read the website | What you ask of AI companies |
 
 ## Website
 
@@ -148,7 +165,7 @@ description: "Forecasts for clear skies.",
 
 **A web address. None by default.**
 
-The address where people will find the website, with `https://`. Set it before you put the website online. It adds a sitemap, which is a list of your pages for search engines, and gives them the full address of each page.
+The address where people will find the website, with `https://`. Set it before you put the website online. It adds the sitemap, which is a list of your pages for search engines, the main address of each page, and the pictures for link previews.
 
 ```ts
 site: "https://stargazer.example.com",
@@ -161,6 +178,18 @@ site: "https://your-name.github.io/stargazer",
 ```
 
 Keep writing links as before, such as `/docs`. The website adds the folder to them, and to the addresses of images. The development server uses the folder too, so open the address that the terminal shows.
+
+### language
+
+**The code of a language. `"en"` by default.**
+
+The language that you write in, such as `"de"`, `"ja"` or `"pt-BR"`. Browsers use it to offer a translation, screen readers to pick a voice, and search engines to find the right readers.
+
+```ts
+language: "de",
+```
+
+It doesn't translate the website. The buttons and labels that come with it stay in English.
 
 ### logo
 
@@ -581,6 +610,7 @@ changelog: "/docs/changelog",
 | `folder` | The folder in `versions`, and the name in the address. Letters, numbers, dots, dashes and underscores | The `label` |
 | `released` | The release date as year, month and day, such as `"2026-12-11"` | None |
 | `branch` | The branch of your `github` repository with the code of an archived version | None |
+| `hidden` | `true` or `false`. `true` asks search engines to leave the version out | `true` for `"upcoming"` and `"archived"` |
 | `docs` | The [sections](#docs) of this version | The sections of the stable version |
 
 Each `status` changes what readers see:
@@ -603,6 +633,54 @@ It adds "What changed in each version" to the bottom of the version picker, so i
 ```ts
 changelog: "/docs/changelog",
 ```
+
+## Search engines and AI
+
+[The guide](/docs/going-further/get-found) explains what the website does without these options, and when to use them.
+
+### image
+
+**The path of a file in `public`, or `false`. A picture for each page by default.**
+
+The picture that chats and social networks show with a link to your website. Without this option, the build draws one for each page, with its title, your logo and the colors of your theme. They need [`site`](#site).
+
+```ts
+image: "/images/card.png",
+```
+
+A page can have [its own](/docs/reference/page-options#image). `false` leaves out the pictures, except for those pages.
+
+### redirects
+
+**New addresses by the old ones. None by default.**
+
+It takes people from an address that no longer exists to the right page. The new address can also be on another website, with `https://`.
+
+```ts
+redirects: {
+	"/docs/setup": "/docs/guides/install",
+	"/docs/tutorials/*": "/docs/guides/*",
+},
+```
+
+A star at the end of both stands for all pages of a folder in the documentation. Pages that still exist stay where they are, and an exact address wins over a star. The website doesn't start if a new folder has no pages, or if there is a page at an old address that you wrote in full.
+
+### ai
+
+**Two settings. Everyone may read the website by default.**
+
+| Option | What it takes | Default | What it asks |
+| --- | --- | --- | --- |
+| `training` | `true` or `false` | Says nothing | `false`: don't train AI models with this website. `true`: you may |
+| `answers` | `true` or `false` | `true` | `false`: don't read this website for the answers of AI assistants. It also leaves out `llms.txt` |
+
+```ts
+ai: {
+	training: false,
+},
+```
+
+These are requests in `robots.txt`, and [not every program follows them](/docs/going-further/get-found#what-this-cant-do). They need a website at the top of an address, not in a folder. If you have your own `public/robots.txt`, it stays as it is.
 
 ## Set somewhere else
 

@@ -3,6 +3,7 @@
 import { Visual } from "celestialdocs/components";
 import type { DocsSection } from "celestialdocs/config";
 import Sidebar from "../../../packages/celestialdocs/src/components/docs/Sidebar.astro";
+import Inert from "../../../packages/celestialdocs/src/components/Inert.astro";
 import type { Doc } from "../../../packages/celestialdocs/src/lib/docs.ts";
 import { fillSections } from "../../../packages/celestialdocs/src/lib/sidebar.ts";
 
@@ -42,6 +43,6 @@ const versions = [
 <div class="grid items-center gap-4 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:gap-0">
 	<div class="max-sm:[&_.code]:text-[11px]"><Visual visual={{ type: "code", file: "celestialdocs.config.ts", language: "ts", code }} /></div>
 	<div role="img" aria-label="A sidebar with the sections Guides and API, a version picker, and the pages of Guides" class="relative rounded-xl border bg-canvas px-3 pt-3.5 shadow-panel sm:-ml-5">
-		<div inert><Sidebar sections={sections} section={sections[0]} versions={[...versions]} current="start/first-night" /></div>
+		<div inert><Inert><Sidebar sections={sections} section={sections[0]} versions={[...versions]} current="start/first-night" /></Inert></div>
 	</div>
 </div>

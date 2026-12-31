@@ -1,5 +1,6 @@
 ---
 title: Page options
+searchTitle: Page options (frontmatter) reference
 description: Every option at the top of a page, for the documentation and for your other pages.
 icon: document-settings
 order: 2
@@ -29,6 +30,9 @@ These are for the pages in `content` and `versions`.
 | [`icon`](#icon) | The name of an icon | `document-text` | The icon in the sidebar |
 | [`order`](#order) | A number | After the pages with a number, by title | The place in the sidebar |
 | [`sidebar`](#sidebar) | `true` or `false` | `true` | Whether the sidebar shows the page |
+| [`searchTitle`](#searchtitle) | Text | The `title` | The title in search results and in the browser tab |
+| [`image`](#image) | The path of a file in `public`, or `false` | A picture with the title | The picture in link previews |
+| [`hidden`](#hidden) | `true` or `false` | `false` | `true` asks search engines to leave the page out |
 
 ### title
 
@@ -64,6 +68,35 @@ sidebar: false
 
 To hide a page completely, [start its file name with an underscore](/docs/writing/pages#hide-a-page).
 
+### searchTitle
+
+A longer title for search results and the browser tab. Use it when the `title` is too short to be clear without the sidebar around it.
+
+```yaml
+title: Install
+searchTitle: Install Stargazer on Linux and macOS
+```
+
+The name of the website follows, unless it is already in the text. In a version other than the stable one, the version follows too.
+
+### image
+
+The picture that chats and social networks show with a link to the page. Without it, the page uses [`image`](/docs/reference/configuration#image) from the config file, or else gets a picture with its title. `false` leaves it out.
+
+```yaml
+image: /images/install-card.png
+```
+
+The file is `public/images/install-card.png` here.
+
+### hidden
+
+`true` asks search engines to leave the page out, and keeps it out of the sitemap and `llms.txt`. The sidebar and the search of your website still have it. Add `sidebar: false` to take it out of the sidebar too.
+
+```yaml
+hidden: true
+```
+
 ## Other pages
 
 These are for the `.mdx` and `.md` files in the `pages` folder, and for a home page in `index.mdx`. See [Other pages](/docs/customize/other-pages).
@@ -72,7 +105,8 @@ These are for the `.mdx` and `.md` files in the `pages` folder, and for a home p
 | --- | --- | --- | --- |
 | `title` | Text | **Required**, except on the home page | The large heading and the text in the browser tab |
 | `description` | Text | The [`description`](/docs/reference/configuration#description) of the website | The introduction, and the text in search results |
+| `image` | The path of a file in `public`, or `false` | A picture with the title | The picture in link previews |
 | `hidden` | `true` or `false` | `false` | `true` asks search engines to leave the page out |
 | `landing` | `true` or `false` | `false` | `true` uses the full width and shows no title, for a page made of [blocks](/docs/components) |
 
-A page in `.astro` has no such lines. There, [`Page`](/docs/components/basics/layout) takes the title, the description and `hidden`.
+A page in `.astro` has no such lines. There, [`Page`](/docs/components/basics/layout) takes the title, the description, the image and `hidden`.

@@ -30,12 +30,13 @@ Only `Page` is needed. Leave out any of the others, or put your own HTML in thei
 
 | Option | What it takes | Default | On the page |
 | --- | --- | --- | --- |
-| `title` | Text | Left out | In the browser tab, before the name of the website |
+| `title` | Text | Left out | In the browser tab and in search results, before the name of the website |
 | `description` | Text | The one in your config file | For search engines |
+| `image` | The path of a file in `public`, or `{false}` | A picture with the title | In link previews |
 | `hidden` | Nothing: write `hidden` to turn it on | Off | Keeps the page out of search engines and the sitemap |
 | `bare` | Nothing: write `bare` to turn it on | Off | Leaves out the header and the footer |
 
-Use `title` on every page except your home page, whose tab shows the name of the website. Use `hidden` for a page that only people with the link should find, and `bare` for a page that should have a single purpose, such as a form:
+Use `title` on every page. Without it, the tab shows only the name of the website, and so do [search results](/docs/going-further/get-found#say-what-each-page-is-for). Use `hidden` for a page that only people with the link should find, and `bare` for a page that should have a single purpose, such as a form:
 
 ```astro
 <Page title="Join the beta" hidden bare>

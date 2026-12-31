@@ -1,5 +1,6 @@
 ---
 title: Pages
+searchTitle: Add and name documentation pages
 description: Add a page, understand its address, describe it, and keep drafts out of sight.
 icon: edit
 order: 1
@@ -44,7 +45,7 @@ The address follows the path of the file, in small letters and with dashes in pl
 
 Every address starts with `/docs`, so that your home page and other pages have room beside it. A file named `index.mdx` is the page of its folder.
 
-If you rename or move a file, its address changes too. Links from your other pages then lead nowhere, and so do links from other websites, so choose names that can stay.
+If you rename or move a file, its address changes too. Links to the old address then lead nowhere, so choose names that can stay. When you do move a page, [send people from the old address to the new one](/docs/going-further/get-found#when-a-page-moves).
 
 ## Link to other pages
 
@@ -74,7 +75,7 @@ order: 3
 - **`icon`** is the small picture in the sidebar. It takes the name of any [icon](/docs/components/basics/icon), such as `rocket` or `heart`.
 - **`order`** puts the page before others in its folder. `1` comes first.
 
-`title` and `description` are required. If one is missing, the website stops and names the file. [Page options](/docs/reference/page-options) has every option in detail.
+`title` and `description` are required. If one is missing, the website stops and names the file. [Page options](/docs/reference/page-options) has every option in detail, such as a [longer title for search engines](/docs/reference/page-options#searchtitle).
 
 ## Put it in the right place
 
@@ -82,8 +83,10 @@ The sidebar follows your folders. A page in `content/guides` is in the group "Gu
 
 ## Hide a page
 
-There are two ways, for two reasons.
+There are three ways, for three reasons.
 
 **It isn't finished.** Start the name of the file with an underscore, such as `_deploy.mdx`. The website ignores the file until you rename it, so nobody can find it. This works for files only: the pages in a folder such as `_drafts` still show.
 
 **It is finished, but shouldn't be in the sidebar.** Add `sidebar: false` to the lines at the top. The page has an address and appears in the search, so you can still link to it.
+
+**It is only for people with the link.** Add `hidden: true`, and search engines leave the page out. Your own search and the sidebar still have it.

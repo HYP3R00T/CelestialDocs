@@ -1,5 +1,6 @@
 ---
 title: Other pages
+searchTitle: Add pages beside the docs
 description: Add pages beside the home page and the documentation, such as prices, a privacy notice or a page for wrong addresses.
 icon: document-multiple
 order: 2
@@ -37,7 +38,7 @@ We don't collect anything.
 <Callout>Questions? Write to us at any time.</Callout>
 ```
 
-`title` is required. Without a `description`, search engines see the one of your website.
+`title` is required. Without a `description`, search engines see the one of your website. `image` sets [the picture for link previews](/docs/going-further/get-found#change-the-pictures).
 
 ## A page to look at
 
@@ -77,7 +78,7 @@ There can only be one home page, so delete `index.astro`. `landing: true` works 
 
 ## The page for wrong addresses
 
-When someone opens an address that doesn't exist, they see a short message with a link to the home page. To write your own, add `pages/404.mdx` or `pages/404.astro`.
+When someone opens an address that doesn't exist, they see a short message with a search button and links to the documentation and the home page. To write your own, add `pages/404.mdx` or `pages/404.astro`.
 
 ## Keep a page out of search engines
 

@@ -5,10 +5,11 @@ import {
 	type FilledSection,
 	fillSections,
 } from "./sidebar.ts";
-import { type Version, versions } from "./versions.ts";
+import { isHidden, type Version, versions } from "./versions.ts";
 
 export type Doc = CollectionEntry<"docs">;
 export type { Version };
+export { isHidden, versions };
 
 export type DocsGroup = FilledGroup<Doc>;
 export type DocsSection = FilledSection<Doc>;
@@ -110,14 +111,34 @@ export type VersionLink = Awaited<ReturnType<typeof getVersionLinks>>[number];
  */
 export async function keepVersion(html: string, version: Version | undefined) {
 	if (!version?.folder) return html;
-	const docs = await getDocs();
+	const link = await linksIn(version);
 	return html.replace(
-		/(<a\b[^>]*?\shref=")\/docs(?:\/([^"#?]*?))?\/?(?=["#?])/g,
-		(link, start: string, id = "index") => {
-			const target = idIn(version, id);
-			return versionOf(id)?.folder || !docs.has(target)
-				? link
-				: `${start}${docHref(target)}`;
+		/(<a\b[^>]*?\shref=")(\/docs[^"]*)/g,
+		(all, start: string, address: string) => {
+			const target = link(address);
+			return target ? start + target : all;
 		},
 	);
 }
+
+/** Finds the page in a version that a link such as "/docs/quickstart#start" is about. */
+export async function linksIn(version: Version | undefined) {
+	const docs = await getDocs();
+	return (address: string) => {
+		const match = address.match(/^\/docs(?:\/([^#?]*?))?\/?([#?].*)?$/);
+		if (!version?.folder || !match) return;
+		const [, id = "index", rest = ""] = match;
+		const target = idIn(version, id);
+		if (versionOf(id)?.folder || !docs.has(target)) return;
+		return docHref(target) + rest;
+	};
+}
+
+/** One path for each version that isn't the stable one, for routes in "/docs/[version]". */
+export const versionPaths = () =>
+	versions
+		.filter(({ folder }) => folder)
+		.map((version) => ({
+			params: { version: version.folder },
+			props: { version },
+		}));

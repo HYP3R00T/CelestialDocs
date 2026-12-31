@@ -66,6 +66,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.5",
 		"create-celestialdocs": "workspace:*",
+		"fontkitten": "^1.0.3",
 		"github-slugger": "^2.0.0",
 		"lightningcss": "^1.33.0",
 		"shiki": "^4.6.1",

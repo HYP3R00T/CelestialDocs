@@ -10,7 +10,10 @@ import Sidebar from "../components/docs/Sidebar.astro";
 import TableOfContents from "../components/docs/TableOfContents.astro";
 import Header from "../components/Header.astro";
 import Icon from "../components/Icon.astro";
-import { type Doc, docHref, findIn, getPlace, getVersionLinks, keepVersion, stable } from "../lib/docs.ts";
+import { outsidePage, toJson } from "../lib/address.ts";
+import { llmsHref, markdownHref as toMarkdownHref } from "../lib/ai.ts";
+import { changedAt } from "../lib/changes.ts";
+import { type Doc, docHref, findIn, getPlace, getVersionLinks, isHidden, keepVersion, stable } from "../lib/docs.ts";
 import Base from "./Base.astro";
 
 interface Props {
@@ -31,7 +34,7 @@ const stableLink = versions.find(({ status }) => status === "stable");
 const branchHref =
 	config.github && version?.branch ? `${config.github}/tree/${version.branch}` : undefined;
 
-const markdownHref = `/docs/${doc.id}.md`;
+const markdownHref = toMarkdownHref(doc.id);
 const file = doc.filePath && path.relative(config.root, fileURLToPath(new URL(doc.filePath, root)));
 const editHref =
 	config.editBase && file
@@ -39,9 +42,43 @@ const editHref =
 		: undefined;
 const content = await keepVersion(await Astro.slots.render("default"), version);
 const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
+
+// Short titles are good in the sidebar, but "Overview" says little in a list of
+// results, so pages outside the first section get the name of theirs.
+const { title } = doc.data;
+const isFurther = section && section !== sections[0] && section.label !== title;
+const searchTitle = doc.data.searchTitle ?? (isFurther ? `${title} · ${section.label}` : title);
+const hidden = doc.data.hidden || isHidden(version);
+const changed = file && changedAt(file);
+
+// The way from the start of the documentation to this page, as search engines show it.
+const start = version?.folder ? `/docs/${version.folder}` : "/docs";
+const opening = section?.groups[0].pages[0];
+const trail = [
+	{ name: version?.folder ? `Docs ${version.label}` : "Docs", href: start },
+	...(isFurther && opening ? [{ name: section.label, href: docHref(opening.id) }] : []),
+	{ name: title, href: docHref(doc.id) },
+].filter(({ href }, index, all) => index === all.length - 1 || href !== docHref(doc.id));
+const breadcrumbs = Astro.site && trail.length > 1 && {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: trail.map(({ name, href }, index) => ({
+		"@type": "ListItem",
+		position: index + 1,
+		name,
+		item: outsidePage(href, Astro.site),
+	})),
+};
 ---
 
-<Base title={version && !isStable ? `${doc.data.title} (${version.label})` : doc.data.title} description={doc.data.description} canonical={stableHref} hidden={version?.status === "upcoming" && !stableHref}>
+<Base title={version && !isStable ? `${searchTitle} (${version.label})` : searchTitle} socialTitle={title} description={doc.data.description} canonical={hidden ? undefined : stableHref} hidden={hidden} image={doc.data.image} type="article">
+	<Fragment slot="head">
+		<meta property="article:section" content={version && !isStable ? version.label : (group?.label ?? section?.label ?? "Docs")} />
+		{changed && <meta property="article:modified_time" content={changed} />}
+		<link rel="alternate" type="text/markdown" href={markdownHref} title="This page as Markdown" />
+		{config.ai.answers !== false && <link rel="describedby" type="text/plain" href={llmsHref(version)} />}
+		{breadcrumbs && <script is:inline type="application/ld+json" set:html={toJson(breadcrumbs)} />}
+	</Fragment>
 	<Header variant="bar" version={version}>
 		<Sidebar slot="menu" {...sidebar} />
 	</Header>

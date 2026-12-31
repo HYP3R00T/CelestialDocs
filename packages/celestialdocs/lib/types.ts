@@ -203,8 +203,26 @@ export interface CelestialConfig {
 	name: string;
 	/** Default description for search engines and link previews. */
 	description?: string;
-	/** Public address, such as "https://docs.example.com". Enables the sitemap. */
+	/**
+	 * Public address, such as "https://docs.example.com". Search engines, link
+	 * previews and AI tools need it.
+	 */
 	site?: string;
+	/** The language of your text, such as "en" or "pt-BR". Defaults to "en". */
+	language?: string;
+	/**
+	 * The picture in link previews, for pages without one of their own: a file in
+	 * `public`, such as "/images/card.png". Without it, each page gets a picture
+	 * with its title. `false` leaves pictures out.
+	 */
+	image?: string | false;
+	/**
+	 * New addresses of pages that moved, by the old ones. "/docs/old/*" stands
+	 * for every page of a folder.
+	 */
+	redirects?: Record<string, string>;
+	/** What you ask of AI companies. They decide whether they follow it. */
+	ai?: AiSettings;
 	/** Single-color SVG in `public/`, such as "/logo.svg". It follows the text color. */
 	logo?: string;
 	/** Address of the GitHub repository, linked from the header. */
@@ -238,6 +256,19 @@ export interface CelestialConfig {
 	changelog?: string;
 	/** Columns of links in the footer. */
 	footer?: { title: string; links: Link[] }[];
+}
+
+export interface AiSettings {
+	/**
+	 * `false` asks AI companies not to train models with the website, and `true`
+	 * says that they may. Without it, the website says nothing about this.
+	 */
+	training?: boolean;
+	/**
+	 * `false` asks AI assistants not to read the website for their answers, and
+	 * leaves out `llms.txt`. Defaults to true.
+	 */
+	answers?: boolean;
 }
 
 export interface DocsSection {
@@ -288,6 +319,11 @@ export interface DocsVersion {
 	/** Release date, such as "2026-12-31". Earlier versions are grouped by month. */
 	released?: string;
 	/**
+	 * Keep the version out of search engines. Defaults to true for "upcoming" and
+	 * "archived" versions.
+	 */
+	hidden?: boolean;
+	/**
 	 * The sections of this version. Defaults to those of the stable version,
 	 * without the pages that this version doesn't have.
 	 */
@@ -298,9 +334,18 @@ export type ResolvedConfig = Omit<CelestialConfig, "versions" | "theme"> &
 	Required<
 		Pick<
 			CelestialConfig,
-			"description" | "contentDir" | "nav" | "docs" | "footer"
+			| "description"
+			| "contentDir"
+			| "nav"
+			| "docs"
+			| "footer"
+			| "language"
+			| "ai"
+			| "redirects"
 		>
 	> & {
+		/** Whether each page gets a picture for link previews. */
+		drawsImages: boolean;
 		/** Where the config file is. */
 		root: string;
 		/** Folder with the pages of the versions that aren't stable. */

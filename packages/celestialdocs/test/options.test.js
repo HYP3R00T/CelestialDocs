@@ -10,6 +10,8 @@ test("correct options give no warnings", () => {
 		logo: undefined,
 		theme: { mode: "menu", themes: ["nord", { name: "Harbor", dark: {} }] },
 		nav: [{ label: "Docs", href: "/docs", icon: "book" }],
+		redirects: { "/old": "/docs", "/guide/*": "/docs/guides/*" },
+		ai: { training: false },
 		docs: [
 			{
 				label: "Docs",
@@ -75,13 +77,14 @@ test("the list has the same options as the types", () => {
 			Object.keys(/** @type {object} */ (value)).sort(),
 			names.flatMap((name) => interfaces[name]).sort(),
 		);
-	const { theme, docs, versions, nav } = /** @type {any} */ (options);
+	const { theme, docs, versions, nav, ai } = /** @type {any} */ (options);
 	same(options, "CelestialConfig");
 	same(nav, "Link", "MenuLink");
 	same(docs, "DocsSection");
 	same(docs.groups({ pages: [] }), "SidebarGroup");
 	same(docs.groups({ folder: "" }), "SidebarFolder");
 	same(versions, "DocsVersion");
+	same(ai, "AiSettings");
 	// `accent` works in every mode, so it is not in these two.
 	const { accent: _, ...toggle } = theme({});
 	const { accent: __, ...list } = theme({ mode: "menu" });

@@ -67,8 +67,21 @@ test("cards, badges and file trees become text", () => {
 	);
 });
 
-test("components in code, and others, stay as they are", () => {
+test("components in code stay as they are", () => {
 	const page =
-		'Write `<Badge>New</Badge>`.\n\n```mdx\n<Callout>\n\tHi.\n</Callout>\n```\n\n<Price amount="$5" />\n\n<TabsLike>x</TabsLike>';
+		"Write `<Badge>New</Badge>`.\n\n```mdx\n<Callout>\n\tHi.\n</Callout>\n```";
 	assert.equal(withoutComponents(page), page);
+});
+
+test("other components leave only their text", () => {
+	assert.equal(
+		withoutComponents(
+			'Before.\n\n<Price amount="$5" />\n\n<Fancy look={{ a: { b: 1 } }}>\n\nInside.\n\n</Fancy>\n\nAfter.',
+		).replace(/\n{2,}/g, "\n\n"),
+		"Before.\n\nInside.\n\nAfter.",
+	);
+	assert.match(
+		withoutComponents('<Drawing label="A map of the sky" />'),
+		/^\*A map of the sky\*/,
+	);
 });

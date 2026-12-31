@@ -5,7 +5,7 @@ import { sections as v2 } from "./versions/v2/sections.ts";
 export default defineConfig({
 	name: "CelestialDocs",
 	description:
-		"A landing page and documentation website, set up from one config file. Built on Astro.",
+		"An open source documentation tool built on Astro. Get a home page and a docs website from one config file and a folder of Markdown.",
 	site: "https://celestialdocs.hyperoot.dev",
 	logo: "/logo.svg",
 	theme: {
@@ -132,6 +132,25 @@ export default defineConfig({
 		},
 	],
 	changelog: "/docs/changelog",
+	redirects: {
+		"/docs/writing/components": "/docs/components",
+		// The addresses that v2 had, before v3 took over /docs.
+		"/docs/introduction": "/docs",
+		"/docs/why-celestialdocs": "/docs",
+		"/docs/getting-started/setup": "/docs/quickstart",
+		"/docs/getting-started/first-page": "/docs/writing/pages",
+		"/docs/content/frontmatter/overview": "/docs/reference/page-options",
+		"/docs/content/frontmatter/required-fields": "/docs/reference/page-options",
+		"/docs/content/frontmatter/optional-fields": "/docs/reference/page-options",
+		"/docs/content/frontmatter/navigation-overrides": "/docs/organize/sidebar",
+		"/docs/content/markdown/markdown-basics": "/docs/writing/markdown",
+		"/docs/content/markdown/working-with-images": "/docs/writing/markdown",
+		"/docs/content/markdown/mdx-introduction": "/docs/writing/markdown-and-mdx",
+		"/docs/content/markdown/components-in-mdx": "/docs/components",
+		"/docs/configuration/basics/overview": "/docs/reference/configuration",
+		"/docs/configuration/basics/sidebar-structure": "/docs/organize/sidebar",
+		"/docs/*": "/docs/v2/*",
+	},
 	footer: [
 		{
 			title: "Product",

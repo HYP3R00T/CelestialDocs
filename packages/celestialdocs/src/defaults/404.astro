@@ -1,13 +1,20 @@
 ---
+import config from "virtual:celestialdocs/config";
 import Header from "../components/Header.astro";
 import Base from "../layouts/Base.astro";
+
+const hasDocs = config.docs.length > 0;
 ---
 
-<Base title="Page not found">
+<Base title="Page not found" hidden image={false}>
 	<Header variant="floating" />
 	<main id="content" class="mx-auto max-w-xl px-6 py-40 text-center">
 		<h1 class="font-pixel text-[44px] leading-tight">Page not found</h1>
-		<p class="mt-4 text-ink-muted">The address may have changed, or the page was removed.</p>
-		<a href="/" class="button button-solid mt-8">Go to the home page</a>
+		<p class="mt-4 text-ink-muted">The address may have changed, or the page was removed.{hasDocs && " The search can find it by its name."}</p>
+		<div class="mt-8 flex flex-wrap justify-center gap-3">
+			{hasDocs && <button type="button" data-search-open class="button button-solid">Search the docs</button>}
+			{hasDocs && <a href="/docs" class="button">Open the docs</a>}
+			<a href="/" class:list={["button", !hasDocs && "button-solid"]}>Go to the home page</a>
+		</div>
 	</main>
 </Base>

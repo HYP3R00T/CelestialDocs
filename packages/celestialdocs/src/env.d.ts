@@ -19,6 +19,8 @@ declare module "virtual:celestialdocs/pages" {
 			description?: string;
 			/** Keep the page out of search engines. */
 			hidden?: boolean;
+			/** The picture in link previews. `false` is for none. */
+			image?: string | false;
 			/** Leave out the title and the narrow column, for a page made of blocks. */
 			landing?: boolean;
 		};

@@ -1,5 +1,6 @@
 ---
 title: Versions
+searchTitle: Documentation versions
 description: Keep the documentation of older releases online, and prepare the next one.
 icon: layer-diagonal
 order: 2
@@ -84,4 +85,4 @@ When you stop maintaining a version, set its `status` to `archived`. Its pages s
 - The picker opens the same page in the other version, or the first page if that version doesn't have it.
 - Search finds pages in the version that is open.
 - Links such as `/docs/install` stay in the version that is open, if it has the page.
-- Search engines are pointed to the stable version of each page.
+- Search engines show the stable version. They leave out archived and upcoming versions, and find a maintained one only where the stable version has no such page. [`hidden`](/docs/reference/configuration#versions) changes this.

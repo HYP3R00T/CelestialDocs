@@ -7,11 +7,19 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { searchForWorkspaceRoot } from "vite";
 import { baseOf } from "./base.js";
+import {
+	describePage,
+	finishPages,
+	imageFolder,
+	toPng,
+} from "./built-pages.js";
 import { transformers } from "./code.js";
+import { docAddresses } from "./doc-files.js";
 import { checkIcons, loadIcons } from "./icons.js";
 import { loadConfig } from "./load-config.js";
 import { findPages, homeFiles, isPage } from "./pages.js";
 import { previews } from "./previews.js";
+import { resolveRedirects } from "./redirects.js";
 
 export { defineConfig } from "./define-config.js";
 
@@ -67,13 +75,38 @@ export default function celestialdocs() {
 	let watcher;
 	/** @type {string} */
 	let moduleList;
+	/** @type {Omit<Parameters<typeof finishPages>[0], "folder" | "warn">} */
+	let finish;
 
 	return {
 		name: "celestialdocs",
 		hooks: {
 			"astro:server:setup": ({ server }) => {
 				watcher = server.watcher;
+				// A build draws the pictures at its end. Here, one is drawn when
+				// someone opens it.
+				server.middlewares.use(async (request, response, next) => {
+					const { base, look, sharp } = finish;
+					const start = base + imageFolder;
+					const [address] = (request.url ?? "").split("?");
+					const local = server.resolvedUrls?.local[0];
+					if (!sharp || !local || !address.startsWith(start)) return next();
+					const name = address.slice(start.length).replace(/\.png$/, "");
+					const page = `${base}/${name === "index" ? "" : name}`;
+					const { ok, text } = await fetch(new URL(page, local)).then(
+						async (found) => ({ ok: found.ok, text: await found.text() }),
+					);
+					if (!ok) return next();
+					response.setHeader("Content-Type", "image/png");
+					response.end(await toPng(describePage(text), look, sharp));
+				});
 			},
+			"astro:build:done": ({ dir, logger }) =>
+				finishPages({
+					...finish,
+					folder: fileURLToPath(dir),
+					warn: (message) => logger.warn(message),
+				}),
 			// Astro lists the MDX files in a file of its own. In a new project, that
 			// file is written too late for Vite to watch it by itself, and a page added
 			// then would give an error until the server restarts.
@@ -84,6 +117,7 @@ export default function celestialdocs() {
 			// restart picks up edits to it.
 			"astro:config:setup": async ({
 				config,
+				command,
 				updateConfig,
 				addWatchFile,
 				addMiddleware,
@@ -125,10 +159,85 @@ export default function celestialdocs() {
 					});
 				}
 
+				const { ai } = project.config;
+				const redirects = resolveRedirects(
+					project.config.redirects,
+					new Set([
+						...docAddresses(project.config),
+						...[...pages.addresses.keys()].map((address) => `/${address}`),
+					]),
+				);
+				project.config.redirects = Object.fromEntries(redirects);
+				for (const pattern of redirects.keys()) {
+					injectRoute({
+						pattern,
+						entrypoint: path.join(source, "defaults/redirect.astro"),
+					});
+				}
+
 				injectRoute({
 					pattern: "/previews/[...preview]",
 					entrypoint: path.join(source, "defaults/preview.astro"),
 				});
+
+				const site = project.config.site ?? config.site;
+				// The address can have a folder, which Astro wants on its own.
+				const base = baseOf(project.config.site) || config.base;
+				const folder = base.replace(/^\/*/, "/").replace(/\/+$/, "");
+				const origin = site && new URL(site).origin;
+				const sharp = findSharp();
+				project.config.drawsImages &&= Boolean(site && sharp);
+				if (command === "build" && !site) {
+					logger.warn(
+						'"site" is missing in the config. Without it there is no sitemap, search engines don\'t learn the main address of each page, link previews have no picture, and llms.txt has addresses without the name of the website. Set it to the address where people will find the website, such as "https://docs.example.com".',
+					);
+				}
+
+				// Files in `public` are the owner's, so they win.
+				const isOwn = (/** @type {string} */ name) =>
+					existsSync(fileURLToPath(new URL(name, config.publicDir)));
+				/** @param {string} name @param {string} [pattern] */
+				const addFile = (name, pattern = `/${name}`) =>
+					injectRoute({
+						pattern,
+						entrypoint: path.join(source, `defaults/${name}.ts`),
+					});
+				const asks = ai.training !== undefined || ai.answers === false;
+				if (folder) {
+					// Crawlers only read the one at the top of a domain.
+					if (asks) {
+						logger.warn(
+							`"ai" in the config can't reach most AI companies, because they only read ${origin}/robots.txt, and this website is in the folder "${folder}". Put the rules there yourself. Only Bing finds them in the pages.`,
+						);
+					}
+				} else if (!isOwn("robots.txt")) addFile("robots.txt");
+				else if (asks) {
+					logger.warn(
+						'"ai" in the config doesn\'t change your own "public/robots.txt". Add the rules there, or remove the file to get one with them.',
+					);
+				}
+				if (project.config.docs.length > 0 && ai.answers !== false) {
+					for (const name of ["llms.txt", "llms-full.txt"]) {
+						if (!isOwn(name)) addFile(name);
+						if (project.config.versions.some(({ folder }) => folder))
+							addFile(`version-${name}`, `/docs/[version]/${name}`);
+					}
+				}
+
+				const logo = project.config.logo?.endsWith(".svg")
+					? fileURLToPath(new URL(`.${project.config.logo}`, config.publicDir))
+					: "";
+				finish = {
+					base: folder,
+					origin,
+					sharp: project.config.drawsImages ? sharp : undefined,
+					look: {
+						name: project.config.name,
+						address: site?.replace(/^https?:\/\/|\/+$/g, ""),
+						logo: existsSync(logo) ? readFileSync(logo, "utf8") : undefined,
+						colors: project.pictureColors,
+					},
+				};
 
 				/** @type {Record<string, string>} */
 				const modules = {
@@ -143,10 +252,6 @@ export default function celestialdocs() {
 					].join("\n"),
 				};
 
-				const site = project.config.site ?? config.site;
-				// The address can have a folder, which Astro wants on its own.
-				const base = baseOf(project.config.site) || config.base;
-				const folder = base.replace(/^\/*|\/+$/g, "/").slice(0, -1);
 				if (folder) {
 					addMiddleware({
 						order: "pre",
@@ -154,33 +259,42 @@ export default function celestialdocs() {
 					});
 				}
 
-				// The sitemap leads to the stable version only, and leaves out hidden pages.
-				const others = project.config.versions.filter(({ folder }) => folder);
-				const isListed = (/** @type {string} */ page) => {
-					const pathname = new URL(page).pathname.slice(folder.length);
-					if (
-						others.some(({ folder }) => pathname.startsWith(`/docs/${folder}/`))
-					)
-						return false;
+				// The finished pages say themselves whether they are hidden, or a copy of
+				// another one, so the sitemap follows them.
+				const readPage = (/** @type {string} */ address) => {
 					const file = path.join(
 						fileURLToPath(config.outDir),
-						decodeURI(pathname),
+						decodeURI(new URL(address).pathname.slice(folder.length)),
 						"index.html",
 					);
-					return (
-						!existsSync(file) ||
-						!readFileSync(file, "utf8").includes('<meta name="robots"')
-					);
+					return existsSync(file)
+						? describePage(readFileSync(file, "utf8"))
+						: undefined;
+				};
+				const isListed = (/** @type {string} */ address) => {
+					const page = readPage(address);
+					if (!page) return true;
+					return !page.isHidden && [address, ""].includes(page.canonical);
 				};
 
 				updateConfig({
-					site: site && new URL(site).origin,
+					site: origin,
 					base,
 					prefetch: true,
 					devToolbar: { enabled: false },
 					integrations: [
 						mdx(),
-						...(site ? [sitemap({ filter: isListed })] : []),
+						...(site
+							? [
+									sitemap({
+										filter: isListed,
+										serialize: (item) => ({
+											...item,
+											lastmod: readPage(item.url)?.modified,
+										}),
+									}),
+								]
+							: []),
 					],
 					markdown: {
 						shikiConfig: {
