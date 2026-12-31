@@ -149,9 +149,14 @@ export function planProject({ project, mode, into }) {
 		}
 		if (updated) writeFileSync(manifest, updated);
 
-		ignore(site, ["dist/", ".astro/", ".env"]);
-		if (!isExisting) ignore(project, ["node_modules/"]);
-		if (mode === "source") ignore(site, ["node_modules/"]);
+		// One file for everything, with paths that only affect the website.
+		const inSite = own === "." ? "" : `${own}/`;
+		ignore(project, [
+			mode === "package" ? "node_modules/" : `${inSite}node_modules/`,
+			`${inSite}dist/`,
+			`${inSite}.astro/`,
+			`${inSite}.env`,
+		]);
 	};
 
 	return { site, isExisting, keptScripts, conflicts, write };
@@ -191,21 +196,42 @@ function addPackage(text, version, own) {
 }
 
 /**
- * Adds entries to the `.gitignore` in a folder, and keeps those that are there.
+ * Adds paths to the `.gitignore` in a folder, except those that a line there
+ * covers. The lines that are there stay as they are.
  *
  * @param {string} folder
- * @param {string[]} entries
+ * @param {string[]} paths
  */
-function ignore(folder, entries) {
+function ignore(folder, paths) {
 	const file = path.join(folder, ".gitignore");
 	const current = existsSync(file) ? readFileSync(file, "utf8") : "";
-	const bare = (/** @type {string} */ line) =>
-		line.trim().replace(/^\/|\/$/g, "");
-	const present = current.split(/\r?\n/).map(bare);
-	const missing = entries.filter((entry) => !present.includes(bare(entry)));
+	const lines = current.split(/\r?\n/).map((line) => line.trim());
+	const missing = paths.filter(
+		(entry) => !lines.some((line) => covers(line, entry)),
+	);
 	if (missing.length === 0) return;
-	const gap = current && !current.endsWith("\n") ? "\n" : "";
-	writeFileSync(file, `${current}${gap}${missing.join("\n")}\n`);
+	const end = current.includes("\r\n") ? "\r\n" : "\n";
+	const gap = current && !current.endsWith("\n") ? end : "";
+	writeFileSync(file, `${current}${gap}${missing.join(end)}${end}`);
+}
+
+/**
+ * Whether a line of a `.gitignore` covers a path. A line without a slash in
+ * front of or inside it applies in every folder.
+ *
+ * @param {string} line
+ * @param {string} entry
+ */
+function covers(line, entry) {
+	if (!line || line.startsWith("#") || line.startsWith("!")) return false;
+	const pattern = line.replace(/^\*\*\//, "").replace(/\/$/, "");
+	const target = entry.replace(/\/$/, "");
+	const name = pattern.includes("/") ? target : path.posix.basename(target);
+	const expression = pattern
+		.replace(/^\//, "")
+		.replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+		.replace(/\*+/g, "[^/]*");
+	return new RegExp(`^${expression}$`).test(name);
 }
 
 /**

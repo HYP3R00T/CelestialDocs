@@ -45,8 +45,11 @@ test("package mode creates a project with the website in docs", () => {
 	const { status, stderr } = create("my-app", "--mode", "package");
 	assert.equal(status, 0, stderr);
 	assert.deepEqual(list("my-app"), [".gitignore", "docs", "package.json"]);
+	assert.equal(
+		read("my-app", ".gitignore"),
+		"node_modules/\ndocs/dist/\ndocs/.astro/\ndocs/.env\n",
+	);
 	assert.deepEqual(list("my-app", "docs"), [
-		".gitignore",
 		"celestialdocs.config.ts",
 		"content",
 		"index.astro",
@@ -88,7 +91,27 @@ test("package mode adds to an existing package.json and keeps the rest", () => {
 	});
 	assert.deepEqual(manifest.dependencies, { "left-pad": "1.0.0" });
 	assert.equal(read(app, "docs/notes.md"), "Mine");
-	assert.equal(read(app, ".gitignore"), "secret");
+	assert.equal(
+		read(app, ".gitignore"),
+		"secret\nnode_modules/\ndocs/dist/\ndocs/.astro/\ndocs/.env\n",
+	);
+	assert.ok(!existsSync(path.join(root, app, "docs/.gitignore")));
+});
+
+test("only what is missing is added to an existing .gitignore", () => {
+	const covered = "/node_modules\ndist\n**/.astro/\n.env*\n";
+	const all = existing({ "package.json": "{}", ".gitignore": covered });
+	assert.equal(create(all, "--mode", "package").status, 0);
+	assert.equal(read(all, ".gitignore"), covered);
+
+	// These apply to the root only, or not at all.
+	const other = "node_modules/\r\n/dist\r\n# .astro\r\n!.env\r\n";
+	const some = existing({ "package.json": "{}", ".gitignore": other });
+	assert.equal(create(some, "--mode", "package").status, 0);
+	assert.equal(
+		read(some, ".gitignore"),
+		`${other}docs/dist/\r\ndocs/.astro/\r\ndocs/.env\r\n`,
+	);
 });
 
 test("source mode writes the website code, without the package", () => {
@@ -105,6 +128,10 @@ test("source mode writes the website code, without the package", () => {
 	for (const file of ["celestialdocs.config.ts", "src/pages/index.astro"]) {
 		assert.doesNotMatch(read("site", file), /"celestialdocs\//);
 	}
+	assert.equal(
+		read("site", ".gitignore"),
+		"node_modules/\ndist/\n.astro/\n.env\n",
+	);
 	const { dependencies } = JSON.parse(read("site", "package.json"));
 	assert.ok(dependencies.astro);
 	assert.ok(!Object.keys(dependencies).some((name) => /celestial/.test(name)));
@@ -115,6 +142,11 @@ test("source mode keeps apart from an existing project", () => {
 	assert.equal(create(app, "--mode", "source").status, 0);
 	assert.equal(read(app, "package.json"), "{}");
 	assert.ok(JSON.parse(read(app, "docs/package.json")).dependencies.astro);
+	assert.equal(
+		read(app, ".gitignore"),
+		"docs/node_modules/\ndocs/dist/\ndocs/.astro/\ndocs/.env\n",
+	);
+	assert.ok(!existsSync(path.join(root, app, "docs/.gitignore")));
 });
 
 test("nothing is written when a file is in the way", () => {
