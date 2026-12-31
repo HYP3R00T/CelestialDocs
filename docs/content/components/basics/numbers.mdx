@@ -6,14 +6,14 @@ icon: text-bullet-list-square
 
 ```astro preview small height=202
 ---
-import { Stat, StatLabel, StatText, StatValue, StatsRow } from "celestialdocs/components";
+import { Stat, StatLabel, StatsRow, StatValue, Text } from "celestialdocs/components";
 ---
 
 <StatsRow>
 	<Stat>
 		<StatValue unit="days">14</StatValue>
 		<StatLabel>Ahead</StatLabel>
-		<StatText>Updated every hour</StatText>
+		<Text>Updated every hour</Text>
 	</Stat>
 </StatsRow>
 ```
@@ -31,4 +31,4 @@ And these go inside each `Stat`:
 | --- | --- |
 | `StatValue` | The number. `unit` is a short word at its right, such as `days` |
 | `StatLabel` | What it counts |
-| `StatText` | A few more words, in a softer color |
+| `Text` | A few more words, in a softer color |

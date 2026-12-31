@@ -28,7 +28,7 @@
 	@apply mt-8 max-w-full;
 }
 
-.hero-stack > .hero-text {
+.hero-stack > .block-text {
 	@apply mt-7;
 }
 
@@ -68,28 +68,22 @@
 	@apply pl-1;
 }
 
-.hero-title {
+.hero .block-title {
 	font-size: var(--title, clamp(2.125rem, 8.2vw, 4.25rem));
 
 	@apply max-w-[50rem] font-pixel leading-[1.04] tracking-[-0.02em] text-balance;
 }
 
-.hero-text {
+.hero .block-text {
 	@apply max-w-[560px] text-[17px] leading-[1.6] text-ink-muted;
 }
 
-.hero-text strong {
-	@apply font-normal text-ink;
-}
-
-.hero-actions {
+.hero .block-actions {
 	justify-content: var(--items, flex-start);
-
-	@apply flex flex-wrap gap-3;
 }
 
 /* Backgrounds don't show through the buttons. */
-.hero-actions > .button:not(.button-solid, :hover) {
+.hero .block-actions > .button:not(.button-solid, :hover) {
 	@apply bg-canvas;
 }
 

@@ -1,10 +1,15 @@
 ---
+import { setLevel, withoutArrivals } from "../../lib/headings.ts";
+
 // One feature. It looks like the FeatureCards, FeatureRows or FeatureGrid around it.
 interface Props {
 	class?: string;
 }
 
 const { class: className } = Astro.props;
+const html = withoutArrivals(
+	setLevel(await Astro.slots.render("default"), 3),
+);
 ---
 
-<article class:list={["feature", className]}><slot /></article>
+<article class:list={["feature", className]}><Fragment set:html={html} /></article>

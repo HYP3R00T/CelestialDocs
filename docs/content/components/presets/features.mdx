@@ -12,13 +12,13 @@ Three in a row, with a picture above the text.
 
 ```astro preview height=950
 ---
-import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureTag, FeatureText, FeatureTitle, Section, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureTag, Section, SectionEyebrow, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionEyebrow>What it does</SectionEyebrow>
-	<SectionTitle>Look up at the right time.</SectionTitle>
-	<SectionText>Three ways to never miss a clear night.</SectionText>
+	<Title>Look up at the right time.</Title>
+	<Text>Three ways to never miss a clear night.</Text>
 	<FeatureCards>
 		<Feature>
 			<FeaturePicture
@@ -34,9 +34,9 @@ import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Featur
 			/>
 			<FeatureBody>
 				<FeatureIcon name="search" />
-				<FeatureTitle>Find a dark night</FeatureTitle>
+				<Title>Find a dark night</Title>
 				<FeatureTag>Forecast</FeatureTag>
-				<FeatureText>Clouds, moonlight and humidity in one answer, for any place on Earth.</FeatureText>
+				<Text>Clouds, moonlight and humidity in one answer, for any place on Earth.</Text>
 			</FeatureBody>
 		</Feature>
 		<Feature>
@@ -54,9 +54,9 @@ import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Featur
 			/>
 			<FeatureBody>
 				<FeatureIcon name="clock" />
-				<FeatureTitle>Get a reminder</FeatureTitle>
+				<Title>Get a reminder</Title>
 				<FeatureTag>Alerts</FeatureTag>
-				<FeatureText>Say what counts as a good night, and hear about it a day ahead.</FeatureText>
+				<Text>Say what counts as a good night, and hear about it a day ahead.</Text>
 			</FeatureBody>
 		</Feature>
 		<Feature>
@@ -73,9 +73,9 @@ import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Featur
 			/>
 			<FeatureBody>
 				<FeatureIcon name="window-console" />
-				<FeatureTitle>Use it in a script</FeatureTitle>
+				<Title>Use it in a script</Title>
 				<FeatureTag>Command line</FeatureTag>
-				<FeatureText>Every answer is also plain text, ready for your own tools.</FeatureText>
+				<Text>Every answer is also plain text, ready for your own tools.</Text>
 			</FeatureBody>
 		</Feature>
 	</FeatureCards>
@@ -88,20 +88,20 @@ One feature for each row, with more room for its picture. To swap the sides of a
 
 ```astro preview height=1500
 ---
-import { Feature, FeatureBody, FeatureIcon, FeaturePicture, FeatureRows, FeatureTag, FeatureText, FeatureTitle, Section, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+import { Feature, FeatureBody, FeatureIcon, FeaturePicture, FeatureRows, FeatureTag, Section, SectionEyebrow, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionEyebrow>What it does</SectionEyebrow>
-	<SectionTitle>Look up at the right time.</SectionTitle>
-	<SectionText>Three ways to never miss a clear night.</SectionText>
+	<Title>Look up at the right time.</Title>
+	<Text>Three ways to never miss a clear night.</Text>
 	<FeatureRows>
 		<Feature>
 			<FeatureBody>
 				<FeatureIcon name="search" />
 				<FeatureTag>Forecast</FeatureTag>
-				<FeatureTitle>Find a dark night</FeatureTitle>
-				<FeatureText>Clouds, moonlight and humidity in one answer, for any place on Earth.</FeatureText>
+				<Title>Find a dark night</Title>
+				<Text>Clouds, moonlight and humidity in one answer, for any place on Earth.</Text>
 			</FeatureBody>
 			<FeaturePicture
 				visual={{
@@ -119,8 +119,8 @@ import { Feature, FeatureBody, FeatureIcon, FeaturePicture, FeatureRows, Feature
 			<FeatureBody>
 				<FeatureIcon name="clock" />
 				<FeatureTag>Alerts</FeatureTag>
-				<FeatureTitle>Get a reminder</FeatureTitle>
-				<FeatureText>Say what counts as a good night, and hear about it a day ahead.</FeatureText>
+				<Title>Get a reminder</Title>
+				<Text>Say what counts as a good night, and hear about it a day ahead.</Text>
 			</FeatureBody>
 			<FeaturePicture
 				visual={{
@@ -139,8 +139,8 @@ import { Feature, FeatureBody, FeatureIcon, FeaturePicture, FeatureRows, Feature
 			<FeatureBody>
 				<FeatureIcon name="window-console" />
 				<FeatureTag>Command line</FeatureTag>
-				<FeatureTitle>Use it in a script</FeatureTitle>
-				<FeatureText>Every answer is also plain text, ready for your own tools.</FeatureText>
+				<Title>Use it in a script</Title>
+				<Text>Every answer is also plain text, ready for your own tools.</Text>
 			</FeatureBody>
 			<FeaturePicture
 				visual={{
@@ -164,43 +164,43 @@ Short texts without pictures, for when there are many.
 
 ```astro preview height=720
 ---
-import { Feature, FeatureGrid, FeatureIcon, FeatureTag, FeatureText, FeatureTitle, Section, SectionEyebrow, SectionTitle } from "celestialdocs/components";
+import { Feature, FeatureGrid, FeatureIcon, FeatureTag, Section, SectionEyebrow, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionEyebrow>What it does</SectionEyebrow>
-	<SectionTitle>Look up at the right time.</SectionTitle>
+	<Title>Look up at the right time.</Title>
 	<FeatureGrid>
 		<Feature>
 			<FeatureIcon name="search" />
-			<FeatureTitle href="/docs">Any place</FeatureTitle>
-			<FeatureText>Search by name, or give the coordinates of a field that has none.</FeatureText>
+			<Title href="/docs">Any place</Title>
+			<Text>Search by name, or give the coordinates of a field that has none.</Text>
 		</Feature>
 		<Feature>
 			<FeatureIcon name="clock" />
-			<FeatureTitle href="/docs">A day ahead</FeatureTitle>
-			<FeatureText>Get a message the evening before, while there is still time to plan.</FeatureText>
+			<Title href="/docs">A day ahead</Title>
+			<Text>Get a message the evening before, while there is still time to plan.</Text>
 		</Feature>
 		<Feature>
 			<FeatureIcon name="window-console" />
-			<FeatureTitle>Made for scripts</FeatureTitle>
-			<FeatureText>Every answer is also plain text, ready for your own tools.</FeatureText>
+			<Title>Made for scripts</Title>
+			<Text>Every answer is also plain text, ready for your own tools.</Text>
 		</Feature>
 		<Feature>
 			<FeatureIcon name="layer-diagonal" />
-			<FeatureTitle>Three forecasts</FeatureTitle>
-			<FeatureText>Clouds, moonlight and humidity, combined into one answer.</FeatureText>
+			<Title>Three forecasts</Title>
+			<Text>Clouds, moonlight and humidity, combined into one answer.</Text>
 		</Feature>
 		<Feature>
 			<FeatureIcon name="server" />
-			<FeatureTitle>Runs anywhere</FeatureTitle>
-			<FeatureText>One small program, on your computer or on a server.</FeatureText>
+			<Title>Runs anywhere</Title>
+			<Text>One small program, on your computer or on a server.</Text>
 		</Feature>
 		<Feature>
 			<FeatureIcon name="book" />
-			<FeatureTitle>Explained</FeatureTitle>
+			<Title>Explained</Title>
 			<FeatureTag>New</FeatureTag>
-			<FeatureText>Each forecast says why, so you can decide for yourself.</FeatureText>
+			<Text>Each forecast says why, so you can decide for yourself.</Text>
 		</Feature>
 	</FeatureGrid>
 </Section>

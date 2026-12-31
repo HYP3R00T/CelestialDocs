@@ -1,4 +1,6 @@
 ---
+import { setLevel, withoutArrivals } from "../../lib/headings.ts";
+
 // A chapter of a tour, with its text and a picture.
 interface Props {
 	/** One word for the row above the picture. */
@@ -7,9 +9,12 @@ interface Props {
 }
 
 const { name, class: className } = Astro.props;
+const html = withoutArrivals(
+	setLevel(await Astro.slots.render("default"), 3),
+);
 ---
 
 <section data-chapter={name} class:list={["tour-chapter", className]}>
 	<p class="name eyebrow">{name}</p>
-	<slot />
+	<Fragment set:html={html} />
 </section>

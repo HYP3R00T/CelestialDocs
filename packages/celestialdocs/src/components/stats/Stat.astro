@@ -1,10 +1,13 @@
 ---
+import { withoutArrivals } from "../../lib/headings.ts";
+
 // One number and what it counts.
 interface Props {
 	class?: string;
 }
 
 const { class: className } = Astro.props;
+const html = withoutArrivals(await Astro.slots.render("default"));
 ---
 
-<div class:list={["stat", className]}><slot /></div>
+<div class:list={["stat", className]}><Fragment set:html={html} /></div>

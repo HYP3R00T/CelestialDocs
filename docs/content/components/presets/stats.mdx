@@ -12,27 +12,27 @@ A frame with a cell for each number. Three or six fill it.
 
 ```astro preview height=600
 ---
-import { Section, SectionEyebrow, SectionTitle, Stat, StatLabel, StatText, StatValue, StatsGrid } from "celestialdocs/components";
+import { Section, SectionEyebrow, Stat, StatLabel, StatsGrid, StatValue, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionEyebrow>Numbers</SectionEyebrow>
-	<SectionTitle>Small and quick.</SectionTitle>
+	<Title>Small and quick.</Title>
 	<StatsGrid>
 		<Stat>
 			<StatValue>3</StatValue>
 			<StatLabel>Forecasts</StatLabel>
-			<StatText>Clouds, moonlight and humidity</StatText>
+			<Text>Clouds, moonlight and humidity</Text>
 		</Stat>
 		<Stat>
 			<StatValue unit="days">14</StatValue>
 			<StatLabel>Ahead</StatLabel>
-			<StatText>Updated every hour</StatText>
+			<Text>Updated every hour</Text>
 		</Stat>
 		<Stat>
 			<StatValue>0</StatValue>
 			<StatLabel>Accounts</StatLabel>
-			<StatText>Install it and ask</StatText>
+			<Text>Install it and ask</Text>
 		</Stat>
 	</StatsGrid>
 </Section>
@@ -44,27 +44,27 @@ The numbers side by side, without a frame. It suits two to four.
 
 ```astro preview height=560
 ---
-import { Section, SectionEyebrow, SectionTitle, Stat, StatLabel, StatText, StatValue, StatsRow } from "celestialdocs/components";
+import { Section, SectionEyebrow, Stat, StatLabel, StatsRow, StatValue, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionEyebrow>Numbers</SectionEyebrow>
-	<SectionTitle>Small and quick.</SectionTitle>
+	<Title>Small and quick.</Title>
 	<StatsRow>
 		<Stat>
 			<StatValue>3</StatValue>
 			<StatLabel>Forecasts</StatLabel>
-			<StatText>Clouds, moonlight and humidity</StatText>
+			<Text>Clouds, moonlight and humidity</Text>
 		</Stat>
 		<Stat>
 			<StatValue unit="days">14</StatValue>
 			<StatLabel>Ahead</StatLabel>
-			<StatText>Updated every hour</StatText>
+			<Text>Updated every hour</Text>
 		</Stat>
 		<Stat>
 			<StatValue>0</StatValue>
 			<StatLabel>Accounts</StatLabel>
-			<StatText>Install it and ask</StatText>
+			<Text>Install it and ask</Text>
 		</Stat>
 	</StatsRow>
 </Section>

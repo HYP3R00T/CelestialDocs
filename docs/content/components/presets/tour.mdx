@@ -8,16 +8,16 @@ Copy this into your home page and change it.
 
 ```astro preview height=850
 ---
-import { Section, SectionEyebrow, SectionTitle, Tour, TourChapter, TourPicture, TourText, TourTitle } from "celestialdocs/components";
+import { Section, SectionEyebrow, Text, Title, Tour, TourChapter, TourPicture } from "celestialdocs/components";
 ---
 
 <Section>
 	<Tour>
 		<SectionEyebrow>The tour</SectionEyebrow>
-		<SectionTitle>An evening with Stargazer.</SectionTitle>
+		<Title>An evening with Stargazer.</Title>
 		<TourChapter name="Ask">
-			<TourTitle>Name a place.</TourTitle>
-			<TourText>A city, a mountain or a pair of coordinates all work.</TourText>
+			<Title>Name a place.</Title>
+			<Text>A city, a mountain or a pair of coordinates all work.</Text>
 			<TourPicture
 				visual={{
 					type: "search",
@@ -30,8 +30,8 @@ import { Section, SectionEyebrow, SectionTitle, Tour, TourChapter, TourPicture, 
 			/>
 		</TourChapter>
 		<TourChapter name="Plan">
-			<TourTitle>Pick a night.</TourTitle>
-			<TourText>Each night comes with the hours that are clear and the reason why.</TourText>
+			<Title>Pick a night.</Title>
+			<Text>Each night comes with the hours that are clear and the reason why.</Text>
 			<TourPicture
 				visual={{
 					type: "table",
@@ -45,8 +45,8 @@ import { Section, SectionEyebrow, SectionTitle, Tour, TourChapter, TourPicture, 
 			/>
 		</TourChapter>
 		<TourChapter name="Go">
-			<TourTitle>Look up.</TourTitle>
-			<TourText>Get a last check an hour before, in case the clouds changed their mind.</TourText>
+			<Title>Look up.</Title>
+			<Text>Get a last check an hour before, in case the clouds changed their mind.</Text>
 			<TourPicture
 				visual={{
 					type: "terminal",

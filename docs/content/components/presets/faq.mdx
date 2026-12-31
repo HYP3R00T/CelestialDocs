@@ -12,15 +12,15 @@ The questions at the right of the heading. It suits longer answers, because each
 
 ```astro preview height=560
 ---
-import { Faq, FaqList, Section, SectionColumn, SectionColumns, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+import { Faq, FaqList, Section, SectionColumn, SectionColumns, SectionEyebrow, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionColumns>
 		<SectionColumn>
 			<SectionEyebrow>Questions</SectionEyebrow>
-			<SectionTitle>Before you look up.</SectionTitle>
-			<SectionText>The short answers.</SectionText>
+			<Title>Before you look up.</Title>
+			<Text>The short answers.</Text>
 		</SectionColumn>
 		<FaqList>
 			<Faq question="Which places does it cover?">All of them. Forecasts near the poles are less certain, and say so.</Faq>
@@ -38,13 +38,13 @@ All answers are visible, which suits short ones.
 
 ```astro preview height=660
 ---
-import { Faq, FaqColumns, Section, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+import { Faq, FaqColumns, Section, SectionEyebrow, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionEyebrow>Questions</SectionEyebrow>
-	<SectionTitle>Before you look up.</SectionTitle>
-	<SectionText>The short answers.</SectionText>
+	<Title>Before you look up.</Title>
+	<Text>The short answers.</Text>
 	<FaqColumns>
 		<Faq question="Which places does it cover?">All of them. Forecasts near the poles are less certain, and say so.</Faq>
 		<Faq question="Does it need an account?">No. Install it and ask for a place.</Faq>

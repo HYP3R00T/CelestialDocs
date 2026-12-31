@@ -6,19 +6,19 @@ icon: hat-graduation
 
 ```astro preview height=850
 ---
-import { Section, Tour, TourChapter, TourPicture, TourText, TourTitle } from "celestialdocs/components";
+import { Section, Text, Title, Tour, TourChapter, TourPicture } from "celestialdocs/components";
 ---
 
 <Section>
 	<Tour>
 		<TourChapter name="Ask">
-			<TourTitle>Name a place.</TourTitle>
-			<TourText>A city, a mountain or a pair of coordinates all work.</TourText>
+			<Title>Name a place.</Title>
+			<Text>A city, a mountain or a pair of coordinates all work.</Text>
 			<TourPicture visual={{ type: "terminal", command: "stargazer Reykjavik", lines: [{ text: "Jan 8", detail: "clear" }] }} />
 		</TourChapter>
 		<TourChapter name="Go">
-			<TourTitle>Look up.</TourTitle>
-			<TourText>Get a last check an hour before.</TourText>
+			<Title>Look up.</Title>
+			<Text>Get a last check an hour before.</Text>
 			<TourPicture visual={{ type: "terminal", command: "stargazer check", lines: [{ text: "Reykjavik", detail: "still clear" }] }} />
 		</TourChapter>
 	</Tour>
@@ -31,6 +31,6 @@ Open the preview at full size and scroll to see the picture change. On a phone, 
 | --- | --- |
 | `Tour` | Goes around everything that scrolls past the picture. A heading inside it is beside the picture too |
 | `TourChapter` | One chapter. They are numbered in order. `name` is one word above the title and the picture, and is required |
-| `TourTitle` | The heading of the chapter |
-| `TourText` | One or two sentences |
+| `Title` | The heading of the chapter |
+| `Text` | One or two sentences |
 | `TourPicture` | The [picture](/docs/components/basics/picture) while the chapter is on screen |

@@ -17,32 +17,32 @@ Your home page is `index.astro`. Paste the presets that you want inside `<Page>`
 
 ```astro title="index.astro"
 ---
-import { Button, Cta, CtaActions, CtaTitle, Feature, FeatureGrid, FeatureIcon, FeatureText, FeatureTitle, Hero, HeroActions, HeroText, HeroTitle, Page, Section, SectionTitle } from "celestialdocs/components";
+import { Actions, Button, Cta, Feature, FeatureGrid, FeatureIcon, Hero, Page, Section, Text, Title } from "celestialdocs/components";
 ---
 
 <Page>
 	<Hero>
-		<HeroTitle>Say what it is.</HeroTitle>
-		<HeroText>Then a little more detail.</HeroText>
-		<HeroActions>
+		<Title>Say what it is.</Title>
+		<Text>Then a little more detail.</Text>
+		<Actions>
 			<Button href="/docs" solid arrow>Read the docs</Button>
-		</HeroActions>
+		</Actions>
 	</Hero>
 	<Section>
-		<SectionTitle>Why people use it.</SectionTitle>
+		<Title>Why people use it.</Title>
 		<FeatureGrid>
 			<Feature>
 				<FeatureIcon name="rocket" />
-				<FeatureTitle>Quick</FeatureTitle>
-				<FeatureText>Say what is quick about it.</FeatureText>
+				<Title>Quick</Title>
+				<Text>Say what is quick about it.</Text>
 			</Feature>
 		</FeatureGrid>
 	</Section>
 	<Cta>
-		<CtaTitle>Ready to start?</CtaTitle>
-		<CtaActions>
+		<Title>Ready to start?</Title>
+		<Actions>
 			<Button href="/docs" solid arrow>Read the docs</Button>
-		</CtaActions>
+		</Actions>
 	</Cta>
 </Page>
 ```

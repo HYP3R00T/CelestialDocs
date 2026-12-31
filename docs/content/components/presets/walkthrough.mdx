@@ -8,7 +8,7 @@ Copy this into your home page and change it.
 
 ```astro preview height=780
 ---
-import { Section, SectionEyebrow, SectionTitle, Walkthrough, WalkthroughStep } from "celestialdocs/components";
+import { Section, SectionEyebrow, Title, Walkthrough, WalkthroughStep } from "celestialdocs/components";
 
 const code = `import { nextClearNight } from "stargazer";
 
@@ -22,7 +22,7 @@ console.log(night.date);`;
 
 <Section>
 	<SectionEyebrow>Walkthrough</SectionEyebrow>
-	<SectionTitle>From a place to a date.</SectionTitle>
+	<Title>From a place to a date.</Title>
 	<Walkthrough caption="Find the next clear night" file="tonight.ts" language="ts" code={code}>
 		<WalkthroughStep title="Import it" lines={[1, 1]}>One function does the work.</WalkthroughStep>
 		<WalkthroughStep title="Say where" lines={[3, 6]}>A name or coordinates, and how much moonlight is fine.</WalkthroughStep>

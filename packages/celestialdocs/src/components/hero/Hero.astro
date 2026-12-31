@@ -1,4 +1,6 @@
 ---
+import { setLevel } from "../../lib/headings.ts";
+
 interface Props {
 	/** Lets links such as "#top" lead to the hero. */
 	id?: string;
@@ -8,8 +10,9 @@ interface Props {
 }
 
 const { id, align = "center", class: className } = Astro.props;
+const html = setLevel(await Astro.slots.render("default"), 1);
 ---
 
 <section id={id} data-align={align} class:list={["hero", className]}>
-	<div class="hero-stack wide"><slot /></div>
+	<div class="hero-stack wide"><Fragment set:html={html} /></div>
 </section>

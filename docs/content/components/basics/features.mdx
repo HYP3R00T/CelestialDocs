@@ -6,7 +6,7 @@ icon: layer-diagonal
 
 ```astro preview small height=283
 ---
-import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureTag, FeatureText, FeatureTitle } from "celestialdocs/components";
+import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureTag, Text, Title } from "celestialdocs/components";
 ---
 
 <FeatureCards>
@@ -14,9 +14,9 @@ import { Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Featur
 		<FeaturePicture visual={{ type: "table", rows: [{ key: "Clear", value: "21:40 to 04:15" }] }} />
 		<FeatureBody>
 			<FeatureIcon name="search" />
-			<FeatureTitle>Find a dark night</FeatureTitle>
+			<Title>Find a dark night</Title>
 			<FeatureTag>Forecast</FeatureTag>
-			<FeatureText>Clouds, moonlight and humidity in one answer.</FeatureText>
+			<Text>Clouds, moonlight and humidity in one answer.</Text>
 		</FeatureBody>
 	</Feature>
 </FeatureCards>
@@ -35,8 +35,8 @@ These go inside a `Feature`, in any order. Leave out the ones you don't need.
 | Component | What it is |
 | --- | --- |
 | `FeatureBody` | Keeps the text together, beside or below the picture. The grid doesn't need it |
-| `FeatureTitle` | The name of the feature. With `href`, it's a link |
-| `FeatureText` | One or two sentences |
+| `Title` | The name of the feature. With `href`, it's a link |
+| `Text` | One or two sentences |
 | `FeatureTag` | A word or two in softer text |
 | `FeatureIcon` | An [icon](/docs/components/basics/icon) in a colored square. It takes a `name` |
 | `FeaturePicture` | A [picture](/docs/components/basics/picture) in a frame |

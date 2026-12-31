@@ -1,17 +1,17 @@
 ---
 // Your home page. Change the text, and move, remove or add blocks.
 // Every block and its options: https://celestialdocs.hyperoot.dev/docs/components
-import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList, Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, FeatureText, FeatureTitle, Hero, HeroBackground, HeroCommands, HeroText, HeroTitle, Page, Section, SectionColumn, SectionColumns, SectionEyebrow, SectionText, SectionTitle } from "celestialdocs/components";
+import { Actions, Button, Cta, CtaBackground, Faq, FaqList, Feature, FeatureBody, FeatureCards, FeatureIcon, FeaturePicture, Hero, HeroBackground, HeroCommands, Page, Section, SectionColumn, SectionColumns, SectionEyebrow, Text, Title } from "celestialdocs/components";
 ---
 
 <Page>
 	<Hero>
 		<HeroBackground type="moon" />
-		<HeroTitle>Say what it is.<br />In two lines.</HeroTitle>
-		<HeroText>
+		<Title>Say what it is.<br />In two lines.</Title>
+		<Text>
 			<strong>The most important sentence about your project.</strong>
 			Then a little more detail. Change this text in index.astro.
-		</HeroText>
+		</Text>
 		<HeroCommands
 			commands={[
 				{
@@ -30,8 +30,8 @@ import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList
 
 	<Section>
 		<SectionEyebrow>What it does</SectionEyebrow>
-		<SectionTitle>Three good reasons.</SectionTitle>
-		<SectionText>Name the things that people will like most.</SectionText>
+		<Title>Three good reasons.</Title>
+		<Text>Name the things that people will like most.</Text>
 		<FeatureCards>
 			<Feature>
 				<FeaturePicture
@@ -47,8 +47,8 @@ import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList
 				/>
 				<FeatureBody>
 					<FeatureIcon name="window-console" />
-					<FeatureTitle>Show it at work</FeatureTitle>
-					<FeatureText>A command and its output say more than a long description.</FeatureText>
+					<Title>Show it at work</Title>
+					<Text>A command and its output say more than a long description.</Text>
 				</FeatureBody>
 			</Feature>
 			<Feature>
@@ -66,8 +66,8 @@ import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList
 				/>
 				<FeatureBody>
 					<FeatureIcon name="layer-diagonal" />
-					<FeatureTitle>Explain what happens</FeatureTitle>
-					<FeatureText>List the steps that your project takes care of.</FeatureText>
+					<Title>Explain what happens</Title>
+					<Text>List the steps that your project takes care of.</Text>
 				</FeatureBody>
 			</Feature>
 			<Feature>
@@ -84,8 +84,8 @@ import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList
 				/>
 				<FeatureBody>
 					<FeatureIcon name="settings" />
-					<FeatureTitle>Give the facts</FeatureTitle>
-					<FeatureText>Put the details that people look for in one place.</FeatureText>
+					<Title>Give the facts</Title>
+					<Text>Put the details that people look for in one place.</Text>
 				</FeatureBody>
 			</Feature>
 		</FeatureCards>
@@ -95,7 +95,7 @@ import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList
 		<SectionColumns>
 			<SectionColumn>
 				<SectionEyebrow>Questions</SectionEyebrow>
-				<SectionTitle>Good to know.</SectionTitle>
+				<Title>Good to know.</Title>
 			</SectionColumn>
 			<FaqList>
 				<Faq question="What does it do?">Answer the first thing that people ask you.</Faq>
@@ -107,10 +107,10 @@ import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle, Faq, FaqList
 
 	<Cta align="center">
 		<CtaBackground />
-		<CtaTitle>Ready to start?</CtaTitle>
-		<CtaText>Tell people what to do next.</CtaText>
-		<CtaActions>
+		<Title>Ready to start?</Title>
+		<Text>Tell people what to do next.</Text>
+		<Actions>
 			<Button href="/docs" solid arrow>Read the docs</Button>
-		</CtaActions>
+		</Actions>
 	</Cta>
 </Page>

@@ -1,0 +1,11 @@
+---
+// A paragraph that takes its size from where it is. Words in <strong> have the
+// color of a title.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["block-text rise", className]}><slot /></p>

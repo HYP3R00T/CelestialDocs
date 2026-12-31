@@ -21,12 +21,12 @@ A part of the page with a line above it, enough space, and the same width as the
 
 ```astro preview height=462
 ---
-import { Section, SectionText, SectionTitle } from "celestialdocs/components";
+import { Section, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
-	<SectionTitle>Come and say hello.</SectionTitle>
-	<SectionText>Questions and ideas are welcome.</SectionText>
+	<Title>Come and say hello.</Title>
+	<Text>Questions and ideas are welcome.</Text>
 	<div class="rounded-2xl border bg-raised p-8">Your own HTML</div>
 </Section>
 ```
@@ -41,12 +41,12 @@ The first part of a page. It has more space than a section, and no line above it
 
 ```astro preview height=334
 ---
-import { Hero, HeroText, HeroTitle } from "celestialdocs/components";
+import { Hero, Text, Title } from "celestialdocs/components";
 ---
 
 <Hero align="left">
-	<HeroTitle>Forecasts for clear skies.</HeroTitle>
-	<HeroText>Give it a place, and it finds the next good night.</HeroText>
+	<Title>Forecasts for clear skies.</Title>
+	<Text>Give it a place, and it finds the next good night.</Text>
 </Hero>
 ```
 
@@ -61,14 +61,14 @@ The last part of a page, with one sentence and a button. `Cta` is short for "cal
 
 ```astro preview height=272
 ---
-import { Button, Cta, CtaActions, CtaTitle } from "celestialdocs/components";
+import { Actions, Button, Cta, Title } from "celestialdocs/components";
 ---
 
 <Cta>
-	<CtaTitle>Find tonight's sky.</CtaTitle>
-	<CtaActions>
+	<Title>Find tonight's sky.</Title>
+	<Actions>
 		<Button href="/docs" solid arrow>Get started</Button>
-	</CtaActions>
+	</Actions>
 </Cta>
 ```
 
@@ -83,14 +83,14 @@ Puts what is inside side by side, and below each other on a phone. Use `SectionC
 
 ```astro preview height=316
 ---
-import { Section, SectionColumn, SectionColumns, SectionText, SectionTitle } from "celestialdocs/components";
+import { Section, SectionColumn, SectionColumns, Text, Title } from "celestialdocs/components";
 ---
 
 <Section>
 	<SectionColumns>
 		<SectionColumn>
-			<SectionTitle>At the left.</SectionTitle>
-			<SectionText>These two stay together.</SectionText>
+			<Title>At the left.</Title>
+			<Text>These two stay together.</Text>
 		</SectionColumn>
 		<div class="rounded-2xl border bg-raised p-8">At the right</div>
 	</SectionColumns>

@@ -23,7 +23,7 @@
 }
 
 .section-stack
-	> :is(.section-eyebrow, .section-title, .section-text, .section-note) {
+	> :is(.section-eyebrow, .block-title, .block-text, .section-note) {
 	@apply mt-4;
 }
 
@@ -31,7 +31,7 @@
 	@apply mt-5;
 }
 
-.section-stack > .section-actions {
+.section-stack > .block-actions {
 	@apply mt-8;
 }
 
@@ -51,20 +51,35 @@
 	@apply text-accent;
 }
 
-.section-title {
+/*
+ * Titles, texts and rows of buttons are the same parts everywhere. This is how
+ * they look in a section, and the other blocks change them.
+ */
+.block-title {
 	@apply max-w-3xl font-pixel text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px];
 }
 
-.section-text {
+.block-title a {
+	@apply underline-offset-4 hover:underline;
+}
+
+.block-title svg {
+	@apply hidden;
+}
+
+.block-text {
 	@apply max-w-xl text-[17px] leading-relaxed text-ink-muted;
+}
+
+.block-text strong {
+	@apply font-normal text-ink;
 }
 
 .section-note {
 	@apply max-w-2xl text-[13px] leading-relaxed text-ink-muted;
 }
 
-.section-actions,
-.cta-actions {
+.block-actions {
 	@apply flex flex-wrap gap-3;
 }
 
@@ -99,20 +114,20 @@
 	@apply flex flex-wrap content-start items-center gap-x-2.5;
 }
 
-.feature-title {
-	@apply text-[17px] font-medium tracking-[-0.012em];
-}
-
-.feature-title svg {
-	@apply hidden;
+.feature .block-title {
+	@apply max-w-none font-sans text-[17px] leading-[inherit] font-medium tracking-[-0.012em] text-wrap;
 }
 
 .feature-tag {
 	@apply rounded-full border px-2.5 py-0.5 text-xs whitespace-nowrap text-ink-muted;
 }
 
-.feature-text {
-	@apply mt-3 w-full text-[15px] leading-relaxed text-pretty text-ink-muted;
+.feature .block-actions {
+	@apply mt-5 w-full;
+}
+
+.feature .block-text {
+	@apply mt-3 w-full max-w-none text-[15px] leading-relaxed text-pretty text-ink-muted;
 }
 
 .feature-icon {
@@ -143,7 +158,11 @@
 	@apply ml-auto;
 }
 
-.feature-cards .feature-title a::after {
+.feature-cards .block-title a {
+	@apply no-underline;
+}
+
+.feature-cards .block-title a::after {
 	content: "";
 
 	@apply absolute inset-0 rounded-[18px];
@@ -185,27 +204,23 @@
 	@apply rounded-none border-0 p-0 text-[13px];
 }
 
-.feature-rows .feature-title {
+.feature-rows .block-title {
 	@apply w-full font-pixel text-[26px] leading-[1.15] font-normal tracking-normal text-balance sm:text-[32px];
 }
 
-.feature-rows .feature-body > * + .feature-title {
+.feature-rows .feature-body > * + .block-title {
 	@apply mt-5;
 }
 
-.feature-rows .feature-title a {
-	@apply underline-offset-4 hover:underline;
-}
-
-.feature-rows .feature-title svg {
+.feature-rows .block-title svg {
 	@apply ml-2 inline text-ink-muted transition-transform;
 }
 
-.feature-rows .feature-title a:hover svg {
+.feature-rows .block-title a:hover svg {
 	@apply translate-x-0.5;
 }
 
-.feature-rows .feature-text {
+.feature-rows .block-text {
 	@apply mt-4 text-base leading-[1.7];
 }
 
@@ -242,21 +257,17 @@
 	@apply px-2 py-px;
 }
 
-.feature-grid .feature-text {
+.feature-grid .block-text {
 	@apply mt-2 max-w-sm;
 }
 
-.feature-grid .feature-title a {
-	@apply underline-offset-4;
-}
-
-.feature-grid .feature-title a::after {
+.feature-grid .block-title a::after {
 	content: "";
 
 	@apply absolute inset-0;
 }
 
-.feature-grid .feature:hover .feature-title a {
+.feature-grid .feature:hover .block-title a {
 	@apply underline;
 }
 
@@ -286,8 +297,12 @@
 	@apply text-[15px];
 }
 
-.stat-text {
-	@apply text-[13px] text-ink-muted;
+.stat .block-actions {
+	@apply mt-4;
+}
+
+.stat .block-text {
+	@apply text-[13px] leading-[inherit];
 }
 
 .stats-grid {
@@ -306,11 +321,11 @@
 	@apply mb-5;
 }
 
-.stat-label + .stat-text {
+.stat-label + .block-text {
 	@apply mt-1.5;
 }
 
-.stat > :is(.stat-label, .stat-text) + .stat-value {
+.stat > :is(.stat-label, .block-text) + .stat-value {
 	@apply mt-5;
 }
 
@@ -330,7 +345,7 @@
 	@apply mb-4;
 }
 
-.stats-row .stat-label + .stat-text {
+.stats-row .stat-label + .block-text {
 	@apply mt-1;
 }
 
@@ -396,12 +411,12 @@
 
 /* Closing line */
 
-.cta-title {
-	@apply font-pixel text-[32px] leading-[1.1] text-balance sm:text-[44px];
+.cta .block-title {
+	@apply max-w-none tracking-normal;
 }
 
-.cta-text {
-	@apply mt-3 text-[17px] text-ink-muted;
+.cta .block-text {
+	@apply mt-3 max-w-none leading-[inherit];
 }
 
 .cta-background {
@@ -429,7 +444,7 @@
 	@apply isolate;
 }
 
-.cta-stack > :not(.cta-background) + .cta-title {
+.cta-stack > :not(.cta-background) + .block-title {
 	@apply mt-5;
 }
 
@@ -438,11 +453,11 @@
 	@apply sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8;
 }
 
-.cta[data-align="left"] > .cta-stack > :not(.cta-actions, .cta-background) {
+.cta[data-align="left"] > .cta-stack > :not(.block-actions, .cta-background) {
 	@apply sm:col-start-1;
 }
 
-.cta[data-align="left"] .cta-actions {
+.cta[data-align="left"] .block-actions {
 	@apply max-sm:mt-8 max-sm:*:flex-1 max-sm:*:justify-center sm:col-start-2 sm:row-span-4 sm:row-start-1 sm:self-center;
 }
 
@@ -450,15 +465,15 @@
 	@apply flex flex-col items-center py-6 text-center sm:py-10;
 }
 
-.cta[data-align="center"] .cta-title {
+.cta[data-align="center"] .block-title {
 	@apply text-[36px] sm:text-[60px];
 }
 
-.cta[data-align="center"] .cta-actions {
+.cta[data-align="center"] .block-actions {
 	@apply mt-8 justify-center;
 }
 
-.cta[data-align="center"] .cta-actions > .button:not(.button-solid, :hover) {
+.cta[data-align="center"] .block-actions > .button:not(.button-solid, :hover) {
 	@apply bg-canvas;
 }
 
@@ -594,12 +609,16 @@
 	@apply font-pixel text-[28px] leading-none text-accent;
 }
 
-.tour-title {
-	@apply mt-5 max-w-md font-pixel text-[28px] leading-[1.15] text-balance sm:text-[34px];
+.tour-chapter .block-title {
+	@apply mt-5 max-w-md text-[28px] leading-[1.15] tracking-normal sm:text-[34px];
 }
 
-.tour-text {
-	@apply mt-4 max-w-md leading-[1.7] text-pretty text-ink-muted;
+.tour-chapter .block-actions {
+	@apply mt-6;
+}
+
+.tour-chapter .block-text {
+	@apply mt-4 max-w-md text-base leading-[1.7] text-pretty;
 }
 
 .tour-stage {

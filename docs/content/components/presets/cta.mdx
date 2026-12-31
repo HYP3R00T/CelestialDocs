@@ -12,16 +12,16 @@ A single line, with the buttons at the right.
 
 ```astro preview height=320
 ---
-import { Button, Cta, CtaActions, CtaText, CtaTitle } from "celestialdocs/components";
+import { Actions, Button, Cta, Text, Title } from "celestialdocs/components";
 ---
 
 <Cta>
-	<CtaTitle>Find tonight's sky.</CtaTitle>
-	<CtaText>It takes one command.</CtaText>
-	<CtaActions>
+	<Title>Find tonight's sky.</Title>
+	<Text>It takes one command.</Text>
+	<Actions>
 		<Button href="/docs" solid arrow>Get started</Button>
 		<Button href="/docs">See examples</Button>
-	</CtaActions>
+	</Actions>
 </Cta>
 ```
 
@@ -31,17 +31,17 @@ Large text in the middle, on a field of dots.
 
 ```astro preview height=540
 ---
-import { Button, Cta, CtaActions, CtaBackground, CtaText, CtaTitle } from "celestialdocs/components";
+import { Actions, Button, Cta, CtaBackground, Text, Title } from "celestialdocs/components";
 ---
 
 <Cta align="center">
 	<CtaBackground />
-	<CtaTitle>Find tonight's sky.</CtaTitle>
-	<CtaText>It takes one command.</CtaText>
-	<CtaActions>
+	<Title>Find tonight's sky.</Title>
+	<Text>It takes one command.</Text>
+	<Actions>
 		<Button href="/docs" solid arrow>Get started</Button>
 		<Button href="/docs">See examples</Button>
-	</CtaActions>
+	</Actions>
 </Cta>
 ```
 

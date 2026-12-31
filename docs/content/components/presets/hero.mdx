@@ -12,17 +12,17 @@ A short title with a moon behind it. It suits a project that people start with o
 
 ```astro preview height=760
 ---
-import { Hero, HeroBackground, HeroBadge, HeroCommands, HeroText, HeroTitle } from "celestialdocs/components";
+import { Hero, HeroBackground, HeroBadge, HeroCommands, Text, Title } from "celestialdocs/components";
 ---
 
 <Hero>
 	<HeroBackground type="moon" />
 	<HeroBadge href="/docs" tag="New">Read about version 2</HeroBadge>
-	<HeroTitle>Forecasts for<br />clear skies.</HeroTitle>
-	<HeroText>
+	<Title>Forecasts for<br />clear skies.</Title>
+	<Text>
 		<strong>Stargazer tells you when to look up.</strong>
 		Give it a place, and it finds the next night that is dark, dry and free of clouds.
-	</HeroText>
+	</Text>
 	<HeroCommands
 		commands={[
 			{
@@ -45,7 +45,7 @@ The text at the left and a picture at the right. It suits a library, where the p
 
 ```astro preview height=560
 ---
-import { Button, Hero, HeroActions, HeroColumn, HeroColumns, HeroPicture, HeroText, HeroTitle } from "celestialdocs/components";
+import { Actions, Button, Hero, HeroColumn, HeroColumns, HeroPicture, Text, Title } from "celestialdocs/components";
 
 const code = `import { nextClearNight } from "stargazer";
 
@@ -61,15 +61,15 @@ console.log(night.date);
 <Hero align="left">
 	<HeroColumns>
 		<HeroColumn>
-			<HeroTitle>Forecasts for clear skies.</HeroTitle>
-			<HeroText>
+			<Title>Forecasts for clear skies.</Title>
+			<Text>
 				<strong>Stargazer tells you when to look up.</strong>
 				Give it a place, and it finds the next night that is dark, dry and free of clouds.
-			</HeroText>
-			<HeroActions>
+			</Text>
+			<Actions>
 				<Button href="/docs" solid arrow>Get started</Button>
 				<Button href="/docs">See examples</Button>
-			</HeroActions>
+			</Actions>
 		</HeroColumn>
 		<HeroPicture moon visual={{ type: "code", file: "tonight.ts", language: "ts", code }} />
 	</HeroColumns>
@@ -82,24 +82,24 @@ A wide picture below the text. It suits a product with something to look at, suc
 
 ```astro preview height=1005
 ---
-import { Button, Hero, HeroActions, HeroBadge, HeroColumn, HeroColumns, HeroPicture, HeroText, HeroTitle } from "celestialdocs/components";
+import { Actions, Button, Hero, HeroBadge, HeroColumn, HeroColumns, HeroPicture, Text, Title } from "celestialdocs/components";
 ---
 
 <Hero align="left">
 	<HeroColumns>
 		<HeroColumn>
 			<HeroBadge href="/docs">Read about version 2</HeroBadge>
-			<HeroTitle>Forecasts for<br />clear skies.</HeroTitle>
+			<Title>Forecasts for<br />clear skies.</Title>
 		</HeroColumn>
 		<HeroColumn>
-			<HeroText>
+			<Text>
 				<strong>Stargazer tells you when to look up.</strong>
 				Give it a place, and it finds the next night that is dark, dry and free of clouds.
-			</HeroText>
-			<HeroActions>
+			</Text>
+			<Actions>
 				<Button href="/docs" solid arrow>Get started</Button>
 				<Button href="/docs">See examples</Button>
-			</HeroActions>
+			</Actions>
 		</HeroColumn>
 	</HeroColumns>
 	<HeroPicture
