@@ -19,3 +19,13 @@ declare module "virtual:celestialdocs/pages" {
 	}[];
 	export default pages;
 }
+
+interface Window {
+	/** Shows a choice or a theme by its id, and remembers it. See layouts/Base.astro. */
+	setTheme(change: {
+		choice?: "system" | "light" | "dark";
+		theme?: string;
+	}): void;
+	/** The id of the theme that the reader has for light or for dark. */
+	pickedTheme(side: "light" | "dark"): string | undefined;
+}

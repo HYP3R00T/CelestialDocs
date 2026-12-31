@@ -1,0 +1,20 @@
+---
+type Props = { class?: string } & (
+	| {
+			/**
+			 * "moon" is the lit edge of a moon, and "dots" is a field of dots. To use
+			 * your own, such as an image, put it between the tags.
+			 */
+			type: "moon" | "dots";
+	  }
+	| { type?: undefined; children: unknown }
+);
+
+const { type, class: className } = Astro.props;
+---
+
+<div class:list={["hero-background", className]} aria-hidden="true">
+	{type === "moon" && <div class="hero-moon" />}
+	{type === "dots" && <div class="hero-dots dots" />}
+	{!type && <div class="own absolute inset-0"><slot /></div>}
+</div>

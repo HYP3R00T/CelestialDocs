@@ -1,22 +1,26 @@
 ---
-import { Hero } from "celestialdocs/components";
+import { Hero, HeroBackground, HeroBadge, HeroCommands, HeroText, HeroTitle } from "celestialdocs/components";
 ---
 
-<Hero
-	badge={{ tag: "New", label: "Read about version 2", href: "/docs" }}
-	title={["Forecasts for", "clear skies."]}
-	lead="Stargazer tells you when to look up."
-	text="Give it a place, and it finds the next night that is dark, dry and free of clouds."
-	commands={[
-		{
-			label: "Install",
-			icon: "terminal",
-			variants: [
-				{ label: "npm", command: "npm install stargazer" },
-				{ label: "pnpm", command: "pnpm add stargazer" },
-			],
-			note: "Works with Node.js 22 and newer.",
-			link: { label: "Quickstart", href: "/docs" },
-		},
-	]}
-/>
+<Hero>
+	<HeroBackground type="moon" />
+	<HeroBadge href="/docs" tag="New">Read about version 2</HeroBadge>
+	<HeroTitle>Forecasts for<br />clear skies.</HeroTitle>
+	<HeroText>
+		<strong>Stargazer tells you when to look up.</strong>
+		Give it a place, and it finds the next night that is dark, dry and free of clouds.
+	</HeroText>
+	<HeroCommands
+		commands={[
+			{
+				label: "Install",
+				variants: [
+					{ label: "npm", command: "npm install stargazer" },
+					{ label: "pnpm", command: "pnpm add stargazer" },
+				],
+				note: "Works with Node.js 22 and newer.",
+				link: { label: "Quickstart", href: "/docs" },
+			},
+		]}
+	/>
+</Hero>

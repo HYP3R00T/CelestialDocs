@@ -1,5 +1,6 @@
 ---
 import { Code } from "astro:components";
+import config from "virtual:celestialdocs/config";
 import type { ComponentProps } from "astro/types";
 import { indent } from "../../../lib/code.js";
 import Icon from "../Icon.astro";
@@ -13,8 +14,9 @@ interface Props extends Block {
 	file: string;
 	/** The language of the code, such as "ts" or "python". */
 	language: string;
+	/** The code, as one string. */
 	code: string;
-	/** `lines` is the first and last line of `code` to highlight. */
+	/** The steps, in order. `lines` is the first and last line of `code` to highlight. */
 	steps: { title: string; text: string; lines: [number, number] }[];
 }
 
@@ -52,7 +54,7 @@ const language = block.language as ComponentProps<typeof Code>["lang"];
 		<div class="min-w-0 bg-canvas">
 			<p class="border-b px-5 py-3 text-[13px] text-ink-muted">{file}</p>
 			<div class="code wrapped overflow-x-auto py-4 text-[13px] leading-6">
-				<Code code={code} lang={language} themes={{ light: "github-light", dark: "vesper" }} defaultColor={false} transformers={[indent]} />
+				<Code code={code} lang={language} themes={config.codeThemes} defaultColor={false} transformers={[indent]} />
 			</div>
 		</div>
 	</div>

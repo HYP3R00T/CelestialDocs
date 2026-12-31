@@ -1,0 +1,23 @@
+---
+import Section from "./Section.astro";
+import type { Block } from "./types.ts";
+
+/** Two columns below the heading, with every answer visible. */
+interface Props extends Block {
+	/** The questions, in order. */
+	items: { question: string; answer: string }[];
+}
+
+const { items, ...block } = Astro.props;
+---
+
+<Section {...block}>
+	<dl class="rise grid gap-x-16 gap-y-10 md:grid-cols-2 lg:gap-y-12 xl:gap-x-24">
+		{items.map(({ question, answer }) => (
+			<div class="border-t pt-6">
+				<dt class="text-[17px] font-medium tracking-[-0.012em]">{question}</dt>
+				<dd class="mt-2.5 max-w-xl text-[15px] leading-relaxed text-pretty text-ink-muted">{answer}</dd>
+			</div>
+		))}
+	</dl>
+</Section>

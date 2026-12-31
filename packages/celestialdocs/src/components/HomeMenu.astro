@@ -13,7 +13,7 @@ const defaults: { title: string; links: MenuLink[] }[] = [
 	{ title: "Pages", links: config.nav },
 	{
 		title: "Project",
-		links: config.github ? [{ label: "GitHub", href: config.github, icon: "github" }] : [],
+		links: config.github ? [{ label: "GitHub", href: config.github, icon: "github" as const }] : [],
 	},
 ];
 

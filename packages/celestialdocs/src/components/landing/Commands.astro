@@ -1,20 +1,19 @@
 ---
 import { ArrowRight } from "@lucide/astro";
+import { uniqueId } from "../../lib/ids.ts";
 import Icon from "../Icon.astro";
 import type { Command } from "./types.ts";
 
 interface Props {
-	/** Keeps the tabs apart from others on the page. */
-	id: string;
 	commands: Command[];
-	centered?: boolean;
 }
 
-const { id, commands, centered = false } = Astro.props;
+const { commands } = Astro.props;
+const id = uniqueId(Astro.request, "commands");
 ---
 
 <div data-tabs style="--i: 1" class="rise w-full max-w-[680px]">
-	<div role="tablist" aria-label="What to do" class:list={["relative mb-5 flex w-fit rounded-full border bg-raised p-1", centered && "mx-auto", commands.length === 1 && "hidden"]}>
+	<div role="tablist" aria-label="What to do" class:list={["relative mb-5 flex w-fit rounded-full border bg-raised p-1 mx-[var(--side)]", commands.length === 1 && "hidden"]}>
 		<span class="slider inset-y-1! rounded-full bg-hover" aria-hidden="true"></span>
 		{
 			commands.map(({ label, icon }, index) => (

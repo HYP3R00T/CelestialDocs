@@ -1,10 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { getIcon } from "../lib/icons.ts";
+import { type AnyIcon, getIcon } from "../lib/icons.ts";
 
 interface Props extends HTMLAttributes<"svg"> {
-	/** The name of a file in `assets/icons`. */
-	name: string;
+	/** The icon to show, such as "rocket". */
+	name: AnyIcon;
+	/** Width and height in pixels. Defaults to 16. */
 	size?: number;
 }
 

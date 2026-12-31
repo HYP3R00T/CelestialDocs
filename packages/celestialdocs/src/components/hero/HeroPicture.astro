@@ -1,0 +1,27 @@
+---
+import type { Visual as Picture } from "../landing/types.ts";
+import Visual from "../landing/Visual.astro";
+
+type Props = {
+	/** Show a moon behind the picture. It suits a picture beside text. */
+	moon?: boolean;
+	class?: string;
+} & (
+	| {
+			/** A picture made from text, or an image. To use your own HTML instead, put it between the tags. */
+			visual: Picture;
+	  }
+	| { visual?: undefined; children: unknown }
+);
+
+const { visual, moon = false, class: className } = Astro.props;
+const hasSlot = Astro.slots.has("default");
+if (!visual && !hasSlot) throw new Error("HeroPicture is empty. Give it a `visual`, or put your own HTML inside it.");
+---
+
+<div style="--i: 1" class:list={["hero-picture rise", className]}>
+	{moon && <div class="hero-moon" aria-hidden="true" />}
+	<div data-kind={hasSlot ? "html" : visual?.type} class="hero-frame picture">
+		<div class="content">{hasSlot ? <slot /> : visual && <Visual visual={visual} />}</div>
+	</div>
+</div>

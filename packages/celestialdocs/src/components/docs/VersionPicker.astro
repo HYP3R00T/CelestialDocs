@@ -12,16 +12,16 @@ const { versions } = Astro.props;
 const current = versions.find(({ isCurrent }) => isCurrent) ?? versions[0];
 
 const statuses = {
-	stable: { name: "Stable", icon: "shield", dot: "bg-accent", tile: "bg-accent/14 text-accent" },
+	stable: { name: "Stable", icon: "shield", dot: "bg-green", tile: "bg-green/14 text-green" },
 	upcoming: {
 		name: "Upcoming",
 		icon: "rocket",
-		dot: "bg-amber-500",
-		tile: "bg-amber-500/14 text-amber-600 dark:text-amber-400",
+		dot: "bg-blue",
+		tile: "bg-blue/14 text-blue",
 	},
 	archived: { name: "Archived", icon: "warning", dot: "", tile: "" },
 	earlier: { name: "Earlier", icon: "clock", dot: "bg-ink-muted/60", tile: "" },
-};
+} as const;
 const statusOf = ({ status }: VersionLink) => statuses[status ?? "earlier"];
 
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
@@ -48,7 +48,7 @@ for (const version of earlier) {
 		<span class="truncate font-mono text-[13px] font-medium">{current.label}</span>
 		<span class="flex items-center gap-1.5 text-[12.5px] text-ink-muted">
 			{current.status === "archived" ? (
-				<Icon name="warning" size={13} class="text-amber-600 dark:text-amber-400" />
+				<Icon name="warning" size={13} class="text-yellow" />
 			) : (
 				<span class:list={["size-1.5 rounded-full", statusOf(current).dot]}></span>
 			)}
@@ -100,7 +100,7 @@ for (const version of earlier) {
 												{version.label}
 												{version.status === "archived" && (
 													<>
-														<Icon name="warning" size={12} class="text-amber-600 dark:text-amber-400 in-aria-[current]:text-amber-400 dark:in-aria-[current]:text-amber-600" />
+														<Icon name="warning" size={12} class="text-yellow in-aria-[current]:text-canvas" />
 														<span class="sr-only">, archived, no longer maintained</span>
 													</>
 												)}

@@ -1,23 +1,32 @@
 ---
-import { Hero } from "celestialdocs/components";
+import { Button, Hero, HeroActions, HeroBadge, HeroColumn, HeroColumns, HeroPicture, HeroText, HeroTitle } from "celestialdocs/components";
 ---
 
-<Hero
-	variant="showcase"
-	badge={{ label: "Read about version 2", href: "/docs" }}
-	title={["Forecasts for", "clear skies."]}
-	lead="Stargazer tells you when to look up."
-	text="Give it a place, and it finds the next night that is dark, dry and free of clouds."
-	actions={[
-		{ label: "Get started", href: "/docs" },
-		{ label: "See examples", href: "/docs" },
-	]}
-	visual={{
-		type: "page",
-		sidebar: ["Tonight", "This week", "Places", "Alerts"],
-		current: 0,
-		text: "Clear from 21:40 until 04:15, with the moon below the horizon.",
-		command: "stargazer Reykjavik",
-		bothThemes: true,
-	}}
-/>
+<Hero align="left">
+	<HeroColumns>
+		<HeroColumn>
+			<HeroBadge href="/docs">Read about version 2</HeroBadge>
+			<HeroTitle>Forecasts for<br />clear skies.</HeroTitle>
+		</HeroColumn>
+		<HeroColumn>
+			<HeroText>
+				<strong>Stargazer tells you when to look up.</strong>
+				Give it a place, and it finds the next night that is dark, dry and free of clouds.
+			</HeroText>
+			<HeroActions>
+				<Button href="/docs" solid arrow>Get started</Button>
+				<Button href="/docs">See examples</Button>
+			</HeroActions>
+		</HeroColumn>
+	</HeroColumns>
+	<HeroPicture
+		visual={{
+			type: "page",
+			sidebar: ["Tonight", "This week", "Places", "Alerts"],
+			current: 0,
+			text: "Clear from 21:40 until 04:15, with the moon below the horizon.",
+			command: "stargazer Reykjavik",
+			bothThemes: true,
+		}}
+	/>
+</Hero>

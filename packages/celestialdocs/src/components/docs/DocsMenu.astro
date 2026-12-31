@@ -6,8 +6,8 @@ import Icon from "../Icon.astro";
 const links = [
 	...config.nav
 		.filter(({ href }) => !`${href}/`.startsWith("/docs/"))
-		.map((link) => ({ ...link, icon: link.icon ?? "file" })),
-	...(config.github ? [{ label: "GitHub", href: config.github, icon: "github" }] : []),
+		.map((link) => ({ ...link, icon: link.icon ?? ("file" as const) })),
+	...(config.github ? [{ label: "GitHub", href: config.github, icon: "github" as const }] : []),
 ];
 ---
 

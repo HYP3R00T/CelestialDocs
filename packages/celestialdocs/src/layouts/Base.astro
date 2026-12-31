@@ -17,13 +17,12 @@ const fullTitle = title ? `${title} · ${config.name}` : config.name;
 const slash = Astro.url.pathname.endsWith("/") ? "/" : "";
 const address = Astro.props.canonical ? `${Astro.props.canonical}${slash}` : Astro.url.pathname;
 const canonical = Astro.site ? new URL(address, Astro.site).href : Astro.props.canonical && address;
-const accent =
-	config.accent &&
-	`--accent-light: ${config.accent.light}; --accent-dark: ${config.accent.dark}`;
+const { theme } = config;
+const start = theme.themes.find(({ id }) => id === theme.start) ?? theme.themes[0];
 ---
 
 <!doctype html>
-<html lang="en" style={accent}>
+<html lang="en" data-palette={start.light ?? start.dark} data-theme={start.light ? "light" : "dark"} data-choice="system">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -37,11 +36,50 @@ const accent =
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<!-- Hold the first paint until the header is there, so the page change can move it. -->
 		<link rel="expect" href="#content" blocking="render" />
-		<script is:inline>
+		<script is:inline data-settings={JSON.stringify(theme)}>
 			// Runs before the first paint, so the page never flashes the wrong theme.
-			document.documentElement.classList.add("js");
-			document.documentElement.dataset.theme =
-				localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+			{
+				/** @type {import("../../lib/types.ts").ResolvedConfig["theme"]} */
+				const { mode, start, themes } = JSON.parse(document.currentScript?.dataset.settings ?? "");
+				const root = document.documentElement;
+				root.classList.add("js");
+				const system = matchMedia("(prefers-color-scheme: dark)");
+				/** @param {string | null} id */
+				const find = (id) => themes.find((theme) => theme.id === id);
+				const first = find(start) ?? themes[0];
+				/**
+				 * The theme for a side: the last one that the reader chose for it, or else the default.
+				 *
+				 * @param {"light" | "dark"} side
+				 */
+				const pick = (side) => [find(localStorage.getItem(`theme-${side}`)), first, ...themes].find((theme) => theme?.[side]);
+
+				const show = () => {
+					let theme = mode === "menu" ? (find(localStorage.getItem("palette")) ?? first) : first;
+					let choice = theme.light ? (theme.dark ? "system" : "light") : "dark";
+					if (mode !== "menu") {
+						const saved = localStorage.getItem("theme");
+						if (saved === "system" ? pick("light") && pick("dark") : (saved === "light" || saved === "dark") && pick(saved)) choice = saved ?? choice;
+					}
+					const side = choice === "dark" || (choice === "system" && system.matches) ? "dark" : "light";
+					if (mode !== "menu") theme = pick(side) ?? first;
+					root.dataset.choice = choice;
+					root.dataset.selected = theme.id;
+					root.dataset.palette = theme[side];
+					root.dataset.theme = side;
+				};
+				window.setTheme = ({ choice, theme }) => {
+					if (choice) localStorage.setItem("theme", choice);
+					// Light and dark each keep their own theme.
+					if (theme) localStorage.setItem(mode === "menu" ? "palette" : `theme-${root.dataset.theme}`, theme);
+					show();
+				};
+				window.pickedTheme = (side) => pick(side)?.id;
+				system.addEventListener("change", show);
+				// Another tab can change the theme too.
+				addEventListener("storage", show);
+				show();
+			}
 		</script>
 	</head>
 	<body>

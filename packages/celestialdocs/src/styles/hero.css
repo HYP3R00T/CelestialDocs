@@ -1,0 +1,213 @@
+/*
+ * The parts of a hero. They can be in any order, so they take their size, side
+ * and distance from what is around them. The styles are here and not in the
+ * parts, because classes that people add to a part must win over them.
+ */
+.hero {
+	--side: 0;
+	--items: flex-start;
+	--title: clamp(2.125rem, 8.2vw, 4.25rem);
+
+	@apply relative isolate pt-16 pb-20 sm:pt-24 sm:pb-28;
+}
+
+.hero[data-align="center"] {
+	--side: auto;
+	--items: center;
+
+	@apply py-24 text-center sm:py-32;
+}
+
+.hero-stack {
+	align-items: var(--items);
+
+	@apply flex min-w-0 flex-col;
+}
+
+.hero-stack > * {
+	@apply mt-8 max-w-full;
+}
+
+.hero-stack > .hero-text {
+	@apply mt-7;
+}
+
+.hero-stack > :is(.hero-picture, .hero-columns),
+.hero-stack > .hero-picture + * {
+	@apply mt-14;
+}
+
+/* A background takes no place, so it isn't the first part. */
+.hero-stack > :nth-child(1 of :not(.hero-background, script, style)) {
+	@apply mt-0;
+}
+
+/* Text beside text ends on the same line. */
+.hero-columns {
+	--side: 0;
+	--items: flex-start;
+
+	@apply grid w-full gap-x-16 gap-y-8 text-left lg:auto-cols-fr lg:grid-flow-col lg:items-end;
+}
+
+.hero-columns > * {
+	@apply min-w-0;
+}
+
+.hero-columns:has(> .hero-picture) {
+	--title: clamp(2.125rem, 4.6vw, 4.25rem);
+
+	@apply items-center gap-y-14 xl:gap-x-24;
+}
+
+.hero-badge {
+	@apply flex w-fit items-center gap-2 rounded-full border bg-raised py-1 pr-3 pl-3 text-left text-[13px] text-ink-soft;
+}
+
+.hero-badge:has(> .tag) {
+	@apply pl-1;
+}
+
+.hero-title {
+	font-size: var(--title);
+
+	@apply max-w-[50rem] font-pixel leading-[1.04] tracking-[-0.02em] text-balance;
+}
+
+.hero-text {
+	@apply max-w-[560px] text-[17px] leading-[1.6] text-ink-muted;
+}
+
+.hero-text strong {
+	@apply font-normal text-ink;
+}
+
+.hero-actions {
+	justify-content: var(--items);
+
+	@apply flex flex-wrap gap-3;
+}
+
+/* Backgrounds don't show through the buttons. */
+.hero-actions > .button:not(.button-solid, :hover) {
+	@apply bg-canvas;
+}
+
+.hero-commands {
+	@apply w-full max-w-[680px];
+}
+
+.hero-picture {
+	@apply relative w-full min-w-0 text-left;
+}
+
+.hero-frame {
+	@apply overflow-hidden rounded-2xl border shadow-panel;
+}
+
+/* Images and people's own HTML fill the frame. Pictures made from text need space in it. */
+.hero-frame:not([data-kind="image"], [data-kind="html"]) {
+	@apply p-5 sm:px-10 sm:py-14;
+}
+
+.hero-frame > .content {
+	@apply mx-auto max-w-4xl;
+}
+
+.hero-frame:is([data-kind="image"], [data-kind="html"]) > .content {
+	@apply max-w-none;
+}
+
+.hero-frame[data-kind="page"] > .content {
+	@apply h-105;
+}
+
+.hero-columns .hero-frame:not([data-kind="image"], [data-kind="html"]) {
+	@apply sm:p-8;
+}
+
+/* In a column, pictures that are a panel already don't need another one around them. */
+.hero-columns
+	.hero-frame:is([data-kind="code"], [data-kind="search"], [data-kind="page"]) {
+	@apply overflow-visible border-0 bg-none p-0 shadow-none sm:p-0;
+
+	background: none;
+}
+
+.hero-columns .hero-frame[data-kind="page"] > .content {
+	@apply h-auto;
+}
+
+.hero-background {
+	@apply pointer-events-none absolute inset-0 -z-10 overflow-hidden;
+}
+
+/* A moon in the same dots as the titles. */
+.hero-moon {
+	--dots: radial-gradient(circle, black 1.3px, transparent 1.5px) 0 0 / 9px 9px;
+
+	background: linear-gradient(
+		100deg,
+		var(--blue),
+		var(--purple) 45%,
+		var(--accent)
+	);
+	mask: var(--edge), var(--dots);
+	mask-composite: intersect;
+
+	@apply pointer-events-none absolute left-1/2 aspect-square -translate-x-1/2 rounded-full opacity-80;
+}
+
+/* Its lit edge, below the text. */
+.hero-background > .hero-moon {
+	--edge: radial-gradient(circle 32rem at 50% 38%, transparent 82%, black 122%);
+	animation: hero-moon 1.6s var(--glide) backwards;
+
+	@apply bottom-4 w-5xl;
+}
+
+/* Behind a picture, lit from the lower right. */
+.hero-picture > .hero-moon {
+	--edge: radial-gradient(
+		circle farthest-side at 34% 30%,
+		transparent 62%,
+		black 118%
+	);
+
+	@apply top-1/2 -z-10 w-[min(44rem,118%)] -translate-y-1/2;
+}
+
+.hero-dots {
+	--dot: var(--rule-strong);
+
+	mask-image: radial-gradient(
+		closest-side,
+		transparent 30%,
+		black 70%,
+		transparent
+	);
+
+	@apply absolute inset-0;
+}
+
+.hero-background > .own > * {
+	@apply size-full object-cover;
+}
+
+/* Text stays readable on any image, which fades into the page below. */
+.hero-background > .own::after {
+	content: "";
+	background: linear-gradient(
+		color-mix(in srgb, var(--canvas) 72%, transparent) 50%,
+		var(--canvas)
+	);
+
+	@apply absolute inset-0;
+}
+
+@keyframes hero-moon {
+	from {
+		opacity: 0;
+		translate: -50% 3rem;
+	}
+}

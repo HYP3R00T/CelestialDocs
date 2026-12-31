@@ -13,17 +13,17 @@ interface Props {
 
 const { sections, section = sections[0], versions, current } = Astro.props;
 const link =
-	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-hover aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:opacity-100";
+	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-[color-mix(in_srgb,var(--hue,var(--accent))_12%,transparent)] aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:text-(--hue,var(--accent)) aria-[current]:[&>svg]:opacity-100";
 ---
 
 {
 	sections.length > 1 && (
 		<nav aria-label="Documentation sections" class="shrink-0">
-			<ul class="space-y-0.5">
+			<ul class="hues space-y-0.5">
 				{sections.map((item) => (
 					<li>
 						<a href={docHref(item.groups[0].pages[0].id)} aria-current={item.label === section?.label ? "true" : undefined} class={`group/section ${link} not-aria-[current]:hover:bg-tint`}>
-							<Icon name={item.icon} size={16} />
+							<Icon name={item.icon} size={16} class="text-(--hue) opacity-100!" />
 							<span class="flex-1">{item.label}</span>
 							{item.hint && <span class="text-xs font-normal text-ink-muted opacity-0 transition-opacity group-hover/section:opacity-100 group-aria-[current]/section:opacity-100">{item.hint}</span>}
 						</a>

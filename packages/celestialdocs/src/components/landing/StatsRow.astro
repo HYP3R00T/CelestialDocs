@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import StatValue from "./StatValue.astro";
+import type { Block } from "./types.ts";
+
+/** The numbers side by side, without a frame. */
+interface Props extends Block {
+	/** The numbers, in order. */
+	items: {
+		/** The number, as text. Whole numbers count up when they come on screen. */
+		value: string;
+		/** A short word at the right of the number, such as "days". */
+		unit?: string;
+		/** What it counts, below the number. */
+		label: string;
+		/** A few more words, below the label. */
+		detail?: string;
+	}[];
+	/** Small print below, such as where the numbers come from. */
+	note?: string;
+}
+
+const { items, note, ...block } = Astro.props;
+---
+
+<Section {...block}>
+	<dl data-stats class="rise flex flex-wrap gap-x-16 gap-y-10">
+		{items.map(({ value, unit, label, detail }) => (
+			<div class="flex min-w-36 flex-1 flex-col-reverse justify-end border-l pl-5">
+				<div>
+					<dt class="text-[15px]">{label}</dt>
+					{detail && <dd class="mt-1 text-[13px] text-ink-muted">{detail}</dd>}
+				</div>
+				<dd class="pb-4 font-pixel text-accent text-[44px] leading-none sm:text-[60px]">
+					<StatValue value={value} unit={unit} />
+				</dd>
+			</div>
+		))}
+	</dl>
+	{note && <p class="mt-5 max-w-2xl text-[13px] leading-relaxed text-ink-muted">{note}</p>}
+</Section>

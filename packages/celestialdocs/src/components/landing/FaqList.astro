@@ -1,0 +1,31 @@
+---
+import { ChevronDown } from "@lucide/astro";
+import Section from "./Section.astro";
+import SectionHeading from "./SectionHeading.astro";
+import type { Block } from "./types.ts";
+
+/** The heading at the left and the questions at the right. An answer opens on a click. */
+interface Props extends Block {
+	/** The questions, in order. */
+	items: { question: string; answer: string }[];
+}
+
+const { id, items, ...heading } = Astro.props;
+---
+
+<Section id={id}>
+	<div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+		<div><SectionHeading {...heading} /></div>
+		<div class="rise border-t">
+			{items.map(({ question, answer }) => (
+				<details class="group border-b">
+					<summary class="flex items-center justify-between gap-6 py-5 font-medium">
+						{question}
+						<ChevronDown size={16} class="shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
+					</summary>
+					<p class="swap max-w-xl pb-6 text-[15px] leading-relaxed text-ink-muted">{answer}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</Section>

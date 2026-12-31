@@ -1,11 +1,12 @@
 ---
 import { ArrowRight } from "@lucide/astro";
+import type { IconName } from "../../../lib/types.ts";
 import Icon from "../Icon.astro";
 
 interface Props {
 	title: string;
 	href: string;
-	icon?: string;
+	icon?: IconName;
 }
 
 const { title, href, icon } = Astro.props;
@@ -14,7 +15,7 @@ const { title, href, icon } = Astro.props;
 <a href={href} class="group/card block rounded-xl border bg-raised p-4 no-underline transition-[background-color,border-color] hover:border-rule-strong hover:bg-tint">
 	{
 		icon && (
-			<span class="mb-3 grid size-8 place-items-center rounded-lg border bg-tint text-ink transition-colors group-hover/card:border-rule-strong">
+			<span class="tile mb-3 size-8 rounded-lg">
 				<Icon name={icon} />
 			</span>
 		)

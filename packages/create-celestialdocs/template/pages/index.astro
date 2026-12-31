@@ -1,31 +1,34 @@
 ---
 // Your home page. Change the text, and move, remove or add blocks.
 // Every block and its options: https://celestialdocs.hyperoot.dev/docs/components
-import { Cta, Faq, Features, Hero, Page } from "celestialdocs/components";
+import { CtaCenter, FaqList, FeatureCards, Hero, HeroBackground, HeroCommands, HeroText, HeroTitle, Page } from "celestialdocs/components";
 ---
 
 <Page>
-	<Hero
-		variant="center"
-		title={["Say what it is.", "In two lines."]}
-		lead="The most important sentence about your project."
-		text="Then a little more detail. Change this text in pages/index.astro."
-		commands={[
-			{
-				label: "Install",
-				icon: "terminal",
-				variants: [
-					{ label: "npm", command: "npm install my-project" },
-					{ label: "pnpm", command: "pnpm add my-project" },
-				],
-				note: "Replace this with the first command that people run.",
-				link: { label: "Read the docs", href: "/docs" },
-			},
-		]}
-	/>
+	<Hero>
+		<HeroBackground type="moon" />
+		<HeroTitle>Say what it is.<br />In two lines.</HeroTitle>
+		<HeroText>
+			<strong>The most important sentence about your project.</strong>
+			Then a little more detail. Change this text in pages/index.astro.
+		</HeroText>
+		<HeroCommands
+			commands={[
+				{
+					label: "Install",
+					icon: "terminal",
+					variants: [
+						{ label: "npm", command: "npm install my-project" },
+						{ label: "pnpm", command: "pnpm add my-project" },
+					],
+					note: "Replace this with the first command that people run.",
+					link: { label: "Read the docs", href: "/docs" },
+				},
+			]}
+		/>
+	</Hero>
 
-	<Features
-		variant="cards"
+	<FeatureCards
 		eyebrow="What it does"
 		title="Three good reasons."
 		text="Name the things that people will like most."
@@ -76,7 +79,7 @@ import { Cta, Faq, Features, Hero, Page } from "celestialdocs/components";
 		]}
 	/>
 
-	<Faq
+	<FaqList
 		eyebrow="Questions"
 		title="Good to know."
 		items={[
@@ -86,8 +89,7 @@ import { Cta, Faq, Features, Hero, Page } from "celestialdocs/components";
 		]}
 	/>
 
-	<Cta
-		variant="center"
+	<CtaCenter
 		title="Ready to start?"
 		text="Tell people what to do next."
 		actions={[{ label: "Read the docs", href: "/docs" }]}

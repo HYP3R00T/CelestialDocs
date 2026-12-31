@@ -4,6 +4,7 @@ import Section from "./Section.astro";
 import type { Block } from "./types.ts";
 
 interface Props extends Block {
+	/** Text beside the drawing. */
 	paragraphs?: string[];
 	/** Closing paragraph, in a stronger color. */
 	conclusion?: string;
@@ -45,12 +46,12 @@ const placed = nodes.map((node, index) => {
 			</p>
 		</div>
 		{placed.map(({ x, y }) => <span data-pulse style={`--x: ${x}%; --y: ${y}%`} class="absolute size-1.5 -translate-1/2 rounded-full bg-accent opacity-0" />)}
-		<ul>
+		<ul class="hues">
 			{
 				placed.map(({ label, detail, x, y }) => (
 					<li style={`left: ${x}%; top: ${y}%`} class="absolute">
 						<span class="absolute -translate-1/2 rounded-full border bg-canvas p-[5px]" data-dot>
-							<span class="block size-1.5 rounded-full bg-current" />
+							<span class="block size-1.5 rounded-full bg-(--hue)" />
 						</span>
 						<p class:list={["absolute -translate-x-1/2 text-center text-[12.5px] leading-tight font-medium whitespace-nowrap sm:text-[13px]", y < 47 ? "bottom-3" : "top-3"]}>
 							{label}{detail && <span class="mt-0.5 block text-[11px] font-normal text-ink-muted sm:text-xs">{detail}</span>}
@@ -114,8 +115,7 @@ const placed = nodes.map((node, index) => {
 	}
 
 	.is-current [data-dot] {
-		border-color: var(--accent);
-		color: var(--accent);
+		border-color: var(--hue);
 	}
 
 	line.is-current {

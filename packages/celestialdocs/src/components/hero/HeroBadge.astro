@@ -1,0 +1,19 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+interface Props {
+	/** Where the badge leads. */
+	href: string;
+	/** A word before the text, such as "New". */
+	tag?: string;
+	class?: string;
+}
+
+const { href, tag, class: className } = Astro.props;
+---
+
+<a href={href} class:list={["hero-badge rise group", className]}>
+	{tag && <span class="tag rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-canvas">{tag}</span>}
+	<span><slot /></span>
+	<ArrowRight size={13} class="shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5" />
+</a>

@@ -1,4 +1,5 @@
 import type { SvgComponent } from "astro/types";
+import type { IconName } from "../../lib/types.ts";
 
 /** Icons that our own components use, besides the ones people can choose. */
 const internal = [
@@ -8,13 +9,17 @@ const internal = [
 	"info",
 	"moon",
 	"pause",
+	"screen",
 	"shield",
 	"sun",
 	"tag",
 	"tip",
 	"warning",
 	"wrap",
-];
+] as const;
+
+/** Every icon there is. */
+export type AnyIcon = IconName | (typeof internal)[number];
 
 /**
  * Filled icons, one file each. Thin symbols such as arrows and chevrons would
@@ -35,7 +40,9 @@ const icons = new Map(
 export function getIcon(name: string) {
 	const icon = icons.get(name);
 	if (!icon) {
-		const names = [...icons.keys()].filter((key) => !internal.includes(key));
+		const names = [...icons.keys()].filter(
+			(key) => !internal.some((name) => name === key),
+		);
 		throw new Error(`Unknown icon "${name}". Use one of: ${names.join(", ")}.`);
 	}
 	return icon;

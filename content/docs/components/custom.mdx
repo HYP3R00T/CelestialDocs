@@ -45,17 +45,18 @@ A link that looks like a button. `solid` fills it, and `arrow` adds an arrow.
 
 ## Colors
 
-These follow the light and dark theme by themselves. Use the class in your HTML, or the variable in a `<style>`. [Tailwind CSS](https://tailwindcss.com/docs) classes work on every page, and a color goes after `bg-`, `text-` or `border-`.
+These follow the [theme](/docs/customize/theme#your-own-colors) by themselves, in light and dark. Use the class in your HTML, or the variable in a `<style>`. [Tailwind CSS](https://tailwindcss.com/docs) classes work on every page, and a color goes after `bg-`, `text-` or `border-`.
 
-| Class | Variable | For |
-| --- | --- | --- |
-| `bg-canvas` | `--canvas` | The page |
-| `bg-raised` | `--raised` | Cards and panels |
-| `bg-hover` | `--hover` | The item under the pointer |
-| `text-ink` | `--ink` | Titles and text |
-| `text-ink-muted` | `--ink-muted` | Less important text |
-| `border-rule` | `--rule` | Lines. This is the default color of a border |
-| `text-accent` | `--accent` | Small details, in your [accent color](/docs/customize/theme#accent-color) |
+| Class | Variable | In the config | For |
+| --- | --- | --- | --- |
+| `bg-canvas` | `--canvas` | `background` | The page |
+| `bg-raised` | `--raised` | `surface` | Cards and panels |
+| `bg-hover` | `--hover` | From the text | The item under the pointer |
+| `text-ink` | `--ink` | `text` | Titles and text |
+| `text-ink-muted` | `--ink-muted` | `muted` | Less important text |
+| `border-rule` | `--rule` | `border` | Lines. This is the default color of a border |
+| `text-accent` | `--accent` | `accent` | Links and small details |
+| `text-blue` | `--blue` | `blue` | Telling things apart. There is also `red`, `orange`, `yellow`, `green` and `purple` |
 
 ## Fonts
 

@@ -1,0 +1,14 @@
+---
+import Commands from "../landing/Commands.astro";
+import type { Command } from "../landing/types.ts";
+
+interface Props {
+	/** A tab for each command. With one command, there are no tabs. */
+	commands: Command[];
+	class?: string;
+}
+
+const { commands, class: className } = Astro.props;
+---
+
+<div class:list={["hero-commands", className]}><Commands commands={commands} /></div>

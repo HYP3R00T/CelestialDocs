@@ -1,48 +1,127 @@
 ---
 title: Hero
-description: The title at the top of your home page, in three versions.
+description: The title at the top of your home page, put together from small parts.
 icon: rocket
 ---
 
 import Example from "../../../components/Example.astro";
+import Options from "../../../components/Options.astro";
 
-## Center
+Copy one of these into your home page and change it. Every line on the page is a line in the code, so you can edit the text, move a part or delete it.
+
+## Centered
 
 A short title with a moon behind it. It suits a project that people start with one command.
 
 <Example name="hero-center" height={760} />
 
-## Split
+## Beside a picture
 
-The text at the left and a picture at the right. It suits a library, where the picture is a few lines of code. Without a picture, `commands` take its place.
+The text at the left and a picture at the right. It suits a library, where the picture is a few lines of code. To swap the sides, move `HeroPicture` above `HeroColumn`.
 
-<Example name="hero-split" height={760} />
+<Example name="hero-split" height={560} />
 
-## Showcase
+## Above a picture
 
 A wide picture below the text. It suits a product with something to look at, such as an app.
 
-<Example name="hero-showcase" height={1010} />
+<Example name="hero-showcase" height={1005} />
 
-## Options
+## Parts
 
-| Option | Purpose |
+Everything goes inside `Hero`, in the order that you want. The parts take care of their size and the space between them.
+
+| Part | What it is |
 | --- | --- |
-| `variant` | `center`, `split` or `showcase` |
-| `title` | One string, or a list with a string for each line. Required |
-| `lead` | Opening words, in a stronger color |
-| `text` | The rest of the text |
-| `badge` | A small link above the title: `{ label, href, tag }` |
-| `actions` | Buttons: a list of `{ label, href }`. The first one is filled |
-| `commands` | Commands to copy: a list of `{ label, icon, variants, note, link }` |
-| `visual` | A [picture](/docs/components/pictures) |
+| `HeroTitle` | The title. Use `<br />` for a new line, and only one title on a page |
+| `HeroText` | A paragraph. Words in `<strong>` get the color of the title |
+| `HeroActions` | A row of [buttons](/docs/components/custom#button) |
+| `HeroBadge` | A small link, such as for a new release |
+| `HeroCommands` | A box to copy commands from |
+| `HeroPicture` | A picture in a frame |
+| `HeroBackground` | Something behind everything else |
+| `HeroColumns` | Puts what is inside side by side, and below each other on a phone |
+| `HeroColumn` | Keeps several parts together in one of the columns |
 
-## Use your own picture
+You can put your own HTML between them too.
 
-Put any HTML inside the hero to show it in place of `visual`.
+Most parts have nothing to set: what you write between the tags is what people see. These have a few options:
 
-```astro title="pages/index.astro"
-<Hero variant="showcase" title="See it at work.">
-	<img src="/screenshot.png" alt="The app with a project open" />
-</Hero>
+### Hero
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `align` | `center` or `left` | `center` | Where the parts line up |
+| `id` | Text | Left out | Nothing to see. Links such as `#top` lead to the hero |
+
+</Options>
+
+### HeroBadge
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `href` | An address | **Required** | Where the badge leads |
+| `tag` | A word, such as `New` | Left out | In a dark pill before the text |
+
+</Options>
+
+### HeroBackground
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `type` | `moon` or `dots` | **Required**, without your own | Behind the hero |
+
+</Options>
+
+For your own background, put an image between the tags. It fills the hero and is faded, so the text stays readable.
+
+```astro
+<HeroBackground><img src="/sky.jpg" alt="" /></HeroBackground>
+```
+
+### HeroPicture
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `visual` | A [picture](/docs/components/pictures) | **Required**, without your own | In the frame |
+| `moon` | Nothing: write `moon` to turn it on | Off | A moon behind a picture beside text |
+
+</Options>
+
+For your own picture, put any HTML between the tags.
+
+```astro
+<HeroPicture><img src="/screenshot.png" alt="The app with a project open" /></HeroPicture>
+```
+
+### HeroCommands
+
+`commands` is a list, and is required. Each command takes:
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `label` | Text | **Required** | A tab above the box. With one command, there are no tabs |
+| `variants` | A list of `{ label, command }` | **Required** | A tab in the box for each one, such as npm and pnpm |
+| `icon` | One of the [icons](/docs/components/custom#icons) | Left out | Beside the label |
+| `note` | Text | Left out | Small print below the box |
+| `link` | A link: `{ label, href }` | Left out | At the right of the note |
+
+</Options>
+
+## Change how a part looks
+
+Every part takes a `class` with [Tailwind CSS](https://tailwindcss.com/docs) classes, and yours win over the ones that it has. [Your own blocks](/docs/components/custom#colors) lists the colors and fonts of the website.
+
+```astro
+<HeroTitle class="font-sans text-6xl font-semibold text-accent">Forecasts for clear skies.</HeroTitle>
 ```

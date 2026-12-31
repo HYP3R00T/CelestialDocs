@@ -3,6 +3,7 @@ import config from "virtual:celestialdocs/config";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { slug } from "github-slugger";
+import type { IconName } from "../lib/types.ts";
 import { versions } from "./lib/versions.ts";
 
 const folders = [
@@ -35,7 +36,11 @@ const docs = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
-		icon: z.string().default("file"),
+		icon: z
+			.string()
+			.default("file")
+			// A wrong name stops the page with the list of icons.
+			.transform((name) => name as IconName),
 	}),
 });
 

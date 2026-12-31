@@ -7,15 +7,15 @@ interface Props {
 }
 
 const { type = "note", title } = Astro.props;
-const { icon, panel, color } = {
-	note: { icon: "info", panel: "bg-tint", color: "text-ink-muted" },
-	tip: { icon: "tip", panel: "bg-accent/8", color: "text-accent" },
+const { icon, panel, color } = ({
+	note: { icon: "info", panel: "bg-blue/10", color: "text-blue" },
+	tip: { icon: "tip", panel: "bg-green/10", color: "text-green" },
 	warning: {
 		icon: "warning",
-		panel: "bg-amber-500/10",
-		color: "text-amber-600 dark:text-amber-400",
+		panel: "bg-yellow/10",
+		color: "text-yellow",
 	},
-}[type];
+} as const)[type];
 ---
 
 <aside class:list={["flex gap-3 rounded-xl px-4 py-3.5 text-[15px] leading-[1.7]", panel]}>

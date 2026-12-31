@@ -3,9 +3,11 @@ import { ArrowRight } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"a"> {
+	/** Where the button leads. */
 	href: string;
 	/** Fill the button, for the most important action on the page. */
 	solid?: boolean;
+	/** Add an arrow after the text. */
 	arrow?: boolean;
 }
 

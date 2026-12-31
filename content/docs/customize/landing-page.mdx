@@ -10,17 +10,18 @@ Your home page is `pages/index.astro`. A new project starts with a finished page
 
 ```astro title="pages/index.astro"
 ---
-import { Cta, Hero, Page } from "celestialdocs/components";
+import { Button, CtaRow, Hero, HeroActions, HeroText, HeroTitle, Page } from "celestialdocs/components";
 ---
 
 <Page>
-	<Hero
-		title={["Your product.", "In two lines."]}
-		lead="The most important sentence."
-		text="Then a little more detail."
-		actions={[{ label: "Read the docs", href: "/docs" }]}
-	/>
-	<Cta
+	<Hero>
+		<HeroTitle>Your product.<br />In two lines.</HeroTitle>
+		<HeroText><strong>The most important sentence.</strong> Then a little more detail.</HeroText>
+		<HeroActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</HeroActions>
+	</Hero>
+	<CtaRow
 		title="Ready to start?"
 		text="It takes a few minutes."
 		actions={[{ label: "Read the docs", href: "/docs" }]}
@@ -30,7 +31,7 @@ import { Cta, Hero, Page } from "celestialdocs/components";
 
 You don't need to know Astro for this. The part between the lines of dashes says what the page uses, and the rest is the page, from top to bottom. The [blocks](/docs/components) show what you can put there.
 
-The file can hold any HTML, CSS and JavaScript as well. [Your own blocks](/docs/components/custom) lists the colors and fonts that match the website.
+The file can hold any HTML, CSS and JavaScript as well, and [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup. [Your own blocks](/docs/components/custom) lists the colors and fonts that match the website.
 
 If you delete the file, the front page sends visitors to the documentation.
 
@@ -56,14 +57,17 @@ You can also build the home page in MDX, as `pages/index.mdx`. Add `landing: tru
 landing: true
 ---
 
-<Hero title="Your product." actions={[{ label: "Read the docs", href: "/docs" }]} />
+<Hero>
+	<HeroTitle>Your product.</HeroTitle>
+	<HeroActions><Button href="/docs" solid>Read the docs</Button></HeroActions>
+</Hero>
 ```
 
 Add `hidden: true` to keep a page out of search engines. Names that start with an underscore don't become pages. To replace the page for wrong addresses, add `pages/404.astro` or `pages/404.mdx`.
 
 ## In source mode
 
-Your home page is `src/pages/index.astro`, and it imports the blocks from `../components/index.ts`. The code of the blocks is in `src/components/landing`, so you can change them too.
+Your home page is `src/pages/index.astro`, and it imports the blocks from `../components/index.ts`. The code of the blocks is in `src/components/hero` and `src/components/landing`, so you can change them too.
 
 ## Motion
 

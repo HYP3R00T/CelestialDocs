@@ -1,46 +1,85 @@
 ---
+import config from "virtual:celestialdocs/config";
 import Icon from "./Icon.astro";
+import ThemeMenu from "./ThemeMenu.astro";
 
 interface Props {
 	class?: string | false;
 }
 
 const { class: className } = Astro.props;
+const button = ["moves grid size-8 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover", className];
 ---
 
-<button type="button" data-theme-toggle aria-label="Switch between light and dark" data-tip data-side="bottom" class:list={["moves grid size-8 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover", className]} style="--moves: header-theme">
-	<Icon name="moon" size={16} class="dark:hidden" />
-	<Icon name="sun" size={16} class="hidden dark:block" />
-</button>
+{
+	config.theme.mode === "toggle" ? (
+		<button type="button" data-theme-toggle aria-label="Theme: system" data-tip data-side="bottom" class:list={button} style="--moves: header-theme">
+			<Icon name="screen" size={16} class="hidden in-data-[choice=system]:block" />
+			<Icon name="sun" size={16} class="hidden in-data-[choice=light]:block" />
+			<Icon name="moon" size={16} class="hidden in-data-[choice=dark]:block" />
+		</button>
+	) : (
+		<ThemeMenu class={button} />
+	)
+}
 
 <script>
 	import { prefersStillness } from "../lib/motion.ts";
 
 	const root = document.documentElement;
 
-	function switchTheme() {
-		root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-		localStorage.setItem("theme", root.dataset.theme);
-	}
+	const buttons = document.querySelectorAll("[data-theme-toggle]");
+	const next = { system: "light", light: "dark", dark: "system" } as const;
+	const current = () => (root.dataset.choice ?? "system") as keyof typeof next;
 
-	for (const button of document.querySelectorAll("[data-theme-toggle]")) {
-		button.addEventListener("click", async () => {
-			if (!document.startViewTransition || prefersStillness()) {
-				switchTheme();
-				return;
-			}
-			// The new theme grows out of the button, like a moon's phase.
-			const { left, top, width, height } = button.getBoundingClientRect();
-			const center = `${left + width / 2}px ${top + height / 2}px`;
-			root.classList.add("is-switching-theme");
-			const transition = document.startViewTransition(switchTheme);
-			await transition.ready;
+	const label = () => {
+		for (const button of buttons) button.ariaLabel = `Theme: ${current()}`;
+	};
+	new MutationObserver(label).observe(root, { attributeFilter: ["data-choice"] });
+	label();
+
+	let latest: ViewTransition | undefined;
+
+	async function change(button: Element) {
+		const choice = next[current()];
+		const switchTheme = () => window.setTheme({ choice });
+		const scheme = choice === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : choice;
+		// Going to or from the system setting can leave the page as it is.
+		if (scheme === root.dataset.theme || !document.startViewTransition || prefersStillness()) {
+			switchTheme();
+			return;
+		}
+		// The new theme grows out of the button, like a moon's phase.
+		const { left, top, width, height } = button.getBoundingClientRect();
+		const center = `${left + width / 2}px ${top + height / 2}px`;
+		root.classList.add("is-switching-theme");
+		const transition = document.startViewTransition(switchTheme);
+		latest = transition;
+		// Another click skips the rest of this change.
+		const isReady = await transition.ready.then(
+			() => true,
+			() => false,
+		);
+		if (isReady) {
 			root.animate(
 				{ clipPath: [`circle(0 at ${center})`, `circle(${Math.hypot(innerWidth, innerHeight)}px at ${center})`] },
 				{ duration: 550, easing: "cubic-bezier(0.6, 0, 0.3, 1)", pseudoElement: "::view-transition-new(root)" },
 			);
-			await transition.finished;
-			root.classList.remove("is-switching-theme");
-		});
+		}
+		await transition.finished;
+		if (latest !== transition) return;
+		latest = undefined;
+		root.classList.remove("is-switching-theme");
 	}
+
+	for (const button of buttons) button.addEventListener("click", () => change(button));
+
+	// While the page changes, clicks reach only the root, so find the button.
+	root.addEventListener("click", ({ target, clientX: x, clientY: y }) => {
+		if (!latest || target !== root) return;
+		for (const button of buttons) {
+			const { left, right, top, bottom } = button.getBoundingClientRect();
+			if (x >= left && x <= right && y >= top && y <= bottom) change(button);
+		}
+	});
 </script>

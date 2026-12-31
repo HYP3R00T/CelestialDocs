@@ -10,6 +10,17 @@ export default defineConfig({
 		"A landing page and documentation website, set up from one config file. Built on Astro.",
 	site: "https://celestialdocs.hyperoot.dev",
 	logo: "/logo.svg",
+	theme: {
+		mode: "toggle-menu",
+		themes: [
+			"celestial",
+			"catppuccin",
+			"dracula",
+			"gruvbox",
+			"nord",
+			"tokyo-night",
+		],
+	},
 	github,
 	editBase: `${github}/edit/main/content`,
 	nav: [

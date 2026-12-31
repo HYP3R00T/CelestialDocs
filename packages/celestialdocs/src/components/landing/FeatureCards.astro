@@ -1,0 +1,49 @@
+---
+import Icon from "../Icon.astro";
+import Section from "./Section.astro";
+import type { Block, IconName, Visual as Picture } from "./types.ts";
+import Visual from "./Visual.astro";
+
+/** Three cards in a row, each with a picture above its text. */
+interface Props extends Block {
+	/** The features, in order. */
+	items: {
+		/** An icon for the feature. */
+		icon?: IconName;
+		/** The name of the feature. */
+		title: string;
+		/** One or two sentences. */
+		text: string;
+		/** A word or two at the right of the title. */
+		tag?: string;
+		/** Makes the title a link. */
+		href?: string;
+		/** The picture above the text. */
+		visual: Picture;
+	}[];
+}
+
+const { items, ...block } = Astro.props;
+---
+
+<Section {...block}>
+	<div class="rise hues grid gap-5 lg:grid-cols-3">
+		{items.map(({ icon, title, tag, text, href, visual }) => (
+			<article class="relative row-span-2 grid min-w-0 grid-rows-subgrid gap-0 rounded-[18px] border bg-raised p-1.5 shadow-panel">
+				<div class:list={["picture overflow-hidden rounded-xl border lg:min-h-72", visual.type !== "image" && "p-4.5 pb-7"]}>
+					<Visual visual={visual} />
+				</div>
+				<div class="row-start-2 p-4 pt-5">
+					<div class="flex items-center gap-2.5">
+						{icon && <span class="tile size-7 rounded-lg"><Icon name={icon} size={14} /></span>}
+						<h3 class="text-[17px] font-medium tracking-[-0.012em]">
+							{href ? <a href={href} class="after:absolute after:inset-0 after:rounded-[18px]">{title}</a> : title}
+						</h3>
+						{tag && <span class="ml-auto rounded-full border px-2.5 py-0.5 text-xs whitespace-nowrap text-ink-muted">{tag}</span>}
+					</div>
+					<p class="mt-3 text-[15px] leading-relaxed text-ink-muted">{text}</p>
+				</div>
+			</article>
+		))}
+	</div>
+</Section>

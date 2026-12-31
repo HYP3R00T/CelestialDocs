@@ -5,22 +5,44 @@ icon: pen
 ---
 
 import Example from "../../../components/Example.astro";
+import Options from "../../../components/Options.astro";
 
-The block is called `Cta`, short for "call to action".
+`Cta` is short for "call to action". The versions differ in how they look and take the same options, so you can switch by changing the name.
 
-## Row
+## CtaRow
+
+A single line at the end of the page.
 
 <Example name="cta-row" height={320} />
 
-## Center
+What you can set on `CtaRow`:
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | At the left |
+| `text` | Text | Left out | Below the title |
+| `actions` | A list of links: `{ label, href }` | **Required** | Buttons at the right. The first one is filled |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>
+
+## CtaCenter
+
+Large text in the middle, on a field of dots.
 
 <Example name="cta-center" height={540} />
 
-## Options
+What you can set on `CtaCenter`:
 
-| Option | Purpose |
-| --- | --- |
-| `title` | The sentence. Required |
-| `actions` | Buttons: a list of `{ label, href }`. The first one is filled. Required |
-| `text` | A sentence below the title |
-| `id` | Name for links to the block |
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | Larger, in the middle |
+| `text` | Text | Left out | Below the title |
+| `actions` | A list of links: `{ label, href }` | **Required** | Buttons below the text. The first one is filled |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>

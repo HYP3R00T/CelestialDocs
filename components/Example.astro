@@ -1,6 +1,7 @@
 ---
 // A block at the width of a computer, scaled to fit the page, beside its code.
 import { Code } from "astro:components";
+import config from "virtual:celestialdocs/config";
 import { Icon } from "celestialdocs/components";
 
 interface Props {
@@ -55,7 +56,7 @@ const tabs = [
 			<iframe src={href} title={`Preview of ${name}`} loading="lazy" tabindex="-1" width="1280" height={height} class="absolute top-0 left-0 max-w-none origin-top-left"></iframe>
 		</div>
 		<div role="tabpanel" id={tabs[1].id} aria-labelledby={`${tabs[1].id}-tab`} hidden class="code absolute inset-0 overflow-auto bg-code px-4.5 py-3.5 text-[13px] leading-[1.7]">
-			<Code code={code} lang="astro" wrap={null} themes={{ light: "github-light", dark: "vesper" }} defaultColor={false} transformers={[{
+			<Code code={code} lang="astro" wrap={null} themes={config.codeThemes} defaultColor={false} transformers={[{
 				line(node, line) {
 					const [space] = lines[line - 1].match(/^\t*/) ?? [""];
 					node.properties.style = `--indent: ${space.length * 4}`;
@@ -113,10 +114,11 @@ const tabs = [
 	const syncTheme = () => {
 		for (const frame of frames) {
 			const page = frame.querySelector("iframe")?.contentDocument?.documentElement;
-			if (page) page.dataset.theme = document.documentElement.dataset.theme;
+			const { palette, theme } = document.documentElement.dataset;
+			if (page) Object.assign(page.dataset, { palette, theme });
 		}
 	};
-	new MutationObserver(syncTheme).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+	new MutationObserver(syncTheme).observe(document.documentElement, { attributeFilter: ["data-theme", "data-palette"] });
 	for (const frame of frames) {
 		observer.observe(frame);
 		frame.querySelector("iframe")?.addEventListener("load", syncTheme);

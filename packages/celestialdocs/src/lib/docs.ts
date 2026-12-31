@@ -1,5 +1,6 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import config from "virtual:celestialdocs/config";
+import type { IconName } from "../../lib/types.ts";
 import { type Version, versions } from "./versions.ts";
 
 export type Doc = CollectionEntry<"docs">;
@@ -12,7 +13,7 @@ export interface DocsGroup {
 
 export interface DocsSection {
 	label: string;
-	icon: string;
+	icon: IconName;
 	hint?: string;
 	groups: DocsGroup[];
 }

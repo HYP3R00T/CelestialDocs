@@ -55,10 +55,10 @@
 }
 
 .prose :is(p, li, td) a {
-	color: var(--ink);
+	color: var(--accent);
 	font-weight: 500;
 	text-decoration: underline;
-	text-decoration-color: var(--rule-strong);
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 	transition: text-decoration-color var(--quick);
@@ -79,7 +79,7 @@
 }
 
 .prose li::marker {
-	color: var(--ink-muted);
+	color: var(--accent);
 }
 
 .prose li + li {
@@ -91,7 +91,7 @@
 	border: 1px solid var(--rule);
 	border-radius: 0.375rem;
 	background: var(--sunken);
-	color: var(--ink);
+	color: var(--orange);
 	font-family: var(--font-mono);
 	font-size: 0.86em;
 }
@@ -102,7 +102,7 @@
 
 .prose blockquote {
 	padding-left: 1rem;
-	border-left: 2px solid var(--rule);
+	border-left: 2px solid var(--purple);
 	color: var(--ink-muted);
 }
 

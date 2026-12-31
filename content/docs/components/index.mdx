@@ -4,57 +4,47 @@ description: Ready-made parts for your home page. Pick a version, change the tex
 icon: components
 ---
 
-A home page is a file of yours, `pages/index.astro`. You build it from blocks, and each block is one tag:
+A home page is a file of yours, `pages/index.astro`. You build it from blocks. A hero is put together from small parts, and each other block is one tag:
 
 ```astro title="pages/index.astro"
 ---
-import { Cta, Features, Hero, Page } from "celestialdocs/components";
+import { Button, CtaRow, FeatureGrid, Hero, HeroActions, HeroText, HeroTitle, Page } from "celestialdocs/components";
 ---
 
 <Page>
-	<Hero
-		title="Say what it is."
-		text="Then a little more detail."
-		actions={[{ label: "Read the docs", href: "/docs" }]}
-	/>
-	<Features
-		variant="grid"
+	<Hero>
+		<HeroTitle>Say what it is.</HeroTitle>
+		<HeroText>Then a little more detail.</HeroText>
+		<HeroActions>
+			<Button href="/docs" solid arrow>Read the docs</Button>
+		</HeroActions>
+	</Hero>
+	<FeatureGrid
 		title="Why people use it."
 		items={[{ icon: "rocket", title: "Quick", text: "Say what is quick about it." }]}
 	/>
-	<Cta title="Ready to start?" actions={[{ label: "Read the docs", href: "/docs" }]} />
+	<CtaRow title="Ready to start?" actions={[{ label: "Read the docs", href: "/docs" }]} />
 </Page>
 ```
 
-To move a block, move its tag. To remove it, delete the tag. Your editor lists the options of each block as you write.
+To move a block or a part, move its tag. To remove it, delete the tag. Your editor lists the options of each block as you write.
 
 ## Blocks
 
-| Block | Shows | Versions |
+| Kind | Shows | Blocks |
 | --- | --- | --- |
-| [Hero](/docs/components/hero) | The title at the top of the page | `center`, `split`, `showcase` |
-| [Features](/docs/components/features) | What your project does | `cards`, `rows`, `grid` |
-| [Stats](/docs/components/stats) | Large numbers | `grid`, `row` |
-| [Walkthrough](/docs/components/walkthrough) | Steps that highlight lines of code | One |
-| [Tour](/docs/components/tour) | Chapters that scroll past a picture | One |
-| [Diagram](/docs/components/diagram) | Parts connected to a center | One |
-| [Questions](/docs/components/faq) | Questions and their answers | `list`, `columns` |
-| [Closing line](/docs/components/cta) | A last sentence with buttons | `row`, `center` |
+| [Hero](/docs/components/hero) | The title at the top of the page | `Hero` and its parts |
+| [Features](/docs/components/features) | What your project does | `FeatureCards`, `FeatureRows`, `FeatureGrid` |
+| [Stats](/docs/components/stats) | Large numbers | `StatsGrid`, `StatsRow` |
+| [Walkthrough](/docs/components/walkthrough) | Steps that highlight lines of code | `Walkthrough` |
+| [Tour](/docs/components/tour) | Chapters that scroll past a picture | `Tour` |
+| [Diagram](/docs/components/diagram) | Parts connected to a center | `Diagram` |
+| [Questions](/docs/components/faq) | Questions and their answers | `FaqList`, `FaqColumns` |
+| [Closing line](/docs/components/cta) | A last sentence with buttons | `CtaRow`, `CtaCenter` |
 
-Choose a version with `variant`. The first one in the table is the default.
+Some kinds come in several versions. Each version is a block of its own that takes only the options it can show. Below each example is a table of what you can set.
 
 The code of each example goes inside `<Page>`. Links in the previews lead nowhere, so you can click around safely.
-
-## Shared options
-
-Every block takes these, except the hero, which has its own. The closing line has no `eyebrow`.
-
-| Option | Purpose |
-| --- | --- |
-| `eyebrow` | A few words above the title |
-| `title` | The title of the block |
-| `text` | A sentence below the title |
-| `id` | Name for links to the block, such as `#features` |
 
 ## Build your own
 

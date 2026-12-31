@@ -5,6 +5,7 @@ icon: play
 ---
 
 import Example from "../../../components/Example.astro";
+import Options from "../../../components/Options.astro";
 
 <Example name="walkthrough" height={780} />
 
@@ -12,12 +13,32 @@ It moves on by itself while it is on screen, and has a button to pause it.
 
 ## Options
 
-Besides the [shared options](/docs/components#shared-options), these are all required:
+What you can set on `Walkthrough`:
 
-| Option | Purpose |
-| --- | --- |
-| `caption` | What the steps achieve |
-| `file` | Name of the file, above the code |
-| `language` | Language of the code, such as `ts` or `python` |
-| `code` | The code, as one string |
-| `steps` | A list of `{ title, text, lines }`. `lines` is the first and last line to highlight, such as `[3, 6]` |
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `caption` | A few words | **Required** | What the steps achieve, beside the play button |
+| `file` | A file name | **Required** | Above the code |
+| `language` | A language, such as `ts` or `python` | **Required** | The colors of the code |
+| `code` | The code, as one text | **Required** | The panel with the code |
+| `steps` | A list of steps | **Required** | The list beside the code |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>
+
+Each step in `steps` takes:
+
+<Options>
+
+| Field | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | The name of the step |
+| `text` | Text | **Required** | Below the name |
+| `lines` | The first and last line, such as `[3, 6]` | **Required** | The lines that light up |
+
+</Options>

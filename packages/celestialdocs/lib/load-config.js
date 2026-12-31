@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadConfigFromFile } from "vite";
+import { resolveTheme } from "./themes.js";
 import { resolveVersions } from "./versions.js";
 
 const configNames = ["ts", "mts", "js", "mjs"].map(
@@ -11,7 +12,7 @@ const configNames = ["ts", "mts", "js", "mjs"].map(
  * Finds, loads and fills in the config of the project in `root`.
  *
  * @param {string} root
- * @returns {Promise<{ config: import("./types.ts").ResolvedConfig, files: string[] }>}
+ * @returns {Promise<{ config: import("./types.ts").ResolvedConfig, files: string[], css: string, warnings: string[] }>}
  */
 export async function loadConfig(root) {
 	const file = configNames
@@ -36,9 +37,14 @@ export async function loadConfig(root) {
 
 	const contentDir = path.resolve(root, user.contentDir ?? "content");
 
+	const { css, warnings, ...looks } = resolveTheme(user.theme);
+
 	return {
+		css,
+		warnings,
 		config: {
 			...user,
+			...looks,
 			description: user.description ?? "",
 			contentDir,
 			nav: user.nav ?? [],

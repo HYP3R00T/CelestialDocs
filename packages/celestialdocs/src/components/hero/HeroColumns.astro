@@ -1,0 +1,10 @@
+---
+// Puts what is inside side by side, and below each other on a phone.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["hero-columns", className]}><slot /></div>

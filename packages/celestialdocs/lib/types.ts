@@ -1,4 +1,4 @@
-import type { AstroIntegration } from "astro";
+import type { AstroIntegration, ShikiConfig } from "astro";
 
 export type IconName =
 	| "book"
@@ -35,6 +35,100 @@ export interface MenuLink extends Link {
 	detail?: string;
 }
 
+/** Included themes with a light side. */
+type LightTheme =
+	| "celestial"
+	| "celestial-light"
+	| "catppuccin"
+	| "catppuccin-latte"
+	| "gruvbox"
+	| "gruvbox-light";
+
+/** Included themes with a dark side. */
+type DarkTheme =
+	| "celestial"
+	| "celestial-dark"
+	| "catppuccin"
+	| "catppuccin-mocha"
+	| "dracula"
+	| "gruvbox"
+	| "gruvbox-dark"
+	| "nord"
+	| "tokyo-night";
+
+/** Themes that need only their name. "celestial" is the usual look. */
+export type IncludedTheme = LightTheme | DarkTheme;
+
+export type Scheme = "light" | "dark";
+
+export type ThemeSettings = ThemeToggle | ThemeList;
+
+/** A button that goes from the system setting to light, and then to dark. */
+export interface ThemeToggle {
+	mode?: "toggle";
+	/** The light theme: the name of an included one, or your own colors. */
+	light?: LightTheme | ThemeColors;
+	/** The dark theme: the name of an included one, or your own colors. */
+	dark?: DarkTheme | ThemeColors;
+}
+
+/** A menu with the names of themes. */
+export interface ThemeList {
+	/**
+	 * "menu" lists every theme by name, light and dark together. "toggle-menu"
+	 * adds system, light and dark, and remembers one theme for each side.
+	 */
+	mode: "menu" | "toggle-menu";
+	/** The themes in the menu: names of included ones, and your own. */
+	themes: (IncludedTheme | Theme)[];
+	/** The name of the theme that people see until they choose. Without it, the first one. */
+	default?: IncludedTheme | (string & {});
+}
+
+/** Your own theme for a menu, with colors for light, for dark or for both. */
+export type Theme = {
+	/** The name in the menu. */
+	name: string;
+} & (
+	| { light: ThemeSide; dark?: ThemeSide }
+	| { light?: ThemeSide; dark: ThemeSide }
+);
+
+export interface ThemeSide extends ThemeColors {
+	/** Its own name in "menu" mode, in place of the theme's name with "Light" or "Dark". */
+	name?: string;
+}
+
+/** Any CSS colors, such as "#0f7a55". What you leave out follows from the others. */
+export interface ThemeColors {
+	/** Links, the main button and small details. */
+	accent?: string;
+	/** The page. */
+	background?: string;
+	/** Cards, menus and other panels. */
+	surface?: string;
+	/** Titles and text. */
+	text?: string;
+	/** Less important text. */
+	muted?: string;
+	/** Lines and frames. */
+	border?: string;
+	/** What is wrong, and icons. */
+	red?: string;
+	/** Code in the middle of text, and icons. */
+	orange?: string;
+	/** Warnings, and icons. */
+	yellow?: string;
+	/** Tips, what is stable or done, and icons. */
+	green?: string;
+	/** Notes, what is coming next, and icons. */
+	blue?: string;
+	/** Icons, and part of the moon. */
+	purple?: string;
+	/** The colors inside code blocks, by the name of a Shiki theme. */
+	code?: Extract<NonNullable<ShikiConfig["themes"]>[string], string>;
+}
+
 export interface CelestialConfig {
 	/** Name of the website, shown in the header and in page titles. */
 	name: string;
@@ -50,8 +144,8 @@ export interface CelestialConfig {
 	editBase?: string;
 	/** Folder that holds `docs/`. Defaults to "content". */
 	contentDir?: string;
-	/** Accent color for each theme, as any CSS color. */
-	accent?: { light: string; dark: string };
+	/** The colors, and how readers change them: with a button or with a menu. */
+	theme?: ThemeSettings;
 	/** Links in the header. */
 	nav?: MenuLink[];
 	/** Groups of links in the phone menu of the landing page. Defaults to `nav` and the repository. */
@@ -100,13 +194,24 @@ export interface DocsVersion {
 	docs?: DocsSection[];
 }
 
-export type ResolvedConfig = Omit<CelestialConfig, "versions"> &
+export type ResolvedConfig = Omit<CelestialConfig, "versions" | "theme"> &
 	Required<
 		Pick<
 			CelestialConfig,
 			"description" | "contentDir" | "nav" | "docs" | "footer"
 		>
-	> & { versions: (DocsVersion & { folder: string })[] };
+	> & {
+		versions: (DocsVersion & { folder: string })[];
+		theme: {
+			mode: "toggle" | "menu" | "toggle-menu";
+			/** The `id` of the theme that people see first. */
+			start: string;
+			/** `light` and `dark` are the ids of their sides. */
+			themes: { id: string; name: string; light?: string; dark?: string }[];
+		};
+		/** For the `themes` of Shiki. */
+		codeThemes: Record<string, NonNullable<ThemeColors["code"]>>;
+	};
 
 export declare function defineConfig(config: CelestialConfig): CelestialConfig;
 declare const celestialdocs: () => AstroIntegration;

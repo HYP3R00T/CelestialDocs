@@ -5,6 +5,7 @@ icon: layout
 ---
 
 import Example from "../../../components/Example.astro";
+import Options from "../../../components/Options.astro";
 
 <Example name="diagram" height={820} />
 
@@ -12,11 +13,19 @@ The parts connect one by one when the drawing comes on screen.
 
 ## Options
 
-Besides the [shared options](/docs/components#shared-options):
+What you can set on `Diagram`:
 
-| Option | Purpose |
-| --- | --- |
-| `hub` | The center: `{ label, detail }`. It shows your logo. Required |
-| `nodes` | The parts: a list of `{ label, detail }`. Six to eight fit best. Required |
-| `paragraphs` | Text beside the drawing, as a list |
-| `conclusion` | A last paragraph, in a stronger color |
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `paragraphs` | A list of texts | Left out | Beside the drawing |
+| `conclusion` | Text | Left out | A last paragraph, in a stronger color |
+| `hub` | `{ label, detail }`, where `detail` is optional | **Required** | The center, with your logo |
+| `nodes` | A list of `{ label, detail }`, where `detail` is optional | **Required** | The parts around the center. Six to eight fit best |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>

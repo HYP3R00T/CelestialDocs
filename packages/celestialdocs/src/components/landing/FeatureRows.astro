@@ -1,0 +1,50 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import Icon from "../Icon.astro";
+import Section from "./Section.astro";
+import type { Block, IconName, Visual as Picture } from "./types.ts";
+import Visual from "./Visual.astro";
+
+/** A row for each feature, with a large picture beside its text. */
+interface Props extends Block {
+	/** The features, in order. */
+	items: {
+		/** An icon for the feature. */
+		icon?: IconName;
+		/** The name of the feature. */
+		title: string;
+		/** One or two sentences. */
+		text: string;
+		/** A word or two above the title, beside the icon. */
+		tag?: string;
+		/** Makes the title a link. */
+		href?: string;
+		/** The picture at the right of the text. */
+		visual: Picture;
+	}[];
+}
+
+const { items, ...block } = Astro.props;
+---
+
+<Section {...block}>
+	<div class="hues border-b">
+		{items.map(({ icon, title, tag, text, href, visual }) => (
+			<article class="rise grid items-center gap-x-16 gap-y-8 border-t py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-14 xl:gap-x-24">
+				<div class="max-w-md">
+					{(icon || tag) && (
+						<p class="flex items-center gap-2.5 text-[13px] text-ink-muted">
+							{icon && <span class="tile size-7 rounded-lg"><Icon name={icon} size={14} /></span>}
+							{tag}
+						</p>
+					)}
+					<h3 class="mt-5 font-pixel text-[26px] leading-[1.15] text-balance sm:text-[32px]">{href ? <a href={href} class="group underline-offset-4 hover:underline">{title} <ArrowRight size={20} class="inline text-ink-muted transition-transform group-hover:translate-x-0.5" /></a> : title}</h3>
+					<p class="mt-4 leading-[1.7] text-pretty text-ink-muted">{text}</p>
+				</div>
+				<div class:list={["picture overflow-hidden rounded-2xl border", visual.type !== "image" && "p-5 sm:p-8"]}>
+					<div class:list={[visual.type !== "image" && "mx-auto max-w-xl"]}><Visual visual={visual} /></div>
+				</div>
+			</article>
+		))}
+	</div>
+</Section>

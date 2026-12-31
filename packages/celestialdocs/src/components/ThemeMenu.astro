@@ -1,0 +1,154 @@
+---
+import config from "virtual:celestialdocs/config";
+import { Check } from "@lucide/astro";
+import type { HTMLAttributes } from "astro/types";
+import { uniqueId } from "../lib/ids.ts";
+import Icon from "./Icon.astro";
+
+interface Props {
+	class?: HTMLAttributes<"button">["class:list"];
+}
+
+const { mode, themes } = config.theme;
+const id = uniqueId(Astro.request, "themes");
+const hasLight = themes.some(({ light }) => light);
+const hasDark = themes.some(({ dark }) => dark);
+// A choice without any theme that fits is left out.
+const choices = [
+	{ value: "system", label: "System", fits: hasLight && hasDark },
+	{ value: "light", label: "Light", fits: hasLight },
+	{ value: "dark", label: "Dark", fits: hasDark },
+].filter(({ fits }) => fits);
+---
+
+<button type="button" popovertarget={id} aria-label="Change theme" data-tip data-side="bottom" class:list={Astro.props.class} style="--moves: header-theme">
+	<Icon name="palette" size={16} />
+</button>
+
+<div id={id} popover data-theme-menu class="pop fixed inset-auto m-0 w-56 overflow-hidden rounded-xl border bg-raised p-0 text-ink shadow-panel">
+	{
+		mode === "toggle-menu" && choices.length > 1 && (
+			<fieldset class="border-b p-1.5">
+				<legend class="sr-only">Light or dark</legend>
+				<div class="flex rounded-lg bg-hover p-0.5">
+					{choices.map(({ value, label }) => (
+						<label class="flex-1 cursor-pointer rounded-md py-1 text-center text-xs text-ink-muted transition-colors has-checked:bg-raised has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-accent">
+							<input type="radio" name={`${id}-choice`} value={value} class="sr-only" />
+							{label}
+						</label>
+					))}
+				</div>
+			</fieldset>
+		)
+	}
+	{
+		mode === "toggle-menu" && hasLight && hasDark && (
+			<dl data-picks hidden class="p-1 text-[13px]">
+				{(["light", "dark"] as const).map((side) => (
+					<div data-pick={side} class="flex items-center gap-2.5 p-2">
+						<dt class="order-last text-ink-muted">{side === "light" ? "Light" : "Dark"}</dt>
+						<dd class="flex min-w-0 flex-1 items-center gap-2.5">
+							<span data-swatch class="grid size-5 shrink-0 place-items-center rounded-full border border-rule-strong bg-canvas" aria-hidden="true">
+								<span class="size-2 rounded-full bg-accent"></span>
+							</span>
+							<span data-name class="truncate"></span>
+						</dd>
+					</div>
+				))}
+			</dl>
+		)
+	}
+	<fieldset data-themes class="max-h-[min(340px,60vh)] overflow-y-auto overscroll-contain p-1 [scrollbar-width:thin]">
+		<legend class="sr-only">Theme</legend>
+		{
+			themes.map((theme) => (
+				<label data-option data-light={theme.light} data-dark={theme.dark} class="group/theme relative flex cursor-pointer items-center gap-2.5 rounded-lg p-2 text-[13px] transition-colors hover:bg-hover has-checked:font-medium has-focus-visible:bg-hover">
+					<input type="radio" name={`${id}-theme`} value={theme.id} class="sr-only" />
+					<span data-swatch data-palette={theme.light ?? theme.dark} class="grid size-5 shrink-0 place-items-center rounded-full border border-rule-strong bg-canvas" aria-hidden="true">
+						<span class="size-2 rounded-full bg-accent"></span>
+					</span>
+					<span data-name class="min-w-0 flex-1 truncate">{theme.name}</span>
+					<Check size={14} class="shrink-0 opacity-0 group-has-checked/theme:opacity-100" />
+				</label>
+			))
+		}
+	</fieldset>
+</div>
+
+<script>
+	const root = document.documentElement;
+	const menus = document.querySelectorAll<HTMLElement>("[data-theme-menu]");
+
+	/** Lists the themes that fit, and marks what is on the page now. */
+	function sync() {
+		const { choice, selected, theme: scheme } = root.dataset;
+		for (const menu of menus) {
+			for (const input of menu.querySelectorAll("input")) {
+				input.checked = input.value === (input.name.endsWith("-choice") ? choice : selected);
+			}
+			// Without the choices, every theme is always there.
+			if (!menu.querySelector('[name$="-choice"]')) continue;
+			const options = [...menu.querySelectorAll<HTMLElement>("[data-option]")];
+			for (const option of options) {
+				const id = scheme === "dark" ? option.dataset.dark : option.dataset.light;
+				option.hidden = !id;
+				const swatch = option.querySelector<HTMLElement>("[data-swatch]");
+				if (swatch && id) swatch.dataset.palette = id;
+			}
+			// "System" only uses the themes that were chosen for light and for dark.
+			const isSystem = choice === "system";
+			menu.querySelector("[data-themes]")?.toggleAttribute("hidden", isSystem);
+			menu.querySelector("[data-picks]")?.toggleAttribute("hidden", !isSystem);
+			for (const pick of menu.querySelectorAll<HTMLElement>("[data-pick]")) {
+				const side = pick.dataset.pick as "light" | "dark";
+				const option = options.find((option) => option.querySelector("input")?.value === window.pickedTheme(side));
+				const name = pick.querySelector("[data-name]");
+				const swatch = pick.querySelector<HTMLElement>("[data-swatch]");
+				if (name) name.textContent = option?.querySelector("[data-name]")?.textContent ?? "";
+				if (swatch) swatch.dataset.palette = option?.dataset[side];
+			}
+		}
+	}
+
+	/** Puts the menu below its button, or above it when there is no room. */
+	function place(menu: HTMLElement) {
+		const button = document.querySelector(`[popovertarget="${menu.id}"]`);
+		if (!button) return;
+		const { right, bottom, top } = button.getBoundingClientRect();
+		const { offsetWidth: width, offsetHeight: height } = menu;
+		const isBelow = bottom + height + 14 < innerHeight;
+		menu.style.left = `${Math.max(8, right - width)}px`;
+		menu.style.top = `${isBelow ? bottom + 6 : Math.max(8, top - height - 6)}px`;
+	}
+
+	for (const menu of menus) {
+		menu.addEventListener("change", ({ target }) => {
+			const { name, value } = target as HTMLInputElement;
+			window.setTheme(name.endsWith("-choice") ? { choice: value as "system" | "light" | "dark" } : { theme: value });
+			sync();
+			place(menu);
+		});
+		menu.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape") return;
+			// Without this, Escape would also close the menu around it.
+			event.preventDefault();
+			menu.hidePopover();
+		});
+		menu.addEventListener("toggle", (event) => {
+			if (event.newState !== "open") return;
+			place(menu);
+			const checked = [...menu.querySelectorAll<HTMLInputElement>("input:checked")];
+			checked.findLast((input) => input.checkVisibility())?.focus({ preventScroll: true });
+		});
+	}
+	// The menu stays beside its button, which can move when the page scrolls.
+	addEventListener(
+		"scroll",
+		() => {
+			for (const menu of menus) if (menu.matches(":popover-open")) menu.hidePopover();
+		},
+		{ passive: true },
+	);
+	new MutationObserver(sync).observe(root, { attributeFilter: ["data-choice", "data-selected", "data-theme"] });
+	sync();
+</script>

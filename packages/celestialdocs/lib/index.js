@@ -48,10 +48,12 @@ export default function celestialdocs() {
 				updateConfig,
 				addWatchFile,
 				injectRoute,
+				logger,
 			}) => {
 				const root = fileURLToPath(config.root);
 				const project = await loadConfig(root);
 				for (const file of project.files) addWatchFile(file);
+				for (const warning of project.warnings) logger.warn(warning);
 
 				const pagesDir = path.join(root, "pages");
 				const pages = findPages(pagesDir);
@@ -122,7 +124,7 @@ export default function celestialdocs() {
 					],
 					markdown: {
 						shikiConfig: {
-							themes: { light: "github-light", dark: "vesper" },
+							themes: project.config.codeThemes,
 							defaultColor: false,
 							transformers,
 						},
@@ -133,7 +135,8 @@ export default function celestialdocs() {
 						ssr: { noExternal: ["celestialdocs"] },
 						plugins: [
 							{
-								// Lets a project's own pages use the classes of the design.
+								// Adds the colors, and finds the Tailwind CSS classes in a
+								// project's own files.
 								name: "celestialdocs:project-styles",
 								enforce: "pre",
 								transform(code, id) {
@@ -142,11 +145,15 @@ export default function celestialdocs() {
 										path.join(source, "styles/global.css")
 									)
 										return;
-									const folders = ["pages", "components"].map(
+									const folders = [
+										"pages",
+										"components",
+										project.config.contentDir,
+									].map(
 										(name) =>
-											`@source ${JSON.stringify(`${root.replaceAll("\\", "/").replace(/\/$/, "")}/${name}`)};`,
+											`@source ${JSON.stringify(path.resolve(root, name).replaceAll("\\", "/"))};`,
 									);
-									return `${code}\n${folders.join("\n")}\n`;
+									return `${code}\n${folders.join("\n")}\n${project.css}\n`;
 								},
 							},
 							tailwindcss(),

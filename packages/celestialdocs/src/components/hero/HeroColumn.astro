@@ -1,0 +1,10 @@
+---
+// Keeps several parts together in one of the columns.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["hero-stack", className]}><slot /></div>

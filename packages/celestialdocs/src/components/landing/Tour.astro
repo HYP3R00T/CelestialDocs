@@ -6,7 +6,16 @@ import Visual from "./Visual.astro";
 
 interface Props extends Block {
 	/** They scroll past a picture, which changes with them. */
-	chapters: { name: string; title: string; text: string; visual: Picture }[];
+	chapters: {
+		/** One word for the row above the picture. */
+		name: string;
+		/** The heading of the chapter. */
+		title: string;
+		/** One or two sentences. */
+		text: string;
+		/** The picture while the chapter is on screen. */
+		visual: Picture;
+	}[];
 }
 
 const { id = "tour", chapters, ...heading } = Astro.props;

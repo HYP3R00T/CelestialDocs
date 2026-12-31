@@ -1,5 +1,5 @@
 ---
-import { Cta, Diagram, Faq, Features, Hero, Page, Stats, Tour, Walkthrough } from "celestialdocs/components";
+import { CtaRow, Diagram, FaqList, FeatureCards, Hero, HeroBackground, HeroBadge, HeroCommands, HeroText, HeroTitle, Page, StatsGrid, Tour, Walkthrough } from "celestialdocs/components";
 
 const example = `---
 title: Quickstart
@@ -21,53 +21,54 @@ pnpm install
 ---
 
 <Page>
-	<Hero
-		badge={{
-			tag: "Built on Astro",
-			label: "See how it fits together",
-			href: "/docs/project-structure",
-		}}
-		title={["Write the docs.", "Skip the setup."]}
-		lead="A landing page and documentation, ready from the start."
-		text="Bring your Markdown and one config file. CelestialDocs turns them into a fast website that is easy to read."
-		commands={[
-			{
-				label: "Develop",
-				icon: "terminal",
-				variants: [
-					{ label: "pnpm", command: "pnpm dev" },
-					{ label: "npm", command: "npm run dev" },
-					{ label: "yarn", command: "yarn dev" },
-				],
-				note: "Opens on localhost:4321 and updates as you type.",
-				link: { label: "Quickstart", href: "/docs/quickstart" },
-			},
-			{
-				label: "Build",
-				icon: "package",
-				variants: [
-					{ label: "pnpm", command: "pnpm build" },
-					{ label: "npm", command: "npm run build" },
-					{ label: "yarn", command: "yarn build" },
-				],
-				note: "Writes plain files to dist, ready for any static host.",
-				link: { label: "Commands", href: "/docs/reference/cli" },
-			},
-			{
-				label: "Preview",
-				icon: "play",
-				variants: [
-					{ label: "pnpm", command: "pnpm preview" },
-					{ label: "npm", command: "npm run preview" },
-					{ label: "yarn", command: "yarn preview" },
-				],
-				note: "Serves the built website, so you can check it before you publish.",
-				link: { label: "Commands", href: "/docs/reference/cli" },
-			},
-		]}
-	/>
+	<Hero>
+		<HeroBackground type="moon" />
+		<HeroBadge href="/docs/project-structure" tag="Built on Astro">See how it fits together</HeroBadge>
+		<HeroTitle>Write the docs.<br />Skip the setup.</HeroTitle>
+		<HeroText>
+			<strong>A landing page and documentation, ready from the start.</strong>
+			Bring your Markdown and one config file. CelestialDocs turns them into a fast website that is easy to read.
+		</HeroText>
+		<HeroCommands
+			commands={[
+				{
+					label: "Develop",
+					icon: "terminal",
+					variants: [
+						{ label: "pnpm", command: "pnpm dev" },
+						{ label: "npm", command: "npm run dev" },
+						{ label: "yarn", command: "yarn dev" },
+					],
+					note: "Opens on localhost:4321 and updates as you type.",
+					link: { label: "Quickstart", href: "/docs/quickstart" },
+				},
+				{
+					label: "Build",
+					icon: "package",
+					variants: [
+						{ label: "pnpm", command: "pnpm build" },
+						{ label: "npm", command: "npm run build" },
+						{ label: "yarn", command: "yarn build" },
+					],
+					note: "Writes plain files to dist, ready for any static host.",
+					link: { label: "Commands", href: "/docs/reference/cli" },
+				},
+				{
+					label: "Preview",
+					icon: "play",
+					variants: [
+						{ label: "pnpm", command: "pnpm preview" },
+						{ label: "npm", command: "npm run preview" },
+						{ label: "yarn", command: "yarn preview" },
+					],
+					note: "Serves the built website, so you can check it before you publish.",
+					link: { label: "Commands", href: "/docs/reference/cli" },
+				},
+			]}
+		/>
+	</Hero>
 
-	<Features
+	<FeatureCards
 		id="features"
 		eyebrow="What you get"
 		title="The whole website."
@@ -123,7 +124,7 @@ pnpm install
 						{ key: "Name", value: "CelestialDocs" },
 						{ key: "Logo", value: "/logo.svg" },
 						{ key: "Accent", value: "#0f7a55" },
-						{ key: "Themes", value: "light, dark" },
+						{ key: "Themes", value: "nord, dracula" },
 					],
 					message: "This website is set up from the same file.",
 				},
@@ -131,7 +132,7 @@ pnpm install
 		]}
 	/>
 
-	<Stats
+	<StatsGrid
 		id="numbers"
 		eyebrow="Numbers"
 		title="Small on purpose."
@@ -147,9 +148,9 @@ pnpm install
 				detail: "Checked by TypeScript as you write",
 			},
 			{
-				value: "2",
+				value: "6",
 				label: "Themes",
-				detail: "Light and dark, from the system setting",
+				detail: "Or your own colors, from the config file",
 			},
 			{
 				value: "8",
@@ -186,7 +187,7 @@ pnpm install
 			{ label: "Pages", detail: "MDX files" },
 			{ label: "Sidebar", detail: "config" },
 			{ label: "Search", detail: "built in" },
-			{ label: "Themes", detail: "light, dark" },
+			{ label: "Themes", detail: "light, dark, yours" },
 			{ label: "Components", detail: "for MDX" },
 			{ label: "Code blocks", detail: "highlighted" },
 			{ label: "Markdown copies", detail: "for AI tools" },
@@ -299,7 +300,7 @@ pnpm install
 		]}
 	/>
 
-	<Faq
+	<FaqList
 		id="questions"
 		eyebrow="Questions"
 		title="Questions."
@@ -332,7 +333,7 @@ pnpm install
 		]}
 	/>
 
-	<Cta
+	<CtaRow
 		id="start"
 		title="Start with one page."
 		text="The rest of the website is already here."

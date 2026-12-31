@@ -5,34 +5,110 @@ icon: layers
 ---
 
 import Example from "../../../components/Example.astro";
+import Options from "../../../components/Options.astro";
 
-## Cards
+Each version is a block of its own, with its own options.
 
-Three cards, each with a picture above its text.
+## FeatureCards
+
+Cards with a picture above the text.
 
 <Example name="features-cards" height={950} />
 
-## Rows
+What you can set on `FeatureCards`:
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `items` | A list of features | **Required** | A card for each one, three in a row |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>
+
+Each feature in `items` takes:
+
+<Options>
+
+| Field | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | Below the picture |
+| `text` | One or two sentences | **Required** | Below the title |
+| `icon` | One of the [icons](/docs/components/custom#icons) | Left out | Left of the title |
+| `tag` | A word or two | Left out | Right of the title |
+| `href` | An address | Left out | Makes the title a link |
+| `visual` | A [picture](/docs/components/pictures) | **Required** | At the top of the card |
+
+</Options>
+
+## FeatureRows
 
 One feature for each row, with more room for its picture.
 
 <Example name="features-rows" height={1500} />
 
-## Grid
+What you can set on `FeatureRows`:
+
+<Options>
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `items` | A list of features | **Required** | A row for each one |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>
+
+Each feature in `items` takes:
+
+<Options>
+
+| Field | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | Large, at the left |
+| `text` | One or two sentences | **Required** | Below the title |
+| `icon` | One of the [icons](/docs/components/custom#icons) | Left out | Above the title |
+| `tag` | A word or two | Left out | Beside the icon |
+| `href` | An address | Left out | Makes the title a link |
+| `visual` | A [picture](/docs/components/pictures) | **Required** | At the right |
+
+</Options>
+
+## FeatureGrid
 
 Short texts without pictures, for when there are many.
 
 <Example name="features-grid" height={720} />
 
-## Options
+What you can set on `FeatureGrid`:
 
-Besides the [shared options](/docs/components#shared-options), `items` is a list with these fields.
+<Options>
 
-| Field | Purpose |
-| --- | --- |
-| `title` | Name of the feature. Required |
-| `text` | One or two sentences. Required |
-| `icon` | One of the [icons](/docs/components/custom#icons) |
-| `tag` | A word or two beside the title |
-| `href` | Makes the feature a link |
-| `visual` | A [picture](/docs/components/pictures). `grid` doesn't show it |
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `items` | A list of features | **Required** | Three columns of text |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+</Options>
+
+Each feature in `items` takes:
+
+<Options>
+
+| Field | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | Below the icon |
+| `text` | One or two sentences | **Required** | Below the title |
+| `icon` | One of the [icons](/docs/components/custom#icons) | Left out | Above the title |
+| `tag` | A word or two | Left out | Right of the title |
+| `href` | An address | Left out | Makes the title a link |
+
+</Options>
