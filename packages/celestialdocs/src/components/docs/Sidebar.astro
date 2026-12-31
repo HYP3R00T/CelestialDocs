@@ -10,15 +10,26 @@ interface Props {
 	section?: DocsSection;
 	versions: VersionLink[];
 	current: string;
+	/** Keep the groups and the scroll position as the reader leaves them. */
+	remember?: boolean;
 }
 
-const { sections, section = sections[0], versions, current } = Astro.props;
+const { sections, section = sections[0], versions, current, remember = false } = Astro.props;
 // The link of a section also leads to its first page, so a section with only a page of
 // the same name needs no list. A group always shows, even with one page.
 const [first, ...others] = section?.groups ?? [];
 const repeats =
 	first?.label === undefined && others.length === 0 && first?.pages.length === 1 && first.pages[0].data.title === section?.label;
 const hasList = sections.length < 2 || !repeats;
+// Remember the folding of each section in each version on its own.
+const folder = versions.find(({ isCurrent }) => isCurrent)?.folder ?? "";
+const key = `sidebar:${import.meta.env.BASE_URL}:${folder}:${section?.label ?? ""}`;
+// Folders in different places can share a name, so number the groups that do.
+const groups = (section?.groups ?? []).map((group, index, all) => ({
+	...group,
+	id: `${group.label}:${all.slice(0, index).filter(({ label }) => label === group.label).length}`,
+	isCurrent: group.pages.some(({ id }) => id === current),
+}));
 const link =
 	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-tint aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:text-(--hue,var(--accent)) aria-[current]:[&>svg]:opacity-100";
 ---
@@ -46,12 +57,12 @@ const link =
 
 {
 	hasList && (
-		<nav aria-label={section?.label} data-pages class="pages -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pt-4 pb-8 [scrollbar-width:thin]">
-			{section?.groups.map(({ label, pages }) =>
+		<nav aria-label={section?.label} data-pages={remember ? key : undefined} class="pages -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pt-4 pb-8 [scrollbar-width:thin]">
+			{groups.map(({ id, label, pages, isCurrent }) =>
 				label === undefined ? (
 					<PageList pages={pages} current={current} link={link} class="mb-5" />
 				) : (
-					<details open class="folding group mb-5">
+					<details open data-group={id} data-current={isCurrent || undefined} class="folding group mb-5">
 						<summary class="flex items-center justify-between rounded-lg px-2.5 py-1.5">
 							<span class="eyebrow">{label}</span>
 							<ChevronDown size={14} class="-rotate-90 text-ink-muted opacity-80 transition-transform duration-200 group-open:rotate-0" />
@@ -64,9 +75,60 @@ const link =
 	)
 }
 
+<script is:inline>
+	// Runs before the first paint, so groups never flash open and the list never jumps.
+	(() => {
+		const nav = document.currentScript?.previousElementSibling;
+		// A section with only one page has no list, and an example of a sidebar remembers nothing.
+		if (!(nav instanceof HTMLElement) || nav.dataset.pages === undefined) return;
+		const key = nav.dataset.pages;
+		/** Groups start open, so only the closed ones need remembering. @returns {string[]} */
+		const getClosed = () => JSON.parse(localStorage.getItem(key) ?? "[]");
+
+		const restore = () => {
+			const closed = getClosed();
+			for (const group of nav.querySelectorAll("details")) group.open = !closed.includes(group.dataset.group ?? "");
+			nav.scrollTop = Number(sessionStorage.getItem(key) ?? 0);
+		};
+		restore();
+		// The phone menu can only scroll once it is open, see Header.astro.
+		nav.addEventListener("restore", restore);
+		// The back button can bring back a page from before the last change.
+		addEventListener("pageshow", ({ persisted }) => persisted && restore());
+
+		// A click comes before the group changes. The keyboard sends one too.
+		nav.addEventListener("click", ({ target }) => {
+			const group = /** @type {Element} */ (target).closest("summary")?.parentElement;
+			if (!(group instanceof HTMLDetailsElement)) return;
+			const id = group.dataset.group ?? "";
+			const others = getClosed().filter((item) => item !== id);
+			localStorage.setItem(key, JSON.stringify(group.open ? [...others, id] : others));
+		});
+
+		// Only the list on screen scrolls, so the hidden one never overwrites its position.
+		nav.addEventListener("scroll", () => sessionStorage.setItem(key, String(nav.scrollTop)), { passive: true });
+	})();
+</script>
+
 <style>
 	/* The list fades out where it scrolls under its neighbors. */
 	.pages {
 		mask-image: linear-gradient(transparent, black 12px, black calc(100% - 32px), transparent);
+	}
+
+	/* A closed group still shows that it has the current page. */
+	[data-current]:not([open]) .eyebrow {
+		color: var(--ink);
+	}
+
+	[data-current]:not([open]) .eyebrow::after {
+		display: inline-block;
+		width: 0.3125rem;
+		height: 0.3125rem;
+		margin-left: 0.5rem;
+		border-radius: 50%;
+		background: var(--accent);
+		vertical-align: middle;
+		content: "";
 	}
 </style>

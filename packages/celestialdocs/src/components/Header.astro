@@ -107,7 +107,11 @@ const current = config.nav
 	const opener = document.querySelector<HTMLElement>("[data-menu-open]");
 	opener?.addEventListener("click", () => {
 		menu?.showModal();
-		menu?.querySelector('[data-pages] [aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+		const pages = menu?.querySelector("[data-pages]");
+		pages?.dispatchEvent(new Event("restore"));
+		const current = pages?.querySelector('[aria-current="page"]');
+		// The reader can have closed the group with the current page.
+		(current?.closest("details:not([open])") ?? current)?.scrollIntoView({ block: "nearest" });
 	});
 	menu?.addEventListener("click", (event) => {
 		const target = event.target as Element;

@@ -21,7 +21,7 @@ interface Props {
 const { doc, headings } = Astro.props;
 const { version, sections, section, group, previous, next } = await getPlace(doc.id);
 const versions = await getVersionLinks(doc.id);
-const sidebar = { sections, section, versions, current: doc.id };
+const sidebar = { sections, section, versions, current: doc.id, remember: true };
 
 // Search engines should send people to the stable version of a page, if it has one.
 const isStable = version === stable;
@@ -138,11 +138,4 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 
 <script>
 	import "../lib/code-blocks.ts";
-
-	// Each page is a new document, so carry the sidebar's position across.
-	const sidebar = document.querySelector("[data-sidebar] [data-pages]");
-	if (sidebar) {
-		sidebar.scrollTop = Number(sessionStorage.getItem("sidebar") ?? 0);
-		addEventListener("pagehide", () => sessionStorage.setItem("sidebar", String(sidebar.scrollTop)));
-	}
 </script>
