@@ -7,5 +7,5 @@ const { id } = Astro.props;
 ---
 
 <h2 id={id} class="group">
-	<slot /><a href={`#${id}`} aria-label="Link to this section" class="absolute top-0 -left-[1.1em] w-[1.1em] text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100">#</a>
+	<slot /><a href={`#${id}`} aria-label="Link to this section" data-tip="Link to this section" class="absolute top-0 -left-[1.1em] w-[1.1em] text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100">#</a>
 </h2>

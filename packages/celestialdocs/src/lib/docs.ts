@@ -30,8 +30,9 @@ export function versionOf(id: string) {
 	return versions.find(({ folder }) => folder === first) ?? stable;
 }
 
-/** The id of a page, given its path within a version. */
-function idIn(version: Version | undefined, path: string) {
+/** The id of a page, given its path within a version. "guides/index" is "guides". */
+function idIn(version: Version | undefined, file: string) {
+	const path = file.replace(/\/index$/, "");
 	if (!version?.folder) return path;
 	return path === "index" ? version.folder : `${version.folder}/${path}`;
 }

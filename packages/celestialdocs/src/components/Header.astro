@@ -48,14 +48,14 @@ const current = config.nav
 			<Search version={version} class={variant === "floating" && "max-md:hidden"} />
 			{
 				config.github && (
-					<a href={config.github} aria-label="GitHub repository" class="moves hidden size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover sm:grid" style="--moves: header-github">
+					<a href={config.github} aria-label="GitHub repository" data-tip data-side="bottom" class="moves hidden size-8 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover sm:grid" style="--moves: header-github">
 						<Icon name="github" size={16} />
 					</a>
 				)
 			}
 			<ThemeToggle class={variant === "floating" && "max-md:hidden"} />
 			{Astro.slots.has("action") && <div class="moves" style="--moves: header-action"><slot name="action" /></div>}
-			<button type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog" class:list={["moves grid place-items-center rounded-lg transition-colors hover:bg-hover", variant === "bar" ? "size-8 text-ink-soft lg:hidden" : "size-9 md:hidden"]} style="--moves: header-menu">
+			<button type="button" data-menu-open aria-label="Open menu" data-tip data-side="bottom" aria-haspopup="dialog" class:list={["moves grid place-items-center rounded-lg transition-colors hover:bg-hover", variant === "bar" ? "size-8 text-ink-soft lg:hidden" : "size-9 md:hidden"]} style="--moves: header-menu">
 				<MenuLines />
 			</button>
 		</div>

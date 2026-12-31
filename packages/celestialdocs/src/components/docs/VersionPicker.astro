@@ -19,6 +19,7 @@ const statuses = {
 		dot: "bg-amber-500",
 		tile: "bg-amber-500/14 text-amber-600 dark:text-amber-400",
 	},
+	archived: { name: "Archived", icon: "warning", dot: "", tile: "" },
 	earlier: { name: "Earlier", icon: "clock", dot: "bg-ink-muted/60", tile: "" },
 };
 const statusOf = ({ status }: VersionLink) => statuses[status ?? "earlier"];
@@ -27,12 +28,14 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
 	new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(new Date(date));
 
 const featured = versions
-	.filter(({ status }) => status)
+	.filter(({ status }) => status === "stable" || status === "upcoming")
 	.sort((a, b) => Number(b.status === "stable") - Number(a.status === "stable"));
 
+const earlier = versions.filter((version) => !featured.includes(version));
+
 const months: { month: string; versions: VersionLink[] }[] = [];
-for (const version of versions.filter(({ status }) => !status)) {
-	const month = version.released ? format(version.released, { month: "short", year: "numeric" }) : "Undated";
+for (const version of earlier) {
+	const month = version.released ? format(version.released, { month: "short", year: "numeric" }) : "";
 	const group = months.find((item) => item.month === month);
 	if (group) group.versions.push(version);
 	else months.push({ month, versions: [version] });
@@ -44,7 +47,11 @@ for (const version of versions.filter(({ status }) => !status)) {
 		<Icon name="tag" size={15} class="shrink-0 opacity-70" />
 		<span class="truncate font-mono text-[13px] font-medium">{current.label}</span>
 		<span class="flex items-center gap-1.5 text-[12.5px] text-ink-muted">
-			<span class:list={["size-1.5 rounded-full", statusOf(current).dot]}></span>
+			{current.status === "archived" ? (
+				<Icon name="warning" size={13} class="text-amber-600 dark:text-amber-400" />
+			) : (
+				<span class:list={["size-1.5 rounded-full", statusOf(current).dot]}></span>
+			)}
 			{statusOf(current).name}
 		</span>
 		<ChevronDown size={14} class="ml-auto shrink-0 text-ink-muted transition-transform duration-200 group-open/picker:rotate-180" />
@@ -65,7 +72,7 @@ for (const version of versions.filter(({ status }) => !status)) {
 									<span class="truncate rounded-[5px] bg-hover px-1.5 py-px font-mono text-[11.5px] font-normal text-ink-muted">{version.label}</span>
 								</span>
 								<span class="mt-px block text-xs text-ink-muted">
-									{version.status === "upcoming" ? "In progress" : version.released ? `Released ${format(version.released, { dateStyle: "long" })}` : "Current release"}
+									{version.status === "upcoming" ? "In progress" : version.released ? `Released ${format(version.released, { dateStyle: "long" })}` : "Current version"}
 								</span>
 							</span>
 							{version.isCurrent && <Check size={14} class="shrink-0" />}
@@ -81,15 +88,23 @@ for (const version of versions.filter(({ status }) => !status)) {
 					<p class="px-3.5 pt-2.5 text-[11.5px] text-ink-muted">Earlier versions</p>
 					<ul class="max-h-[min(300px,38vh)] overflow-y-auto overscroll-contain px-3.5 pt-1.5 pb-2.5 [scrollbar-width:thin]">
 						{months.map(({ month, versions: released }) => (
-							<li class="month relative grid grid-cols-[76px_1fr] gap-2 py-[5px]">
-								<span class="flex h-6 items-center gap-2.5 text-[11.5px] text-ink-muted">
+							<li class:list={["relative py-[5px]", month && "month grid grid-cols-[76px_1fr] gap-2"]}>
+								{month && <span class="flex h-6 items-center gap-2.5 text-[11.5px] text-ink-muted">
 									<span class:list={["relative size-[7px] shrink-0 rounded-full border", released.some(({ isCurrent }) => isCurrent) ? "border-ink bg-ink" : "border-ink-muted/60 bg-raised"]}></span>
 									{month}
-								</span>
+								</span>}
 								<ul class="flex flex-wrap gap-1">
 									{released.map((version) => (
 										<li>
-											<a href={version.href} aria-current={version.isCurrent ? "true" : undefined} class="flex h-6 items-center rounded-md bg-hover px-1.5 font-mono text-xs transition-colors hover:bg-ink/15 aria-[current]:bg-ink aria-[current]:text-canvas">{version.label}</a>
+											<a href={version.href} aria-current={version.isCurrent ? "true" : undefined} data-side="right" data-tip={version.status === "archived" ? "Archived, no longer maintained" : undefined} class="flex h-6 items-center gap-1 rounded-md bg-hover px-1.5 font-mono text-xs transition-colors hover:bg-ink/15 aria-[current]:bg-ink aria-[current]:text-canvas">
+												{version.label}
+												{version.status === "archived" && (
+													<>
+														<Icon name="warning" size={12} class="text-amber-600 dark:text-amber-400 in-aria-[current]:text-amber-400 dark:in-aria-[current]:text-amber-600" />
+														<span class="sr-only">, archived, no longer maintained</span>
+													</>
+												)}
+											</a>
 										</li>
 									))}
 								</ul>

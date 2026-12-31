@@ -85,9 +85,12 @@ export interface DocsVersion {
 	label: string;
 	/**
 	 * One version is "stable": the one in `content/docs`, at `/docs`. "upcoming"
-	 * is for a version that isn't released. Leave it out for earlier versions.
+	 * is for a version that isn't released, and "archived" for one that is no
+	 * longer maintained. Leave it out for earlier versions that still are.
 	 */
-	status?: "stable" | "upcoming";
+	status?: "stable" | "upcoming" | "archived";
+	/** Branch in the `github` repository with this version's code, linked from an archived version. */
+	branch?: string;
 	/** Folder in `content/versions`, and the name in the address. Defaults to `label`. */
 	folder?: string;
 	/** Release date, such as "2026-12-31". Earlier versions are grouped by month. */

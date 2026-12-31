@@ -18,7 +18,7 @@ const item =
 		<span aria-live="polite" class="min-w-[4.25rem] text-left">Copy page</span>
 	</button>
 	<details data-popup data-page-menu class="border-l">
-		<summary aria-label="More page actions" class="grid h-8 w-7 place-items-center rounded-r-[7px] text-ink-muted transition-colors hover:bg-tint hover:text-ink"><ChevronDown size={14} /></summary>
+		<summary aria-label="More page actions" data-tip class="grid h-8 w-7 place-items-center rounded-r-[7px] text-ink-muted transition-colors hover:bg-tint hover:text-ink"><ChevronDown size={14} /></summary>
 		<div class="absolute left-0 z-10 mt-1.5 w-56 origin-top-left sm:right-0 sm:left-auto sm:origin-top-right pop rounded-xl border bg-raised p-1 font-normal shadow-panel">
 			<a href={markdownHref} class={item}><Icon name="file" size={16} /> View as Markdown</a>
 			{editHref && <a href={editHref} class={item}><Icon name="pen" size={16} /> <span class="flex-1">Edit on GitHub</span><ArrowUpRight size={12} /></a>}

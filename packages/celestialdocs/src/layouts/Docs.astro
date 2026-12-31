@@ -7,6 +7,7 @@ import PageActions from "../components/docs/PageActions.astro";
 import Sidebar from "../components/docs/Sidebar.astro";
 import TableOfContents from "../components/docs/TableOfContents.astro";
 import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
 import { type Doc, docHref, findIn, getPlace, getVersionLinks, keepVersion, stable } from "../lib/docs.ts";
 import Base from "./Base.astro";
 
@@ -24,6 +25,9 @@ const sidebar = { sections, section, versions, current: doc.id };
 const isStable = version === stable;
 const stableHref = isStable ? undefined : await findIn(stable, doc.id);
 const stableLink = versions.find(({ status }) => status === "stable");
+
+const branchHref =
+	config.github && version?.branch ? `${config.github}/tree/${version.branch}` : undefined;
 
 const markdownHref = `/docs/${doc.id}.md`;
 const file = doc.filePath && path.relative(config.contentDir, path.resolve(doc.filePath));
@@ -47,7 +51,25 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 
 		<main id="content" class="mx-auto w-full max-w-[788px] px-5 pt-7 pb-24 sm:px-8 lg:px-6 lg:pt-9">
 			{
-				version && !isStable && (
+				version?.status === "archived" && (
+					<aside aria-label="Archived version" class="mb-7 flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3.5 text-[14px] leading-[1.6]">
+						<Icon name="warning" size={17} class="mt-[3px] shrink-0 text-amber-600 dark:text-amber-400" />
+						<div class="min-w-0">
+							<p class="font-medium">{version.label} is archived</p>
+							<p class="mt-0.5 text-ink-muted">
+								It is no longer maintained, and these pages may be out of date.
+								{branchHref && <>{" "}If you still need it, its code is in the <a href={branchHref} class="whitespace-nowrap font-medium text-ink underline underline-offset-4">{version.branch}</a> branch.</>}
+							</p>
+							<a href={stableHref ?? stableLink?.href} class="group/stable mt-2 inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline">
+								Go to the {stableLink?.label} docs
+								<ChevronRight size={13} class="transition-transform group-hover/stable:translate-x-0.5" />
+							</a>
+						</div>
+					</aside>
+				)
+			}
+			{
+				version && !isStable && version.status !== "archived" && (
 					<p class="mb-7 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-lg border bg-tint px-3 py-2 text-[13px] text-ink-muted">
 						<span class="rounded-[5px] bg-ink px-1.5 py-px text-[11px] font-medium text-canvas">{version.label}</span>
 						{version.status === "upcoming" ? "This version isn't released yet." : "This is an earlier version."}
@@ -118,6 +140,7 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 	}
 
 	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-code]")) {
+		button.dataset.tip = "";
 		const label = button.querySelector("[data-copy-label]");
 		const show = (copied: boolean) => {
 			button.toggleAttribute("data-copied", copied);

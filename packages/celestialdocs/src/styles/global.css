@@ -271,6 +271,41 @@
 		animation: pop 150ms var(--glide);
 	}
 
+	/* The tooltip of `lib/tooltip.ts`, above everything else on the page. */
+	.tooltip {
+		inset: auto;
+		max-width: min(260px, 100vw - 16px);
+		border-radius: 7px;
+		padding: 5px 9px;
+		background: var(--ink);
+		color: var(--canvas);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.4;
+		box-shadow: var(--shadow);
+		pointer-events: none;
+	}
+
+	.tooltip:popover-open {
+		animation: tooltip 140ms var(--glide);
+	}
+
+	.tooltip[data-side="top"] {
+		--from: 0 3px;
+	}
+
+	.tooltip[data-side="bottom"] {
+		--from: 0 -3px;
+	}
+
+	.tooltip[data-side="left"] {
+		--from: 3px 0;
+	}
+
+	.tooltip[data-side="right"] {
+		--from: -3px 0;
+	}
+
 	/* A highlight that slides to the hovered or selected item. */
 	.slider {
 		position: absolute;
@@ -303,6 +338,13 @@
 			transparent 1px
 		);
 		background-size: 18px 18px;
+	}
+}
+
+@keyframes tooltip {
+	from {
+		opacity: 0;
+		translate: var(--from);
 	}
 }
 

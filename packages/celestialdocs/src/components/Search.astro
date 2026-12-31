@@ -17,7 +17,7 @@ const placeholder = version?.folder ? `Search ${version.label} docs…` : "Searc
 {
 	config.docs.length > 0 && (
 		<>
-			<button type="button" data-search-open aria-label="Search docs" class:list={["moves flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-ink-muted transition-colors hover:text-ink lg:w-56 lg:border lg:bg-tint lg:pr-1.5 lg:pl-2.5 lg:hover:border-rule-strong", className]} style="--moves: header-search">
+			<button type="button" data-search-open aria-label="Search docs" data-tip data-side="bottom" class:list={["moves flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-ink-muted transition-colors hover:text-ink lg:w-56 lg:border lg:bg-tint lg:pr-1.5 lg:pl-2.5 lg:hover:border-rule-strong", className]} style="--moves: header-search">
 				<Icon name="search" size={15} />
 				<span class="hidden truncate lg:inline">{placeholder}</span>
 				<kbd class="ml-auto hidden rounded border bg-raised px-1.5 font-sans text-[11px] lg:inline">Ctrl K</kbd>

@@ -8,7 +8,7 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<button type="button" data-theme-toggle aria-label="Switch between light and dark" class:list={["moves grid size-8 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover", className]} style="--moves: header-theme">
+<button type="button" data-theme-toggle aria-label="Switch between light and dark" data-tip data-side="bottom" class:list={["moves grid size-8 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-hover", className]} style="--moves: header-theme">
 	<Icon name="moon" size={16} class="dark:hidden" />
 	<Icon name="sun" size={16} class="hidden dark:block" />
 </button>
