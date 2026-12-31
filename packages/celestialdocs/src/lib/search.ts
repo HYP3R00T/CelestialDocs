@@ -11,15 +11,19 @@ export interface SearchPage {
 
 /** Reduces Markdown to the words a reader would search for. */
 function toText(markdown: string) {
-	return markdown
-		.replace(/^```.*$/gm, "")
-		.replace(/^#{1,6} /gm, "")
-		.replace(/<\/?[A-Z][^>]*>/g, "")
-		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-		.replace(/-{3,}/g, "")
-		.replace(/[*`|]/g, "")
-		.replace(/\s+/g, " ")
-		.trim();
+	return (
+		markdown
+			// The words in an example are not about the page.
+			.replace(/^(`{3,})astro .*\bpreview\b[\s\S]*?^\1$/gm, "")
+			.replace(/^```.*$/gm, "")
+			.replace(/^#{1,6} /gm, "")
+			.replace(/<\/?[A-Z][^>]*>/g, "")
+			.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+			.replace(/-{3,}/g, "")
+			.replace(/[*`|]/g, "")
+			.replace(/\s+/g, " ")
+			.trim()
+	);
 }
 
 /** The pages of one version, so that results stay within it. */

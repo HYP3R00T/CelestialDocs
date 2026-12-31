@@ -1,0 +1,132 @@
+---
+title: Theme
+description: Change the logo and the colors, and offer several themes.
+icon: palette
+---
+
+## Logo
+
+Put a single-color SVG in `public` and set its path. The logo takes the color of the text, so one file works in both themes.
+
+```ts title="celestialdocs.config.ts"
+logo: "/logo.svg",
+```
+
+The header shows the logo on its own, and the footer adds the name of the website beside it. Without a logo, both show the name. The browser tab uses `public/favicon.svg`.
+
+## Choose a mode
+
+The mode decides what the button in the header does.
+
+| Mode | What readers get |
+| --- | --- |
+| `toggle` | One button for system, light and dark. You choose the light theme and the dark one |
+| `menu` | A list of themes by name, light and dark together |
+| `toggle-menu` | System, light and dark, with a list of themes for each side. This website uses it |
+
+If you set nothing, you get `toggle` with our own light and dark theme. In every mode, the website remembers what each reader chose.
+
+### Toggle
+
+```ts title="celestialdocs.config.ts"
+theme: { mode: "toggle", light: "catppuccin", dark: "tokyo-night" },
+```
+
+Both are optional. The website follows the system setting until the reader clicks the button.
+
+### Menu
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	mode: "menu",
+	default: "dracula",
+	themes: ["dracula", "nord", "catppuccin"],
+},
+```
+
+`default` is what people see until they choose, whatever their system setting is. Without it, that is the first theme in the list. A theme with a light and a dark side has two entries, such as Catppuccin Latte and Catppuccin Mocha.
+
+### Toggle menu
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	mode: "toggle-menu",
+	themes: ["celestial", "catppuccin", "dracula"],
+},
+```
+
+Light lists the themes with a light side, and dark lists those with a dark side. Readers choose one for each, and the website remembers both. System follows the reader's computer and uses the theme that they chose for that side, such as Celestial by day and Dracula by night.
+
+`default` is the theme that people start with. A side that it doesn't have starts with the first theme in the list that does.
+
+## Included themes
+
+| Theme | Light side | Dark side |
+| --- | --- | --- |
+| `celestial`, our own | `celestial-light` | `celestial-dark` |
+| `catppuccin` | `catppuccin-latte` | `catppuccin-mocha` |
+| `gruvbox` | `gruvbox-light` | `gruvbox-dark` |
+| `dracula` | None | `dracula` |
+| `nord` | None | `nord` |
+| `tokyo-night` | None | `tokyo-night` |
+
+Use the name of a side to include only that one. Each theme adds its code colors to every page, so with many themes, pages with a lot of code get larger.
+
+## Your own colors
+
+In `toggle` mode, set colors in place of a name.
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	light: { accent: "#0550ae" },
+	dark: { accent: "#79c0ff", background: "#0b1220", text: "#e6edf3" },
+},
+```
+
+In a list, your theme also has a name, and colors for `light`, `dark` or both.
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	mode: "menu",
+	themes: [
+		"celestial",
+		{ name: "Harbor", dark: { background: "#0b1220", text: "#e6edf3" } },
+	],
+},
+```
+
+Every color is optional, and any CSS color works. If you change only the accent, everything else keeps its usual look. If you change the background or the text, the surface, muted text and borders follow from those two.
+
+| Color | For |
+| --- | --- |
+| `accent` | Links, the main button and small details |
+| `background` | The page |
+| `surface` | Cards, menus and other panels |
+| `text` | Titles and text |
+| `muted` | Less important text |
+| `border` | Lines and frames |
+| `red` | What is wrong, and icons |
+| `orange` | Code in the middle of text, and icons |
+| `yellow` | Warnings, and icons |
+| `green` | Tips, what is stable or done, and icons |
+| `blue` | Notes, what is coming next, and icons |
+| `purple` | Icons, and part of the moon in the hero |
+
+The six colors from `red` to `purple` get darker or lighter by themselves where they would be hard to read. With your own accent, the main button has that color. Without one, it's black in light mode and white in dark mode.
+
+## Code blocks
+
+[Shiki](https://shiki.style) colors the code. Pick one of [its themes](https://shiki.style/themes) for each side of your theme, and set its name as `code`.
+
+```ts title="celestialdocs.config.ts"
+theme: {
+	light: { accent: "#0550ae", code: "github-light" },
+	dark: { background: "#0b1220", text: "#e6edf3", code: "night-owl" },
+},
+```
+
+Only the colors of the code come from Shiki. The box around it keeps the colors of your theme, so choose a light Shiki theme for the light side and a dark one for the dark side. Without `code`, you get `github-light` or `vesper`. The included themes already use the Shiki theme with the same name.
+
+## Where your colors apply
+
+One change reaches the documentation, the home page blocks and the [Tailwind CSS classes](/docs/components/custom#colors) in your own HTML. The terminal warns you when text would be hard to read.

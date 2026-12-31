@@ -20,18 +20,45 @@ export function isPage(folder, file) {
 }
 
 /**
- * Finds the pages that a project adds to the website. Astro only renders its
- * own files as added routes, so the Markdown ones are listed apart.
+ * The files that can be the home page, next to the config file.
  *
- * @param {string} folder
+ * @param {string} root
  */
-export function findPages(folder) {
+export const homeFiles = (root) =>
+	extensions.map((extension) => path.join(root, `index${extension}`));
+
+/**
+ * Finds the pages that a project adds to the website: the home page next to the
+ * config file, and those in the `pages` folder. Astro only renders its own files
+ * as added routes, so the Markdown ones are listed apart.
+ *
+ * @param {string} root
+ */
+export function findPages(root) {
+	const folder = path.join(root, "pages");
 	/** @type {{ pattern: string, entrypoint: string }[]} */
 	const astro = [];
 	/** @type {{ address: string, file: string }[]} */
 	const markdown = [];
-	/** @type {Set<string>} */
-	const addresses = new Set();
+	/** @type {Map<string, string>} */
+	const addresses = new Map();
+	const add = (/** @type {string} */ address, /** @type {string} */ file) => {
+		const other = addresses.get(address);
+		if (other) {
+			const names = [other, file].map((name) => path.relative(root, name));
+			throw new Error(
+				`${names.join(" and ")} have the same address, "/${address}". Rename or remove one of them.`,
+			);
+		}
+		addresses.set(address, file);
+		if (file.endsWith(".astro")) {
+			astro.push({ pattern: `/${address}`, entrypoint: file });
+		} else {
+			markdown.push({ address, file });
+		}
+	};
+
+	for (const file of homeFiles(root)) if (existsSync(file)) add("", file);
 
 	const names = existsSync(folder)
 		? readdirSync(folder, { recursive: true, encoding: "utf8" }).sort()
@@ -44,17 +71,7 @@ export function findPages(folder) {
 			.split(path.sep)
 			.join("/")
 			.replace(/(^|\/)index$/, "");
-		if (addresses.has(address)) {
-			throw new Error(
-				`Two files in "pages" have the address "/${address}". Rename or remove one of them.`,
-			);
-		}
-		addresses.add(address);
-		if (name.endsWith(".astro")) {
-			astro.push({ pattern: `/${address}`, entrypoint: file });
-		} else {
-			markdown.push({ address, file });
-		}
+		add(address, file);
 	}
 	return { astro, markdown, addresses };
 }

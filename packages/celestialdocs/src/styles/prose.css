@@ -145,6 +145,63 @@
 	font-weight: 500;
 }
 
+@media (width < 40rem) {
+	.prose td code {
+		overflow-wrap: anywhere;
+		white-space: normal;
+	}
+
+	.prose .is-wide table {
+		display: block;
+		min-width: 0;
+	}
+
+	.prose .is-wide :is(thead, tbody, tr, td) {
+		display: block;
+	}
+
+	.prose .is-wide thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.prose .is-wide tr {
+		padding: 0.875rem 1rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.prose .is-wide tr:last-child {
+		border-bottom: 0;
+	}
+
+	.prose .is-wide td {
+		position: relative;
+		padding: 0.375rem 0 0 7.25rem;
+		border: 0;
+	}
+
+	.prose .is-wide td::before {
+		position: absolute;
+		left: 0;
+		width: 6.5rem;
+		color: var(--ink-muted);
+		content: attr(data-label);
+	}
+
+	/* The first column names the row. */
+	.prose .is-wide td:first-child {
+		padding: 0;
+		font-weight: 500;
+	}
+
+	.prose .is-wide td:first-child::before {
+		content: none;
+	}
+}
+
 /* Code blocks. The figure around each one comes from the transformer in lib/index.js. */
 .prose .code-block {
 	position: relative;

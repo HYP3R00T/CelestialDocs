@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { bundledThemes } from "shiki/themes";
 import { palettes } from "../lib/palettes.js";
 import { resolveTheme } from "../lib/themes.js";
 
@@ -35,6 +37,24 @@ test("a side can set only one color", () => {
 	assert.match(css, /"light"\] \{ --canvas: #fcfcfc;.*--accent: #0550ae;/);
 	assert.match(css, /"celestial-dark"\] \{.*--accent: #5fd9ae;/);
 	assert.deepEqual(warnings, []);
+});
+
+test("each side can name a Shiki theme for its code", () => {
+	const { codeThemes, css } = resolveTheme({ dark: { code: "night-owl" } });
+	assert.deepEqual(Object.keys(codeThemes), ["github-light", "night-owl"]);
+	assert.match(css, /"dark"\] :is\(.*--shiki-night-owl/);
+});
+
+test("the editor suggests every Shiki theme", () => {
+	const types = readFileSync(
+		new URL("../lib/types.ts", import.meta.url),
+		"utf8",
+	);
+	const [, list] = types.match(/type CodeTheme =([^;]+);/) ?? [];
+	const names = [...(list ?? "").matchAll(/"([^"]+)"/g)].map(
+		([, name]) => name,
+	);
+	assert.deepEqual(names.sort(), Object.keys(bundledThemes).sort());
 });
 
 test("the menu has an entry for each side", () => {
@@ -115,6 +135,8 @@ test("mistakes stop with a clear message", () => {
 		[{ light: { accent: "nope" } }, /"nope" as its accent/],
 		[{ light: { accent: "red;}body{" } }, /isn't a color/],
 		[{ light: { link: "red" } }, /unknown color "link"/],
+		[{ dark: { code: "github-drak" } }, /Did you mean github-dark/],
+		[{ dark: { code: "nope" } }, /no theme with that name. See/],
 		[{ mode: "toggle-menu" }, /needs a list of "themes"/],
 		[menu({ name: "A" }), /needs colors for "light", "dark" or both/],
 		[menu({ light: {} }), /needs a name/],

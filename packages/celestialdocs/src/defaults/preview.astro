@@ -1,0 +1,20 @@
+---
+// An example from the documentation, on a page of its own.
+import previews from "virtual:celestialdocs/previews";
+import type { GetStaticPaths } from "astro";
+import Inert from "../components/Inert.astro";
+import Page from "../components/Page.astro";
+
+export const getStaticPaths = (() =>
+	previews.map(({ id, title, load }) => ({
+		params: { preview: id },
+		props: { title, load },
+	}))) satisfies GetStaticPaths;
+
+const { title, load } = Astro.props;
+const { default: Example } = await load();
+---
+
+<Page title={title} bare hidden>
+	<Inert><Example /></Inert>
+</Page>

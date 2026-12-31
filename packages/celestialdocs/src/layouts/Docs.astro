@@ -1,5 +1,7 @@
 ---
+import { root } from "astro:config/server";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import config from "virtual:celestialdocs/config";
 import { ChevronDown, ChevronLeft, ChevronRight, TextAlignStart } from "@lucide/astro";
 import type { MarkdownHeading } from "astro";
@@ -30,7 +32,7 @@ const branchHref =
 	config.github && version?.branch ? `${config.github}/tree/${version.branch}` : undefined;
 
 const markdownHref = `/docs/${doc.id}.md`;
-const file = doc.filePath && path.relative(config.contentDir, path.resolve(doc.filePath));
+const file = doc.filePath && path.relative(config.contentDir, fileURLToPath(new URL(doc.filePath, root)));
 const editHref =
 	config.editBase && file
 		? `${config.editBase.replace(/\/$/, "")}/${file.split(path.sep).join("/")}`

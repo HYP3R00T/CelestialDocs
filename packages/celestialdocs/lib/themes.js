@@ -1,5 +1,6 @@
 import { slug } from "github-slugger";
 import { transform } from "lightningcss";
+import { bundledThemes } from "shiki/themes";
 import { palettes } from "./palettes.js";
 
 /** @typedef {import("./types.ts").Scheme} Scheme */
@@ -229,6 +230,15 @@ function describe(name, scheme, own) {
 	if (unknown) {
 		throw new Error(
 			`The theme "${name}" has an unknown color "${unknown}". Use: ${Object.keys(defaults[scheme]).join(", ")}.`,
+		);
+	}
+	if (own.code !== undefined && !Object.hasOwn(bundledThemes, own.code)) {
+		const [start] = String(own.code).toLowerCase().split(/[-_ ]/);
+		const similar = Object.keys(bundledThemes).filter((id) =>
+			id.startsWith(start),
+		);
+		throw new Error(
+			`The theme "${name}" has "${own.code}" as its code colors, but Shiki has no theme with that name. ${similar.length > 0 ? `Did you mean ${similar.join(", ")}? ` : ""}See https://shiki.style/themes for all of them.`,
 		);
 	}
 	const isDark = scheme === "dark";

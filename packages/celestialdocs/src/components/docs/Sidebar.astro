@@ -13,7 +13,7 @@ interface Props {
 
 const { sections, section = sections[0], versions, current } = Astro.props;
 const link =
-	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-[color-mix(in_srgb,var(--hue,var(--accent))_12%,transparent)] aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:text-(--hue,var(--accent)) aria-[current]:[&>svg]:opacity-100";
+	"flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-5 text-ink-muted transition-colors hover:text-ink aria-[current]:bg-tint aria-[current]:font-medium aria-[current]:text-ink [&>svg]:shrink-0 [&>svg]:opacity-65 [&>svg]:transition-opacity hover:[&>svg]:opacity-90 aria-[current]:[&>svg]:text-(--hue,var(--accent)) aria-[current]:[&>svg]:opacity-100";
 ---
 
 {

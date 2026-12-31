@@ -1,0 +1,44 @@
+---
+title: Diagram
+description: Parts connected to a center, with text beside them.
+icon: layout
+---
+
+```astro preview height=820
+---
+import { Diagram } from "celestialdocs/components";
+---
+
+<Diagram
+	eyebrow="How it works"
+	title="Many sources. One answer."
+	paragraphs={["A good night for the stars depends on more than clouds.", "Stargazer reads each source, compares them and tells you when to go outside."]}
+	conclusion="You ask one question and get one date."
+	hub={{ label: "stargazer", detail: "compares them all" }}
+	nodes={[
+		{ label: "Clouds", detail: "hourly" },
+		{ label: "Moon", detail: "phase and height" },
+		{ label: "Humidity", detail: "for lenses" },
+		{ label: "Wind", detail: "for tripods" },
+		{ label: "Twilight", detail: "by latitude" },
+		{ label: "City lights", detail: "by place" },
+	]}
+/>
+```
+
+The parts connect one by one when the drawing comes on screen.
+
+## Options
+
+What you can set on `Diagram`:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `paragraphs` | A list of texts | Left out | Beside the drawing |
+| `conclusion` | Text | Left out | A last paragraph, in a stronger color |
+| `hub` | `{ label, detail }`, where `detail` is optional | **Required** | The center, with your logo |
+| `nodes` | A list of `{ label, detail }`, where `detail` is optional | **Required** | The parts around the center. Six to eight fit best |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |

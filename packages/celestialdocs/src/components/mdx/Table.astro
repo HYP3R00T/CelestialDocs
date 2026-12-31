@@ -1,1 +1,15 @@
-<div class="table-frame"><table><slot /></table></div>
+---
+// On a phone, each row of a table with many columns becomes a few lines, so that
+// nothing scrolls to the side. Each value then needs the name of its column.
+const html = await Astro.slots.render("default");
+const names = [...html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map(([, name]) =>
+	name.replace(/<[^>]+>/g, "").replaceAll('"', "&quot;").trim(),
+);
+const isWide = names.length > 2;
+let cell = 0;
+const labeled = isWide
+	? html.replace(/<td\b/g, () => `<td data-label="${names[cell++ % names.length]}"`)
+	: html;
+---
+
+<div class:list={["table-frame", { "is-wide": isWide }]}><table><Fragment set:html={labeled} /></table></div>

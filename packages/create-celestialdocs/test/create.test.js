@@ -49,7 +49,7 @@ test("package mode creates a project with the website in docs", () => {
 		".gitignore",
 		"celestialdocs.config.ts",
 		"content",
-		"pages",
+		"index.astro",
 		"public",
 		"tsconfig.json",
 	]);
@@ -129,7 +129,7 @@ test("nothing is written when a file is in the way", () => {
 	assert.equal(again.status, 0, again.stderr);
 	const { scripts } = JSON.parse(read(app, "package.json"));
 	assert.equal(scripts["docs:dev"], "celestialdocs dev website");
-	assert.ok(existsSync(path.join(root, app, "website/pages/index.astro")));
+	assert.ok(existsSync(path.join(root, app, "website/index.astro")));
 });
 
 test("wrong or missing arguments stop with an explanation", () => {

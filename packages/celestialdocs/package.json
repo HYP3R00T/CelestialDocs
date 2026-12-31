@@ -36,7 +36,7 @@
 	],
 	"exports": {
 		".": {
-			"types": "./lib/types.ts",
+			"types": "./lib/integration.ts",
 			"default": "./lib/index.js"
 		},
 		"./config": {
@@ -44,6 +44,13 @@
 			"default": "./lib/define-config.js"
 		},
 		"./components": "./src/components/index.ts"
+	},
+	"typesVersions": {
+		"*": {
+			"config": [
+				"./lib/types.ts"
+			]
+		}
 	},
 	"scripts": {
 		"test": "node --test",
@@ -60,6 +67,7 @@
 		"create-celestialdocs": "workspace:*",
 		"github-slugger": "^2.0.0",
 		"lightningcss": "^1.33.0",
+		"shiki": "^4.6.1",
 		"tailwindcss": "^4.3.5",
 		"vite": "^8.0.0"
 	},

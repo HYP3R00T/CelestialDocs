@@ -6,12 +6,12 @@
 		"node": ">=22.23.4"
 	},
 	"scripts": {
-		"dev": "node --watch-path=packages/celestialdocs/lib --watch-preserve-output packages/celestialdocs/bin/celestialdocs.js dev",
-		"build": "celestialdocs build",
-		"preview": "celestialdocs preview",
+		"dev": "node --watch-path=packages/celestialdocs/lib --watch-preserve-output packages/celestialdocs/bin/celestialdocs.js dev docs",
+		"build": "celestialdocs build docs",
+		"preview": "celestialdocs preview docs",
 		"check": "biome check .",
 		"check:fix": "biome check --write .",
-		"typecheck": "pnpm --filter celestialdocs typecheck && tsc --noEmit",
+		"typecheck": "pnpm --filter celestialdocs typecheck && tsc --noEmit -p docs",
 		"validate": "pnpm check && pnpm typecheck"
 	},
 	"dependencies": {

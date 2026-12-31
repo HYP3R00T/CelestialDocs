@@ -1,0 +1,105 @@
+---
+title: Page components
+description: Callouts, steps, cards and previews that work in every MDX page without an import.
+icon: components
+---
+
+## Callout
+
+Use a callout for something the reader should not miss.
+
+<Callout>A note adds context.</Callout>
+
+<Callout type="tip" title="Save time">A tip suggests a better way.</Callout>
+
+<Callout type="warning">A warning prevents a mistake.</Callout>
+
+```mdx
+<Callout type="tip" title="Save time">A tip suggests a better way.</Callout>
+```
+
+`type` is `note`, `tip` or `warning`. `title` is optional.
+
+## Steps
+
+Wrap a numbered list to show it as a sequence.
+
+<Steps>
+
+1. Write the page.
+2. Add it to the sidebar.
+3. Build the website.
+
+</Steps>
+
+```mdx
+<Steps>
+
+1. Write the page.
+2. Add it to the sidebar.
+3. Build the website.
+
+</Steps>
+```
+
+Keep the empty lines, so that the list is read as Markdown.
+
+## Cards
+
+Use cards to send the reader to other pages.
+
+<CardGrid>
+	<Card title="Pages" href="/docs/writing/pages" icon="pen">
+		Add a page to the website.
+	</Card>
+	<Card title="Theme" href="/docs/customize/theme" icon="palette">
+		Change the logo and colors.
+	</Card>
+</CardGrid>
+
+```mdx
+<CardGrid>
+	<Card title="Pages" href="/docs/writing/pages" icon="pen">
+		Add a page to the website.
+	</Card>
+</CardGrid>
+```
+
+## Previews
+
+Mark an `astro` code block with `preview` to show what it looks like beside its code. It works for the blocks that come with CelestialDocs and for your own components.
+
+````mdx
+```astro preview
+---
+import { Button, Hero, HeroActions, HeroTitle } from "celestialdocs/components";
+---
+
+<Hero>
+	<HeroTitle>Hello there.</HeroTitle>
+	<HeroActions>
+		<Button href="/docs" solid arrow>Read the docs</Button>
+	</HeroActions>
+</Hero>
+```
+````
+
+The result:
+
+```astro preview height=520
+---
+import { Button, Hero, HeroActions, HeroTitle } from "celestialdocs/components";
+---
+
+<Hero>
+	<HeroTitle>Hello there.</HeroTitle>
+	<HeroActions>
+		<Button href="/docs" solid arrow>Read the docs</Button>
+	</HeroActions>
+</Hero>
+```
+
+- Write the block as if it were your home page. In package mode, a component of yours is at `./components/Name.astro`. In source mode, it is at `../components/Name.astro`.
+- [Tailwind CSS](https://tailwindcss.com/docs) classes work without any setup.
+- The preview has the width of a computer screen, scaled down to fit. Links lead nowhere.
+- The height is measured in the browser, so the page can move a little while it loads. To prevent that, add the height in pixels, such as `preview height=600`.

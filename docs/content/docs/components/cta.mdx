@@ -1,0 +1,63 @@
+---
+title: Closing line
+description: A last sentence with buttons, in two versions.
+icon: pen
+---
+
+`Cta` is short for "call to action". The versions differ in how they look and take the same options, so you can switch by changing the name.
+
+## CtaRow
+
+A single line at the end of the page.
+
+```astro preview height=320
+---
+import { CtaRow } from "celestialdocs/components";
+---
+
+<CtaRow
+	title="Find tonight's sky."
+	text="It takes one command."
+	actions={[
+		{ label: "Get started", href: "/docs" },
+		{ label: "See examples", href: "/docs" },
+	]}
+/>
+```
+
+What you can set on `CtaRow`:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | At the left |
+| `text` | Text | Left out | Below the title |
+| `actions` | A list of links: `{ label, href }` | **Required** | Buttons at the right. The first one is filled |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |
+
+## CtaCenter
+
+Large text in the middle, on a field of dots.
+
+```astro preview height=540
+---
+import { CtaCenter } from "celestialdocs/components";
+---
+
+<CtaCenter
+	title="Find tonight's sky."
+	text="It takes one command."
+	actions={[
+		{ label: "Get started", href: "/docs" },
+		{ label: "See examples", href: "/docs" },
+	]}
+/>
+```
+
+What you can set on `CtaCenter`:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `title` | Text | **Required** | Larger, in the middle |
+| `text` | Text | Left out | Below the title |
+| `actions` | A list of links: `{ label, href }` | **Required** | Buttons below the text. The first one is filled |
+| `id` | Text | Left out | Nothing to see. Links such as `#features` lead to the block |

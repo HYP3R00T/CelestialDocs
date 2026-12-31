@@ -1,0 +1,54 @@
+---
+title: Configuration
+description: Every option in celestialdocs.config.ts.
+icon: settings
+---
+
+## Example
+
+```ts title="celestialdocs.config.ts"
+import { defineConfig } from "celestialdocs/config";
+
+export default defineConfig({
+	name: "My project",
+	docs: [
+		{
+			label: "Docs",
+			icon: "book",
+			groups: [{ label: "Getting started", pages: ["index"] }],
+		},
+	],
+});
+```
+
+The development server restarts when you save the file.
+
+## Website
+
+| Option | Type | Purpose |
+| --- | --- | --- |
+| `name` | `string` | Name in the header and page titles. Required |
+| `description` | `string` | Default description for search engines and link previews |
+| `site` | `string` | Public address. Turns on the sitemap |
+| `logo` | `string` | Path of a single-color SVG in `public` |
+| `theme` | `{ mode, … }` | The colors, and how readers change them. See [Theme](/docs/customize/theme#choose-a-mode) |
+| `github` | `string` | Address of the repository, linked from the header |
+| `editBase` | `string` | Address of the `content` folder on GitHub, for the edit links |
+| `contentDir` | `string` | Folder that holds `docs` and `versions`. The default is `content` |
+
+## Navigation
+
+| Option | Type | Purpose |
+| --- | --- | --- |
+| `nav` | `{ label, href, icon, detail }[]` | Links in the header |
+| `menu` | `{ title, links }[]` | Groups of links in the phone menu of the landing page. The default is `nav` and the repository |
+| `docs` | `{ label, icon, hint, groups }[]` | Documentation sections and their sidebars. See [Sections and versions](/docs/customize/versions) |
+| `versions` | `{ label, status, folder, branch, released, docs }[]` | Versions of the documentation, newest first |
+| `changelog` | `string` | Address of the page that lists what changed, linked from the version picker |
+| `footer` | `{ title, links }[]` | Columns of links in the footer |
+
+In `menu` and `nav`, `icon` and `detail` are optional. They show in the phone menu, with `detail` as short text at the right.
+
+## Home page
+
+The home page is not in the config file. It is a file of its own, `index.astro`. See [Home page](/docs/customize/landing-page).

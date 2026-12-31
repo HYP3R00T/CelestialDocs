@@ -7,7 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { searchForWorkspaceRoot } from "vite";
 import { transformers } from "./code.js";
 import { loadConfig } from "./load-config.js";
-import { findPages, isPage } from "./pages.js";
+import { findPages, homeFiles, isPage } from "./pages.js";
+import { previews } from "./previews.js";
 
 export { defineConfig } from "./define-config.js";
 
@@ -56,7 +57,7 @@ export default function celestialdocs() {
 				for (const warning of project.warnings) logger.warn(warning);
 
 				const pagesDir = path.join(root, "pages");
-				const pages = findPages(pagesDir);
+				const pages = findPages(root);
 				addWatchFile(pagesDir);
 				for (const page of pages.astro) injectRoute(page);
 				if (pages.markdown.length > 0) {
@@ -67,6 +68,8 @@ export default function celestialdocs() {
 				}
 				// Pages that every website has, unless the project brings its own.
 				const own = fileURLToPath(new URL("pages", config.srcDir));
+				// In source mode, the website's code is in the project itself.
+				const isSource = path.relative(root, own) === path.join("src", "pages");
 				for (const name of ["index", "404"]) {
 					const address = name === "index" ? "" : name;
 					const isTaken =
@@ -80,6 +83,11 @@ export default function celestialdocs() {
 						entrypoint: path.join(source, `defaults/${name}.astro`),
 					});
 				}
+
+				injectRoute({
+					pattern: "/previews/[...preview]",
+					entrypoint: path.join(source, "defaults/preview.astro"),
+				});
 
 				/** @type {Record<string, string>} */
 				const modules = {
@@ -134,6 +142,11 @@ export default function celestialdocs() {
 						// Astro only finds this package by itself in an ordinary project.
 						ssr: { noExternal: ["celestialdocs"] },
 						plugins: [
+							...previews({
+								contentDir: project.config.contentDir,
+								pagesDir: isSource ? own : pagesDir,
+								homes: homeFiles(isSource ? own : root),
+							}),
 							{
 								// Adds the colors, and finds the Tailwind CSS classes in a
 								// project's own files.
@@ -146,6 +159,7 @@ export default function celestialdocs() {
 									)
 										return;
 									const folders = [
+										"index.{astro,mdx,md}",
 										"pages",
 										"components",
 										project.config.contentDir,
@@ -205,7 +219,10 @@ export default function celestialdocs() {
 								name: "celestialdocs:watch-pages",
 								configureServer({ watcher }) {
 									const update = (/** @type {string} */ file) => {
-										if (isPage(pagesDir, file))
+										if (
+											isPage(pagesDir, file) ||
+											homeFiles(root).includes(file)
+										)
 											watcher.emit("change", pagesDir);
 									};
 									watcher.on("add", update);

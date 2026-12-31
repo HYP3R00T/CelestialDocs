@@ -1,4 +1,5 @@
-import type { AstroIntegration, ShikiConfig } from "astro";
+// This file imports nothing: a project that checks its config file would then check
+// the types of those packages too.
 
 export type IconName =
 	| "book"
@@ -125,9 +126,80 @@ export interface ThemeColors {
 	blue?: string;
 	/** Icons, and part of the moon. */
 	purple?: string;
-	/** The colors inside code blocks, by the name of a Shiki theme. */
-	code?: Extract<NonNullable<ShikiConfig["themes"]>[string], string>;
+	/**
+	 * The Shiki theme for code blocks, such as "night-owl". See
+	 * https://shiki.style/themes. The default is "github-light" or "vesper".
+	 */
+	code?: CodeTheme;
 }
+
+/** The names of the themes in Shiki. A test keeps this list complete. */
+export type CodeTheme =
+	| "andromeeda"
+	| "aurora-x"
+	| "ayu-dark"
+	| "ayu-light"
+	| "ayu-mirage"
+	| "catppuccin-frappe"
+	| "catppuccin-latte"
+	| "catppuccin-macchiato"
+	| "catppuccin-mocha"
+	| "dark-plus"
+	| "dracula"
+	| "dracula-soft"
+	| "everforest-dark"
+	| "everforest-light"
+	| "github-dark"
+	| "github-dark-default"
+	| "github-dark-dimmed"
+	| "github-dark-high-contrast"
+	| "github-light"
+	| "github-light-default"
+	| "github-light-high-contrast"
+	| "gruvbox-dark-hard"
+	| "gruvbox-dark-medium"
+	| "gruvbox-dark-soft"
+	| "gruvbox-light-hard"
+	| "gruvbox-light-medium"
+	| "gruvbox-light-soft"
+	| "horizon"
+	| "horizon-bright"
+	| "houston"
+	| "kanagawa-dragon"
+	| "kanagawa-lotus"
+	| "kanagawa-wave"
+	| "laserwave"
+	| "light-plus"
+	| "material-theme"
+	| "material-theme-darker"
+	| "material-theme-lighter"
+	| "material-theme-ocean"
+	| "material-theme-palenight"
+	| "min-dark"
+	| "min-light"
+	| "monokai"
+	| "night-owl"
+	| "night-owl-light"
+	| "nord"
+	| "one-dark-pro"
+	| "one-light"
+	| "plastic"
+	| "poimandres"
+	| "red"
+	| "rose-pine"
+	| "rose-pine-dawn"
+	| "rose-pine-moon"
+	| "slack-dark"
+	| "slack-ochin"
+	| "snazzy-light"
+	| "solarized-dark"
+	| "solarized-light"
+	| "synthwave-84"
+	| "tokyo-night"
+	| "vesper"
+	| "vitesse-black"
+	| "vitesse-dark"
+	| "vitesse-light";
 
 export interface CelestialConfig {
 	/** Name of the website, shown in the header and in page titles. */
@@ -214,5 +286,3 @@ export type ResolvedConfig = Omit<CelestialConfig, "versions" | "theme"> &
 	};
 
 export declare function defineConfig(config: CelestialConfig): CelestialConfig;
-declare const celestialdocs: () => AstroIntegration;
-export default celestialdocs;

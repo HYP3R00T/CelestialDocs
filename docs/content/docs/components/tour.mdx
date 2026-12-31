@@ -1,0 +1,78 @@
+---
+title: Tour
+description: Chapters that scroll past a picture, which changes with them.
+icon: tutorial
+---
+
+```astro preview height=850
+---
+import { Tour } from "celestialdocs/components";
+---
+
+<Tour
+	eyebrow="The tour"
+	title="An evening with Stargazer."
+	chapters={[
+		{
+			name: "Ask",
+			title: "Name a place.",
+			text: "A city, a mountain or a pair of coordinates all work.",
+			visual: {
+				type: "search",
+				query: "Reykjavik",
+				results: [
+					{ title: "Reykjavik, Iceland", detail: "64.1 north, 21.9 west" },
+					{ title: "Reykjanes, Iceland", detail: "63.8 north, 22.7 west" },
+				],
+			},
+		},
+		{
+			name: "Plan",
+			title: "Pick a night.",
+			text: "Each night comes with the hours that are clear and the reason why.",
+			visual: {
+				type: "table",
+				rows: [
+					{ key: "Date", value: "January 8" },
+					{ key: "Clear", value: "21:40 to 04:15" },
+					{ key: "Moon", value: "below the horizon" },
+				],
+				message: "The best night of the week.",
+			},
+		},
+		{
+			name: "Go",
+			title: "Look up.",
+			text: "Get a last check an hour before, in case the clouds changed their mind.",
+			visual: {
+				type: "terminal",
+				command: "stargazer check",
+				lines: [{ text: "Reykjavik", detail: "still clear" }],
+			},
+		},
+	]}
+/>
+```
+
+Open the preview at full size and scroll to see the picture change.
+
+## Options
+
+What you can set on `Tour`:
+
+| Option | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `eyebrow` | A few words | Left out | Above the title |
+| `title` | Text | Left out | The heading |
+| `text` | Text | Left out | Below the title |
+| `chapters` | A list of chapters | **Required** | They scroll past the picture |
+| `id` | Text | `tour` | Nothing to see. Links such as `#tour` lead to the block |
+
+Each chapter in `chapters` takes:
+
+| Field | What it takes | Default | On the page |
+| --- | --- | --- | --- |
+| `name` | One word | **Required** | In the row above the picture |
+| `title` | Text | **Required** | The heading of the chapter |
+| `text` | One or two sentences | **Required** | Below the heading |
+| `visual` | A [picture](/docs/components/pictures) | **Required** | Shown while the chapter is on screen |

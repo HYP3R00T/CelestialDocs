@@ -145,7 +145,7 @@ async function create(args, command) {
 		{ label: "Write", lines: [inSite("content")] },
 		{
 			label: "Home page",
-			lines: [inSite(isSource ? "src/pages/index.astro" : "pages/index.astro")],
+			lines: [inSite(isSource ? "src/pages/index.astro" : "index.astro")],
 		},
 		{ label: "Settings", lines: [inSite("celestialdocs.config.ts")] },
 		...(isSource ? [{ label: "Code", lines: [inSite("src")] }] : []),

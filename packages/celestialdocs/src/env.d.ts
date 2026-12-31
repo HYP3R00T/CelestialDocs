@@ -29,3 +29,15 @@ interface Window {
 	/** The id of the theme that the reader has for light or for dark. */
 	pickedTheme(side: "light" | "dark"): string | undefined;
 }
+
+declare module "virtual:celestialdocs/previews" {
+	/** The code blocks marked "preview". */
+	const previews: {
+		id: string;
+		title: string;
+		load: () => Promise<{
+			default: import("astro/runtime/server/index.js").AstroComponentFactory;
+		}>;
+	}[];
+	export default previews;
+}
