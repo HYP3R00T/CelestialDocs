@@ -39,6 +39,46 @@ test("a side can set only one color", () => {
 	assert.deepEqual(warnings, []);
 });
 
+test("one accent can apply to every theme", () => {
+	const { css, warnings } = resolveTheme({
+		mode: "menu",
+		accent: "purple",
+		themes: [
+			"celestial",
+			"dracula",
+			{ name: "Harbor", dark: { accent: "#79c0ff" } },
+			{ name: "Dune", dark: { purple: "#d0a0ff" } },
+		],
+	});
+	const accents = [...css.matchAll(/--accent: ([^;]+);/g)].map(([, it]) => it);
+	assert.deepEqual(accents, [
+		"#7048c6",
+		"#b79df2",
+		"#bd93f9",
+		"#79c0ff",
+		"#d0a0ff",
+	]);
+	assert.deepEqual(warnings, []);
+});
+
+test("every color works as the accent of the included themes", () => {
+	for (const accent of ["red", "orange", "yellow", "green", "blue", "purple"]) {
+		const { warnings } = resolveTheme({
+			mode: "menu",
+			accent,
+			themes: included,
+		});
+		assert.deepEqual(warnings, []);
+	}
+});
+
+test("an accent that is hard to read gives a warning", () => {
+	const { warnings } = resolveTheme({ accent: "#0550ae" });
+	assert.equal(warnings.length, 2);
+	assert.match(warnings[0], /"Celestial Dark": "accent" is hard to read/);
+	assert.match(warnings[1], /on "inline code"/);
+});
+
 test("each side can name a Shiki theme for its code", () => {
 	const { codeThemes, css } = resolveTheme({ dark: { code: "night-owl" } });
 	assert.deepEqual(Object.keys(codeThemes), ["github-light", "night-owl"]);
@@ -134,6 +174,7 @@ test("mistakes stop with a clear message", () => {
 		[{ light: "solarized" }, /no theme "solarized".*nord/],
 		[{ light: { accent: "nope" } }, /"nope" as its accent/],
 		[{ light: { accent: "red;}body{" } }, /isn't a color/],
+		[{ accent: "nope" }, /accent "nope" isn't a color. Use one of: red/],
 		[{ light: { link: "red" } }, /unknown color "link"/],
 		[{ dark: { code: "github-drak" } }, /Did you mean github-dark/],
 		[{ dark: { code: "nope" } }, /no theme with that name. See/],

@@ -91,7 +91,7 @@
 	border: 1px solid var(--rule);
 	border-radius: 0.375rem;
 	background: var(--sunken);
-	color: var(--orange);
+	color: var(--accent);
 	font-family: var(--font-mono);
 	font-size: 0.86em;
 }

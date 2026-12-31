@@ -73,6 +73,16 @@ Light lists the themes with a light side, and dark lists those with a dark side.
 
 Use the name of a side to include only that one. Each theme adds its code colors to every page, so with many themes, pages with a lot of code get larger.
 
+## Accent color
+
+Links, code in the middle of text and small details use the accent color. Each theme has its own. To choose another one for all of them, set `accent`. It works in every mode.
+
+```ts title="celestialdocs.config.ts"
+theme: { accent: "purple" },
+```
+
+`red`, `orange`, `yellow`, `green`, `blue` and `purple` use that color of each theme, so it fits light and dark. You can also set any CSS color, which then stays the same in every theme. The main button gets the accent color too.
+
 ## Your own colors
 
 In `toggle` mode, set colors in place of a name.
@@ -100,14 +110,14 @@ Every color is optional, and any CSS color works. If you change only the accent,
 
 | Color | For |
 | --- | --- |
-| `accent` | Links, the main button and small details |
+| `accent` | Links, code in the middle of text, the main button and small details |
 | `background` | The page |
 | `surface` | Cards, menus and other panels |
 | `text` | Titles and text |
 | `muted` | Less important text |
 | `border` | Lines and frames |
 | `red` | What is wrong, and icons |
-| `orange` | Code in the middle of text, and icons |
+| `orange` | Icons |
 | `yellow` | Warnings, and icons |
 | `green` | Tips, what is stable or done, and icons |
 | `blue` | Notes, what is coming next, and icons |

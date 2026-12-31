@@ -62,6 +62,7 @@ const readable = /** @type {const} */ ([
 	["muted", "background"],
 	["muted", "surface"],
 	["accent", "background"],
+	["accent", "inline code"],
 ]);
 
 const modes = ["toggle", "menu", "toggle-menu"];
@@ -73,10 +74,15 @@ const modes = ["toggle", "menu", "toggle-menu"];
  * @param {import("./types.ts").ThemeSettings} [settings]
  */
 export function resolveTheme(settings = {}) {
-	const { mode = "toggle" } = settings;
+	const { mode = "toggle", accent } = settings;
 	if (!modes.includes(mode)) {
 		throw new Error(
 			`There is no theme mode "${mode}". Use one of: ${modes.join(", ")}.`,
+		);
+	}
+	if (accent !== undefined && !isHue(accent) && !parse(accent)) {
+		throw new Error(
+			`The accent "${accent}" isn't a color. Use one of: ${hues.join(", ")}. Or any CSS color.`,
 		);
 	}
 	const { themes, start } =
@@ -91,8 +97,13 @@ export function resolveTheme(settings = {}) {
 	 */
 	const warnings = [];
 	const looks = themes.flatMap(({ sides }) =>
-		sides.map(({ id, name, scheme, colors }) => {
-			const { problems, ...look } = describe(name, scheme, colors);
+		sides.map(({ id, name, scheme, colors, isIncluded }) => {
+			// An accent that people set for one of their own themes wins over the general one.
+			const own =
+				accent && (isIncluded || !colors.accent)
+					? { ...colors, accent }
+					: colors;
+			const { problems, ...look } = describe(name, scheme, own);
 			warnings.push(...problems);
 			return { id, name, ...look };
 		}),
@@ -140,7 +151,7 @@ function readToggle({ light = "celestial", dark = "celestial" }) {
 	]).map(([scheme, entry]) => {
 		if (typeof entry !== "string") {
 			const name = scheme === "light" ? "Light" : "Dark";
-			return { id: scheme, name, scheme, colors: entry };
+			return { id: scheme, name, scheme, colors: entry, isIncluded: false };
 		}
 		const side = find(entry).sides.find((side) => side.scheme === scheme);
 		if (!side) {
@@ -186,7 +197,7 @@ function readList({ mode, themes: entries = [], default: first }) {
  * @param {string} name
  */
 function find(name) {
-	const all = Object.values(palettes).map(read);
+	const all = Object.values(palettes).map((theme) => read(theme, true));
 	const theme = all.find(({ id }) => id === name);
 	if (theme) return theme;
 	const side = all.flatMap(({ sides }) => sides).find(({ id }) => id === name);
@@ -196,8 +207,11 @@ function find(name) {
 	);
 }
 
-/** @param {import("./types.ts").Theme} theme */
-function read(theme) {
+/**
+ * @param {import("./types.ts").Theme} theme
+ * @param {boolean} [isIncluded]
+ */
+function read(theme, isIncluded = false) {
 	if (!theme.name) throw new Error("Every theme in the list needs a name.");
 	const schemes = /** @type {const} */ (["light", "dark"]).filter(
 		(scheme) => theme[scheme],
@@ -212,7 +226,7 @@ function read(theme) {
 		const suffix = scheme === "light" ? "Light" : "Dark";
 		const name =
 			own ?? (schemes.length > 1 ? `${theme.name} ${suffix}` : theme.name);
-		return { id: slug(name), name, scheme, colors };
+		return { id: slug(name), name, scheme, colors, isIncluded };
 	});
 	return { id: slug(theme.name), name: theme.name, sides };
 }
@@ -243,6 +257,9 @@ function describe(name, scheme, own) {
 	}
 	const isDark = scheme === "dark";
 	const base = { ...defaults[scheme], ...own };
+	// The name of a color, such as "purple", means the one of this theme.
+	const accentHue = isHue(base.accent) ? base.accent : undefined;
+	if (accentHue) base.accent = base[accentHue];
 	const { code, ...colors } = base;
 	const parsed = /** @type {Record<keyof typeof colors, Rgb>} */ (
 		Object.fromEntries(
@@ -275,21 +292,26 @@ function describe(name, scheme, own) {
 	}
 
 	// These are also the color of text, so make them darker or lighter where needed.
-	for (const hue of hues) {
-		const original = parsed[hue];
+	/** @param {keyof typeof parsed} key @param {Rgb[]} backs */
+	const adjust = (key, ...backs) => {
+		const original = parsed[key];
 		for (let share = 0; share <= 1; share += 0.05) {
-			parsed[hue] = mix(original, isDark ? [255, 255, 255] : [0, 0, 0], share);
-			if (isReadable(parsed[hue], background, parsed.surface)) break;
+			parsed[key] = mix(original, isDark ? [255, 255, 255] : [0, 0, 0], share);
+			if (isReadable(parsed[key], ...backs)) break;
 		}
-		if (parsed[hue].join() !== original.join()) {
-			colors[hue] = toCss(parsed[hue]);
+		if (parsed[key].join() !== original.join()) {
+			colors[key] = toCss(parsed[key]);
 		}
-	}
+	};
+	for (const hue of hues) adjust(hue, background, parsed.surface);
+
+	const sunken = mix(background, text, isDark ? 0.067 : 0.037);
+	if (accentHue) adjust("accent", background, parsed.surface, sunken);
 
 	const variables = {
 		"--canvas": colors.background,
 		"--raised": colors.surface,
-		"--sunken": toCss(mix(background, text, isDark ? 0.067 : 0.037)),
+		"--sunken": toCss(sunken),
 		"--ink": colors.text,
 		"--ink-soft": toCss(mix(background, text, isDark ? 0.84 : 0.834)),
 		"--ink-muted": colors.muted,
@@ -304,8 +326,9 @@ function describe(name, scheme, own) {
 		...Object.fromEntries(hues.map((hue) => [`--${hue}`, colors[hue]])),
 	};
 
+	const shown = { ...parsed, "inline code": sunken };
 	const problems = readable.flatMap(([front, back]) => {
-		const ratio = contrast(parsed[front], parsed[back]);
+		const ratio = contrast(shown[front], shown[back]);
 		return ratio < 4.5
 			? `Theme "${name}": "${front}" is hard to read on "${back}". The contrast is ${ratio.toFixed(1)}, and 4.5 or more is easy to read.`
 			: [];
@@ -319,6 +342,9 @@ function describe(name, scheme, own) {
 			.join(" "),
 	};
 }
+
+/** @param {string} color @returns {color is typeof hues[number]} */
+const isHue = (color) => hues.some((hue) => hue === color);
 
 /**
  * Reads any CSS color, without its transparency.

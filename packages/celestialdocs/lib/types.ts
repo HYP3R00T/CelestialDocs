@@ -45,7 +45,17 @@ export type IncludedTheme = LightTheme | DarkTheme;
 
 export type Scheme = "light" | "dark";
 
-export type ThemeSettings = ThemeToggle | ThemeList;
+export type ThemeSettings = (ThemeToggle | ThemeList) & {
+	/**
+	 * The accent color of every theme. A name, such as "purple", uses the purple
+	 * of each theme. Without it, each theme has its own accent.
+	 */
+	accent?: Accent;
+};
+
+/** One of the theme's own colors by name, or any CSS color. */
+export type Accent =
+	"red" | "orange" | "yellow" | "green" | "blue" | "purple" | (string & {});
 
 /** A button that goes from the system setting to light, and then to dark. */
 export interface ThemeToggle {
@@ -85,8 +95,8 @@ export interface ThemeSide extends ThemeColors {
 
 /** Any CSS colors, such as "#0f7a55". What you leave out follows from the others. */
 export interface ThemeColors {
-	/** Links, the main button and small details. */
-	accent?: string;
+	/** Links, code in the middle of text, the main button and small details. */
+	accent?: Accent;
 	/** The page. */
 	background?: string;
 	/** Cards, menus and other panels. */
@@ -99,7 +109,7 @@ export interface ThemeColors {
 	border?: string;
 	/** What is wrong, and icons. */
 	red?: string;
-	/** Code in the middle of text, and icons. */
+	/** Icons. */
 	orange?: string;
 	/** Warnings, and icons. */
 	yellow?: string;
