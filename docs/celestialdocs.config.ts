@@ -14,6 +14,7 @@ export default defineConfig({
 			"celestial",
 			"catppuccin",
 			"dracula",
+			"everforest",
 			"gruvbox",
 			"nord",
 			"tokyo-night",

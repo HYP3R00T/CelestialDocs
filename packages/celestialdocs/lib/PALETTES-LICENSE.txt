@@ -4,6 +4,8 @@ Catppuccin   https://github.com/catppuccin/palette
              Copyright (c) 2021 Catppuccin
 Dracula      https://github.com/dracula/dracula-theme
              Copyright (c) 2023 Dracula Theme
+Everforest   https://github.com/sainnhe/everforest
+             Copyright (c) 2019 sainnhe
 Gruvbox      https://github.com/morhetz/gruvbox
              Pavel Pertsev, "MIT/X11"
 Nord         https://github.com/nordtheme/nord

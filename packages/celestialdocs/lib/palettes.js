@@ -64,6 +64,41 @@ export const palettes = {
 			code: "dracula",
 		},
 	},
+	everforest: {
+		name: "Everforest",
+		light: {
+			accent: "green",
+			background: "#fdf6e3",
+			surface: "#fffbef",
+			// The usual text color is too light for long text, so it is the muted one.
+			text: "#475258",
+			muted: "#5c6a72",
+			border: "#e0dcc7",
+			red: "#f85552",
+			orange: "#f57d26",
+			yellow: "#dfa000",
+			green: "#8da101",
+			blue: "#3a94c5",
+			purple: "#df69ba",
+			code: "everforest-light",
+		},
+		dark: {
+			accent: "#a7c080",
+			background: "#2d353b",
+			surface: "#343f44",
+			text: "#d3c6aa",
+			// A bit lighter than the original #9da9a0, to be readable on the surface.
+			muted: "#a0aca3",
+			border: "#4f585e",
+			red: "#e67e80",
+			orange: "#e69875",
+			yellow: "#dbbc7f",
+			green: "#a7c080",
+			blue: "#7fbbb3",
+			purple: "#d699b6",
+			code: "everforest-dark",
+		},
+	},
 	gruvbox: {
 		name: "Gruvbox",
 		light: {

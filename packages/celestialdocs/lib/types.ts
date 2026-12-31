@@ -25,6 +25,8 @@ type LightTheme =
 	| "celestial-light"
 	| "catppuccin"
 	| "catppuccin-latte"
+	| "everforest"
+	| "everforest-light"
 	| "gruvbox"
 	| "gruvbox-light";
 
@@ -35,6 +37,8 @@ type DarkTheme =
 	| "catppuccin"
 	| "catppuccin-mocha"
 	| "dracula"
+	| "everforest"
+	| "everforest-dark"
 	| "gruvbox"
 	| "gruvbox-dark"
 	| "nord"
