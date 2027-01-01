@@ -10,6 +10,7 @@ export default defineConfig({
 	logo: "/logo.svg",
 	theme: {
 		mode: "toggle-menu",
+		accent: "blue",
 		themes: [
 			"celestial",
 			"catppuccin",
