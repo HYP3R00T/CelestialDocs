@@ -88,6 +88,28 @@ A file that starts with an underscore, such as `_ideas.mdx`, doesn't become a pa
 
 ## In source mode
 
-Pages in Astro go in `src/pages`, beside `index.astro`, and import the blocks from `../components/index.ts`. Pages in MDX go in a `pages` folder next to the config file, as above. There, they get the header, the footer and the components.
+All pages go in `src/pages`, beside `index.astro`. Those in Astro import the blocks from `../components/index.ts`.
+
+Pages in MDX need a few more lines at the top, because nothing is added for you there. `layout` gives the page its header, title and footer, and the two lines below the dashes let you use the components:
+
+```mdx title="src/pages/privacy.mdx" {2, 7, 9}
+---
+layout: ../layouts/Article.astro
+title: Privacy
+description: What we collect, and what we don't.
+---
+
+import { components } from "../lib/mdx.ts";
+
+export { components };
+
+We don't collect anything.
+
+<Callout>Questions? Write to us at any time.</Callout>
+```
+
+To use blocks in such a page, import them as well: `import { Hero, Title } from "../components/index.ts";`. In a folder inside `src/pages`, the paths start with `../../`.
+
+The page for wrong addresses is there already, as `src/pages/404.astro`. Change that file, or replace it with your own.
 
 All options are in [Page options](/docs/reference/page-options#other-pages).

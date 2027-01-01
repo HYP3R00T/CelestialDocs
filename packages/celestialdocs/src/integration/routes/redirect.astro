@@ -3,8 +3,8 @@
 // redirect of their own here, so the page sends people on. Search engines treat
 // it as a move for good when it doesn't wait.
 import config from "virtual:celestialdocs/config";
-import { withBase } from "../../lib/base.js";
-import { outside, outsidePage } from "../lib/address.ts";
+import { outside, outsidePage } from "../../lib/address.ts";
+import { withBase } from "../base.js";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const from = decodeURI(Astro.url.pathname).slice(base.length).replace(/\/$/, "") || "/";

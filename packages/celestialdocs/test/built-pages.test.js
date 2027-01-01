@@ -9,7 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { describePage, finishPages } from "../lib/built-pages.js";
+import { describePage, finishPages } from "../src/integration/built-pages.js";
 
 const look = /** @type {any} */ ({});
 

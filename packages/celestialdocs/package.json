@@ -30,25 +30,26 @@
 		"celestialdocs": "./bin/celestialdocs.js"
 	},
 	"files": [
+		"astro.config.mjs",
 		"bin",
-		"lib",
+		"package-mode",
 		"src"
 	],
 	"exports": {
 		".": {
-			"types": "./lib/integration.ts",
-			"default": "./lib/index.js"
+			"types": "./src/integration/integration.ts",
+			"default": "./src/integration/index.js"
 		},
 		"./config": {
-			"types": "./lib/types.ts",
-			"default": "./lib/define-config.js"
+			"types": "./src/integration/types.ts",
+			"default": "./src/integration/define-config.js"
 		},
 		"./components": "./src/components/index.ts"
 	},
 	"typesVersions": {
 		"*": {
 			"config": [
-				"./lib/types.ts"
+				"./src/integration/types.ts"
 			]
 		}
 	},

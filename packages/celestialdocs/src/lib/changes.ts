@@ -1,5 +1,5 @@
 import config from "virtual:celestialdocs/config";
-import { lastChanges } from "../../lib/changes.js";
+import { lastChanges } from "../integration/changes.js";
 
 let changes: Map<string, string> | undefined;
 

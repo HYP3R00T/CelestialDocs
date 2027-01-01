@@ -87,11 +87,10 @@ This is everything above in short, for looking up later.
 | Pages of the documentation | `docs/content` | `content` |
 | Images | `docs/public/images` | `public/images` |
 | Home page | `docs/index.astro` | `src/pages/index.astro` |
-| Other pages in Astro | `docs/pages` | `src/pages` |
-| Other pages in MDX | `docs/pages` | `pages` |
+| [Other pages](/docs/customize/other-pages) | `docs/pages` | `src/pages` |
 | Your components | `docs/components` | `src/components` |
-| Import `defineConfig` from | `celestialdocs/config` | `./lib/define-config.js` |
-| Import types, such as `Theme`, from | `celestialdocs/config` | `./lib/types.ts` |
+| Import `defineConfig` from | `celestialdocs/config` | `./src/integration/define-config.js` |
+| Import types, such as `Theme`, from | `celestialdocs/config` | `./src/integration/types.ts` |
 | Import blocks from | `celestialdocs/components` | `../components/index.ts` |
 
 If you chose another folder than `docs` when you set it up, use that name.
@@ -112,9 +111,9 @@ Do this when you want to change something that the config file can't.
 
 2. Replace `website/content` and `website/public` with the ones from `docs`. If you have `docs/versions`, copy that folder too.
 
-3. Copy `docs/celestialdocs.config.ts` over the new one, and change its first line to import from `./lib/define-config.js`.
+3. Copy `docs/celestialdocs.config.ts` over the new one, and change its first line to import from `./src/integration/define-config.js`.
 
-4. Copy `docs/index.astro` to `website/src/pages/index.astro`, and change its import to `../components/index.ts`. Do the same for other pages, and put your own components in `website/src/components`.
+4. Copy `docs/index.astro` to `website/src/pages/index.astro`, and change its import to `../components/index.ts`. Do the same for other pages in Astro. Pages in MDX go there too, with [a few lines at the top](/docs/customize/other-pages#in-source-mode). Put your own components in `website/src/components`.
 
 5. Install and start it from its own folder, and compare it with the old website:
 

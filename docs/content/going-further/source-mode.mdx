@@ -26,16 +26,18 @@ If neither fits, change the code. That is what this mode is for.
 | Callouts, tabs and the other [components for docs pages](/docs/components#for-docs-pages) | `src/components/mdx` | The file with its name |
 | The sidebar and the version picker | `src/components/docs` | `Sidebar.astro` and `VersionPicker.astro` |
 | The layout of a documentation page | `src/layouts` | `Docs.astro` |
-| The page for wrong addresses | `src/pages` | A new file, `404.astro` |
+| The page for wrong addresses | `src/pages` | `404.astro` |
+| What search engines and AI tools get | `src/pages` | `robots.txt.ts` and `llms.txt.ts` |
+| What can be at the top of a documentation page | `src` | `content.config.ts` |
 | Text, tables and code blocks in a page | `src/styles` | `prose.css` |
 | The styles of the blocks | `src/styles` | `blocks.css` and `hero.css` |
 | The fonts | `src/styles` | `global.css` |
-| The included themes | `lib` | `palettes.js` |
-| The options in the config file | `lib` | `types.ts` and `load-config.js` |
+| The included themes | `src/integration` | `palettes.js` |
+| The options in the config file | `src/integration` | `types.ts` and `load-config.js` |
 
 For colors, use [the config file](/docs/customize/create-a-theme) first. It also keeps the text readable.
 
-The website is an ordinary [Astro](https://docs.astro.build) project with [Tailwind CSS](https://tailwindcss.com/docs), so their guides apply. You can add other Astro integrations in `astro.config.mjs`.
+The website is an ordinary [Astro](https://docs.astro.build) project with [Tailwind CSS](https://tailwindcss.com/docs), so their guides apply. Only `src/integration` is special: it connects the config file to Astro.
 
 ## Change one part, step by step
 
@@ -59,4 +61,26 @@ As an example, this makes the callouts square and gives them a line at the left.
 
 ## Add to Astro
 
-Integrations go in `astro.config.mjs`, beside the one of CelestialDocs. Follow the guide of the integration, and leave `celestialdocs()` in the list.
+The settings of Astro are in `astro.config.mjs`:
+
+```js title="astro.config.mjs"
+import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+import celestialdocs, { sitemapOptions } from "./src/integration/index.js";
+
+export default defineConfig({
+	integrations: [celestialdocs(), mdx(), sitemap(sitemapOptions)],
+	vite: {
+		plugins: [tailwindcss()],
+	},
+});
+```
+
+To add an integration, follow its guide and put it at the end of the list. Keep the ones that are there:
+
+- `celestialdocs()` reads `celestialdocs.config.ts`. It also sets the address of the website and the colors of code blocks, so change those in that file.
+- `mdx()` is for the pages in `content`.
+- `sitemap()` makes the list for search engines. `sitemapOptions` leaves out hidden pages and adds the dates.
+- `tailwindcss()` makes the styles.

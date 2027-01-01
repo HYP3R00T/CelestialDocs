@@ -1,0 +1,18 @@
+---
+// Shows the `.mdx` and `.md` files in a project's `pages` folder.
+import pages from "virtual:celestialdocs/pages";
+import type { GetStaticPaths } from "astro";
+import * as blocks from "../src/components/index.ts";
+import Article from "../src/layouts/Article.astro";
+import { components } from "../src/lib/mdx.ts";
+
+export const getStaticPaths = (() =>
+	pages.map(({ address, Content, frontmatter }) => ({
+		params: { page: address || undefined },
+		props: { Content, frontmatter },
+	}))) satisfies GetStaticPaths;
+
+const { Content, frontmatter } = Astro.props;
+---
+
+<Article frontmatter={frontmatter}><Content components={{ ...components, ...blocks }} /></Article>

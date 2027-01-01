@@ -120,11 +120,17 @@ test("source mode writes the website code, without the package", () => {
 	for (const file of [
 		"astro.config.mjs",
 		"src/pages/index.astro",
-		"lib/index.js",
+		"src/integration/index.js",
 		"LICENSE-celestialdocs",
 	]) {
 		assert.ok(existsSync(path.join(root, "site", file)), file);
 	}
+	// An ordinary Astro project, so there is no code outside `src`.
+	assert.ok(!existsSync(path.join(root, "site", "lib")));
+	assert.match(
+		read("site", "astro.config.mjs"),
+		/mdx\(\), sitemap\(sitemapOptions\)/,
+	);
 	for (const file of ["celestialdocs.config.ts", "src/pages/index.astro"]) {
 		assert.doesNotMatch(read("site", file), /"celestialdocs\//);
 	}

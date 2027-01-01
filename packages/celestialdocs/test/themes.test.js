@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { bundledThemes } from "shiki/themes";
-import { palettes } from "../lib/palettes.js";
-import { resolveTheme } from "../lib/themes.js";
+import { palettes } from "../src/integration/palettes.js";
+import { resolveTheme } from "../src/integration/themes.js";
 
-const included = /** @type {import("../lib/types.ts").IncludedTheme[]} */ (
-	Object.keys(palettes)
-);
+const included =
+	/** @type {import("../src/integration/types.ts").IncludedTheme[]} */ (
+		Object.keys(palettes)
+	);
 
 test("without settings, there is a toggle with the usual look", () => {
 	const { theme, warnings } = resolveTheme();
@@ -87,7 +88,7 @@ test("each side can name a Shiki theme for its code", () => {
 
 test("the editor suggests every Shiki theme", () => {
 	const types = readFileSync(
-		new URL("../lib/types.ts", import.meta.url),
+		new URL("../src/integration/types.ts", import.meta.url),
 		"utf8",
 	);
 	const [, list] = types.match(/type CodeTheme =([^;]+);/) ?? [];

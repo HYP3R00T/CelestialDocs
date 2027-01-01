@@ -2,8 +2,8 @@
 // An example from the documentation, on a page of its own.
 import previews from "virtual:celestialdocs/previews";
 import type { GetStaticPaths } from "astro";
-import Inert from "../components/Inert.astro";
-import Page from "../components/Page.astro";
+import Inert from "../../components/Inert.astro";
+import Page from "../../components/Page.astro";
 
 export const getStaticPaths = (() =>
 	previews.map(({ id, title, small, load }) => ({

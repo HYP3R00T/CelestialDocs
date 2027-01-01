@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { robotsText } from "../lib/robots.js";
+import { robotsText } from "../src/integration/robots.js";
 
 const sitemap = "https://example.com/sitemap-index.xml";
 

@@ -27,7 +27,7 @@ const isHome = path === "";
 // The page for wrong addresses has none of its own.
 const canonical = (Astro.site || Astro.props.canonical) && path !== "404" ? outsidePage(Astro.props.canonical ?? `/${path}`, Astro.site) : undefined;
 
-// "lib/built-pages.js" draws the pictures at the end of a build.
+// "integration/built-pages.js" draws the pictures at the end of a build.
 const { image = config.image ?? (config.drawsImages ? `/social/${path || "index"}.png` : false) } = Astro.props;
 const isDrawn = image && Astro.props.image === undefined && config.image === undefined;
 
@@ -82,7 +82,7 @@ const start = theme.themes.find(({ id }) => id === theme.start) ?? theme.themes[
 		<script is:inline data-settings={JSON.stringify(theme)}>
 			// Runs before the first paint, so the page never flashes the wrong theme.
 			{
-				/** @type {import("../../lib/types.ts").ResolvedConfig["theme"]} */
+				/** @type {import("../integration/types.ts").ResolvedConfig["theme"]} */
 				const { mode, start, themes } = JSON.parse(document.currentScript?.dataset.settings ?? "");
 				const root = document.documentElement;
 				root.classList.add("js");

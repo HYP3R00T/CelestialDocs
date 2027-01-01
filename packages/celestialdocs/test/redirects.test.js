@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveRedirects } from "../lib/redirects.js";
+import { resolveRedirects } from "../src/integration/redirects.js";
 
 const pages = new Set([
 	"/docs",

@@ -1,4 +1,4 @@
-import type { IconName } from "../../lib/types.ts";
+import type { IconName } from "../integration/types.ts";
 
 /** A line of a file tree. Names and comments are HTML, as Markdown wrote them. */
 export interface FileEntry {

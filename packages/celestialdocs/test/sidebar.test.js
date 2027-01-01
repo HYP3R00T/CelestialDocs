@@ -21,7 +21,7 @@ const plain = (...files) =>
 /**
  * The sidebar as text: one list for each section.
  *
- * @param {import("../lib/types.ts").DocsSection["groups"] | Partial<import("../lib/types.ts").DocsSection>[]} sections
+ * @param {import("../src/integration/types.ts").DocsSection["groups"] | Partial<import("../src/integration/types.ts").DocsSection>[]} sections
  * @param {ReturnType<typeof pages>} docs
  */
 function show(sections, docs, isBorrowed = false) {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addBase, baseOf, withBase } from "../lib/base.js";
+import { addBase, baseOf, withBase } from "../src/integration/base.js";
 
 test("the folder comes from the address of the website", () => {
 	assert.equal(baseOf("https://example.github.io/stargazer/"), "/stargazer");

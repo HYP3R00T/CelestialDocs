@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import ts from "typescript";
-import { checkOptions, options } from "../lib/options.js";
+import { checkOptions, options } from "../src/integration/options.js";
 
 test("correct options give no warnings", () => {
 	const config = {
@@ -55,7 +55,7 @@ test("options that need another theme mode say so", () => {
 });
 
 test("the list has the same options as the types", () => {
-	const file = new URL("../lib/types.ts", import.meta.url);
+	const file = new URL("../src/integration/types.ts", import.meta.url);
 	const { statements } = ts.createSourceFile(
 		"types.ts",
 		readFileSync(file, "utf8"),

@@ -1,7 +1,7 @@
 ---
 // The stars of the repository, inside a link to it. The page comes with the number
 // from the build. The reader's browser asks GitHub for a new one when it is old.
-import { shorten } from "../../lib/github.js";
+import { shorten } from "../integration/github.js";
 import { repository, starsNow } from "../lib/stars.ts";
 import Icon from "./Icon.astro";
 
@@ -50,7 +50,7 @@ const stars = await starsNow();
 </style>
 
 <script>
-	import { shorten } from "../../lib/github.js";
+	import { shorten } from "../integration/github.js";
 
 	const hour = 60 * 60 * 1000;
 	const all = [...document.querySelectorAll<HTMLElement>("[data-stars]")];

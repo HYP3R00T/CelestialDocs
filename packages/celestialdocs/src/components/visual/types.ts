@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import type { IconName, Link } from "../../../lib/types.ts";
+import type { IconName, Link } from "../../integration/types.ts";
 
 export type { IconName, Link };
 

@@ -8,6 +8,8 @@
 
 /* Tailwind skips node_modules by default, so name this folder. */
 @source "../";
+/* Its code has words that only look like classes. */
+@source not "../integration/*.{js,ts}";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -17,7 +19,7 @@
 	font-display: swap;
 }
 
-/* The colors come from the themes in the config, through lib/themes.js. */
+/* The colors come from the themes in the config, through integration/themes.js. */
 :root,
 [data-theme="light"] {
 	--shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -32px rgb(0 0 0 / 0.25);
@@ -369,7 +371,7 @@
 	}
 
 	/*
-	 * Lines and words that a code block points at, see "marks" in `lib/code.js`. A
+	 * Lines and words that a code block points at, see "marks" in `integration/code.js`. A
 	 * line reaches both edges of the block, which has this much space at its sides.
 	 */
 	.wrapped .line.is-marked {
@@ -383,7 +385,7 @@
 		box-shadow: inset 2px 0 var(--accent);
 	}
 
-	/* The numbers stand in a column that is as wide as the last one. See "numbers" in `lib/code.js`. */
+	/* The numbers stand in a column that is as wide as the last one. See "numbers" in `integration/code.js`. */
 	.wrapped .numbered {
 		--gutter: calc(var(--digits) * 1ch + 1.25rem);
 	}

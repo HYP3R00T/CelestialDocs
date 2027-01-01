@@ -1,0 +1,39 @@
+---
+// The layout of a page to read that is not documentation, for the `layout` line
+// at the top of an MDX file.
+import Page from "../components/Page.astro";
+
+interface Props {
+	/** What is at the top of the file. */
+	frontmatter: {
+		title?: string;
+		description?: string;
+		/** Keep the page out of search engines. */
+		hidden?: boolean;
+		/** The picture in link previews. `false` is for none. */
+		image?: string | false;
+		/** Leave out the title and the narrow column, for a page made of blocks. */
+		landing?: boolean;
+	};
+}
+
+const { title, description, hidden, image, landing = false } = Astro.props.frontmatter;
+const address = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length).replace(/\/$/, "");
+if (!title && address) {
+	throw new Error(`The page "${address}" needs a "title" at the top of its file.`);
+}
+---
+
+<Page title={title} description={description} hidden={hidden} image={image}>
+	{
+		landing ? (
+			<slot />
+		) : (
+			<article class="mx-auto max-w-[740px] px-5 pt-16 pb-28 sm:pt-24">
+				<h1 class="text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] text-balance sm:text-[44px]">{title}</h1>
+				{description && <p class="mt-4 text-[17px] leading-[1.6] text-ink-muted">{description}</p>}
+				<div class="prose mt-10"><slot /></div>
+			</article>
+		)
+	}
+</Page>

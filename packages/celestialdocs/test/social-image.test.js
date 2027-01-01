@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canDraw, drawSocialImage } from "../lib/social-image.js";
+import { canDraw, drawSocialImage } from "../src/integration/social-image.js";
 
 const look = {
 	name: "Stargazer",

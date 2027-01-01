@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { repositoryOf, shorten } from "../lib/github.js";
+import { repositoryOf, shorten } from "../src/integration/github.js";
 
 test("finds the repository in its address", () => {
 	for (const address of [

@@ -1,5 +1,5 @@
 import config from "virtual:celestialdocs/config";
-import { repositoryOf } from "../../lib/github.js";
+import { repositoryOf } from "../integration/github.js";
 
 /** The repository whose stars the website shows, if it shows any. */
 export const repository = config.stars

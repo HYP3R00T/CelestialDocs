@@ -1,4 +1,4 @@
-import { withBase } from "../../lib/base.js";
+import { withBase } from "../integration/base.js";
 
 /**
  * The address of something on this website for other places, such as search

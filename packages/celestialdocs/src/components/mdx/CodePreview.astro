@@ -1,10 +1,10 @@
 ---
 // A code block marked "preview": the result beside its code. That of Astro code
 // is at the width of a computer, and scaled to fit the page. Markdown is a part
-// of the page, and comes between the tags. `lib/previews.js` puts it in place.
+// of the page, and comes between the tags. `integration/previews.js` puts it in place.
 import { Code } from "astro:components";
 import config from "virtual:celestialdocs/config";
-import { indent, marks, numbers } from "../../../lib/code.js";
+import { indent, marks, numbers } from "../../integration/code.js";
 import { withOwnIds } from "../../lib/example.ts";
 import Icon from "../Icon.astro";
 import Inert from "../Inert.astro";

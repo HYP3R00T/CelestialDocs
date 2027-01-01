@@ -45,7 +45,10 @@ registerHooks({
 			return nextResolve(specifier, context);
 		} catch (error) {
 			if (specifier !== "celestialdocs/config") throw error;
-			const url = new URL("../lib/define-config.js", import.meta.url).href;
+			const url = new URL(
+				"../src/integration/define-config.js",
+				import.meta.url,
+			).href;
 			return { url, shortCircuit: true };
 		}
 	},
@@ -54,7 +57,7 @@ registerHooks({
 process.env.NODE_ENV ??= command === "dev" ? "development" : "production";
 
 const astro = await import("astro");
-const { default: celestialdocs } = await import("../lib/index.js");
+const { default: packageMode } = await import("../package-mode/index.js");
 
 // Astro keeps its caches in node_modules, which a project may not have.
 const cache = path.resolve(root, ".astro/cache");
@@ -63,14 +66,14 @@ const cache = path.resolve(root, ".astro/cache");
 const config = {
 	configFile: false,
 	root,
-	srcDir: fileURLToPath(new URL("../src", import.meta.url)),
+	srcDir: fileURLToPath(new URL("../package-mode", import.meta.url)),
 	cacheDir: cache,
 	vite: {
 		cacheDir: path.join(cache, "vite"),
 		// Don't pick up the PostCSS config of a project around the website.
 		css: { postcss: {} },
 	},
-	integrations: [celestialdocs()],
+	integrations: [packageMode()],
 	server: {
 		host: values.host,
 		...(values.port ? { port: Number(values.port) } : {}),

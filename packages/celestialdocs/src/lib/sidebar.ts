@@ -1,5 +1,5 @@
 import { slug } from "github-slugger";
-import type { DocsSection, SidebarFolder } from "../../lib/types.ts";
+import type { DocsSection, SidebarFolder } from "../integration/types.ts";
 
 /** What the sidebar needs to know about a page. */
 export interface SidebarPage {

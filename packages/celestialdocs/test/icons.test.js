@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { checkIcons, findIcon, loadIcons } from "../lib/icons.js";
+import { checkIcons, findIcon, loadIcons } from "../src/integration/icons.js";
 
 const set = createRequire(import.meta.url).resolve(
 	"@iconify-json/fluent/icons.json",
@@ -13,7 +13,7 @@ const icons = loadIcons(set, own);
 
 test("the editor knows every icon", () => {
 	const types = readFileSync(
-		new URL("../lib/icon-names.d.ts", import.meta.url),
+		new URL("../src/integration/icon-names.d.ts", import.meta.url),
 		"utf8",
 	);
 	const names = [...types.matchAll(/"([^"]+)"/g)].map(([, name]) => name);

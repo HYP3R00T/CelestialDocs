@@ -6,7 +6,7 @@ function blockOf(button: HTMLElement) {
 	return figure?.querySelector<HTMLElement>("[data-source]") ?? figure;
 }
 
-// The buttons of code blocks, which `lib/code.js` adds.
+// The buttons of code blocks, which `integration/code.js` adds.
 for (const button of document.querySelectorAll<HTMLButtonElement>(
 	"[data-copy-code]",
 )) {

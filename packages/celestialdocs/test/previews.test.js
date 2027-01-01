@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findPreviews, previews } from "../lib/previews.js";
+import { findPreviews, previews } from "../src/integration/previews.js";
 
 test("only blocks marked preview are found, with their place and heading", () => {
 	const found = findPreviews(

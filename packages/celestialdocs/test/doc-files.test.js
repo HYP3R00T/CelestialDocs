@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { docId } from "../lib/doc-files.js";
+import { docId } from "../src/integration/doc-files.js";
 
 const folders = { contentDir: "/site/content", versionsDir: "/site/versions" };
 

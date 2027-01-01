@@ -11,12 +11,7 @@ import { fileURLToPath } from "node:url";
 /** @typedef {"package" | "source"} Mode */
 
 /** What source mode copies from the `celestialdocs` package. */
-export const sourceEntries = [
-	"astro.config.mjs",
-	"lib",
-	"src",
-	"tsconfig.json",
-];
+export const sourceEntries = ["astro.config.mjs", "src", "tsconfig.json"];
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const template = path.join(packageRoot, "template");
@@ -121,7 +116,7 @@ export function planProject({ project, mode, into }) {
 		// There is no `celestialdocs` package here, so import the copied files.
 		files["celestialdocs.config.ts"] = files["celestialdocs.config.ts"].replace(
 			"celestialdocs/config",
-			"./lib/define-config.js",
+			"./src/integration/define-config.js",
 		);
 		files["src/pages/index.astro"] = readTemplate("index.astro")
 			.replace("celestialdocs/components", "../components/index.ts")

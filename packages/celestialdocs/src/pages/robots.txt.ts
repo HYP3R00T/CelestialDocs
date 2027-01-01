@@ -1,6 +1,6 @@
 import config from "virtual:celestialdocs/config";
 import type { APIRoute } from "astro";
-import { robotsText } from "../../lib/robots.js";
+import { robotsText } from "../integration/robots.js";
 
 export const GET: APIRoute = ({ site }) =>
 	new Response(

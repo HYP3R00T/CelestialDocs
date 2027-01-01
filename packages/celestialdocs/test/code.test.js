@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { codeToHtml } from "shiki";
-import { marks, numbers, readMeta, transformers } from "../lib/code.js";
+import {
+	marks,
+	numbers,
+	readMeta,
+	transformers,
+} from "../src/integration/code.js";
 
 test("the first line of a code block names lines and words", () => {
 	const read = (/** @type {string} */ meta) => {

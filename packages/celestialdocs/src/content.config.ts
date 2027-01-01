@@ -3,8 +3,8 @@ import path from "node:path";
 import config from "virtual:celestialdocs/config";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { docId } from "../lib/doc-files.js";
-import type { IconName } from "../lib/types.ts";
+import { docId } from "./integration/doc-files.js";
+import type { IconName } from "./integration/types.ts";
 import { iconProblem } from "./lib/icons.ts";
 import { versions } from "./lib/versions.ts";
 

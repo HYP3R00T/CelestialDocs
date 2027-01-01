@@ -12,12 +12,12 @@ const count = (folder: string) =>
 const rows = [
 	["src/components", "The header, search, menus and every block"],
 	["src/layouts", "The frame around the pages"],
-	["src/pages", "Addresses, search and Markdown copies"],
+	["src/pages", "The home page, the docs and robots.txt"],
 	["src/styles", "Colors, type, spacing and motion"],
-	["src/lib", "The scripts that run in the browser"],
-	["lib", "The config, themes and icons"],
+	["src/lib", "Helpers for pages and scripts"],
+	["src/integration", "The config, themes and icons"],
 ].map(([folder, detail]) => ({ folder, detail, files: count(folder) }));
-const total = count("src") + count("lib");
+const total = count("src");
 ---
 
 <div class="overflow-hidden rounded-xl border bg-raised text-[12.5px] shadow-panel">

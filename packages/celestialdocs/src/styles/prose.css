@@ -295,7 +295,7 @@
 	}
 }
 
-/* Code blocks. The figure around each one comes from the transformer in lib/index.js. */
+/* Code blocks. The figure around each one comes from the transformer in integration/index.js. */
 .prose .code-block {
 	position: relative;
 	overflow: hidden;

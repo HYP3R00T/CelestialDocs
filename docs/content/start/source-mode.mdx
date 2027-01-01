@@ -78,12 +78,15 @@ If you run it in a project that already has a `package.json`, it also asks for a
   - src/ The website
     - pages/
       - **index.astro** The home page
+      - 404.astro
+      - robots.txt.ts
       - ...
     - components/
     - layouts/
     - styles/
-    - ...
-  - lib/ Reads your settings
+    - lib/
+    - integration/ Reads your settings
+    - content.config.ts
   - astro.config.mjs
   - package.json
   - tsconfig.json
@@ -97,11 +100,11 @@ It helps to think of it as two halves. The first half is yours to fill, and it's
 - **`celestialdocs.config.ts`** has the settings, such as the name, the links and the colors.
 - **`public`** is for images and other files.
 
-The second half is the website itself. You can leave it alone until you need it:
+The second half is the website itself. You can leave it alone until you need it. If you know Astro, you know your way around:
 
 - **`src`** has the pages, layouts, components and styles, as in any Astro project.
-- **`lib`** reads your config file and hands it to Astro.
-- **`astro.config.mjs`** has the settings of Astro. Add its integrations here.
+- **`src/integration`** is the one special part. It reads your config file and hands it to Astro.
+- **`astro.config.mjs`** has the settings of Astro, with MDX, the sitemap and Tailwind CSS. Add your own integrations here.
 
 ## 4. Start it
 
@@ -173,7 +176,7 @@ To see everything that a page can hold, open the [demonstration page](/docs/writ
 Do this in `celestialdocs.config.ts`, even though you have the code. The config file takes care of many details, such as code blocks that match and text that stays readable.
 
 ```ts title="celestialdocs.config.ts" {1}
-import { defineConfig } from "./lib/define-config.js";
+import { defineConfig } from "./src/integration/define-config.js";
 
 export default defineConfig({
 	name: "Stargazer",
@@ -192,7 +195,7 @@ export default defineConfig({
 });
 ```
 
-The highlighted line is the only difference from package mode. The examples in these docs import from `celestialdocs/config`. In your project, that is `./lib/define-config.js`.
+The highlighted line is the only difference from package mode. The examples in these docs import from `celestialdocs/config`. In your project, that is `./src/integration/define-config.js`.
 
 [Themes](/docs/customize/theme) shows the included themes, and [Configuration](/docs/reference/configuration) has every option.
 

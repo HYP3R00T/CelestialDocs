@@ -121,3 +121,9 @@ export const asText = (text: string) =>
 	new Response(text, {
 		headers: { "Content-Type": "text/plain; charset=utf-8" },
 	});
+
+/** Whether there is an `llms.txt`. Not without documentation, or when AI tools are asked to stay away. */
+export const hasLlms = config.docs.length > 0 && config.ai.answers !== false;
+
+/** For an address that this website doesn't have. Astro then writes no file. */
+export const notFound = () => new Response(null, { status: 404 });

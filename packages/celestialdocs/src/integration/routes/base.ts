@@ -1,5 +1,5 @@
 import type { MiddlewareHandler } from "astro";
-import { addBase, withBase } from "../../lib/base.js";
+import { addBase, withBase } from "../base.js";
 
 /** For a website in a folder: adds that folder to the links in every page. */
 export const onRequest: MiddlewareHandler = async (_, next) => {

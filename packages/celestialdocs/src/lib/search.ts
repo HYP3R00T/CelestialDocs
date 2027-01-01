@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { withBase } from "../../lib/base.js";
+import { withBase } from "../integration/base.js";
 import { docHref, type Version, versionOf } from "./docs.ts";
 import { toMarkdown } from "./markdown.ts";
 

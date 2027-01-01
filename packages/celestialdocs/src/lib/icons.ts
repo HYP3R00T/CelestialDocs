@@ -1,6 +1,6 @@
 import files from "virtual:celestialdocs/icons";
-import { findIcon, loadIcons, unknownIcon } from "../../lib/icons.js";
-import type { IconName } from "../../lib/types.ts";
+import { findIcon, loadIcons, unknownIcon } from "../integration/icons.js";
+import type { IconName } from "../integration/types.ts";
 
 /** Every icon there is. "screen" is a drawing that only our own components use. */
 export type AnyIcon = IconName | "screen";

@@ -65,12 +65,15 @@ The code of the website is the same in both modes. In package mode, it stays in 
   - **src/** The website
     - pages/
       - index.astro Your home page
+      - 404.astro
+      - robots.txt.ts
       - ...
     - components/
     - layouts/
     - styles/
-    - ...
-  - **lib/**
+    - lib/
+    - integration/
+    - content.config.ts
   - **astro.config.mjs**
   - package.json
   - tsconfig.json
@@ -81,7 +84,10 @@ The code of the website is the same in both modes. In package mode, it stays in 
 
 | Path | Purpose |
 | --- | --- |
-| `src` | Pages, layouts, components and styles, as an ordinary Astro website |
-| `lib` | Reads your config file and connects it to Astro |
-| `bin` | The `celestialdocs` command. Package mode only |
-| `astro.config.mjs` | Settings for Astro. Source mode only |
+| `astro.config.mjs` | The settings of Astro, with every integration that the website uses |
+| `src/pages` | Every address of the website, including `robots.txt`, `llms.txt` and the page for wrong addresses |
+| `src/components`, `src/layouts` and `src/styles` | What the pages are made of |
+| `src/lib` | Small helpers for the pages and components |
+| `src/content.config.ts` | What can be at the top of a documentation page |
+| `src/integration` | Reads `celestialdocs.config.ts` and gives it to Astro. Also has the themes, the icons, redirects, live previews and the pictures for links |
+| `bin` and `package-mode` | The `celestialdocs` command, and what it needs to run a website that is outside your project. Package mode only |
