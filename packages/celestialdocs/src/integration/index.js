@@ -86,6 +86,9 @@ export default function celestialdocs() {
 		hooks: {
 			"astro:server:setup": ({ server }) => {
 				watcher = server.watcher;
+				// After an edit to the config there is a new watcher, and no
+				// "astro:server:start". The file is there by then.
+				watcher.add(moduleList);
 				// A build draws the pictures at its end. Here, one is drawn when
 				// someone opens it.
 				server.middlewares.use(async (request, response, next) => {
